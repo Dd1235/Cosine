@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2292-b",
+  "title": "Grapefruit Juice",
+  "source_url": "https://codeforces.com/contest/2292/problem/B",
+  "solution": "Suppose exactly m glasses are made. They earn m*p no matter which fruits go in, and they use up m*k fruits, so the best choice is to juice the m*k smallest values and eat the rest. After sorting ascending, the answer is the maximum over m = 0..floor(n/k) of m*p plus the sum of the values from index m*k on, which a running total gives in one pass. The same maximum has a direct greedy form. Cut the sorted array into consecutive blocks of k starting from the smallest. Block sums never decrease, so the gain of the m-th glass, p minus the sum of block m, never increases, and juicing pays exactly while the block sum is below p. Hence the answer is the sum over full blocks of max(p, block sum), plus the n mod k largest values, which are eaten. Sorting dominates: O(n log n) with total n up to 2*10^5. Totals reach 2*10^14, so 64-bit integers are needed.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++17 versions (maximum over the number of glasses, and max(p, block sum) per block) pass all 7 sample cases. Stress against an exhaustive search over sets of unused fruits that may eat any fruit or juice any k of them: 5600 small random cases (n <= 8) and 300 cases with values up to 10^9 (n <= 7), 0 mismatches; in 1008 of the small cases the optimum is strictly between no juice and all blocks juiced. n = 2*10^5 runs in 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "sorting"
+    ],
+    "tags": [
+      "greedy",
+      "sorting",
+      "array"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy",
+      "sorting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: every glass pays the same p, so the cheapest fruits are juiced and glasses are added while the next block of k is worth less than p.\nsorting: the sorted order is the idea itself (the m*k smallest go to juice, blocks of k are read off in order), not preparation for something else.\nRejected prefix-sum: a running total or a per-block sum is enough, no prefix array is queried.\nRejected exchange-argument: taking the smallest values for a set of fixed size is a one-line observation, not the crux.\nRejected binary-search and ternary-search: the gain per glass is monotone, so the stopping point could be searched for, but one linear scan is what anyone writes.\nRejected dynamic-programming and knapsack: all glasses are interchangeable with a constant reward, no state is needed.\nJudge tags (greedy, sortings) agree with this. No text addressed to an AI in the statement.",
+    "skeptic": "greedy and sorting are both earned: which fruits to juice is the greedy choice, and the sorted order is what defines the blocks that are compared with p, so the sort is not just preparation. Considered and not added: prefix-sum (my own version uses it, but only to read one suffix sum per glass count; a running total does the same, so it is scaffolding), exchange-argument (taking the smallest m*k values is a one-line observation), binary-search and ternary-search (the per-glass gain is monotone, but a linear scan is what anyone writes after the sort), knapsack and dynamic-programming (glasses are interchangeable, no state is needed). Agrees with the judge tags. Summary is accurate at 70 words and gives the n bound and the block rule. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived 'sort, try every glass count m, juice the m*k smallest' before reading the proposal. My prefix-sum version and both of the proposer's programs pass 7/7 samples and match my own exact brute force (mask DP: the lowest unused fruit is eaten or goes into a glass with any k-1 others) on 10800 exhaustive inputs (every multiset with n <= 5 and values <= 5, every k, every p up to one above the k largest) and 6000 random ones with n <= 11 and values up to 10^9: 0 mismatches. The optimum is strictly between no juice and all blocks juiced in 1642 of the random cases, so both sides of max(p, block sum) are exercised. Harness check: juicing the largest fruits instead fails 2121 times. Three inputs with n = 2*10^5 take at most 0.02 s, all programs agree, and the total does reach 2*10^14, so the 64-bit remark is right."
+}

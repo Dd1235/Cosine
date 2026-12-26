@@ -1,0 +1,30 @@
+{
+  "id": "codeforces-2300-a",
+  "title": "Blue Candies Only",
+  "slug": "2300-a-blue-candies-only",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2300/problem/A",
+  "source_topic": "Codeforces / Contest 2300",
+  "source_tags": [
+    "brute force",
+    "greedy",
+    "implementation"
+  ],
+  "statement": "Given a string of R and B for a row of n candies (n up to 100), an operation merges two adjacent candies: two blues become red, any other pair becomes blue. The task is to maximize how many candies remain when all must be blue. A greedy scan keeps every original B, pairs RR inside each red run for floor(length/2) blues, and a neighboring blue absorbs any leftover R.",
+  "tags": [
+    "string",
+    "greedy",
+    "implementation"
+  ],
+  "patterns": [
+    "greedy"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "greedy": 0.95
+    }
+  }
+}

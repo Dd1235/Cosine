@@ -1,0 +1,34 @@
+{
+  "id": "codeforces-2299-i",
+  "title": "The Hole Story",
+  "slug": "2299-i-the-hole-story",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2299/problem/I",
+  "source_topic": "Codeforces / Contest 2299",
+  "source_tags": [
+    "geometry",
+    "greedy"
+  ],
+  "statement": "Given a histogram-shaped orthogonal polygon with up to 2*10^5 vertices, a hole at point p covers every point q for which the axis-aligned rectangle with corners p and q lies inside. Find the minimum number of holes covering everything, an art gallery guard problem. Holes can sit on the floor, leaving nested or disjoint intervals to stab, so the answer counts local maxima (peaks): bars higher than both neighbors.",
+  "tags": [
+    "geometry",
+    "greedy",
+    "array",
+    "implementation"
+  ],
+  "patterns": [
+    "greedy",
+    "geometry",
+    "hitting-set"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "greedy": 0.75,
+      "geometry": 0.7,
+      "hitting-set": 0.5
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "codeforces-106925-e",
+  "title": "Protein Folding",
+  "slug": "106925-e-protein-folding",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106925/problem/E",
+  "source_topic": "ICPC / Dhaka Regional 2026",
+  "source_tags": [],
+  "statement": "Given a strip of n columns holding 1 to n (n up to 10^18), repeatedly fold it in half, dropping the middle column of an odd width and stacking the reversed right half under the left, until one column remains. For 2*10^5 queries report the number in row K. Undo the folds in reverse, a log n recursion where each bit of K-1 tells whether the column is mirrored.",
+  "tags": [
+    "math",
+    "bit-manipulation",
+    "simulation",
+    "recursion"
+  ],
+  "patterns": [
+    "simulation",
+    "bit-manipulation"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "simulation": 0.82,
+      "bit-manipulation": 0.72
+    }
+  }
+}

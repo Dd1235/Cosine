@@ -1,0 +1,34 @@
+{
+  "id": "codeforces-2290-c",
+  "title": "Books on a Shelf",
+  "slug": "2290-c-books-on-a-shelf",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2290/problem/C",
+  "source_topic": "Codeforces / Contest 2290",
+  "source_tags": [
+    "constructive algorithms",
+    "greedy",
+    "sortings"
+  ],
+  "statement": "Given n book heights (n up to 2*10^5), the task is to rearrange them in a row so that as many books as possible are visible from the left or from the right, meaning strictly taller than every book on that side. Each distinct height contributes at most min(count, 2); sorting gives a constructive mountain arrangement: increasing to the maximum, then decreasing, with extra copies in the middle.",
+  "tags": [
+    "array",
+    "sorting",
+    "constructive-algorithm"
+  ],
+  "patterns": [
+    "constructive-algorithm",
+    "sorting",
+    "counting"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "constructive-algorithm": 0.92,
+      "sorting": 0.7,
+      "counting": 0.5
+    }
+  }
+}

@@ -24,6 +24,7 @@ async function main() {
     return {hits: [], items: [], total: 0};
   }});
   w.eval(fs.readFileSync(`${__dirname}/difficulty.js`, "utf8"));
+  w.eval(fs.readFileSync(`${__dirname}/contest-facets.js`, "utf8"));
   w.eval(fs.readFileSync(`${__dirname}/sheets.js`, "utf8") + "\nwindow.cosineSheets = cosineSheets;");
   w.eval(fs.readFileSync(`${__dirname}/notes-export.js`, "utf8"));
   w.eval(source + `\nwindow.workbenchState = () => ({
@@ -99,7 +100,7 @@ async function main() {
     assert.equal(params.get("q") || "", state.query);
     assert.equal(doc.getElementById("search-filters").open, true);
     assert.equal(doc.getElementById("ranker-select").value, "dense");
-    assert.equal(doc.getElementById("filter-summary").textContent, "all judges · any difficulty");
+    assert.equal(doc.getElementById("filter-summary").textContent, "all judges · any difficulty · any contest");
     assert.equal(doc.getElementById("notes-export").hidden, false, "the current view can be exported");
   }
   dom.window.close();

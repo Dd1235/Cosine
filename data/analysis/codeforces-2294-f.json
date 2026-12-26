@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-2294-f",
+  "title": "Homecoming",
+  "source_url": "https://codeforces.com/contest/2294/problem/F",
+  "solution": "Let S be the final one-letter connected set. Operations outside or above S never help, so the root can be put inside S. For an edge from parent p to child c inside S, the operations applied exactly at c must equal letter(p) - letter(c) mod 26, so the edge has a direction-dependent cost of 0..25 and S is affordable when these costs sum to at most k. Fix any rooting. d0[v][x] = largest S with top vertex v, real root v and cost at most x; d1[v][x] = the same with the real root anywhere in S. Merging child u: d0 combines d0[v] with d0[u] at the downward cost; d1 combines d1[v] with d0[u] at the downward cost, or d0[v] with d1[u] at the reversed cost. The answer is the maximum d1[v][k]. Every merge is a knapsack over the budget with arrays of at most min(k, 25*size)+1 entries, so the size-bounded merging argument gives O(n*k) up to an alphabet constant, with n*k <= 5*10^6. Rerooting the plain rooted knapsack with prefix/suffix merges also fits.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution passes all 5 sample cases. Stress, 0 mismatches: 12000 cases (n <= 7 with k <= 5, or n <= 3 with k <= 52) against a literal search over every root and every multiset of at most k operations; 9000 cases (n <= 13, k <= 300) against enumeration of all connected subsets and roots; 720 cases (n 14-60, k <= 250) against a separate knapsack per root. 105 inputs with n*k = 5*10^6 (path, star, spiders, binary, caterpillar, random) take at most 0.06 s. A separate rerooting implementation agrees on 3972 cases and takes at most 0.19 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "tree-dp",
+      "knapsack",
+      "rerooting-dp"
+    ],
+    "tags": [
+      "tree",
+      "dynamic-programming",
+      "dfs"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "tree-dp",
+      "knapsack",
+      "rerooting-dp"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "tree-dp: the state is per subtree and children are merged bottom-up.\nknapsack: the second dimension is the operation budget k, and merging two children is a budget split (tree knapsack, O(n*k) by bounding arrays with subtree size).\nrerooting-dp: edge costs depend on direction, so the best root matters; my main solution uses a root-inside flag, but a plain rerooting version was implemented, agrees, and runs in 0.19 s worst case, so it is a real second route. Lower confidence for that reason.\nRejected subtree-dp: duplicate of tree-dp.\nRejected modular-arithmetic: a single mod 26 to get an edge cost.\nRejected dp-optimization: the bound comes from the size-limited merge analysis, not from a transition speed-up.\nRejected dfs: traversal only (judge tag), kept as a topic tag.\nRejected greedy: always adding the cheapest adjacent vertex wastes budget, e.g. letters cbaa, edges 1-2 1-3 3-4, k = 2 has optimum 3 and that greedy gives 2.\nNo text addressed to an AI in the statement.",
+    "skeptic": "Solution, labels and tags stand; one word of the summary changed. 'Connected set' is now 'connected subgraph', the statement's own term. In an offline copy of the search the problem is on the first page for 17 of 24 queries instead of 14 ('maximum connected subgraph with cost at most k' 48 to 17) and the largest loss is 18 to 20. I wrote the queries, so this is a sanity check, not a benchmark. Considered and not added: centroid-decomposition. My program shows it solves the problem in O(n k log n) without using the alphabet bound, but a plain tree knapsack is simpler and faster here, and with the label this problem would outrank textbook ones (Fixed-Length Paths I, Close Vertices) for 'centroid decomposition'. Also not added: subtree-dp (repeats tree-dp), dfs (traversal only), modular-arithmetic (one mod 26 per edge). One caveat on the second route: rerooting with full prefix/suffix merges is O(n*k*min(n,k)), not O(n*k); the text only says that it fits, which is true. Nothing in the statement is addressed to an AI."
+  },
+  "skeptic_check": "Derived the directed edge cost (parent - child) mod 26 and the root-inside-the-set argument independently. The 5 samples pass. Against the proposer's program and its rerooting version, 0 mismatches for: my literal simulator (every root, every multiset of at most k operations on real letters) on 3,000 cases; my enumeration of every connected subset and root on 6,000 cases with n = 8..13; my own full-size solver by another method (centroid decomposition with a DFS-order knapsack) on 1,500 cases with n = 20..400. On 224 inputs with n*k close to 5*10^6 all three agree, with worst times of about 0.1 s (main), 0.27 s (rerooting) and 0.28 s (mine). Rerooting also stays inside 2 s with compiler vectorisation off (1.04 s), so that label rests on something that runs. Three planted bugs (fixed root, two roots, wrong edge direction) are caught."
+}

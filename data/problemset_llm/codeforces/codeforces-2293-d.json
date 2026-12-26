@@ -1,0 +1,34 @@
+{
+  "id": "codeforces-2293-d",
+  "title": "Weight of All Permutations",
+  "slug": "2293-d-weight-of-all-permutations",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2293/problem/D",
+  "source_topic": "Codeforces / Contest 2293",
+  "source_tags": [
+    "combinatorics",
+    "math"
+  ],
+  "statement": "Given an array of n positive integers (n up to 3*10^5), sum the number of maximal blocks of equal consecutive elements over all n! permutations of its positions, modulo 998244353. Each arrangement has one block plus one for every adjacent unequal pair, so counting the contribution of each ordered pair of different values gives n! + (n-1)! * (n^2 - sum of squared frequencies).",
+  "tags": [
+    "combinatorics",
+    "math",
+    "counting",
+    "array"
+  ],
+  "patterns": [
+    "contribution-technique",
+    "combinatorics",
+    "permutation-counting"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "contribution-technique": 0.93,
+      "combinatorics": 0.93,
+      "permutation-counting": 0.6
+    }
+  }
+}

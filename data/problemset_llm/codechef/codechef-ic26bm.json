@@ -1,0 +1,33 @@
+{
+ "id": "codechef-ic26bm",
+ "title": "Off With Their Heads",
+ "slug": "ic26bm",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/IC26BM",
+ "source_topic": "ICPC / 2026 Preliminary Online - Post-Contest",
+ "source_tags": [],
+ "statement": "Given counts of the binary strings 00, 01, 10 and 11, at most 3*10^5 strings in total, repeatedly replace an ordered pair A, B by A+B without its first character until one string is left. The task is to output the lexicographically smallest final string. Every merge order deletes x strings, keeps x+1 whole and cuts the rest to their second character, so blocks are arranged greedily.",
+ "tags": [
+  "string",
+  "greedy",
+  "constructive-algorithm"
+ ],
+ "patterns": [
+  "constructive-algorithm",
+  "greedy",
+  "lexicographic-order"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "constructive-algorithm": 0.85,
+   "greedy": 0.85,
+   "lexicographic-order": 0.85
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-2294-e",
+  "title": "Magnetic",
+  "slug": "2294-e-magnetic",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2294/problem/E",
+  "source_topic": "Codeforces / Contest 2294",
+  "source_tags": [
+    "constructive algorithms",
+    "dfs and similar",
+    "dp",
+    "graphs",
+    "greedy",
+    "shortest paths",
+    "trees"
+  ],
+  "statement": "Given a tree with n vertices (n up to 2*10^5) and two tokens, one operation picks a leaf and moves both tokens one edge toward it; minimize the operations until they meet. The cost is half the distance plus how far their midpoint travels to a leaf or branching vertex (degree not 2), by multi-source BFS; an odd distance forces a parity step at a leaf, chosen by DFS.",
+  "tags": [
+    "tree",
+    "graph",
+    "bfs",
+    "dfs"
+  ],
+  "patterns": [
+    "multi-source-bfs",
+    "dfs",
+    "parity-argument",
+    "bfs"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "multi-source-bfs": 0.8,
+      "dfs": 0.7,
+      "parity-argument": 0.6
+    }
+  }
+}

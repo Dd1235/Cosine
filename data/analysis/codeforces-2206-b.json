@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-2206-b",
+  "title": "Subtree Removal Game",
+  "source_url": "https://codeforces.com/contest/2206/problem/B",
+  "solution": "Fix x and mark leaves with number <= x as +1 (good for the minimiser), the others as -1. Let f(leaf) be its mark and f(v) the sign of the sum of f over the children, where an emptied node counts 0. Claim: f(root) = +1 means the minimiser ends on a +1 leaf whoever moves, -1 means the maximiser wins, 0 means the player to move wins. Proof: a move changes f at each ancestor by at most one step. If f(root) = 0 the mover can turn it to their own sign: remove a child of the opposite sign, or if all children are 0, recurse into one. If it already has that sign they can keep it: remove a child without it, or one of several children with it, or recurse into the only child. So the minimiser, who starts, wins iff f(root) >= 0. This is monotone in x, so binary search with one bottom-up pass per x is O(n log n) for n <= 500000. Without binary search: keep per node the values for min or max starting; with k children they are the k-th and (k+1)-th smallest of the 2k child values, O(n).",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++ solutions (threshold binary search with sign DP, and k-th smallest pair DP) match both samples (4 and 7). Exact minimax of the real numbered game over bitmasks of alive nodes: all 46,233 trees with n <= 9 and 727,729 random trees with n = 10..15, 0 mismatches for either solution. The sign rule was also checked against an exact two-colour game solver on 22,775 contracted trees with up to 8 leaves and 14,067 trees with unary and emptied nodes, 0 mismatches, and both proof lemmas had 0 violations. The two solutions agree on 3000 trees with n <= 3000 and on n = 500000 (random, path, star, binary, caterpillar), at most 0.05 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "game-theory",
+      "tree-dp",
+      "binary-search-answer",
+      "order-statistics"
+    ],
+    "tags": [
+      "tree",
+      "game-theory",
+      "dynamic-programming",
+      "binary-search"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "game-theory",
+      "tree-dp",
+      "binary-search-answer",
+      "order-statistics"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "game-theory: the core is an outcome rule for a two-player removal game, proved by showing a move shifts the root state by at most one step.\ntree-dp: the outcome of a subtree is the sign of the sum of its children's outcomes, computed bottom-up.\nbinary-search-answer: kept on purpose, the feasibility test (who wins the two-coloured game) is the whole difficulty of the problem; judge tag 'binary search' agrees.\norder-statistics: verified second solution without binary search, every node takes the k-th and (k+1)-th smallest of its 2k child values; lowest confidence.\nRejected game-dp: no minimax over game positions is computed, the DP runs over tree nodes with a closed rule.\nRejected grundy-numbers: the game is partisan with a numeric score, not an impartial last-move game.\nRejected dfs and binary-tree-traversal: parents have smaller indices, a reverse loop is enough and traversal is scaffolding.\nRejected parity-argument and greedy: spare moves on emptied nodes never change the outcome (checked exhaustively).\nJudge tags 'games', 'trees' agree.",
+    "skeptic": "Nothing wrong found; the proof in the solution text is complete and its claims hold (when all children are 0, the child to recurse into must still contain a leaf, and one always exists). binary-search-answer was the label to distrust and it survives: deciding who wins the +1/-1 game is the whole problem, not a routine feasibility check. order-statistics is earned by the second accepted solution, where each node takes the k-th and (k+1)-th smallest of its 2k child values and no threshold search is needed; the corpus uses the label the same way on codeforces-2283-g. Considered and not added: game-dp (no minimax over positions, one closed rule per tree node), quickselect (only a way to get the two medians in linear time), parity-argument (spare moves on emptied nodes never change an outcome), dynamic-programming and binary-search (the taxonomy adds both families from the specific labels)."
+  },
+  "skeptic_check": "Found the rule before reading the proposal: an exact two-colour game search on every rooted tree with up to 11 nodes shows the outcome class of a node depends only on its children's classes and equals the sign of their sum. Then wrote both versions myself (threshold plus sign pass, and two medians per node) and compared them with my own exact minimax of the numbered game: all 46233 trees with n <= 9 (both starting players) and 487858 random trees with n = 10 to 15, 0 mismatches. Checked every step of the proof on all 86768 positions reachable from trees with up to 11 nodes, emptied nodes included: a move never shifts the root sign by more than one step, a zero root can always be turned either way, an own-sign root can always be kept; 0 violations. The proposer's two programs pass both samples (4 and 7) and agree with mine on seven shapes with n = 500000, slowest 0.05 s."
+}

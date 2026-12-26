@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-2297-d2",
+  "title": "Add and Protect (hard version)",
+  "slug": "2297-d2-add-and-protect-hard-version",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2297/problem/D2",
+  "source_topic": "Codeforces / Contest 2297",
+  "source_tags": [
+    "chinese remainder theorem",
+    "constructive algorithms",
+    "math",
+    "number theory"
+  ],
+  "statement": "Given an array of n values modulo m (n up to 2*10^5, m up to 10^9), one operation picks an index and adds 1 modulo m to all other elements. Print the maximum sum and how many times to choose each index. The sum is invariant modulo gcd(n-1, m), and the operation total T solves the linear congruence (n-1)T = required increase (mod m) by a modular inverse (extended Euclid).",
+  "tags": [
+    "array",
+    "math",
+    "number-theory",
+    "constructive-algorithm"
+  ],
+  "patterns": [
+    "modular-arithmetic",
+    "gcd",
+    "modular-inverse",
+    "constructive-algorithm",
+    "chinese-remainder-theorem",
+    "number-theory"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "modular-arithmetic": 0.85,
+      "gcd": 0.85,
+      "modular-inverse": 0.8,
+      "constructive-algorithm": 0.7,
+      "chinese-remainder-theorem": 0.5
+    }
+  }
+}

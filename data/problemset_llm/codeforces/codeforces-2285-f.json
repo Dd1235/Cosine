@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2285-f",
+  "title": "Mooclear Reactor 3",
+  "slug": "2285-f-mooclear-reactor-3",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2285/problem/F",
+  "source_topic": "Codeforces / Contest 2285",
+  "source_tags": [
+    "data structures",
+    "divide and conquer",
+    "dsu",
+    "graphs"
+  ],
+  "statement": "Given n nodes, m forbidden pairs and q operations (each up to 2*10^5), every operation merges two disjoint sets, and if the union contains a forbidden pair the whole set explodes back into singletons. Report the number of components after each. Resets break the usual union-find amortization, so merge small to large and scan the cheaper of a node's forbidden list or the other set, for O(q sqrt(m)).",
+  "tags": [
+    "graph",
+    "data-structure",
+    "union-find"
+  ],
+  "patterns": [
+    "union-find",
+    "dsu-on-tree",
+    "sqrt-decomposition",
+    "divide-and-conquer"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "union-find": 0.85,
+      "dsu-on-tree": 0.6,
+      "sqrt-decomposition": 0.6,
+      "divide-and-conquer": 0.4
+    }
+  },
+  "difficulty": 2600
+}

@@ -1,0 +1,31 @@
+{
+ "id": "codechef-inceq",
+ "title": "Robin Hood",
+ "slug": "inceq",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/INCEQ",
+ "source_topic": "ICPC / Chennai Regional 2025",
+ "source_tags": [],
+ "statement": "Given an array of n integers (n up to 2*10^5, values up to 10^9), one move removes a copy of a chosen value x and adds 1 to every remaining smaller element. Find the fewest moves that make all remaining elements equal. After sorting, keeping window i..j costs b_j - b_i removals inside it, so the answer comes from a maximum subarray sum over 1 minus adjacent gaps.",
+ "tags": [
+  "array",
+  "sorting",
+  "greedy"
+ ],
+ "patterns": [
+  "kadane",
+  "greedy"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "kadane": 0.8,
+   "greedy": 0.5
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

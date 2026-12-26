@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-2302-c",
+  "title": "Respected Bosses",
+  "source_url": "https://codeforces.com/contest/2302/problem/C",
+  "solution": "Let M be the vertex with rank n. Moving the root from r to a neighbour u changes only the subtrees of r and u. Comparing them shows that, walking away from M, c[child] = c[parent] - 1 if the child outranks its whole subtree in the tree rooted at M, and c[child] = c[parent] otherwise. So M must have the maximum c, every edge away from M drops by 0 or 1, every leaf other than M must drop by 1 (a leaf is always respected), and c[M] = 1 + the number of drops. If a leaf has the maximum c it must be M; otherwise any maximum works, because the edges between maxima all drop by 0. The conditions are also sufficient. Traverse from M, give the smallest ranks to vertices without a drop, the next ranks to vertices with a drop, descendants before ancestors, and rank n to M. A vertex with a drop beats everything below it; a vertex without one has a leaf below it that beats it. One traversal, O(n) for n = 2*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution passes all 6 sample cases under a literal checker. Exhaustive: every labelled tree with n <= 6 and every c in [1..n]^n, truth taken from all n! permutations and every constructed answer re-evaluated by definition: 60860983 cases, 0 mismatches. Another 6956531 random cases on 400 trees with n = 7 and 8: 0 mismatches. 240 feasible trees with n from 150 to 300 were solved and checked for every root. Path, star and random tree with n = 2*10^5 take about 0.05 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "constructive-algorithm",
+      "dfs"
+    ],
+    "tags": [
+      "tree",
+      "constructive-algorithm",
+      "dfs",
+      "permutation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "constructive-algorithm",
+      "dfs"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "constructive-algorithm: necessary conditions on c are shown to be sufficient by building the ranks directly (unmarked vertices lowest, marked ones in post-order, root last).\ndfs: the whole algorithm is one traversal from a maximum of c that checks each parent-child difference and hands out ranks in post-order; a BFS order works equally well.\nRejected rerooting-dp, closest call: the lemma about moving the root across an edge is the key step, but no DP value is computed or passed between roots, and the label would also imply dynamic-programming; the word rerooting is in the summary so the search still finds it.\nRejected tree-dp and subtree-dp: no optimization or counting over subtrees.\nRejected topological-sort: descendants before ancestors is just post-order.\nRejected greedy: no choice is optimized, the marks are forced by c.\nStatement contains nothing addressed to an AI.",
+    "skeptic": "No defects found. The one delicate step, choosing the vertex for rank n, is right: a leaf holding the maximum c is forced, and otherwise all maxima are interchangeable because the edges between them never drop. dfs is a plain traversal but it carries the post-order rank assignment, and the corpus labels comparable tree reconstructions the same way (codeforces-1286-b, codeforces-1098-a). Considered and not added: rerooting-dp (the closest call; how c changes when the root crosses an edge is the key lemma, but nothing is computed by DP, the label would also pull in dynamic-programming, and the summary already says rerooting), tree-dp and subtree-dp (no value is optimised over subtrees), greedy and topological-sort (the drops are forced, and descendants first is just post-order)."
+  },
+  "skeptic_check": "Derived the edge rule and the rank assignment from the statement first and wrote my own program. It was checked exhaustively on every labelled tree with n <= 6 and every c in [1..n]^n, with feasibility taken from all n! rank permutations and every printed answer re-counted by definition, plus 60 trees with n = 7: 110,273,563 cases, 0 mismatches. The solver's core routine was then compared on 60,000 random trees with n up to 61 (28,716 feasible, 12,671 of them with the top rank on a leaf) against a search that tries every vertex as the top rank and a definitional recount: 0 mismatches. The rebuilt solver program passes the 6 samples under a literal checker, and n = 2*10^5 (path with all drops, path with only leaf drops, random tree) takes about 0.04 s."
+}

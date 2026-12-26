@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-2285-b",
+  "title": "Diverse String",
+  "source_url": "https://codeforces.com/contest/2285/problem/B",
+  "solution": "Fix a string with c1 ones and c0 zeros. Setting s[l..r] to 0 only erases the ones inside the range, and those form a contiguous run in the ordered list of ones; every one of the c1(c1+1)/2 non-empty runs gives a different string. Symmetrically, setting a range to 1 gives c0(c0+1)/2 further strings. The two families are disjoint (one strictly loses ones, the other strictly gains them) and neither contains the original string, so the diversity is 1 + c0(c0+1)/2 + c1(c1+1)/2 and depends only on the two counts. With c0 + c1 = n this is convex in c1 and symmetric about n/2, so it is maximised by making the counts as unequal as possible: greedily toggle characters of the minority symbol, up to k of them. With lo = max(0, min(c0,c1) - k) and hi = n - lo the answer is 1 + lo(lo+1)/2 + hi(hi+1)/2. O(n) per test, against a total n of 3*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "All 4 sample cases match (2, 11, 16, 23). Exhaustive check against a brute force that builds the set of reachable strings literally and maximises over every string within Hamming distance k: all binary strings with n = 1..9 and all k from 0 to n, 9216 cases, no mismatch. Largest input (total n = 3*10^5) runs in 0.02 s in Python."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "combinatorics",
+      "greedy",
+      "counting"
+    ],
+    "tags": [
+      "string",
+      "combinatorics",
+      "math",
+      "greedy"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "combinatorics",
+      "greedy",
+      "counting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "combinatorics: the core step is a closed-form count of distinct outcomes, 1 + c0(c0+1)/2 + c1(c1+1)/2.\ngreedy: the k toggles all go to the minority symbol, justified by convexity.\ncounting: only the frequencies of 0 and 1 matter; kept at lower confidence because the frequency count itself is trivial.\nRejected brute-force and dynamic-programming: nothing is enumerated and there is no state.\nRejected string-matching/string-hashing: distinct strings are counted by formula, never compared.\nJudge tags (combinatorics, math, strings) agree. No embedded instructions in the text.",
+    "skeptic": "combinatorics is the core: count the distinct outcomes in closed form. greedy is earned rather than filler: which characters to spend the k toggles on is the second half of the problem, and the answer (always the minority symbol) follows from convexity. counting is modest but true, since only the frequencies of 0 and 1 matter. Considered and not added: brute-force (looping over every reachable count of ones also works, but the extreme is immediate), string-matching and string-hashing (no strings are compared), contribution-technique. The summary is accurate: the diversity really depends only on the two counts, and the sum of two triangular numbers is convex. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived 1 + T(zeros) + T(ones), T(c) = c(c+1)/2, before reading the proposal. My own literal brute force (apply every range assignment, collect the strings in a set) confirms that formula on all 4094 binary strings of length 1..11. Exhaustive maximisation over every string within Hamming distance k, for all strings of length 1..9 and every k (9216 cases), matches both my formula and the proposer's program run through stdin: 0 mismatches. 4/4 sample answers. Two inputs with total n = 3*10^5 take 0.02 s."
+}

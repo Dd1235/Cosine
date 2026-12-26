@@ -1,0 +1,24 @@
+{
+ "id": "kattis-insideregions",
+ "platform": "kattis",
+ "title": "Inside Regions",
+ "slug": "insideregions",
+ "source_url": "https://open.kattis.com/problems/insideregions",
+ "source_topic": "ICPC / 2026 Pacific Northwest Regional",
+ "source_text": "Audrey is practicing her calligraphy and is experimenting with different aesthetic styles. One day, she realizes that depending on how she writes the digit $4$ , there can either be one enclosed region inside, or none. She starts to wonder how many enclosed regions each digit has. Eventually, she decides that the correct way to write each of the $10$ digits has the following number of enclosed regions: Digit Number of Enclosed Regions $0$ $1$ $1$ $0$ $2$ $0$ $3$ $0$ $4$ $1$ $5$ $0$ $6$ $1$ $7$ $0$ $8$ $2$ $9$ $1$ Given a digit, determine how many enclosed regions it has. Input The first and only line of input contains a digit $d$ ( $0 \\le d \\le 9$ ). Output Output the number of enclosed regions the digit has. Sample Input 1 Sample Output 1 4 1 Sample Input 2 Sample Output 2 7 0 Sample Input 3 Sample Output 3 8 2",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 2.1,
+  "label": "easy",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:18:26+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC Pacific Northwest Regional",
+  "position": 9,
+  "full_solves": 34
+ }
+}

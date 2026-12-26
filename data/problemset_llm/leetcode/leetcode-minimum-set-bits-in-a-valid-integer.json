@@ -1,0 +1,40 @@
+{
+  "id": "leetcode-minimum-set-bits-in-a-valid-integer",
+  "title": "Minimum Set Bits in a Valid Integer",
+  "slug": "minimum-set-bits-in-a-valid-integer",
+  "platform": "leetcode",
+  "source_url": "https://leetcode.com/problems/minimum-set-bits-in-a-valid-integer/",
+  "source_topic": "LeetCode / Biweekly Contest 196",
+  "difficulty": "Hard",
+  "acceptance_rate": 45.3,
+  "source_tags": [],
+  "statement": "Given an array of up to 10^5 integers with values up to 10^5 (17 bits) and a length k, take the bitwise AND of every subarray of length k and find the fewest set bits in an integer y sharing a set bit with each of them, or -1. It is a minimum hitting set over 17 bits: sliding window bit counts, then SOS DP over bitmasks.",
+  "tags": [
+    "array",
+    "bit-manipulation",
+    "dynamic-programming",
+    "sliding-window"
+  ],
+  "patterns": [
+    "sos-dp",
+    "hitting-set",
+    "bit-manipulation",
+    "sliding-window",
+    "bitmask-dp",
+    "submask-enumeration",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "sos-dp": 0.92,
+      "hitting-set": 0.85,
+      "bit-manipulation": 0.75,
+      "sliding-window": 0.65,
+      "bitmask-dp": 0.5,
+      "submask-enumeration": 0.42
+    }
+  }
+}

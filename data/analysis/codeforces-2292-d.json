@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2292-d",
+  "title": "Unexpected Precipitation",
+  "source_url": "https://codeforces.com/contest/2292/problem/D",
+  "solution": "Let v_i be the value, under optimal play on pairs i..n, of the spending of the player now on the left minus the spending of the player now on the right, with v_(n+1) = 0. The game is zero-sum and its rules treat both players alike, so this value depends neither on who stands on the left nor on money already spent, which is only an additive constant. The left player chooses. Buying adds x_i - y_i and keeps the sides, which gives x_i - y_i + v_(i+1). Skipping swaps the sides, so the same player continues from the right and gets -v_(i+1). Hence v_i = max(x_i - y_i + v_(i+1), -v_(i+1)). Sunny starts on the left, so d = v_1 and its sign gives Sunny, Aubrey or Draw. One backward pass with a single variable takes O(n) time for a total n of 2*10^5. Values reach about 2*10^14, so 64-bit integers are needed.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution passes all 8 sample cases. Compared on both the value of d and the winner with a full game-tree search that tracks sides and both totals: all 11318 games with n <= 4 and small prices, 6000 random games with n <= 10, and 500 with n <= 12 and prices up to 10^9, 0 mismatches. n = 2*10^5 runs in 0.02 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "game-dp",
+      "game-theory"
+    ],
+    "tags": [
+      "game-theory",
+      "dynamic-programming",
+      "array"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "game-dp",
+      "game-theory"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "game-dp: the answer is a backward DP over positions whose value is the optimal score difference for the player who is about to choose.\ngame-theory: a zero-sum minimax game; the key step is the symmetry that swapping sides only negates the value, which removes the player from the state. game-dp does not imply this label automatically and minimax is an alias of it.\ndynamic-programming left out of patterns: implied by game-dp automatically; kept as a topic tag.\nRejected greedy: buying exactly when x_i > y_i fails, e.g. x = [1, 4], y = [4, 1] is a draw but that rule loses by 3.\nRejected grundy-numbers: the outcome is a score difference, not a last-move win, so there is no Nim structure.\nRejected prefix-sum and dp-optimization: the transition is O(1) with two options and needs no range sums or speed-up.\nJudge tags (dp, games) agree with this. No text addressed to an AI in the statement.",
+    "skeptic": "game-dp is exactly the solution, and it brings in dynamic-programming through the family rule. game-theory is not redundant: no family rule adds it, minimax and optimal play resolve to it, and the corpus pairs the two on the closest neighbours (Stone Game III). Considered and not added: greedy (buying whenever x_i > y_i is wrong), grundy-numbers (a score game, not last-move-wins), dp-optimization (the transition is already O(1)). Summary is accurate at 69 words and contains the recurrence. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived v_i = max(x_i - y_i + v_(i+1), -v_(i+1)) before reading the proposal. My own program keeps one value for each player standing on the left and asserts at every step that they are negatives of each other, so the symmetry claim is tested, not assumed. My brute force plays all 2^n action sequences literally and folds the tree back by who is on the left. On 13368 games (all 4368 with n <= 3 and prices 1-4, 9000 random with n <= 12 and prices up to 10^9) both programs match the brute force on the value of d and on the winner: 0 mismatches, with 8874 Sunny, 704 Aubrey and 3790 Draw outcomes. 8/8 samples. n = 2*10^5 takes 0.02 s and the value reaches 199999999800000, so the 64-bit remark is right. The counterexample to the greedy in the notes checks out (the rule gives -3, the true value is 0), and that rule picks the wrong winner on 5010 of the games."
+}

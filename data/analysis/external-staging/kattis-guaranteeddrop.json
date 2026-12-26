@@ -1,0 +1,24 @@
+{
+ "id": "kattis-guaranteeddrop",
+ "platform": "kattis",
+ "title": "Guaranteed Drop",
+ "slug": "guaranteeddrop",
+ "source_url": "https://open.kattis.com/problems/guaranteeddrop",
+ "source_topic": "ICPC / 2026 South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+ "source_text": "Nelson plays an online warship game, and the only way to get his favorite ship is to open containers bought from the in-game shop with coins, the game’s currency. A container may give him the ship when he opens it, and players then say that the container drops the ship. The shop sells $n$ types of containers, and a container of any type can drop Nelson’s favorite ship. Each type has its own price $p$ and a probability $r$ : it costs $p$ coins for Nelson to buy one container of that type, and the container drops the ship with probability $r$ . To keep unlucky players from quitting, each type of container also comes with a guarantee $g$ . If the first $g - 1$ containers of a type that Nelson opens all fail to drop the ship, the $g$ -th container of that type he opens is guaranteed to drop it. Each container counts only toward the guarantee of its own type, even when Nelson opens containers of other types in between. Other than the guarantee, container drops are independent of each other. Nelson has not opened any containers yet. He buys and opens one container at a time, and before each purchase he may choose any type of container. He stops as soon as he obtains the ship. If Nelson uses a strategy that minimizes the expected number of coins he spends, how many coins does he expect to spend? Input The first line of input contains an integer $n$ ( $1 \\leq n \\leq 1\\, 000$ ), the number of types of containers. Each of the next $n$ lines describes one type of container with an integer $p$ ( $1 \\leq p \\leq 10^9$ ), a real number $r$ ( $0 < r < 1$ ), and an integer $g$ ( $2 \\leq g \\leq 100$ ): the price of a container of this type in coins, the probability that it drops the ship, and the number of containers of this type that guarantees the ship. Each $r$ is written with a single $0$ before the decimal point and at least $1$ and at most $4$ digits after it, without trailing zeros. Output Output a single real number, the expected number of coins needed to get the ship with an optimal strategy. Your answer will be accepted if its absolute or relative error does not exceed $10^{-6}$ . Explanation of Sample Case 1 There is only one type of container, and Nelson always pays $5$ coins for the first one. With probability $0.5$ it fails to drop the ship, and he pays $5$ coins for a second container. With probability $0.5 \\cdot 0.5 = 0.25$ both fail, and he pays $5$ coins for a third container, which is guaranteed to drop the ship. In expectation he spends $5 + 0.5 \\cdot 5 + 0.25 \\cdot 5 = 8.75$ coins. Sample Input 1 Sample Output 1 1 5 0.5 3 8.750000000000 Sample Input 2 Sample Output 2 4 10 0.5 100 11 0.01 2 4 0.001 5 4 0.1234 10 19.960039980004",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 2.4,
+  "label": "easy",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:19:03+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+  "position": 9,
+  "full_solves": 69
+ }
+}

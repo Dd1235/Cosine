@@ -1,0 +1,51 @@
+{
+  "id": "codeforces-2299-m",
+  "title": "Cable Car Survey",
+  "source_url": "https://codeforces.com/contest/2299/problem/M",
+  "solution": "The ground is piecewise linear, so only sampled points matter. With D = y[i+m] - y[i], the answer for window i is m*c + max over k in [i, i+m] of m*(y[k] - y[i]) - (k-i)*D; k = i gives 0, so the height is never negative. For a fixed window this is an extreme point query in direction (-D, m), so the optimum is a vertex of the upper convex hull of the window. Equivalently, it is the maximum at x = D of the lines -k*x + m*y[k]. All windows have the same length, so cut the array at multiples of m: each window is a suffix of one block plus a prefix of the next. Scan every block left to right and right to left, keeping the upper hull on a stack with amortized O(1) pops. After each insertion answer the matching half-query by binary search for the tangent vertex, and take the larger half. Total O(n log m) time and O(n) memory for n = 10^6; all values stay near 2*10^18, inside 64 bits. A segment tree storing a hull per node also works in O(n log^2 n).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution reproduces the worked sample. 1500 random tests (n <= 40, flat, extreme +-10^12, concave, convex and walk profiles) against an exact-fraction Python brute force, compiled with address and undefined-behavior sanitizers: 0 mismatches and no overflow. Seven tests with n = 20000 match an O(nm) 128-bit brute force. A second solution, a segment tree of hulls, matches at n = 10^6 on six inputs, including a concave parabola where every point is on the hull. Worst time at n = 10^6: 0.18 s for the block solution, 0.61 s for the segment tree, limit 2 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "convex-hull",
+      "convex-hull-trick",
+      "binary-search",
+      "sliding-window",
+      "segment-tree"
+    ],
+    "tags": [
+      "geometry",
+      "data-structure",
+      "array",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "convex-hull",
+      "convex-hull-trick",
+      "binary-search",
+      "sliding-window",
+      "segment-tree",
+      "li-chao-tree"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [
+      {
+        "pattern": "li-chao-tree",
+        "reason": "Each point k is the line m*y[k] - k*D in the query slope D, and inside a block lines are only ever inserted, so a Li Chao tree replaces both the hull and the tangent search. My implementation matches everywhere and runs in 0.12 s at n = 10^6, on par with the hull. Only one published corpus problem carries this label, and without it a search for 'li chao tree' ranks this problem 559th in BM25 against 5th with it."
+      }
+    ],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "convex-hull: the highest point above a chord is a vertex of the window's upper hull, built by monotone chain.\nconvex-hull-trick: the same query is the maximum of lines with slope -k and intercept m*y[k] at x = D, with slopes inserted in monotone order.\nbinary-search: the query slopes are not monotone, so the tangent vertex is found by binary search on the hull.\nsliding-window: every query is a window of the same length, which is what allows the block suffix plus prefix split.\nsegment-tree: a hull per node is a verified alternative (0.61 s here), lower confidence because the block split is simpler and faster.\nRejected monotonic-stack: the stack is only how the hull is stored.\nRejected monotonic-queue: the best point depends on the chord slope, so a sliding maximum deque does not work.\nRejected sqrt-decomposition: blocks have length m, not sqrt(n).\nRejected binary-search-answer and ternary-search as the main idea: the height comes from a direct formula.\nNo text in the statement addressed to an AI.",
+    "skeptic": "Solution, summary and the five proposed labels stand. The block split is right: a window of m+1 points starting at i always crosses exactly one multiple of m after i. convex-hull and convex-hull-trick describe the same step from the point side and the line side, and both are what people search. binary-search is needed because the chord slopes come in no order. sliding-window is about the fixed window length that makes the suffix plus prefix split possible. segment-tree (a hull per node) is the slowest route but passes easily. Considered and not added: monotonic-stack (only how the hull is stored), sqrt-decomposition (blocks have length m), offline-queries and divide-and-conquer (possible, but no better than the split already used), geometry (kept as a tag; convex-hull is the specific name)."
+  },
+  "skeptic_check": "Own programs: a literal check with exact fractions that tests the clearance at every sampled point and midpoint, a 128-bit O(nm) version, and an insertion-only Li Chao tree per block (no hull). Sample matches. 3,200 random tests with n <= 30 (flat, extreme +-10^12, concave, convex, straight line, walk) and 320 with n up to 4000 agree across all of them and both proposed programs. Six inputs with n = 10^6 (concave parabola with every point on the hull, random, m = 2, convex, spiky, step) give identical output from the Li Chao, block hull and segment tree versions; slowest runs 0.12 s, 0.09 s and 0.47 s against 2 s. The 64-bit bound holds: products stay below about 2*10^18."
+}

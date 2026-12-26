@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-2206-b",
+  "title": "Subtree Removal Game",
+  "slug": "2206-b-subtree-removal-game",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2206/problem/B",
+  "source_topic": "Codeforces / Contest 2206",
+  "source_tags": [
+    "binary search",
+    "games",
+    "trees"
+  ],
+  "statement": "Given a rooted tree with n up to 500000 nodes and numbered leaves, two players alternately remove a whole subtree, always leaving at least one numbered leaf; the first minimizes the last number, the second maximizes it. Binary search the answer: mark small leaves +1 and large leaves -1, each node takes the sign of its children sum, and the first player wins if the root is not negative.",
+  "tags": [
+    "tree",
+    "game-theory",
+    "dynamic-programming",
+    "binary-search"
+  ],
+  "patterns": [
+    "game-theory",
+    "tree-dp",
+    "binary-search-answer",
+    "order-statistics",
+    "dynamic-programming",
+    "binary-search"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "game-theory": 0.95,
+      "tree-dp": 0.9,
+      "binary-search-answer": 0.82,
+      "order-statistics": 0.4
+    }
+  },
+  "difficulty": 2500
+}

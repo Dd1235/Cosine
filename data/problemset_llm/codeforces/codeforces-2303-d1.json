@@ -1,0 +1,33 @@
+{
+  "id": "codeforces-2303-d1",
+  "title": "Monkey on Trees (Easy Version)",
+  "slug": "2303-d1-monkey-on-trees-easy-version",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2303/problem/D1",
+  "source_topic": "Codeforces / Contest 2303",
+  "source_tags": [
+    "data structures",
+    "dp",
+    "greedy"
+  ],
+  "statement": "Given n points on a line with coordinate x_i and height h_i (n up to 5*10^5), a jump right from i to j is free if x_j+h_j <= x_i+h_i and costs one rest if larger by exactly 1. Find the minimum rests to reach the last point from the first, or -1. With v=x+h, each rest climbs one level, so one greedy scan for levels v_1, v_1+1, ... suffices.",
+  "tags": [
+    "greedy",
+    "dynamic-programming",
+    "array",
+    "math"
+  ],
+  "patterns": [
+    "greedy",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "greedy": 0.9,
+      "dynamic-programming": 0.55
+    }
+  }
+}

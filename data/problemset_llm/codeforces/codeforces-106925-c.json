@@ -1,0 +1,29 @@
+{
+  "id": "codeforces-106925-c",
+  "title": "Halfway There",
+  "slug": "106925-c-halfway-there",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106925/problem/C",
+  "source_topic": "ICPC / Dhaka Regional 2026",
+  "source_tags": [],
+  "statement": "Given n up to 2*10^5 distinct integer positions up to 10^18, repeatedly add the midpoint of two present positions whenever it is an integer and missing, and count the positions once nothing more can be added. The closure under midpoints is an arithmetic progression from the minimum to the maximum whose step is the odd part of the gcd of the differences (all factors of 2 removed).",
+  "tags": [
+    "math",
+    "number-theory",
+    "array"
+  ],
+  "patterns": [
+    "gcd",
+    "parity-argument",
+    "number-theory"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "gcd": 0.97,
+      "parity-argument": 0.65
+    }
+  }
+}

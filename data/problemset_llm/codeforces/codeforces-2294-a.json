@@ -1,0 +1,28 @@
+{
+  "id": "codeforces-2294-a",
+  "title": "Domino String",
+  "slug": "2294-a-domino-string",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2294/problem/A",
+  "source_topic": "Codeforces / Contest 2294",
+  "source_tags": [
+    "greedy"
+  ],
+  "statement": "Given a lowercase string of length n (n up to 100), one operation picks two adjacent different characters and deletes the right one; the task is the minimum possible final length. The leading run of equal letters can never shrink, while everything after it can be deleted greedily run by run from the right end, so the answer is the length of the first block of equal characters.",
+  "tags": [
+    "string",
+    "greedy",
+    "implementation"
+  ],
+  "patterns": [
+    "greedy"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "greedy": 0.8
+    }
+  }
+}

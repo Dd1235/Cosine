@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-2305-d",
+  "title": "Separate Lily Pads",
+  "source_url": "https://codeforces.com/contest/2305/problem/D",
+  "solution": "Pads form a forest where the parent of x is x + lowbit(x), and a parent is always larger. Frogs on one pad are interchangeable and at most one can stay, so if c frogs start on or arrive at x, at least c-1 must jump to the parent. Process pads from smallest to largest, leave one frog on each and push the other c-1 on, adding c-1 to the answer. By induction every edge is used as few times as possible, so the total is minimal. An ordered map of counts, or a min-heap of distinct pads, gives the next pad. Every visited pad keeps exactly one frog, so exactly n pads are visited and the cost is O(n log n). Moving frogs one at a time is too slow: 2*10^5 frogs on pad 1 need about 2*10^10 jumps, so the answer also needs 64 bits. After at most 30 jumps a frog is on a power of two, and from there the pad number doubles and can pass 2^64. Powers of two are therefore stored by exponent, and the surplus is carried from e to e+1.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 (g++ -O2) passes all 7 sample cases, including the one that reaches pad 2^68. Compared with two exact brute forces written in Python with unbounded integers, one trying every vector of jump counts and one solving the frog-to-pad assignment with the Hungarian algorithm: all 6187 multisets with n <= 5 and pads 1..12 (exhaustive) and 6000 random inputs with n <= 6 match both, and 6000 random inputs with n <= 16 and pads up to 2^30 - 1 match the Hungarian one, 0 mismatches. A min-heap variant and a variant where each frog walks to its first free pad agree on all of them. A counter showed exactly n visited pads. Worst cases with n = 2*10^5 run in at most 0.05 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "bit-manipulation",
+      "ordered-set",
+      "heap"
+    ],
+    "tags": [
+      "greedy",
+      "bit-manipulation",
+      "data-structure",
+      "array"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy",
+      "bit-manipulation",
+      "ordered-set",
+      "heap"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: exactly one frog stays on every reached pad and all others are pushed on, which minimises the use of every edge at once.\nbit-manipulation: the move is x + lowbit(x); each jump raises the lowest set bit, so a power of two is reached within 30 jumps and is then tracked by exponent.\nordered-set: the usual solution walks an ordered map of pad counts from the smallest key while new larger keys are inserted.\nheap: a min-heap of distinct pads plus counts does the same job (verified). Both containers have lower confidence because a third variant with only a hash set, where each frog walks to its first free pad, also works.\nRejected fenwick-tree: x + lowbit(x) is the index step of a Fenwick update, but no such tree is built or queried.\nRejected bitmask-dp (judge tag bitmasks): there is no DP over masks.\nRejected union-find: next-free-pad pointers are possible but not needed with at most 30 steps before the power-of-two chain.\nRejected tree-dp: the surplus moves up a forest, but there are no states to choose between.\nStatement contained nothing addressed to an AI.",
+    "skeptic": "Nothing wrong. A frog starting below 2^30 needs at most 29 jumps to reach a power of two (worst start 2^29 + 1), so the 'at most 30' in the text is a safe bound. Instead of storing exponents, one can stop at 2^30 with k frogs and add k(k-1)/2. The total does not depend on the order in which frogs move, so the ordered container is there for speed, not correctness; ordered-set and heap still stand at their low confidence, because 'pop the smallest pad, keep one, push the surplus' is the usual solution, the taxonomy maps ordered-map to ordered-set, and leetcode-minimize-deviation-in-array already carries the same pair as alternatives. Considered and not added: union-find (next-free-pad pointers do solve it, but there are at most 29 steps to compress before the power-of-two chain), fenwick-tree (x + lowbit(x) is its index step, but no tree is built or queried, and the label would also imply segment-tree), functional-graph (one successor per pad, but no cycles or k-th successor queries), tree-dp (the surplus moves up a tree with no state to choose). Optional wording: the query 'lowbit' has no lexical (BM25) match in the corpus today, so writing 'lowest set bit (lowbit)' in the summary would make it find this problem; I left the summary unchanged because it is accurate and has the reduction. Statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Own ordered-map program and own program with no ordered container (one pass per lowbit level) against methods that do not use the greedy: a Hungarian assignment of frogs to pads and, on the exhaustive set, a search over all jump vectors. All 3,106 multisets (n <= 4 with pads 1..12, n = 5 with pads 1..9) and 6,000 random inputs with n <= 14 and pads below 2^30, 0 mismatches. A heap version, a walk to the first free pad in two different orders and a union-find version agree on 20,000 more inputs with n <= 30, always with exactly n visited pads. All 7 sample cases pass. The proposer's program matches mine on 4,000 inputs with n <= 900 and on five inputs with n = 2*10^5 (worst 0.04 s; the answer is 19,999,900,000 when all frogs share a power of two)."
+}

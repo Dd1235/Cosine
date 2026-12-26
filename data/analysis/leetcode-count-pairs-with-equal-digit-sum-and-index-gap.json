@@ -1,0 +1,39 @@
+{
+  "id": "leetcode-count-pairs-with-equal-digit-sum-and-index-gap",
+  "title": "Count Pairs With Equal Digit Sum and Index Gap",
+  "source_url": "https://leetcode.com/problems/count-pairs-with-equal-digit-sum-and-index-gap/",
+  "solution": "Replace every nums[i] by its digit sum s[i]; since nums[i] <= 10^9 the digit sum is at most 81, so a frequency table (hash map or array of 82 cells) is enough. A pair (i, j) is valid when i <= j - d and s[i] = s[j]. Sweep j from d to n - 1 and, just before handling j, insert s[j - d] into the table. The table then holds exactly the digit sums of indices 0..j-d, i.e. every index far enough to the left, so the number of valid partners of j is cnt[s[j]]; add it to the answer. Every valid pair is counted once, at its right end. The delayed insertion is the only change compared with the plain 'count equal pairs' problem. Time O(n * number of digits), about 10^6 steps for n = 10^5, memory O(82). The answer can reach n(n-1)/2, about 5 * 10^9, so it needs a 64-bit integer.",
+  "solution_check": {
+    "verified": true,
+    "how": "Python: all 3 samples pass; 20,000 random arrays (n <= 14, value ranges from 3 to 10^9, every d in 1..n) match an O(n^2) pair-by-pair brute force; a second method (all equal pairs minus equal pairs closer than d, via a window) also agrees on all of them. n = 10^5 with all values 999999999 gives 4999950000 = n(n-1)/2 in 0.03 s; random n = 10^5 agrees between both methods."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "hash-map",
+      "counting"
+    ],
+    "tags": [
+      "array",
+      "hash-map",
+      "counting",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "hash-map",
+      "counting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "hash-map: the whole solution is a frequency table keyed by digit sum with delayed insertion, not a lookup helper. counting: answer is a number of equal-key pairs, accumulated as cnt[key] per right end. Rejected sliding-window: the table only grows (indices 0..j-d); a window appears only in the roundabout complement (all equal pairs minus pairs closer than d), which I used as a cross-check. Rejected two-pointers: i = j - d is a fixed lag, not two moving pointers. Rejected binary-search: grouping indices by digit sum and searching each group works but adds a log for nothing. Rejected digit-dp and number-theory: the digit sum is a one-line key, no digit-by-digit counting.",
+    "skeptic": "Solution, labels and tags stand; only the summary changed, for two reasons. (1) The gap condition is what separates this from plain equal-pair counting, but it was written only as 'j - i >= d', which the tokenizer reduces to loose letters. In the repo's BM25 index (corpus plus staged proposals) 'count pairs with index difference at least k' ranked 46th; with the new wording it ranks 1st. Of 13 probe queries 6 improved, 6 were unchanged and 1 generic one slipped ('pair counting hash map', 11th to 15th). (2) The old text stopped at inserting into the table and never said that the count is then read. Two pointers or binary search over per-digit-sum index lists are also correct (I ran both), but the lagged table is simpler and faster, so I agree with leaving those labels out."
+  },
+  "skeptic_check": "Derived independently before reading the proposal (lagged frequency table). My own Python has three methods: lagged table, two pointers over the index list of each digit sum, and bisect over the same lists. All match a literal double loop on 6,372 exhaustive cases (values 1, 2, 10, 11, n<=5, every d) and 8,000 random cases (n<=30, values to 10^9), 0 mismatches, and pass the 3 samples. At n=10^5 all three agree, 0.03 s for the lagged table. Claims checked: the largest digit sum is 81, and the answer reaches 4999950000, so 64 bits are needed."
+}

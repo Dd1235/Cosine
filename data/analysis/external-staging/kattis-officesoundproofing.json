@@ -1,0 +1,24 @@
+{
+ "id": "kattis-officesoundproofing",
+ "platform": "kattis",
+ "title": "Office Soundproofing",
+ "slug": "officesoundproofing",
+ "source_url": "https://open.kattis.com/problems/officesoundproofing",
+ "source_topic": "ICPC / 2026 South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+ "source_text": "The Incessantly Chatty Programmers Company (ICPC) recently moved into a new office building. The floor is a grid of $n \\times n$ square cells, and every two neighboring cells are separated by a wall. Each cell is either an office or part of the open space. The company is soundproofing its offices. Every wall between two neighboring offices needs a soundproof panel, which can be mounted on either side of the wall, inside either of the two offices. A wall can hold at most one panel, on one side or the other. The doors and windows in the walls are no obstacle, since they are negligibly small and a panel never blocks them. Panels take up room, and it would be awkward for an office to hold more than one. Can the company mount panels so that every wall between two neighboring offices has a panel and no office holds more than one panel? If it can, where should each panel be mounted? Input The first line of input contains an integer $n$ ( $2 \\leq n \\leq 50$ ), the size of the floor. The next $2n+1$ lines draw the floor plan, with north at the top and west on the left. Each of them contains $2n+1$ characters. On the first line of the floor plan, the third, and so on up to the last, the characters alternate between ‘ + ’, a corner where walls meet, and ‘ - ’, a wall running from west to east, starting and ending with ‘ + ’. On the lines between them, the characters alternate between ‘ | ’, a wall running from north to south, and a cell, starting and ending with ‘ | ’. A cell is ‘ o ’ for an office or ‘ . ’ for open space. It is guaranteed that the floor has at least two offices. Output Output the number of panels on the first line. Then output the floor plan in the same format, showing where to mount the panels. Draw a panel on every wall between two neighboring offices, and leave every other character unchanged. A panel is drawn as an arrow pointing into the office that holds it. On a wall running from west to east, draw ‘ ^ ’ for a panel in the office to the north and ‘ v ’ for a panel in the office to the south. On a wall running from north to south, draw ‘ < ’ for a panel in the office to the west and ‘ > ’ for a panel in the office to the east. If there are multiple ways to mount the panels, you may output any of them. If the panels cannot be mounted to meet the requirements, output impossible instead. Sample Input 1 Sample Output 1 2 +-+-+ |o|o| +-+-+ |.|o| +-+-+ 2 +-+-+ |o>o| +-+v+ |.|o| +-+-+ Sample Input 2 Sample Output 2 4 +-+-+-+-+ |o|o|.|o| +-+-+-+-+ |o|o|.|o| +-+-+-+-+ |.|o|.|.| +-+-+-+-+ |.|o|o|.| +-+-+-+-+ 8 +-+-+-+-+ |o>o|.|o| +^+v+-+v+ |o<o|.|o| +-+v+-+-+ |.|o|.|.| +-+v+-+-+ |.|o>o|.| +-+-+-+-+ Sample Input 3 Sample Output 3 3 +-+-+-+ |o|o|o| +-+-+-+ |o|o|o| +-+-+-+ |.|.|.| +-+-+-+ impossible",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 5.0,
+  "label": "medium",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:19:03+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+  "position": 12,
+  "full_solves": 61
+ }
+}

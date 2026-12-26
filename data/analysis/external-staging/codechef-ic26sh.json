@@ -1,0 +1,30 @@
+{
+ "id": "codechef-ic26sh",
+ "platform": "codechef",
+ "title": "Side Hustle",
+ "slug": "ic26sh",
+ "source_url": "https://www.codechef.com/problems/IC26SH",
+ "source_topic": "ICPC / 2026 Preliminary Online - Post-Contest",
+ "source_text": "You are a poor graduate student trying to earn money by doing odd jobs. One day, you find $n$ people standing in a line, each holding one token. Person $i$ holds token $p_i$, where $p$ is a permutation of $1,2,\\ldots,n$. A permutation of $1,2,\\ldots,n$ is an array of length $n$ that contains every integer from $1$ to $n$ in some order. You may choose two distinct people and swap the tokens they hold. Each swap costs $c$ coins. You can perform any number of swaps, possibly zero. After all your swaps, if person $i$ holds token $i$, they will happily give you $a_i$ coins. Your *profit* is the total amount you receive minus the total cost of your swaps. Find the maximum possible profit. Input The first line contains a single integer $t$ — the number of test cases. The description of the test cases follows. The first line of each test case contains two integers $n$ and $c$ — the number of people and the cost of one swap. The second line contains $n$ integers $p_1, p_2, \\ldots, p_n$ — the initial token held by each person. It is guaranteed that $p$ is a permutation of $1,2,\\ldots,n$. The third line contains $n$ integers $a_1, a_2, \\ldots, a_n$ — the reward from person $i$ if they hold token $i$ after all the swaps. Output For each test case, print a single integer — the maximum possible profit. Constraints - $1 \\le t \\le 10^5$ - $1 \\le n \\le 5 \\cdot 10^5$ - $1 \\le c \\le 10^9$ - $p$ is a permutation of $1, \\ldots, n$. - $1 \\le a_i \\le 10^9$ - It is guaranteed that the sum of $n$ over all test cases does not exceed $5 \\cdot 10^5$. Sample Input 4 3 10 1 3 2 7 3 4 2 10 2 1 6 6 3 5 2 3 1 20 1 1 5 7 2 3 1 5 4 8 6 6 4 11 Sample Output 7 2 15 14 In the first test case, performing no swaps gets you the first person's reward, for a total profit of $7$. In the second test case, one swap fixes both people and gives a profit of $12-10=2$. In the third test case, swapping once to make the first person correct gives a profit of $20-5=15$. In the fourth test case, you can swap the tokens in this order - (Person 1, Person 3), (Person 2, Person 3), (Person 4, Person 5). After these swaps, all the 5 people have their own tokens. So you get a reward of $8 + 6 + 6 + 4 + 11 = 35$. And your cost was $3 \\cdot 7 = 21$. So your total profit is $35 - 21 = 14$. You can verify that this is the best possible.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "1-10-2026",
+ "problem_author": "nishank_adm",
+ "difficulty_rating": 1750,
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCOL26POST",
+  "position": 5,
+  "problem_code": "IC26SH",
+  "replay_solves": {
+   "successful": 269,
+   "total": 693,
+   "accuracy": 46.61,
+   "replay_only": true
+  }
+ }
+}

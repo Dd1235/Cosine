@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-2295-f",
+  "title": "Monkey Jumps",
+  "slug": "2295-f-monkey-jumps",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2295/problem/F",
+  "source_topic": "Codeforces / Contest 2295",
+  "source_tags": [
+    "binary search",
+    "brute force",
+    "dfs and similar",
+    "graphs",
+    "implementation",
+    "shortest paths",
+    "two pointers"
+  ],
+  "statement": "Given an undirected graph with vertex heights (n, m up to 2*10^5), one jump goes from u to a neighbor v with h_v <= h_u, or via such a springboard v to its neighbor k if h_k <= 2h_u - h_v. The task is the fewest jumps from S to every vertex. BFS works with neighbor lists sorted by height and a forward-only pointer per springboard, scanning each edge once.",
+  "tags": [
+    "graph",
+    "shortest-path",
+    "bfs"
+  ],
+  "patterns": [
+    "bfs",
+    "shortest-path",
+    "two-pointers",
+    "graph-modeling"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "bfs": 0.95,
+      "shortest-path": 0.85,
+      "two-pointers": 0.5,
+      "graph-modeling": 0.4
+    }
+  }
+}

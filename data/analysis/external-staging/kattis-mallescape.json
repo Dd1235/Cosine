@@ -1,0 +1,24 @@
+{
+ "id": "kattis-mallescape",
+ "platform": "kattis",
+ "title": "Mall Escape",
+ "slug": "mallescape",
+ "source_url": "https://open.kattis.com/problems/mallescape",
+ "source_topic": "ICPC / 2026 South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+ "source_text": "It’s the zombie apocalypse, and a zombie has chased you into a mall! The zombie has lost track of you for now, but you need to escape the mall without being detected and eaten. The rooms and hallways of the mall can be represented by a connected graph. There are $n$ rooms, numbered from $1$ to $n$ , and some pairs of rooms are connected by a bidirectional hallway. You start at room $1$ and the mall entrance is room $n$ . The zombie starts at the mall entrance. A room’s distance from the mall entrance is the number of hallways on the shortest route between them. Every minute, the following happens, in order: You may move from your current room to a neighboring room. You may also stay put, if you think doing so is safer. Then, after your turn, the zombie shambles from its current room to a neighboring room that is strictly farther from the mall entrance than its current room. If there are multiple such rooms, it chooses one uniformly at random. If none of the neighboring rooms are farther from the mall entrance than its current room, the zombie stays put. Every move, yours or the zombie’s, goes through a single hallway. If at any point in this process you are in the same room as the zombie, the zombie catches you and eats your brains. If you make it to the mall entrance (and the zombie isn’t currently there!) you safely escape. You know that the zombie starts at the mall entrance and that it moves according to the above, but you have no way to track the zombie once it starts moving. If you move according to your best possible strategy for escaping the mall, what is the probability of the zombie catching you? Input The first line of input contains two integers $n$ and $e$ ( $2 \\leq n \\leq 5\\cdot 10^5$ , $n-1 \\leq e \\leq 5\\cdot 10^5$ ), the number of rooms in the mall and the number of hallways between the rooms. Each of the next $e$ lines contains two integers $a$ and $b$ ( $1 \\leq a < b \\leq n$ ), denoting that a bidirectional hallway connects room $a$ and room $b$ . There is at most one hallway between any pair of rooms. It is possible to reach the mall entrance from every room. Output Output a single real number, the probability of the zombie catching you if you move optimally. Your answer will be accepted if its relative error does not exceed $10^{-6}$ or its absolute error does not exceed $10^{-200}$ . Note that the answer can be smaller than $10^{-200}$ . You may output the answer in scientific notation. Explanation of Sample Case 1 You can either move immediately into one of the rooms $2$ , $3$ , or $4$ , or wait one minute and then move into one of these rooms. Either way, the zombie has a $1/3$ chance of moving into your room (in the first case) or already being there (in the second case); if the zombie doesn’t come/isn’t there, you can escape the mall on your next turn. Staying put in room $1$ for longer than one minute guarantees that you’re caught by the zombie, so it isn’t optimal. Figure 1 : Illustration of Sample 1. You start in room $1$ , and the zombie starts at the mall entrance, room $5$ . Explanation of Sample Case 2 An optimal strategy is to go straight to either room $4$ or room $8$ , wait there for a minute, and then continue to the mall entrance. This strategy minimizes the probability of getting caught by the zombie ( $1/4$ ). Note that making a beeline directly for the mall entrance, without waiting a minute in room $4$ or $8$ , is worse as it increases your probability of getting caught to $1/2$ . Figure 2 : Illustration of Sample 2. An optimal strategy waits in room $4$ or $8$ , outlined in blue. Sample Input 1 Sample Output 1 5 6 1 2 1 3 1 4 2 5 3 5 4 5 0.3333333333333333 Sample Input 2 Sample Output 2 12 15 1 2 2 3 3 4 2 5 3 6 4 7 5 6 6 7 5 8 6 9 7 10 8 9 9 10 10 11 11 12 2.5e-01",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 7.1,
+  "label": "hard",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:19:03+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+  "position": 10,
+  "full_solves": 51
+ }
+}

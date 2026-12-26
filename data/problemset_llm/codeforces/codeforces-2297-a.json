@@ -1,0 +1,30 @@
+{
+  "id": "codeforces-2297-a",
+  "title": "Insert a Number",
+  "slug": "2297-a-insert-a-number",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2297/problem/A",
+  "source_topic": "Codeforces / Contest 2297",
+  "source_tags": [
+    "greedy"
+  ],
+  "statement": "Given an array of n integers (n up to 100) and a number x, for each prefix a_1..a_i insert x exactly once at any position to maximize the cost, the sum of the prefix maximums (running maximum) of the resulting array. Greedy: only two positions matter, the very front, or the end after the largest element. Trying every insertion position by brute force in O(n^3) also fits.",
+  "tags": [
+    "array",
+    "greedy",
+    "implementation"
+  ],
+  "patterns": [
+    "greedy",
+    "brute-force"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "greedy": 0.85,
+      "brute-force": 0.75
+    }
+  }
+}

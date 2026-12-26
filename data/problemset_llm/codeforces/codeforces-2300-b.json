@@ -1,0 +1,31 @@
+{
+  "id": "codeforces-2300-b",
+  "title": "Fish Love Bottle",
+  "slug": "2300-b-fish-love-bottle",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2300/problem/B",
+  "source_topic": "Codeforces / Contest 2300",
+  "source_tags": [
+    "games",
+    "math"
+  ],
+  "statement": "Given two players with n and m bottle caps (up to 10^18), each turn the mover gives the opponent between l and r caps (fixed per player), then discards one; whoever cannot do so loses. Name the game winner under optimal play. Giving the minimum always dominates, so the first player wins iff l1 < l2 and n > l1, or l1 = l2 and n - l1 > m.",
+  "tags": [
+    "game-theory",
+    "math",
+    "greedy"
+  ],
+  "patterns": [
+    "game-theory",
+    "greedy"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "game-theory": 0.95,
+      "greedy": 0.55
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-106810-g",
+  "title": "Optimal Deployment",
+  "source_url": "https://codeforces.com/gym/106810/problem/G",
+  "solution": "Let cost(x) be the cheapest server with capacity at least x, for x = 0..N, computed as a suffix minimum after clamping capacities to N. For a fixed root, dp(u) = min( cost(subtreeSize(u)), cost(childCount(u)) + sum of dp over children ), with infinity when no server is large enough; dp(root) is the answer for that root. The root is free, so reroot: define this value for every directed edge. A first pass from the leaves gives dp of each vertex below its parent. A second pass from the top gives the value of the parent's side seen from child u, which is a subtree of size N - size(u) whose top vertex has deg(parent) - 1 children and whose child sum is the parent's total over all neighbours minus dp(u). Infinite terms are counted separately so one neighbour can be removed safely. For each vertex as root combine cost(N) with cost(deg) + total over all neighbours, and take the minimum, or -1 if all are infinite. Everything is O(N + M) per test, for total N and M up to 5*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution matches the sample (24). Stress against a Python brute force that tries every root and every subset of modules deployed alone: 3750 random tests with N <= 8 and M <= 5 (paths, stars, random trees), 391 of them impossible, 0 mismatches. Ablation on 3867 feasible trees: fixing one root is wrong in 1452 cases, and in 245 no leaf root is optimal. Five tests with N = M = 10^5 ran in 0.03 s total."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "rerooting-dp",
+      "tree-dp"
+    ],
+    "tags": [
+      "tree",
+      "dynamic-programming",
+      "graph"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "rerooting-dp",
+      "tree-dp"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "rerooting-dp: the entry point is free, subtree sizes and child counts change with it, and evaluating all roots in linear time is the point of the problem; a fixed root is wrong in about a third of random cases.\ntree-dp: the per-root recurrence (take the whole subtree, or pay for the node and recurse into children).\nRejected subtree-dp: same idea as tree-dp, it would only duplicate it.\nRejected binary-search, sorting and prefix-sum: they are possible ways to look up the cheapest server with enough capacity, which is a one-line suffix minimum.\nRejected knapsack and greedy: a single server is used per operation with no shared budget, and the two options are compared by DP.\nRejected dfs: only the traversal order of the DP.",
+    "skeptic": "Nothing wrong found. The fixed-root claim holds in my own run: on 5787 feasible random trees one fixed root is wrong in 2212, and no leaf is an optimal root in 344. tree-dp is earned separately from rerooting-dp: one bottom-up pass with two states, entry point above the vertex or inside its subtree, solves the problem in O(N) with no rerooting. The summary ranks 1 to 4 in the repo's BM25 for rerooting, best-root and whole-subtree-or-single-node queries. Considered and not added: subtree-dp (same idea as tree-dp here), dfs (traversal order only), sorting, binary-search and prefix-sum (ways to look up the cheapest large enough server), greedy (the two options are compared by the DP)."
+  },
+  "skeptic_check": "Four programs agree: a definition-level brute force (every root, every upward-closed set of modules deployed alone), a plain DP repeated for every root, my own single-pass tree DP without rerooting, and the proposer's. 24000 tests with N <= 9 (1430 impossible) against the brute force, 3600 with N <= 60 and 200 with N <= 700 against the every-root DP: 0 mismatches. Sample gives 24. Five trees with N = M = 10^5 (path, star, random, deep, caterpillar) give equal output, 0.02 s for theirs and 0.08 s for mine."
+}

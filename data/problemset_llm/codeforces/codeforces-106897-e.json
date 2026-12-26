@@ -1,0 +1,35 @@
+{
+  "id": "codeforces-106897-e",
+  "title": "Not Coprime",
+  "slug": "106897-e-not-coprime",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106897/problem/E",
+  "source_topic": "ICPC / Chennai Regional 2026",
+  "source_tags": [],
+  "statement": "Given up to 90 integers, each at most 2500, find the smallest positive X that is not coprime with any of them (gcd above 1 with every element). X is the product of a minimum-product set of primes hitting every number. Since each number has at most one prime factor above 50, enumerate all 2^15 bitmasks of the 15 small primes; the large primes needed are then forced.",
+  "tags": [
+    "number-theory",
+    "math",
+    "bit-manipulation"
+  ],
+  "patterns": [
+    "prime-factorization",
+    "hitting-set",
+    "bit-manipulation",
+    "brute-force",
+    "state-compression",
+    "number-theory"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "prime-factorization": 0.9,
+      "hitting-set": 0.85,
+      "bit-manipulation": 0.7,
+      "brute-force": 0.6,
+      "state-compression": 0.55
+    }
+  }
+}

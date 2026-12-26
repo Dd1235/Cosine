@@ -1,0 +1,34 @@
+{
+  "id": "codeforces-2295-e",
+  "title": "Division Path",
+  "slug": "2295-e-division-path",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2295/problem/E",
+  "source_topic": "Codeforces / Contest 2295",
+  "source_tags": [
+    "dp",
+    "graphs"
+  ],
+  "statement": "Given n numbers 2^x*3^y (n up to 2*10^5, x and y up to 1000, sum of max x times max y at most 10^6), with a directed edge from a to b when b divides a, the task is to find the longest simple path in vertices. Divisibility means dominance in both exponents, so this is the longest chain of 2D points: a grid DP that adds each cell's count.",
+  "tags": [
+    "dynamic-programming",
+    "graph",
+    "number-theory"
+  ],
+  "patterns": [
+    "grid-dp",
+    "longest-increasing-subsequence",
+    "dp-on-dag",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "grid-dp": 0.9,
+      "longest-increasing-subsequence": 0.6,
+      "dp-on-dag": 0.5
+    }
+  }
+}

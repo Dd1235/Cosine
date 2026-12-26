@@ -1,0 +1,30 @@
+{
+ "id": "codechef-ic26mm",
+ "platform": "codechef",
+ "title": "Mountain Medians",
+ "slug": "ic26mm",
+ "source_url": "https://www.codechef.com/problems/IC26MM",
+ "source_topic": "ICPC / 2026 Preliminary Online - Post-Contest",
+ "source_text": "A permutation of length $n$ is an array of length $n$ that contains each integer from $1$ to $n$ exactly once. A permutation $p$ of length $n$ is called **mountain-shaped** if there exists an index $k$ ($1 \\le k \\le n$) such that $$ p_1<p_2<\\ldots<p_k>p_{k+1}>\\ldots>p_n $$ In particular, a strictly increasing permutation and a strictly decreasing permutation are also considered to be mountain-shaped. --- You are given an array $a$ of length $n$. Count the number of mountain-shaped permutations $p$ of length $n$ such that, for every index $i$ ($1 \\le i \\le n$), **at least one** of the following conditions holds: - $a_i=\\operatorname{med}(p_1,p_2,\\ldots,p_i)$; - $a_i=\\operatorname{med}(p_i,p_{i+1},\\ldots,p_n)$. Here, $\\operatorname{med}$ denotes the median. Formally, for a non-empty multiset of $m$ numbers, sort its elements as $b_1 \\le b_2 \\le \\ldots \\le b_m$. Its **median** is $b_{\\lfloor (m+1)/2 \\rfloor}$. In particular, for even $m$, this is the smaller of the two middle elements. Since the answer can be large, print it modulo $998244353$. Input The first line contains a single integer $t$ — the number of test cases. The description of the test cases follows. The first line of each test case contains a single integer $n$ — the length of the array. The second line of each test case contains $n$ integers $a_1, a_2, \\ldots, a_n$ — the elements of the array. Output For each test case, print a single integer — the number of valid permutations modulo $998244353$. Constraints - $1 \\le t \\le 10^5$ - $1 \\le n \\le 5000$ - $1 \\le a_i \\le n$ - It is guaranteed that the sum of $n^2$ over all test cases does not exceed $5000^2$. Sample Input 5 1 1 2 1 1 3 1 2 1 4 2 3 3 2 5 3 3 4 3 3 Sample Output 1 2 0 8 12 In the second test case of the example, both permutations $[1,2]$ and $[2,1]$ satisfy the conditions, so the answer is $2$. In the fourth test case, all $2^3=8$ mountain-shaped permutations of length $4$ satisfy the conditions.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "1-10-2026",
+ "problem_author": "nishank_adm",
+ "difficulty_rating": 2550,
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCOL26POST",
+  "position": 9,
+  "problem_code": "IC26MM",
+  "replay_solves": {
+   "successful": 16,
+   "total": 37,
+   "accuracy": 54.05,
+   "replay_only": true
+  }
+ }
+}

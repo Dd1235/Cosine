@@ -71,6 +71,7 @@ const MANUAL_CONTROLS = [
   ["connect sheet",    indexHtml, /id="sheet-btn"/],
   ["oldest first",     indexHtml, /id="lib-oldest"/],
   ["+ competition",    indexHtml, /id="collection-add"/],
+  ["any region",       indexHtml, /data-facet="region"/],
   ["reset filters",  indexHtml, /id="reset-filters"/],
   ["Practice levels", fs.readFileSync(path.join(__dirname, "profile.html"), "utf8"), /id="practice-levels"/],
   ["labels:",          indexHtml, /id="labels-toggle"/],

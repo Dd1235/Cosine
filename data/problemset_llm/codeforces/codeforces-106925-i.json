@@ -1,0 +1,28 @@
+{
+  "id": "codeforces-106925-i",
+  "title": "Case Closed",
+  "slug": "106925-i-case-closed",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106925/problem/I",
+  "source_topic": "ICPC / Dhaka Regional 2026",
+  "source_tags": [],
+  "statement": "Given up to 100 special words and a paragraph of up to 5*10^5 letters, spaces and periods, fix the capitalization of every word: a word equal to a special word ignoring case takes that exact spelling, otherwise the first word of a sentence is capitalized and any other word becomes lowercase. Plain string simulation: tokenize the text and look up each lowercased word in a hash map (dictionary).",
+  "tags": [
+    "string",
+    "implementation",
+    "hash-map"
+  ],
+  "patterns": [
+    "simulation",
+    "hash-map"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "simulation": 0.9,
+      "hash-map": 0.72
+    }
+  }
+}

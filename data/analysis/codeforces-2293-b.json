@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-2293-b",
+  "title": "Divisibility and XOR",
+  "source_url": "https://codeforces.com/contest/2293/problem/B",
+  "solution": "Upper bound: a_(i+1) is a multiple of a_i and differs from it, so a_(i+1) >= 2*a_i and the highest set bit strictly increases along the sequence. The highest bit of the total xor is therefore the highest bit of a_m. The xor must be 2^n, so a_m has highest bit n, and m terms with strictly increasing highest bits from 0 to n give m <= n+1. Construction: choose prefix xors 1, 2, 4, ..., 2^n. Neighbouring prefix xors differ by 2^(i-1) xor 2^i = 3*2^(i-1), so the sequence is 1, 3, 6, 12, ..., 3*2^(n-1). It has n+1 terms, each divides the next, and its xor is 2^n. Its largest term is 3*2^39 for n = 40, below 2^61 - 1, and 41 terms is below 100. So the answer is YES exactly when k <= n+1, and the same sequence works for every such k. O(n) per test.",
+  "solution_check": {
+    "verified": true,
+    "how": "Python solution gives the sample verdicts YES, YES, YES, NO, YES; sequences are judged by a checker (length, range, divisibility, xor) because many answers are valid. All 2400 possible inputs (n 1..40, k 1..60) were run: 860 YES sequences pass the checker, 1540 are NO. The bound was tested by an exhaustive search over every divisor chain with values up to 512: the longest chain with xor 2^n has exactly n+1 terms for n = 1..7, matching 420 verdicts."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "constructive-algorithm",
+      "bit-manipulation"
+    ],
+    "tags": [
+      "constructive-algorithm",
+      "bit-manipulation",
+      "math",
+      "number-theory"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "constructive-algorithm",
+      "bit-manipulation"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "constructive-algorithm: the task is to print an explicit sequence, and one closed-form family answers every YES case. bit-manipulation: both halves are bit arguments, the highest-bit bound m <= n+1 and the xor of 3*2^i terms collapsing to a power of two. Rejected number-theory as a pattern: divisibility is used only as 'a proper multiple is at least twice as large', so it is a tag. Rejected prefix-xor: prefix xors explain the construction, but no prefix array is computed or queried. Rejected bitmask-dp (judge tag 'bitmasks'): there is no state over masks. Rejected greedy: nothing is chosen step by step. The statement holds nothing addressed to an AI.",
+    "skeptic": "Solution, claims and summary (67 words) check out: largest term 3*2^39 < 2^61 - 1, 41 terms <= 100. Both labels are the ideas of the solution. Considered and not added: prefix-xor (prefix xors 1, 2, 4, ... explain the construction, but no prefix array is built or queried), number-theory (only 'a proper multiple is at least twice as large' is used; kept as a tag), greedy."
+  },
+  "skeptic_check": "Own construction and own checker (length, range, strict divisibility, xor). All 2400 possible inputs (n 1..40, k 1..60): 860 YES sequences valid, 1540 NO. The bound was tested without assuming the top-bit argument: a DFS over every divisor chain with elements below 2^12 (1121473 chains) finds a longest chain of exactly e+1 terms with xor 2^e for every e = 0..11. The proposer's program passes my checker on all 2400 inputs."
+}

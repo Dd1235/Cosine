@@ -1,0 +1,31 @@
+{
+  "id": "codeforces-106810-a",
+  "title": "Whirlpool",
+  "slug": "106810-a-whirlpool",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106810/problem/A",
+  "source_topic": "ICPC / Dhaka Online Round 2026",
+  "source_tags": [],
+  "statement": "Given up to 1000 distinct weighted points and integers a, b with b nonzero, a whirlpool with a freely chosen center rotates and scales the plane by the complex number a+bi. The task is to maximize the total weight of points landing on given points. Every translation is reachable, so each ordered pair fixes one offset vector; the heaviest offset among n^2 pairs is found with a hash map.",
+  "tags": [
+    "geometry",
+    "math",
+    "hash-map",
+    "array"
+  ],
+  "patterns": [
+    "hash-map",
+    "geometry",
+    "counting"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798324315,
+    "pattern_confidence": {
+      "hash-map": 0.88,
+      "geometry": 0.7,
+      "counting": 0.5
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "codeforces-2293-b",
+  "title": "Divisibility and XOR",
+  "slug": "2293-b-divisibility-and-xor",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2293/problem/B",
+  "source_topic": "Codeforces / Contest 2293",
+  "source_tags": [
+    "bitmasks",
+    "constructive algorithms",
+    "math"
+  ],
+  "statement": "Given n up to 40 and k up to 60, construct between k and 100 positive integers below 2^61, each a proper divisor of the next, whose xor is exactly 2^n, or print NO. The highest set bit grows at every step, so at most n+1 numbers fit, and 1, 3, 6, 12, ..., 3*2^(n-1) reaches that bound because its prefix xors are consecutive powers of two.",
+  "tags": [
+    "constructive-algorithm",
+    "bit-manipulation",
+    "math",
+    "number-theory"
+  ],
+  "patterns": [
+    "constructive-algorithm",
+    "bit-manipulation"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "constructive-algorithm": 0.97,
+      "bit-manipulation": 0.88
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "leetcode-longest-mirror-subsequence",
+  "title": "Longest Mirror Subsequence",
+  "source_url": "https://leetcode.com/problems/longest-mirror-subsequence/",
+  "solution": "Fix a split point p. A mirror subsequence of length 2j takes j elements before p and j elements from p onward with equal sums. For length 2j + 1 the element at p is the ignored middle, so the second half comes from p + 1 onward. It is therefore enough to know which sums exactly j elements of each prefix and each suffix can reach. That is subset sum with a count dimension: L[p+1][j] = L[p][j] union (L[p][j-1] + nums[p]), and R is built the same way from the right. Both halves have the same size, so adding 20 to every value keeps equal sums equal and puts every sum in 0..1000. The answer is the largest 2j where L[p][j] and R[p][j] share a sum, or 2j + 1 where L[p][j] and R[p+1][j] share one; j = 0 gives the minimum answer 1. Cost: O(n * n/2 * S) with S about 1000, roughly 1.3 million states per table for n = 50. A one-pass DP over (which half, count difference, sum difference) that maximises the number of elements taken also works.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 (g++ -O2), two algorithms: the prefix/suffix subset-sum tables and the one-pass difference DP. Both pass all 3 samples and match a brute force that tries every subsequence on 28530 cases: all 19530 arrays with n <= 6 and values -2..2, 6000 random arrays with n <= 11 and values within -20..20, and 3000 with n <= 11 and spread-out values, most of them sorted. The two also agree with each other on 410 further cases, nearly all with n = 30..50. Slowest case: 0.17 ms for the tables (bitsets), 3 ms for the difference DP."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "subset-sum",
+      "dynamic-programming",
+      "subsequence-dp",
+      "knapsack"
+    ],
+    "tags": [
+      "array",
+      "dynamic-programming"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "subset-sum",
+      "dynamic-programming",
+      "subsequence-dp",
+      "knapsack"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "subset-sum: the tables record which sums exactly j elements can reach; this is the core of the solution.\ndynamic-programming: the solution is a DP; listed explicitly because the core label subset-sum does not trigger the automatic family rule, so it must not depend on subsequence-dp being kept.\nsubsequence-dp: every element is skipped or appended to a half in order; the one-pass version is a DP over exactly those choices.\nknapsack: the recurrence is 0/1 knapsack with an extra item-count dimension; lower confidence because there is no budget with a value to maximise.\nRejected meet-in-the-middle: joining prefix and suffix tables at a split is not the 2^(n/2) enumeration; small sums, not halved exponents, make this feasible.\nRejected bitmask-dp, subset-dp and state-compression: n is 50 and no mask over elements is kept.\nRejected palindrome-dp and interval-dp: mirror here means equal sums, not reversed content, and no state is an interval.\nRejected prefix-sum: the halves are chosen elements, not contiguous ranges.\nRejected bit-manipulation: bitsets are only a speed-up; the plain-array DP takes 3 ms.\nStatement contained nothing addressed to an AI.",
+    "skeptic": "No defects found. subset-sum is the core (which sums exactly j elements can reach). knapsack is earned as 0/1 knapsack with a cardinality dimension, and 0.65 is honest. subsequence-dp fits the skip-or-append pass. dynamic-programming is redundant with subsequence-dp under the family rule but harmless. Summary has the deciding small-value bound and the split-point reduction; unchanged."
+  },
+  "skeptic_check": "Derived independently first, same prefix/suffix (count, sum) tables. My bitset version, my one-pass (phase, count difference, sum difference) DP and a subset brute force pass 3/3 samples; the bitset version matches the brute force on all 9,330 arrays with n <= 5 and values -2..3, and all three agree on 4,000 random arrays with n <= 13. The proposer's two methods match my brute force on 5,000 more arrays with n <= 13 (1,014 with an odd answer above 1) and my DP on 60 arrays with n = 40..50: 0 mismatches. The table size claim checks out (51*26*1001 = 1,327,326) and each case runs in under 4 ms. Their reported stress counts reproduce exactly."
+}

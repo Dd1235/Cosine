@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-2305-e",
+  "title": "No Trace",
+  "source_url": "https://codeforces.com/contest/2305/problem/E",
+  "solution": "A+B never changes, so follow D = A - B. T x adds 2x to D and S negates it. A segment therefore maps D to s*D + 2c, where s = +1 or -1 depends on the parity of its S commands, and it is traceless exactly when s = +1 and c = 0. Every command is invertible, so segment l..r is the identity exactly when the first r commands and the first l-1 commands compose to the same map. Describe a prefix by the pair (parity of S so far, signed sum), where T x contributes +x after an even number of S commands and -x after an odd number. The offset c of a prefix is its signed sum times its own s, so two prefixes are the same map exactly when their pairs are equal. The answer is the number of pairs of equal states among the n+1 prefixes, including the empty one. Scan once and add, for each prefix, how often its state appeared before, using a hash map. This takes O(n) expected time, or O(n log n) with sorting. Sums reach 2*10^14 and the answer can reach n(n+1)/2, so both need 64 bits.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 (g++ -O2) passes all 8 sample cases. Compared with a brute force that runs the commands of every segment on concrete counters from six starting pairs, where (0,0) and (1,0) already decide identity: all 19530 logs of length 1 to 6 over S and T with x in {-1,0,1,2} (exhaustive) and 8000 random logs with n <= 18 and values up to 10^9 match, 0 mismatches. A second version that tracks only D from a huge start value and sorts the prefix values agrees on all of these and on six inputs with total n = 2*10^5. The largest inputs run in about 0.02 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "prefix-sum",
+      "hash-map"
+    ],
+    "tags": [
+      "array",
+      "prefix-sum",
+      "hash-map",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "prefix-sum",
+      "hash-map"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "prefix-sum: a segment is traceless exactly when the prefix states at its two ends are equal, and the state is a signed prefix sum plus one parity bit.\nhash-map: counting equal prefix states is the core of the algorithm, as in counting subarrays with sum zero, not a side lookup.\nRejected sorting (judge tag): sorting the n+1 states and counting equal runs works too, but it only replaces the hash map.\nRejected combinatorics (judge tag): a group of k equal states gives k(k-1)/2 pairs, and nothing deeper is counted.\nRejected parity-argument: the parity of S commands is one bit of the state, not the argument that solves the problem.\nRejected rolling-hash and randomized-algorithm (judge tag hashing): the state is exact, so no random or polynomial hash is needed.\nRejected greedy (judge tag): there is no choice to make.\nStatement contained nothing addressed to an AI.",
+    "skeptic": "No defects found. The derivation is right: with D = A - B a prefix is the map (s, c), the signed sum equals s*c, so equal (parity, signed sum) pairs mean equal maps. Labels match the corpus convention for counting subarrays by equal prefix states (leetcode-subarray-sum-equals-k has prefix-sum and hash-map). Considered and not added: parity-argument (the parity of S is one bit of the prefix state, not an argument that settles the problem), sorting (replaces the hash map only), counting (k(k-1)/2 pairs per group is routine). Judge tags greedy and hashing do not fit: there is no choice to make and the state is exact."
+  },
+  "skeptic_check": "Own C++ solution (sort the n+1 states (parity, 64-bit signed sum), count equal runs) and own O(n^2) brute force that applies every segment to four initial pairs including (0,0), (1,0), (0,1), which decides identity exactly because each segment is an affine map. Both pass all 8 sample cases. They agree on all 55986 logs of length 1 to 6 over S and T x with x in -2..2, and on 120000 random logs with n <= 60 and values up to 10^9 in size (109348 of them with a nonzero answer): 0 mismatches. The proposer's program gives the same output on the exhaustive set and on three n = 2*10^5 inputs; all T 0 gives n(n+1)/2 = 20000100000, so 64 bits are needed. Worst time 0.01 s."
+}

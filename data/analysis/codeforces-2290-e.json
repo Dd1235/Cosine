@@ -1,0 +1,42 @@
+{
+  "id": "codeforces-2290-e",
+  "title": "Avalanche",
+  "source_url": "https://codeforces.com/contest/2290/problem/E",
+  "solution": "A stone on pile i always causes the same number of moves f(i), whatever the order of play: one move for itself plus the moves of the stones it creates, so f(1) = 1 and f(i) = 1 + f(i-k) + ... + f(i-1), skipping indices below 1. Stones never interact, so the length of the whole game is fixed, the sum of a_i * f(i), and Alice wins exactly when it is odd. For k >= 2 the values grow exponentially, but only f mod 2 matters, so a DP with a running window over the last k parities takes O(n). There is also a closed form: the window before i holds exactly one index that is 1 mod (k+1), unless i itself is, so by induction f(i) is odd exactly when i mod (k+1) = 1. The answer is the parity of a_1 + a_(k+2) + a_(2k+3) + ... in O(n), fine for n = 2*10^5. Sprague-Grundy gives the same recurrence: each stone is an independent game with one option, and g(i) is the mex of the xor of the previous k values.",
+  "solution_check": {
+    "verified": true,
+    "how": "Closed form, parity DP and Grundy versions (C++) all pass the 5 sample cases. Compared with a full win/lose search on the literal rules for 548 exhaustive small games (n <= 5) and 600 random ones (n <= 7): 0 mismatches; the search also asserted that every play from every reached position has the same length. The three versions agree on 5000 random games with a_i up to 10^9. n = 200000 runs in 0.02 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "A stone on pile i always causes the same number of moves f(i), whatever the order of play: one move for itself plus the moves of the stones it creates, so f(1) = 1 and f(i) = 1 + f(i-k) + ... + f(i-1), skipping indices below 1. Stones never interact, so the length of the whole game is fixed, the sum of a_i * f(i), and Alice wins exactly when it is odd. For k >= 2 the values grow exponentially, but only f mod 2 matters, so a DP with a running window over the last k parities takes O(n). There is also a closed form: the window before i holds exactly one index that is 1 mod (k+1), unless i itself is, so by induction f(i) is odd exactly when i mod (k+1) = 1. The answer is the parity of a_1 + a_(k+2) + a_(2k+3) + ... in O(n), fine for n = 2*10^5. Sprague-Grundy gives the same recurrence: each stone is an independent game with one option, and g(i) is the mex of the xor of the previous k values.",
+  "proposed": {
+    "patterns": [
+      "parity-argument",
+      "game-theory",
+      "dynamic-programming",
+      "grundy-numbers"
+    ],
+    "tags": [
+      "game-theory",
+      "math",
+      "dynamic-programming"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "parity-argument",
+      "game-theory",
+      "dynamic-programming",
+      "grundy-numbers"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "parity-argument: the game length is invariant, so the winner is its parity; this is the whole idea. game-theory: impartial last-mover-wins game, recognised as having no real choices. dynamic-programming: f(i) mod 2 from the previous k values is a complete O(n) solution without spotting the period. grundy-numbers: each stone is an independent subgame, g(i) = mex of one xor; implemented and verified, but heavier than the parity view, hence lower confidence. Rejected game-dp: no DP over game positions. Rejected prefix-sum and sliding-window: only a running xor inside the recurrence. Rejected linear-recurrence: no k-th term or matrix machinery. Rejected contribution-technique: the per-stone sum is immediate, the point is that it is fixed. No embedded instructions in the statement.",
+    "skeptic": "Algorithm, labels and summary stand. One phrase in the solution text was false: f(i) does not grow exponentially when k = 1, where f(i) = i. It now says 'For k >= 2'; nothing depends on it. grundy-numbers is the weakest label but earned: each stone is an independent game and g(i) = mex of the xor of the previous k values solves the problem by itself. dynamic-programming is the parity recurrence and also the judge tag. Considered and not added: linear-recurrence (f(i+1) = 2f(i) - f(i-k) holds but is not needed), prefix-xor and sliding-window (upkeep of the window), game-dp (no DP over game positions), contribution-technique."
+  },
+  "skeptic_check": "5 samples. Win/lose search on the literal rules, assuming nothing about game length: 6,000 cases (2,538 distinct) and another 20,000 distinct games with 2 to 8 piles, 0 mismatches for the closed form, the parity DP and the Grundy version. Shortest and longest play always coincide and equal the sum of a_i f(i). 'f(i) is odd exactly when i mod (k+1) = 1' and the one-odd-index-per-window claim hold for k < 60, i <= 300. n = 2*10^5 takes 0.02 s."
+}

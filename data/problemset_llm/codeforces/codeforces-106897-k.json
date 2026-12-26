@@ -1,0 +1,32 @@
+{
+  "id": "codeforces-106897-k",
+  "title": "Replace with MEX",
+  "slug": "106897-k-replace-with-mex",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106897/problem/K",
+  "source_topic": "ICPC / Chennai Regional 2026",
+  "source_tags": [],
+  "statement": "Given an array of n integers in [0, n], at most once choose a subarray and replace all its elements by its mex; maximize the final array sum. With n up to 2*10^5, only O(n) minimal segments matter. For each with mex m, extend left and right to maximize the sum of (m - a_i), a maximum over lines evaluated at m by convex hull trick or Li Chao tree.",
+  "tags": [
+    "array",
+    "data-structure",
+    "math"
+  ],
+  "patterns": [
+    "mex",
+    "convex-hull-trick",
+    "segment-tree",
+    "li-chao-tree"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "mex": 0.97,
+      "convex-hull-trick": 0.93,
+      "segment-tree": 0.8,
+      "li-chao-tree": 0.8
+    }
+  }
+}

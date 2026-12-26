@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-106923-j",
+  "title": "RPS Game",
+  "source_url": "https://codeforces.com/gym/106923/problem/J",
+  "solution": "Paper beats rock, scissors beat paper and rock beats scissors, so good pairs follow the cycle R -> P -> S -> R. Cut the row at every bad pair: it splits into runs that are windows of RPSRPS..., and the number of good pairs is n minus the number of runs. Inside one run any two letters differ in count by at most 1, so at least max(1, M - m) runs are needed, where M and m are the largest and smallest counts. This is reachable. Let X be the most frequent letter, Y the next one in the cycle, Z the one after. Set aside m full turns; the leftovers are d = M - m copies of X plus some Y or some Z, never both. If no Z is left, use d runs, each XY or X, with the full turns XYZ in front of the first. If Z is left, use d runs, each ZX or X, with the full turns YZX after the first ZX. With equal counts print one run. The answer is n - max(1, M - m), built in O(n).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ construction: all samples pass. For all 4909 triples with r,p,s <= 16 and sum >= 2, a checker confirmed the letter counts, counted the good pairs in the printed string, and compared with an exhaustive memoised search over (r, p, s, last card): 0 mismatches. This check caught a bug in the first version, (2,1,2), where the full turns were glued to the wrong end of a run. Also valid on 7049 mixed cases with total size 199042 and 8 cases of total 200000, in under 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "constructive-algorithm",
+      "greedy"
+    ],
+    "tags": [
+      "constructive-algorithm",
+      "greedy",
+      "string"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "constructive-algorithm",
+      "greedy"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "constructive-algorithm: an optimal order must be printed, and the solution is a counting lower bound plus an explicit arrangement that meets it.\ngreedy: verified separately; extending the current run while the next letter in the cycle is available, and otherwise restarting from the most frequent remaining letter, matched the proven value n - max(1, M - m) on all 29787 triples with counts <= 30 and 2993 larger random ones. Ties must go to the tied letter whose predecessor in the cycle is not tied; a naive tie-break fails, for example on (2,1,2).\nRejected dynamic-programming: a DP over (r, p, s, last) is only feasible as the brute force.\nRejected game-theory: nobody plays a game despite the title, one person arranges cards.\nRejected cycle-detection and eulerian-path: the rock-paper-scissors cycle is fixed and nothing is detected or traversed.\nNo AI-directed text in the statement.",
+    "skeptic": "Every step of the solution text holds: a run is a window of RPSRPS..., its letter counts differ by at most 1, and both layouts (full turns XYZ before the first XY run, or YZX after the first ZX run) are valid. greedy is not filler here: extending the run and restarting from the most frequent letter solves the problem on its own, and the tie-break warning is real, since a plain first-maximum tie-break fails on 4960 of the 29787 triples, for example (1,0,1) and (2,1,2). I agree with rejecting dynamic-programming, game-theory, cycle-detection and eulerian-path. Summary is accurate and unchanged. No text addressed to an AI in the statement."
+  },
+  "skeptic_check": "Derived n - max(1, max-min) before reading the proposal. Ground truth came from enumerating all 21523356 strings over R, P, S of length 2 to 15, with no DP: the formula agrees on all 812 (r,p,s) triples. A construction of my own, laid out differently, reaches the optimum on the same triples. The proposer's binary prints a valid optimal row on all 812, on 2485 larger random cases (counts up to 80), on the samples and on 8 inputs of total about 200000 (0.003 s each); t = 10^4 takes 0.005 s. I re-implemented the greedy named in the notes: it is optimal on all 29787 triples with counts <= 30 and on 3000 larger random ones."
+}

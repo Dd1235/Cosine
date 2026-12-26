@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-2289-a",
+  "title": "Problem from Dolgoderevenskoye",
+  "source_url": "https://codeforces.com/contest/2289/problem/A",
+  "solution": "After the first removal the play is forced: the first player keeps removing cards of the parity chosen at the start and the second player keeps removing the other parity. If the chosen class has p cards and the other class q cards, the first player gets stuck first when p <= q and the second player gets stuck first when p > q. So the first player wins exactly when the two classes differ in size, by starting with the larger one; equal sizes lose for either choice. Write x = 2^k * m with m odd and let D be the number of divisors of m. The odd divisors of x are the D divisors of m, and the even ones are 2^j * e with 1 <= j <= k and e dividing m, so there are k*D of them. The sizes are equal only for k = 1, that is x mod 4 = 2. Answer 'No' when x mod 4 = 2 and 'Yes' otherwise. This is O(1) per test, with no factorization, which is what x up to 10^18 and 10^4 tests need.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution passes all 10 sample cases. Stress, 0 mismatches in all three: literal minimax over subsets of the actual cards for the 1739 values x <= 2000 with at most 14 divisors; minimax on (odd left, even left, last parity) for every x from 1 to 20000; the same minimax for 5000 random x up to 9.8*10^17 built from known prime factors (1547 of them losing positions)."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "game-theory",
+      "number-theory",
+      "parity-argument"
+    ],
+    "tags": [
+      "math",
+      "number-theory",
+      "game-theory"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "game-theory",
+      "number-theory",
+      "parity-argument"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "game-theory: two-player optimal play; the solution is an argument about who runs out of moves first.\nnumber-theory: the class sizes come from the divisor structure x = 2^k * m, giving D odd and k*D even divisors, and the test is on the exponent of 2.\nparity-argument: the alternating parity rule locks each player into one parity class, and comparing the odd class with the even class decides the game.\nRejected divisor-enumeration and prime-factorization: with x up to 10^18 and 10^4 tests nothing is enumerated or factored, only x mod 4 is read.\nRejected grundy-numbers and game-dp: there is no choice after the first move, so no state values are computed.\nRejected greedy: starting with the larger class is a single comparison, not a greedy process.\nRejected modular-arithmetic and bit-manipulation: x mod 4 only tests whether the exponent of 2 is exactly 1.",
+    "skeptic": "Nothing wrong found; every claim in the solution text checks out. parity-argument was the label to question, since parity is in the rules of the game: it stays because the argument is that each player is confined to one parity class, and the corpus uses the label the same way for comparable games (codeforces-2261-c, codeforces-2006-a, kattis-gameofdivisibility). Considered and not added: counting (only two class sizes are compared), divisor-enumeration and prime-factorization (x reaches 10^18 and nothing is enumerated or factored), grundy-numbers and game-dp (no real choice after the first move)."
+  },
+  "skeptic_check": "Derived independently: each player is locked into one parity after the first pick, so the first player wins iff the counts of odd divisors D and even divisors k*D differ, i.e. iff the exponent k of 2 is not 1. My version (2-adic valuation) and theirs (x mod 4) both pass 10/10 samples. Literal card-by-card game search, with no counting shortcut, agrees with both on all 1132 values x <= 1200 that have at most 16 divisors (292 of them losing). Four inputs near 10^18 agree, so there is no overflow. Re-ran the proposer's stress and its reported counts are accurate (1739 + 20000 + 5000 values, 0 mismatches)."
+}

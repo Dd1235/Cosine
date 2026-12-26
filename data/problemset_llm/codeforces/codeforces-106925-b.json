@@ -1,0 +1,29 @@
+{
+  "id": "codeforces-106925-b",
+  "title": "Ace Up",
+  "slug": "106925-b-ace-up",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106925/problem/B",
+  "source_topic": "ICPC / Dhaka Regional 2026",
+  "source_tags": [],
+  "statement": "Given up to 10^6 target tiles with coordinates up to 10^9, find the minimum number of moves rolling a standard die from the origin of an infinite grid to each tile with the ace (face 1) on top. The answer is Manhattan distance if |X|, |Y| >= 2 or the larger is a multiple of 4; otherwise add 2, except 6 for (1,1). BFS over position and orientation reveals this.",
+  "tags": [
+    "math",
+    "grid",
+    "shortest-path",
+    "implementation"
+  ],
+  "patterns": [
+    "manhattan-distance",
+    "bfs"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "manhattan-distance": 0.78,
+      "bfs": 0.68
+    }
+  }
+}

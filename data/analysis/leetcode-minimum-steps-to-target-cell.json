@@ -1,0 +1,43 @@
+{
+  "id": "leetcode-minimum-steps-to-target-cell",
+  "title": "Minimum Steps to Target Cell",
+  "source_url": "https://leetcode.com/problems/minimum-steps-to-target-cell/",
+  "solution": "Model cells as vertices and join two adjacent cells when their shared side is open. The statement guarantees both cells agree on that side, so edges are undirected. Treat the outside as one extra vertex joined to every boundary cell that has an open side pointing off the grid. Every edge, including entering, costs 1, so the answer is the unweighted shortest distance from outside to the target, which BFS computes. In practice, enqueue every entrance cell with distance 1 (multi-source BFS), expand through the open directions read from the bits of grid[r][c], and return the target's distance, or -1 if it is never reached. Because edges are symmetric, plain BFS from the target is equivalent: stop at the first dequeued cell with an outward open side and return its distance plus 1. A corner cell may have two outward sides but is enqueued once. Each cell is processed once with four checks, so time and memory are O(m*n), at most 10^5 cells. DFS alone is not enough because the grid can contain cycles and the shortest route matters.",
+  "solution_check": {
+    "verified": true,
+    "how": "Python multi-source BFS and reverse BFS from the target both give 4, -1 and 1 on the samples. Stress: 40,000 random grids up to 4x4 with consistent shared sides agree with two independent brute forces, exhaustive simple-path enumeration and Bellman-Ford on an explicit graph with an outside node (answers ranged from -1 to 10, about half reachable). 3,000 more grids up to 12x12 agree with Bellman-Ford. Worst case, a 100x1000 snake corridor with answer 100000, takes 0.05 s in Python; a fully open 316x316 grid takes 0.06 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "multi-source-bfs",
+      "bfs",
+      "grid-traversal",
+      "shortest-path"
+    ],
+    "tags": [
+      "graph",
+      "matrix",
+      "bfs",
+      "shortest-path"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "multi-source-bfs",
+      "bfs",
+      "grid-traversal",
+      "shortest-path"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "multi-source-bfs: the direct solution seeds the queue with every entrance at distance 1. bfs: listed on its own merit, because single-source BFS from the target to the nearest outward opening is a complete second solution, not only the family of the first label. grid-traversal: four-neighbour walk on a matrix with per-side walls. shortest-path: fewest unit-cost steps, the unweighted shortest path from outside to one cell. Rejected bit-manipulation: the 4-bit mask is only the input encoding, read with one bit test per direction, no bit trick is involved; the mask is mentioned in the summary. Rejected bitmask-dp and state-compression: the mask is not a DP or search state. Rejected dijkstra and zero-one-bfs: every move and the entry cost exactly 1. Rejected dfs, flood-fill, reachability: they decide -1 versus reachable but not the minimum. Rejected simulation: nothing is played out step by step. Nothing in the statement was addressed to an AI.",
+    "skeptic": "multi-source-bfs and bfs are both earned: seeding all entrances and searching from the target to the nearest opening are two complete solutions. The bit order (1 up, 2 right, 4 down, 8 left) and the +1 for entering are right. Considered and not added: bit-manipulation (the mask is input encoding only; the summary mentions it), dfs, flood-fill and reachability (they decide -1 but not the minimum), dijkstra and zero-one-bfs (unit costs)."
+  },
+  "skeptic_check": "Derived independently as BFS seeded with every boundary cell that has an outward opening at distance 1, plus a reverse BFS from the target. Both pass 3/3 samples and equal a fixed-point relaxation brute force on 30000 random consistent grids up to 7x7 (answers -1 to 15, single-row and single-column grids included). The proposer's two functions agree with mine and the brute force on 20000 further grids up to 9x9 and with mine on 15 grids at the size limits (1x1000, 1000x1, 1000x100, 100x1000, 316x316). Serpentine corridors with 10^5 cells and answer 10^5 run in about 0.04 s in Python."
+}

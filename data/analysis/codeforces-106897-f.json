@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-106897-f",
+  "title": "Pairwise Differences",
+  "source_url": "https://codeforces.com/gym/106897/problem/F",
+  "solution": "Since max f(b) = max b - min b, the maximum after j+1 steps is the maximum after j steps minus the minimum after j steps. For n >= 4, take any four elements with sorted gaps x, y, z: their six differences x, y, z, x+y, y+z, x+y+z contain each of x, y and z as a difference of two different pairs, so f^2 holds three pairs of equal values, and f^3 and every later array hold at least three zeros. Hence the maximum is constant from k = 3 on. With a sorted, k = 1 gives the range, k = 2 subtracts the smallest adjacent gap, and k >= 3 also subtracts the smallest gap between two of the n(n-1)/2 differences, found by sorting all of them. For n = 3 the array never grows: with gaps p, q the state is {p, q, p+q} and one step gives (|p-q|, min(p,q)), which is exactly the subtractive Euclidean algorithm. Run k-1 steps, skipping min(steps left, p/q) subtractions at once by division; the answer is p+q. Complexity: O(n^2 log n) for n >= 4 (about 2 million differences at n = 2000) and O(log A) for n = 3.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution passes all 5 sample cases. Stressed on 92400 random cases (n 3..8, k up to 8 for n >= 4 and up to 40 for n = 3) against a brute force that applies f literally k times as an exact multiset, itself cross-checked against a plain list simulation when the arrays stay small; 28787 of these cases had n >= 4 and k >= 4, 30915 had n = 3. A further 400 n = 3 cases with values up to 10^9 and k up to 3*10^6 match a literal step-by-step loop. Worst case n = 2000, k = 10^9 runs in 0.035 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "gcd",
+      "sorting",
+      "simulation"
+    ],
+    "tags": [
+      "math",
+      "number-theory",
+      "sorting",
+      "array"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "gcd",
+      "sorting",
+      "simulation"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "gcd: the n = 3 case is the subtractive Euclidean algorithm fast-forwarded with division, and it is the only part where k up to 10^9 matters. sorting: for k >= 3 the algorithm is to sort all n(n-1)/2 differences and scan adjacent gaps, so the sort is the main step rather than scaffolding. simulation: a transform is iterated k times and the key is that it reaches a fixed maximum after 3 steps (n >= 4) or can be skipped ahead (n = 3); weakest of the three. Rejected brute-force: listing all pairs is only how the closest two differences are found. Rejected binary-search-answer and two-pointers: nothing is searched, the minimum gap is a linear scan after sorting. Rejected cycle-detection: the process converges, no cycle is looked for. No instructions addressed to an AI were found in the statement.",
+    "skeptic": "No defects found. Checked the key claim by hand: with sorted gaps x,y,z each of x, y and z is a difference of two different pairs, so f^2 has three equal pairs, f^3 has at least three zeros and so does every later array, which fixes the maximum from k=3. simulation is the weakest label but kept: the n=3 branch is a fast-forwarded simulation, and the corpus labels closely related iterated-transform problems (for example XOR Transformations, 2267 F2) the same way."
+  },
+  "skeptic_check": "Derived independently before reading the proposal and reached the same case split. My C++ passes all 5 sample cases. Stress of mine against applying f literally k times: n=3 with k up to 3,000 and values up to 10^9 (4,000 cases), n=4 with k<=4 (3,000) and k=5 where the array has 14.9M elements (12), n=5 with k<=4 (800), n=6..9 with k<=3 (1,500), n=10..25 with k<=2 (500), plus 1,500 cases with k up to 12 on capped multisets: 11,312 cases, 0 mismatches. The proposer's sol.cpp equals mine on 20,000 mixed cases (k up to 10^9) and on worst cases: n=2000 with about 2 million differences, and 666 triples with Fibonacci or very thin gaps, all well under 0.1 s against 2 s."
+}

@@ -1,0 +1,32 @@
+{
+  "id": "codeforces-2206-j",
+  "title": "Worldwide Playlist",
+  "slug": "2206-j-worldwide-playlist",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2206/problem/J",
+  "source_topic": "Codeforces / Contest 2206",
+  "source_tags": [
+    "math"
+  ],
+  "statement": "Given permutations a and b of length n up to 2*10^5, with one swap inside a or b between each of up to 2*10^5 days, output daily the minimum skips to hear songs in order b on the looping playlist a. The cost sums cyclic distances between positions of adjacent elements of b, so only the descent count and last position matter; a swap changes at most four pairs.",
+  "tags": [
+    "array",
+    "math",
+    "permutation",
+    "implementation"
+  ],
+  "patterns": [
+    "contribution-technique",
+    "counting"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "contribution-technique": 0.65,
+      "counting": 0.4
+    }
+  },
+  "difficulty": 1700
+}

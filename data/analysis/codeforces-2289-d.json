@@ -1,0 +1,42 @@
+{
+  "id": "codeforces-2289-d",
+  "title": "Problem from Yuzhnouralsk",
+  "source_url": "https://codeforces.com/contest/2289/problem/D",
+  "solution": "Let S_i = a_1 + ... + a_i. The operation at i turns a_(i-1), a_i, a_(i+1) into a_(i-1)+a_i, -a_i, a_(i+1)+a_i. All prefix sums stay the same except that S_(i-1) and S_i trade places, and this also holds for i = n. So the operations are exactly the adjacent swaps of the sequence S_1..S_n, and every order of S is reachable. All elements are nonnegative exactly when S_1 >= 0 and S is nondecreasing, so the target is the sorted order of the same values. This is impossible if any prefix sum is negative, because the smallest one would have to be a_1. Otherwise the minimum number of adjacent swaps that sorts a sequence is its number of inversions, pairs i < j with S_i > S_j (equal values never need a swap). Count them with merge sort or with a Fenwick tree over compressed prefix sums, O(n log n) for n up to 2*10^5. Prefix sums reach 2*10^14 and the answer about 2*10^10, so both need 64 bits.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++ solutions (merge sort; Fenwick tree with coordinate compression) pass all 3 sample cases. Both match a breadth-first search over arrays that applies the literal operations: all 2793 arrays with n from 2 to 4 and values in [-3, 3], plus 4000 random arrays with n up to 7, 0 mismatches (4065 feasible cases, largest answer 18, the rest -1). n = 2*10^5 with decreasing, random and plateau prefix sums takes 0.03 s at most."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "inversion-count",
+      "prefix-sum",
+      "fenwick-tree",
+      "divide-and-conquer"
+    ],
+    "tags": [
+      "array",
+      "sorting",
+      "data-structure"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "inversion-count",
+      "prefix-sum",
+      "fenwick-tree",
+      "divide-and-conquer"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "inversion-count: the answer is the number of inversions of the prefix sum array, the minimum number of adjacent swaps that sorts it.\nprefix-sum: the central insight, the operation becomes an adjacent swap only when seen on prefix sums; not a range-sum helper here.\nfenwick-tree: a standard way to count the inversions in O(n log n), implemented and verified.\ndivide-and-conquer: merge sort counting, implemented and verified as the other way to do the same step; lower confidence because it is interchangeable with the Fenwick tree.\nRejected greedy (judge tag): there is no choice to make, the count is a closed quantity.\nRejected two-pointers (judge tag): only the merge step of merge sort.\nRejected coordinate-compression and sorting: helpers for the Fenwick version.\nRejected simulation: the operations are never applied.\nSame reduction as Codeforces 1725 L, already in the corpus as codeforces-1725-l with inversion-count and prefix-sum.",
+    "skeptic": "Nothing wrong found; every claim in the solution text checks out, including the 64-bit remarks. prefix-sum is earned as the central insight, not as a range-sum helper. divide-and-conquer was the label to question at 0.4: it stays because after the reduction the work is textbook merge-sort inversion counting, and the corpus gives this label to the same step (leetcode-reverse-pairs, leetcode-count-of-smaller-numbers-after-self, leetcode-count-of-range-sum). Considered and not added: greedy (judge tag; the answer is a closed quantity, no choice is made), two-pointers (judge tag; only the merge step), sorting (kept as a tag, since the target is the sorted order), segment-tree (the taxonomy adds that family from fenwick-tree)."
+  },
+  "skeptic_check": "Derived independently: the operation at i exchanges prefix sums S_(i-1) and S_i and changes nothing else (checked directly on 20000 random arrays, i = n included), S_1..S_n must end sorted with S_1 >= 0, so the answer is -1 if some prefix sum is negative and otherwise the inversion count. My version (bisect insertion) passes 3/3 samples and equals a level-by-level BFS over raw arrays on 1766 exhaustive arrays (n = 2..5) and 2500 random ones with n from 4 to 7 (2741 feasible, largest answer 18); both of the proposer's programs agree on all of them. Five inputs with n = 2*10^5 agree across all three, largest answer 19999900000, slowest 0.04 s. Re-ran the proposer's stress and its reported counts are accurate."
+}

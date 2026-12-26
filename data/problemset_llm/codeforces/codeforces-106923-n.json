@@ -1,0 +1,28 @@
+{
+  "id": "codeforces-106923-n",
+  "title": "XOR Triplets",
+  "slug": "106923-n-xor-triplets",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106923/problem/N",
+  "source_topic": "ICPC / Kanpur Regional 2026",
+  "source_tags": [],
+  "statement": "Given an array of n non-negative integers (3 <= n <= 2*10^5, values below 2^30), one operation picks three indices and replaces each chosen element with the xor of the other two. The task is to make all elements 0 using at most n+10 operations and print the triples, or print -1. A pair of equal values can clear one more element per operation.",
+  "tags": [
+    "constructive-algorithm",
+    "bit-manipulation",
+    "array"
+  ],
+  "patterns": [
+    "constructive-algorithm",
+    "bit-manipulation"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "constructive-algorithm": 0.96,
+      "bit-manipulation": 0.85
+    }
+  }
+}

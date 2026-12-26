@@ -1,0 +1,36 @@
+{
+  "id": "codeforces-2294-a",
+  "title": "Domino String",
+  "source_url": "https://codeforces.com/contest/2294/problem/A",
+  "solution": "Let r be the length of the maximal prefix of equal letters. The first character has no left neighbour, so it is never deleted. For 2 <= i <= r, by induction none of the earlier copies can leave, so the left neighbour of s_i is always the same letter and s_i can never be deleted either. The answer is therefore at least r. Everything after that prefix can go: always act on the rightmost pair of different neighbours. What follows its left element is one run of equal letters that all differ from it, so the whole last run disappears letter by letter; repeat until only the first run is left. The order matters: acting on the leftmost pair first merges equal letters and gets stuck (abaa becomes aaa). So the answer is exactly r: count characters equal to s_1 until the first different one. O(n) time and O(1) extra memory per test, at most 500*100 = 5*10^4 characters in total.",
+  "solution_check": {
+    "verified": true,
+    "how": "Python solution passes all 5 sample cases. Compared with a brute force that explores every string reachable by literal deletions: all 2046 binary strings with n <= 10, all 3279 ternary strings with n <= 7, and 3000 random strings (n <= 11, up to 5 letters), 0 mismatches. Separately simulated the rightmost-pair-first rule on the 3279 ternary strings: always optimal, while leftmost-first fails on 2538 of them."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy"
+    ],
+    "tags": [
+      "string",
+      "greedy",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: the upper bound is the greedy order 'always delete at the rightmost differing pair', checked to be optimal on every ternary string up to length 7; the lower bound is that the first run is immovable.\nRejected simulation: n = 100 would allow simulating that order, but the answer is just the length of the first run, so nothing has to be simulated.\nRejected stack: no push/pop structure is needed.\nRejected constructive-algorithm: only the length is printed, no sequence of operations.\nThe judge tag (greedy) agrees. No text addressed to an AI in the statement.",
+    "skeptic": "Nothing wrong found. greedy is a loose label here because the code only counts a prefix, but it is not filler: the proof that everything else disappears is a deletion order in which the choice matters (leftmost-first fails on 42,473 of the 46,383 strings), and 34 corpus records already carry greedy as their only pattern, several of them small observation problems like this one. Considered and not added: simulation (running the rightmost-first rule would pass at n = 100, but nothing needs simulating once the first run is seen), stack, and constructive-algorithm (only a length is printed). The summary has the words people would type and stays as it is. Nothing in the statement is addressed to an AI."
+  },
+  "skeptic_check": "Derived independently: s_1 has no left neighbour, so the leading run of equal letters is frozen and everything after it can go. My formula, my own memoised brute force over literal deletions and the proposer's program agree on all 46,383 strings tried (every ternary string with n <= 9, every binary string with n = 10..13, 1,500 random ones with up to 6 letters) and on the 5 samples. The claims in the text hold: deleting at the rightmost differing pair is optimal on all of them and on 3,000 random strings of length 100, and leftmost-first does turn abaa into aaa."
+}

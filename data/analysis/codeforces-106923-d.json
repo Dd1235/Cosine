@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-106923-d",
+  "title": "Decrease to MEX",
+  "source_url": "https://codeforces.com/gym/106923/problem/D",
+  "solution": "MEX = k means 0..k-1 all appear and k does not. For k = 0 the answer is 0 if the array has no zero, otherwise -1. For k >= 1 every element equal to k must drop at least once: pay cnt[k] and treat those elements as k-1. Then k elements s_0 <= ... <= s_{k-1} have to be lowered onto 0..k-1, which works iff s_v >= v, and costs sum(s) - k(k-1)/2. Equivalently, for every v at most v chosen elements are smaller than v. These nested limits form a laminar matroid, so the minimum-sum choice is greedy: take the smallest values first, keeping the number taken among values <= v at C_v = min(C_{v-1} + cnt[v], v + 1). If fewer than k are taken from values below k, add the smallest elements larger than k; if there are not enough, the answer is -1. C_v and its sum do not depend on k for v <= k-2, so one sweep over the frequency array, with prefix sums over the sorted values for the top-up part, answers every k in O(1). Total O(n). Sums reach about 2*10^10, so 64-bit integers are needed.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution passes the 3 sample cases. Brute force enumerates every array reachable by decrements and keeps the cheapest one per exact MEX: all 1272 multisets with n <= 6 and values 0..n, 1500 unsorted random arrays with n <= 6 and 300 with n = 7, 0 mismatches on all n+1 outputs. n = 2*10^5 runs in about 0.02 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "mex",
+      "counting",
+      "prefix-sum"
+    ],
+    "tags": [
+      "greedy",
+      "array",
+      "sorting",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy",
+      "mex",
+      "counting",
+      "prefix-sum"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: choosing the k elements that cover 0..k-1 from the smallest values up is the core argument (minimum-weight basis of a laminar matroid). mex: the whole reduction is what MEX = k requires, for every k. counting: the greedy runs on the frequency array through C_v = min(C_{v-1} + cnt[v], v + 1). prefix-sum: the cost of taking the r smallest values above k is needed for every k, and prefix sums make each one O(1). Rejected sorting as a pattern: a counting sort only sets up the prefix sums. Rejected binary-search-answer: nothing is searched, each k is computed directly. Rejected heap and two-pointers: not needed, the top-up part is a contiguous block of the sorted array. Rejected matroid-intersection: a single laminar matroid, solved by plain greedy. Rejected hall-theorem: the condition s_v >= v is immediate for sorted values.",
+    "skeptic": "The reduction is right: elements equal to k pay 1 each and act as k-1, then a minimum-sum choice of k elements with s_v >= v. greedy and mex are central. counting and prefix-sum are secondary but earned: cnt[k] is a term of the answer and the prefix sums price the top-up block for every k, which is what makes all n+1 answers O(n) together. Considered heap, two-pointers and sorting; none is the idea."
+  },
+  "skeptic_check": "Own literal enumeration of every array reachable by decrements, cheapest per exact MEX: all 8474 arrays with n=2..5 and values 0..n in every order, all 924 multisets for n=6 and all 3432 for n=7; 0 mismatches against the proposer's program, my own O(n) sweep (gap count instead of taken count) and an independent per-k greedy that lowers the smallest unused element >= target for targets k-1..0. The last three also agree on 3000 random arrays with n=8..80. 3 sample cases pass. n = 2*10^5 runs in about 0.03 s; largest answer seen 20000100000."
+}

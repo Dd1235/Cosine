@@ -1,0 +1,35 @@
+{
+  "id": "codeforces-106810-b",
+  "title": "The Rubber Stamp",
+  "slug": "106810-b-the-rubber-stamp",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106810/problem/B",
+  "source_topic": "ICPC / Dhaka Online Round 2026",
+  "source_tags": [],
+  "statement": "Given a stamp word P that may hang off either end of a blank strip of n <= 10^6 cells, find the minimum number of stamps, later ones overwriting earlier ink, that print target string T, or -1. Equals the minimum partition of T into substring occurrences in P where at each cut the left one is a suffix or the right a prefix: DP with KMP, Z-function, suffix automaton.",
+  "tags": [
+    "string",
+    "dynamic-programming",
+    "data-structure"
+  ],
+  "patterns": [
+    "partition-dp",
+    "suffix-automaton",
+    "z-function",
+    "kmp",
+    "string-matching",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798324315,
+    "pattern_confidence": {
+      "partition-dp": 0.8,
+      "suffix-automaton": 0.75,
+      "z-function": 0.6,
+      "kmp": 0.6,
+      "string-matching": 0.5
+    }
+  }
+}

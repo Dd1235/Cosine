@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-106270-e",
+  "title": "Love Marriage",
+  "source_url": "https://codeforces.com/gym/106270/problem/E",
+  "solution": "Let P_1 = 1 < P_2 < ... be the strict prefix maxima. Block t starts at P_t and has gap P_(t+1) - P_t (infinite for the last). For a given k the scan ends in the first block whose gap exceeds k, at e = min(n, P_t + k). The candidates are the positions in [P_t, e] equal to a[P_t]. Each later tie keeps the favorite with probability 1/2, so girl i wins with probability (1/2)^(ties after i up to e), times 1/2 if i > P_t, for her own coin. Ties in a range come from prefix sums of the flag 'equals the running maximum'. The stopping block comes from binary search on the running maximum of the gaps, or a table over all k. For type 2, girl i in block t must tie the maximum, and k must be at least G, the largest earlier gap, at least i - P_t, and below gap t. A larger k only adds later ties, so k = max(1, G, i - P_t) is best; if it reaches gap t the probability is always 0. Total O(n + q) with the table, O(n + q log n) otherwise.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++17 versions (O(1) tables; binary search) pass the sample through a checker that accepts any optimal k and also accepts the official output. Stress against a Python simulation of the literal process for every k with exact fractions, asking every query of both types: 1,345 exhaustive arrays (n <= 6 over 3 values, n = 8 over 2 values) and 3,000 random arrays up to n = 40 with many ties, 753,198 queries for the first version and 775,794 for the second, 0 mismatches. n = 10^5, q = 2*10^5 (all equal, increasing, random, stairs) takes at most 0.05 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "prefix-sum",
+      "binary-search"
+    ],
+    "tags": [
+      "array",
+      "probability",
+      "math",
+      "binary-search"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "prefix-sum",
+      "binary-search"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "prefix-sum: the probability is a power of 1/2 whose exponent is a range count of ties with the running maximum, read from prefix counts for every query.\nbinary-search: the running maximum of the gaps between records is monotone, so the stopping block for k is a binary search (ties can be counted the same way); written and tested as a full version. A table over all k replaces it, hence the moderate confidence.\nThere is no canonical label for prefix maxima or plain probability; the summary carries both terms.\nRejected probability-dp / expected-value-dp: no DP, each probability is a closed form.\nRejected binary-search-answer: the best k is given directly by max(1, G, i - P_t).\nRejected modular-inverse: only the constant inverse of 2.\nRejected monotonic-stack: only a running maximum is kept, nothing is popped.\nRejected greedy: 'smallest feasible k' is a one-line monotonicity remark.\nNo text addressed to an AI in the statement.",
+    "skeptic": "No defects found, and the edge cases are right: k equal to a gap still reaches the next record, the last block is cut at n, and an index that cannot win gets probability 0 with any k. Each label is a full route by itself: the proposer's first program uses prefix counts and a table with no binary search, mine uses binary search with no prefix array. Neither is deep, so 0.65 and 0.6 are honest. Considered, not added: probability-dp (no DP, each probability is a power of 1/2; the word probability is already in the summary and tags), modular-inverse (only the constant 1/2), monotonic-stack (only a running maximum), offline-queries (nothing needs reordering). Summary left alone: it is accurate and names prefix maxima, the gap search and the tie count. It does not contain the words coin flip, so that query misses it, but adding them costs rank on 'probability' (14 to 26 in an offline copy of the search). No text addressed to an AI in the statement."
+  },
+  "skeptic_check": "Brute force from the statement: a recursion that follows the scan and branches on both outcomes of every coin, with exact fractions. The two proposed programs and my own (stopping block and tie count both by binary search) match it on every query of both types for all 360 arrays with n <= 5 over 3 values, all 128 arrays with n = 7 over 2 values and 1,500 random arrays with n <= 14: 142,828 queries, 0 mismatches. A type 2 answer passes if its k reaches the maximum over all k. On the sample the probabilities are the official ones and each printed k is also optimal (for example 3 instead of 5 for index 6). Six files with n = 10^5 and q = 2*10^5 (all equal, increasing, random, few values, two staircases) give identical output from all three, at most 0.06 s against a 1 s limit."
+}

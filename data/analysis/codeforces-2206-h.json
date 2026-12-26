@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-2206-h",
+  "title": "Reflect Sort",
+  "source_url": "https://codeforces.com/contest/2206/problem/H",
+  "solution": "Look at the adjacent differences d_i = a_(i+1) - a_i. Reflecting the suffix after i negates d_i, ..., d_(n-1) and keeps a_1; reflecting the prefix before i negates d_1, ..., d_(i-1) and changes a_1 by 2(a_i - a_1). So the absolute values |d_i| never change, and a sorted result is fixed by its first element: a_n = a_1 + sum |d_i|. Signs are free: suffix operations at i and i+1 together flip only d_i, without touching a_1. Hence a prefix operation at i can shift a_1 by 2(+-|d_1| +- ... +- |d_(i-1)|) for any choice of signs. Combining such shifts for i and i+1 yields 2|d_i|, so the reachable shifts are exactly the multiples of 2g, where g = gcd of all |d_i|; every operation keeps a_1 modulo 2g, so nothing else is reachable. The smallest positive first element is ((a_1 - 1) mod 2g) + 1, or a_1 itself when g = 0 (all elements equal). The answer is that value plus sum |d_i|. Time O(n + log 10^9) for n = 10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 closed form passes both samples (10, 100002). Compared with a BFS over the actual sequences reachable by the literal operation (values clipped to a window of -B..B): all arrays with n=2 values 1..8, n=3 values 1..6, n=4 values 1..4 plus 310 random arrays with n 3 to 5 (846 cases), and 500 more random arrays with n 2 to 4 whose difference gcd ranges over 0 to 27: 0 mismatches. n = 100000 with values up to 10^9 runs in 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "gcd",
+      "modular-arithmetic",
+      "difference-array"
+    ],
+    "tags": [
+      "number-theory",
+      "math",
+      "array"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "gcd",
+      "modular-arithmetic",
+      "difference-array"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "gcd: the set of reachable offsets is the lattice of multiples of 2*gcd(|a_(i+1)-a_i|); this is the whole answer. modular-arithmetic: the first element modulo 2g is the invariant, and the answer is its smallest positive representative. difference-array: the problem only becomes simple on the array of adjacent differences, where a prefix or suffix reflection is just a sign flip; it is a change of viewpoint, not the usual range-update trick, so the confidence is moderate. Rejected number-theory (judge tag) as a pattern: gcd implies the family automatically; kept as a tag. Rejected parity-argument: the factor 2 comes from the reflection formula, the modulus is 2g and not 2. Rejected sorting and greedy: nothing is sorted and no choice is optimised, despite the title. Rejected constructive-algorithm: no operation sequence is printed. No text addressed to an AI in the statement.",
+    "skeptic": "Solution and labels stand; only the last clause of the summary changed. It said the first element is 'free modulo twice their gcd', which reads as the opposite of the truth: the residue of a_1 modulo 2g is exactly what is invariant, and only shifts by multiples of 2g are free. difference-array was the label I tested hardest: this is not the range-update trick, but the operations are sign flips on a suffix or prefix of the adjacent differences and nothing works without that view, and the corpus already uses the label that way (codeforces-1700-c, leetcode-minimum-operations-to-make-array-equal-to-target). Considered and not added: number-theory (judge tag; implied by gcd through the family rule), parity-argument (modulus is 2g, not 2), constructive-algorithm (no sequence of operations is printed), sorting and greedy (nothing is sorted or chosen)."
+  },
+  "skeptic_check": "Derived the closed form independently (|d_i| fixed, signs free, a_1 movable by multiples of 2*gcd) and got the same formula. Both samples pass (10, 100002). My own BFS over literal sequences reachable by the operation, with a value window over 4 times the answer, agreed on 1,042 arrays (242 exhaustive: n=2 values 1-6, n=3 values 1-5, n=4 values 1-3; and 800 random with n 2 to 5 and planted difference gcds 1 to 4): 0 mismatches. n = 100000 with random, alternating 1/10^9 and constant arrays runs in 0.03 s in Python."
+}

@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-2299-b",
+  "title": "Bead Necklaces",
+  "source_url": "https://codeforces.com/contest/2299/problem/B",
+  "solution": "A rotation of order d > 1 fixes no bead, so each colour splits into orbits of size d and d divides both a and b; conversely, repeating one pattern d times works. So a pair is valid iff gcd(a,b) > 1, and we want the longest partition of n into pairwise non-coprime parts. With two or more parts, a part that is a power of a prime p forces p into every part and so into n. If the smallest prime factor p of n is 2, 3 or 5, every part is at least p and n/p is optimal. Otherwise parts are at least 6. If some part is a power of a prime q >= 7, at most n/7 parts fit. If not, some odd part is >= 15 and some non-multiple of 3 is >= 10, so the total excess over 6 is at least 9+4=13 and congruent to n mod 6: 13 for residue 1 (10, 15 and 6s, n >= 31), 17 for residue 5 (10, 10, 15 and 6s, n >= 41). The answer is the best of (n-excess)/6, n/7 when 7 divides n (wins at 49, 77), and 1. O(1) per test.",
+  "solution_check": {
+    "verified": true,
+    "how": "Formula reproduces the sample. The gcd reduction was checked literally by trying every circular arrangement for all 91 pairs (a,b) with a+b<=14: 0 mismatches. The answer matches an exhaustive search over all pairwise non-coprime multisets for every n<=160 (125 million nodes) and, for every n<=1000, an unbounded knapsack run on each maximal pairwise non-coprime family of part sizes up to 36. 10^4 queries near 10^9 take under 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "number-theory",
+      "gcd",
+      "constructive-algorithm"
+    ],
+    "tags": [
+      "math",
+      "number-theory",
+      "constructive-algorithm"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "number-theory",
+      "gcd",
+      "constructive-algorithm"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "number-theory: everything is a divisibility argument (smallest prime factor, prime-power parts, residues mod 6). gcd: the key reduction is symmetric necklace iff gcd(a,b) > 1, then pairwise non-coprime parts. constructive-algorithm: the optimum for n coprime to 30 is an explicit construction, 6s plus {10,15} or {10,10,15}. Rejected modular-arithmetic: n mod 6 only selects which of two constructions is used. Rejected prime-factorization: only divisibility by 2, 3, 5, 7 matters, nothing is factored. Rejected greedy: 'as many 6s as possible' is a closed form with a lower-bound proof. Rejected unbounded-knapsack: used only in my cross-check, impossible for n up to 10^9.",
+    "skeptic": "No defects found. Checked the lower-bound proof line by line: for n coprime to 30 with no prime-power part, the odd part (>= 15) and the part not divisible by 3 (>= 10) may be the same number, but then it is at least 35 with excess 29, so the bound 13 (or 17 for n = 5 mod 6) still holds. The n / 7 branch is needed exactly at n = 49 and 77 and ties at 91 and 119. number-theory and gcd carry the solution; constructive-algorithm is earned by the explicit 6s + {10, 15} or {10, 10, 15} family and matches the judge tag. Considered and not added: prime-factorization and sieve (trial division by 2, 3, 5, 7 is enough), modular-arithmetic (n mod 6 only picks the construction), unbounded-knapsack (impossible for n = 10^9)."
+  },
+  "skeptic_check": "Own derivation gave the same reduction and the same closed form. An exact branch-and-bound over nondecreasing lists of pairwise non-coprime parts (only pruning: count + rest / smallest allowed part) gives the true optimum for every n <= 175; with one extra proven cut (a prime-power part forces its prime to divide n) it covers every n <= 3000. The proposed program and my own formula both match on all of them, and agree with each other on 10,000 random n up to 10^9 plus every n <= 30,000. The reduction to gcd(a,b) > 1 was checked literally by trying all circular two-colour arrangements for the 136 pairs with a + b <= 17: 0 mismatches. Sample matches."
+}

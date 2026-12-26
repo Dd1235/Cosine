@@ -1,0 +1,24 @@
+{
+ "id": "kattis-volleyballscoring",
+ "platform": "kattis",
+ "title": "Volleyball Scoring",
+ "slug": "volleyballscoring",
+ "source_url": "https://open.kattis.com/problems/volleyballscoring",
+ "source_topic": "ICPC / 2026 South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+ "source_text": "In volleyball, the game consists of a series of rallies, in which the team that wins the rally scores one point and the other team’s score stays the same. Whichever team scored in the previous rally always serves next, but either team is always able to score in any rally. In this problem, there is no winning score: play continues no matter how many points either team has. The game score is kept on the scoreboard. For awareness of the score and for brevity, before each serve, only the last digit of each team’s score is called out, and the team that is about to serve always has their score called out first. For example, the score of a team with $9$ points serving against a team with $13$ points is called out as “ $9\\ 3$ ”. Given the current scores of the two teams, determine the minimum possible number of rallies played until the score called out is “ $6\\ 7$ ”. Input The input consists of a single line containing two integers between $0$ and $100$ , inclusive: the score of the serving team and the score of the receiving team before the next serve. Output Output a single integer, the minimum possible number of rallies played until the score called out is “ $6\\ 7$ ”. Explanation of Sample Case 2 The answer is not $1$ because if the receiving team wins the next rally, they also serve next, so the score is called out as “ $7\\ 6$ ”. Sample Input 1 Sample Output 1 6 17 0 Sample Input 2 Sample Output 2 6 6 11 Sample Input 3 Sample Output 3 5 7 1 Sample Input 4 Sample Output 4 7 8 8",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 2.1,
+  "label": "easy",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:19:03+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+  "position": 19,
+  "full_solves": 242
+ }
+}

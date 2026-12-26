@@ -1,0 +1,34 @@
+{
+  "id": "codeforces-106315-c",
+  "title": "Least Compatible Ancestor",
+  "slug": "106315-c-least-compatible-ancestor",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106315/problem/C",
+  "source_topic": "ICPC / Dhaka Online Round 2025",
+  "source_tags": [],
+  "statement": "Given a rooted tree with n <= 20 nodes, the task is to count, modulo 998244353, assignments of a value 1 to n to each node so that for every pair the value at their lowest common ancestor (lca) differs from the lca of their values. No node may then take a value in the subtree of an ancestor's value, giving a tree DP with a bitmask of forbidden values.",
+  "tags": [
+    "tree",
+    "dynamic-programming",
+    "bit-manipulation",
+    "combinatorics"
+  ],
+  "patterns": [
+    "bitmask-dp",
+    "tree-dp",
+    "state-compression",
+    "counting",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798324315,
+    "pattern_confidence": {
+      "bitmask-dp": 0.93,
+      "tree-dp": 0.9,
+      "state-compression": 0.55,
+      "counting": 0.45
+    }
+  }
+}

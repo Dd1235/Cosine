@@ -1,0 +1,29 @@
+{
+ "id": "codechef-pairkdis",
+ "platform": "codechef",
+ "title": "Preventative Measures",
+ "slug": "pairkdis",
+ "source_url": "https://www.codechef.com/problems/PAIRKDIS",
+ "source_topic": "ICPC / Amritapuri Regional 2025",
+ "source_text": "*As part of the Smart Cities Mission, engineers are designing a highly efficient municipal utility grid. The network is currently structured as a tree with $2n$ connection hubs. To maintain load balance, a specialist named Bob is tasked with pairing these hubs into $n$ distinct links such that the total length of all connections equals exactly $k$ kilometers. However, to ensure the grid is resilient against specific synchronization failures, a lead architect named Alice must modify the network layout. She is authorized to decommission one existing transmission line and replace it with a new one, ensuring the network remains a single connected tree. Her objective is to reconfigure the grid so that it becomes mathematically impossible for Bob to achieve a total connection length of exactly $k$, thereby forcing a more robust distribution of the network load.* --- Alice and Bob have a tree $T$ consisting of $2n$ nodes numbered from $1$ to $2n$. Bob has an integer $k$, and wants to find $n$ pairs $(x_1, y_1), (x_2, y_2), \\ldots, (x_n, y_n)$ such that each integer from $1$ to $2n$ appears in exactly one pair and the sum of distances $\\sum_{i=1}^{n} \\text{dist}(x_i, y_i) = k$, where $\\text{dist}(x_i, y_i)$ denotes the distance between nodes $x_i$ and $y_i$ in the tree, i.e. the number of edges on the (unique) path between $x_i$ and $y_i$. Alice doesn't want Bob to succeed. She can perform the following operation: - Remove an edge $(u, v)$ from $T$. - Add a new edge $(a, b)$ such that $T$ remains a tree. Note that it is allowed to choose the same edge to both delete and insert, which will just result in the original tree. Help Alice find an edge $(u, v)$ that should be deleted and an edge $(a, b)$ that should be added. If there are multiple solutions, you may find any of them. It can be proven that under the constraints of this problem, it is always possible to delete an edge and add an edge such that there do not exist $n$ pairs $(x_1, y_1), (x_2, y_2), \\ldots, (x_n, y_n)$ where each integer from $1$ to $2n$ appears in exactly one pair and the sum of distances equals $k$. Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists of multiple lines of input. - The first line of each test case contains two space-separated integers $n$ and $k$. - The next $2n-1$ lines describe the edges. The $i$-th of these $2n-1$ lines contains two space-separated integers $u_i$ and $v_i$, denoting an edge between $u_i$ and $v_i$ in the tree. Output For each test case, output two lines: - The first line should contain two integers $u$ and $v$ — meaning that edge $(u, v)$ is to be deleted. - The second line should contain two integers $a$ and $b$ — meaning that edge $(a, b)$ is to be added. If there are multiple solutions, print any of them. Constraints - $1 \\leq t \\leq 10^4$ - $2 \\leq n \\leq 2\\cdot 10^5$ - $1 \\le k \\le 10^{12}$ - The input edges describe a tree on the vertex set $\\{1, 2, \\ldots, 2n\\}$. - The sum of $n$ over all test cases won't exceed $2\\cdot 10^5$. Sample Input 2 2 20 1 2 2 3 3 4 2 4 1 2 2 3 3 4 Sample Output 1 2 1 2 1 2 1 3 **Test case $1$:** The initial tree already has no way for Bob to obtain a score of $k = 20$, so Alice can simply remove and insert any existing edge. **Test case $2$:** The initial tree has a way for Bob to obtain a score of $k = 4$, for example by choosing pairs $(1, 4)$ and $(2, 3)$. Alice deletes edge $(1, 2)$ and inserts $(1, 3)$. In this new tree, Bob cannot obtain a score of $4$.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "2-01-2026",
+ "problem_author": "nishank_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCAMRRP25",
+  "position": 4,
+  "problem_code": "PAIRKDIS",
+  "replay_solves": {
+   "successful": 6,
+   "total": 18,
+   "accuracy": 33.33,
+   "replay_only": true
+  }
+ }
+}

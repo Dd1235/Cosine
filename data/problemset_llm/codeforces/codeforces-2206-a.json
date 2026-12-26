@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2206-a",
+  "title": "Compare Suffixes",
+  "slug": "2206-a-compare-suffixes",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2206/problem/A",
+  "source_topic": "Codeforces / Contest 2206",
+  "source_tags": [
+    "interactive"
+  ],
+  "statement": "Given only the length n (up to 1000) of a hidden lowercase string, find its suffix array with at most 6260 queries comparing two suffixes lexicographically. Insert suffixes from right to left: among suffixes with equal first letters the position follows from the rank of the next suffix, so binary search over at most 26 candidate slots takes 6 queries, plus 10 for each of 25 possible new letter boundaries.",
+  "tags": [
+    "string",
+    "interactive",
+    "binary-search",
+    "sorting"
+  ],
+  "patterns": [
+    "interactive",
+    "binary-search",
+    "suffix-array",
+    "sorting",
+    "lexicographic-order"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "interactive": 0.97,
+      "binary-search": 0.92,
+      "suffix-array": 0.75,
+      "sorting": 0.5,
+      "lexicographic-order": 0.45
+    }
+  },
+  "difficulty": 3500
+}

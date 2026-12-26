@@ -1,0 +1,45 @@
+{
+  "id": "leetcode-smallest-balanced-split-queries",
+  "title": "Smallest Balanced Split Queries",
+  "source_url": "https://leetcode.com/problems/smallest-balanced-split-queries/",
+  "solution": "For a letter range [c, d] let L(i) be the number of its letters present in s[0..i] and R(i) the number present in s[i+1..n-1]. L never decreases and R never increases, so the smallest balanced split is the first i <= n - 2 with L(i) >= R(i), and it is valid only if the two are equal there. With 26-bit prefix and suffix letter masks, L and R are popcounts of mask AND rangeMask, so a query is one binary search over i: O(n + q log n), about 2 * 10^6 steps. A second view drops the search: L - R changes only at first and last occurrences. If k letters of the range occur in s they give 2k event positions, and balance at i means exactly k events lie at positions <= i. So the answer is the k-th smallest event position if the (k+1)-th is strictly later, else -1 (and 0 when k = 0). Only 351 ranges exist, so all answers can be tabulated once.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17: all 3 samples pass with three methods (mask binary search, k-th smallest event position, linear scan for each of the 351 ranges); 6,000 random strings (n <= 15, 1-8 letters) with 207,797 queries, 44,498 of them answered -1, match a set-based brute force. n = q = 10^5 on three string shapes: the methods agree, worst times 0.005 s, 0.001 s and 0.016 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "binary-search",
+      "bit-manipulation",
+      "order-statistics"
+    ],
+    "tags": [
+      "string",
+      "binary-search",
+      "bit-manipulation",
+      "counting"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "binary-search",
+      "bit-manipulation"
+    ],
+    "rejected_patterns": [
+      {
+        "pattern": "order-statistics",
+        "reason": "The insight in that alternative is a counting identity (k of the 2k first/last positions lie at or before i); the k-th smallest is then one index read from a sorted list of at most 52 numbers, which is scaffolding. In the corpus this label, and its aliases kth-smallest and kth-largest, means k-th element queries, order-statistic trees or medians, so it would put this problem in front of the wrong searchers. The proposer gave it only 0.42."
+      }
+    ],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "binary-search: left minus right distinct count is monotone in the split index, so the first index with left >= right is found directly. bit-manipulation: prefix and suffix 26-bit masks turn 'distinct letters inside c..d' into one AND plus popcount. order-statistics: the answer is exactly the k-th smallest of the 2k first/last occurrence positions, a full alternative solution, verified; lowest confidence because it is only a sort of at most 52 numbers. Rejected binary-search-answer: a search over a monotone array, there is no feasibility test. Rejected prefix-sum: prefix counts over the alphabet could replace the masks but would only feed the binary search. Rejected offline-queries: queries are never reordered, the 351 possible ranges are just tabulated. Rejected brute-force: scanning each of the 351 ranges passes too (3.5*10^7 steps), but that is precomputation over a small query space, not exhaustive search. Rejected two-pointers: only one split index moves.",
+    "skeptic": "Only the label list changed; solution, summary and tags stand. binary-search is earned (monotone difference, 10^5 queries) and is correctly not binary-search-answer. bit-manipulation is earned by the prefix/suffix letter masks with range mask and popcount. Considered and not added: prefix-sum (prefix masks or counts only feed the search), offline-queries and memoization (tabulating the 351 possible ranges is neither; memoization would also imply dynamic-programming), line-sweep, two-pointers."
+  },
+  "skeptic_check": "Derived independently: with k range letters present, a split at i is balanced iff exactly k of the 2k first/last occurrence positions are <= i. My closed form passes 3/3 samples and equals a literal set-based brute force on 146280 exhaustive (string, range) pairs (all strings of length 2-9 over 2 letters, 2-7 over 3, 2-6 over 4) and 37500 random pairs. On all random pairs the left-minus-right difference was also checked to be non-decreasing with steps 0, 1 or 2, which is what makes binary search valid. The proposer's three methods (mask binary search, k-th event, 351 scans) agree with a separate counter walk on 1404000 pairs (4000 strings, all 351 ranges, 49245 answers -1) and on 12 inputs with n = q = 10^5."
+}

@@ -1,0 +1,44 @@
+{
+  "id": "codeforces-106270-h",
+  "title": "Optimal Balancing Strategy",
+  "source_url": "https://codeforces.com/gym/106270/problem/H",
+  "solution": "Because p*q >= p+q for p,q >= 2, moving one prime at a time is never worse than moving a composite divisor, so every operation moves a single prime at a cost equal to that prime. In the final array each element has a type: power of two or odd. A 1 counts as both, but since a+b <= n it can always be assigned to one type, so double counting never helps. An element that ends as a power of two must send away its whole odd part, which costs the sum of its odd prime factors with multiplicity; an element that ends odd must send away its factors of 2, which costs 2 * exponent. These bounds are reached together, because a,b >= 1 guarantee a destination of each type. So every element has two independent prices and x elements must become powers of two with a <= x <= n-b. Start with all elements odd, sort the price differences, take the a smallest, then continue while the difference is negative and x < n-b. Factorisation uses a smallest prime factor sieve up to M = 10^6. Total time is O(M log log M + n log n).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution matches all 3 sample cases (21, 4, 0). Stress: 21,500 random tests with n from 2 to 6 and values up to 200, against a Dijkstra search over whole arrays that applies the operation exactly as stated (any divisor, any pair of indices); 0 mismatches, answers up to 199. Maximum inputs (n = 2*10^5 with values near 10^6, and 500 tests of 400 elements) run in 0.02 s including the sieve."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "prime-factorization",
+      "sorting",
+      "sieve"
+    ],
+    "tags": [
+      "array",
+      "number-theory",
+      "greedy",
+      "sorting",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "greedy",
+      "prime-factorization",
+      "sorting",
+      "sieve"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: every element picks one of two types; taking the smallest cost differences within the allowed count is the decision step.\nprime-factorization: the price of removing the odd part is the sum of prime factors with multiplicity, which is the key reduction.\nsorting: ordering by the difference of two costs is the selection rule itself (same idea as assigning people to two cities), so it is kept, with moderate confidence.\nsieve: smallest prime factors up to 10^6 factorise 2*10^5 numbers; trial division by the 168 primes below 1000 would also pass, so it is not essential.\nRejected exchange-argument: only the routine proof that smaller differences go first.\nRejected dynamic-programming: a DP over the number of chosen elements is O(n^2) and not needed.\nRejected divisor-enumeration: composite divisors never have to be tried, primes suffice.\nRejected parity-argument: even and odd here only name the types.",
+    "skeptic": "Solution, labels and tags stand; only the summary changed. It was accurate, but it left out the two terms the statement itself defines and a reader would remember (evenly even, oddly odd), and it said 'sum of odd primes' where 'sum of odd prime factors' is meant. In an offline copy of the search, 12 of 17 probe queries now have it in the top 10 instead of 8: 'evenly even oddly odd' moves from 23 to 3, 'evenly even numbers' from 55 to 2, 'transfer prime factors between array elements' from 27 to 8. The cost is small: 'make every element a power of two or odd' slips from 1 to 2 and 'at least a powers of two and at least b odd numbers' from 1 to 3. Checked the delicate step: a final 1 counts for both groups, but since a+b <= n it can always be assigned to one of them, so exactly x powers of two with a <= x <= n-b is the full set of choices. sorting is earned, because ordering by the difference of two prices is the selection rule (as in Two City Scheduling). sieve is the weakest label: a smallest prime factor sieve is the usual way to factor 2*10^5 values up to 10^6, but trial division by the 168 primes below 1000 would pass too. Considered and not added: divisor-enumeration (composite moves never help), exchange-argument (routine proof only), parity-argument (even and odd only name the groups)."
+  },
+  "skeptic_check": "Derived the reduction before reading the proposal (price of a power of two = sum of odd prime factors with multiplicity, price of odd = 2 * exponent of 2, choose between a and n-b elements by smallest difference) and wrote my own C++. It passes the 3 sample cases. Compared with my own Dijkstra over real arrays that tries every divisor p >= 2, composite ones too, and tests the three requirements on the array itself: 6,000 random cases with n from 2 to 5, 0 mismatches for my program and for the proposer's, answers up to 29 and 813 zero answers. On n = 2*10^5 with values near 10^6 and on 500 tests of 400 elements both programs agree and take about 0.03 s against 1 s."
+}

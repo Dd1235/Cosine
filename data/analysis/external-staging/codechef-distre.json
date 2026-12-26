@@ -1,0 +1,29 @@
+{
+ "id": "codechef-distre",
+ "platform": "codechef",
+ "title": "All Distinct",
+ "slug": "distre",
+ "source_url": "https://www.codechef.com/problems/DISTRE",
+ "source_topic": "ICPC / Chennai Regional 2025",
+ "source_text": "You are given an array $a$ of length $n$ and an integer $k$. The array $a$ contains at least one occurrence of each integer from $1$ to $k$. All the elements of $a$ are in the range $[1, k]$. We call the array $a$ *good* if it contains at least one subarray of length $k$ such that all its elements are distinct. Formally, $a$ is called *good* if and only if there exists an integer $i$ such that: - $1 \\leq i \\leq n-k+1$; and - The elements $\\{a_i, a_{i+1}, \\ldots, a_{i+k-1}\\}$ are pairwise distinct. Your task is to count the number of pairs $(l, r)$ satisfying the following conditions: - $1 \\le l \\le r \\le n$; and - It is possible to shuffle the subarray $a[l, r]$ so that the array $a$ becomes *good*. That is, if you are allowed to arrange the elements $[a_l, a_{l+1}, \\ldots, a_r]$ freely among positions $\\{l, l+1, \\ldots, r\\}$, it must be possible to make the array $a$ *good*. Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists of two lines of input. - The first line of each test case contains two space-separated integers $n$ and $k$ — the length of the array and its maximum element. - The second line contains $n$ space-separated integers $a_1, \\ldots, a_n$. Output For each test case, output a single integer — the number of pairs $(l, r)$ such that reshuffling $a[l, r]$ makes the array $a$ *good*. Constraints - $1 \\leq t \\leq 10^5$ - $1 \\leq k \\leq n \\leq 5\\cdot 10^5$ - $1 \\leq a_i \\leq k$ - $a$ contains at least one occurrence of every integer from $1$ to $k$ - The sum of $n$ over all test cases won't exceed $5\\cdot 10^5$. Sample Input 4 3 1 1 1 1 5 2 1 1 2 1 2 6 3 1 1 3 3 3 2 5 3 3 1 1 2 2 Sample Output 6 15 8 8 **Test case $1$:** The array is initially *good*, so trivially any pair $(l, r)$ is valid. **Test case $4$:** The valid pairs are as follows: - $(1, 2), (1, 3), (1, 4), (1, 5)$ - $(2, 4), (2, 5)$ - $(3, 4), (3, 5)$",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "29-12-2025",
+ "problem_author": "nishank_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCCHNRP25",
+  "position": 1,
+  "problem_code": "DISTRE",
+  "replay_solves": {
+   "successful": 5,
+   "total": 38,
+   "accuracy": 13.16,
+   "replay_only": true
+  }
+ }
+}

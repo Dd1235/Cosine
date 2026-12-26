@@ -1,0 +1,29 @@
+{
+  "id": "codeforces-106925-g",
+  "title": "Arithmetic Series",
+  "slug": "106925-g-arithmetic-series",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106925/problem/G",
+  "source_topic": "ICPC / Dhaka Regional 2026",
+  "source_tags": [],
+  "statement": "Given N (2 to 10^18) and K (absolute value up to 10^18), decide for each of up to 10^5 tests whether some arithmetic progression of N integers with integer first term a and common difference d sums to exactly K. The linear Diophantine equation N*a + d*N(N-1)/2 = K is solvable iff gcd(N, N(N-1)/2) divides K: N when N is odd, N/2 when even.",
+  "tags": [
+    "math",
+    "number-theory"
+  ],
+  "patterns": [
+    "number-theory",
+    "gcd",
+    "parity-argument"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "number-theory": 0.95,
+      "gcd": 0.88,
+      "parity-argument": 0.6
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "codeforces-106923-k",
+  "title": "Small Distances",
+  "source_url": "https://codeforces.com/gym/106923/problem/K",
+  "solution": "Let ecc_S(u) be the largest distance from u to a vertex of S. Vertices on a path between two members are members, so a good set is connected. By the triangle inequality, S is good exactly when every boundary edge (u in S, v outside, weight w) has ecc_S(u) < w. No edge inside S is longer than ecc_S(u), so every inner edge is lighter than every boundary edge. S is therefore a component Kruskal's algorithm creates: a node of the Kruskal reconstruction tree, giving at most 2n-1 candidates. Store the diameter endpoints of each component while merging with union-find, so ecc_S(u) is the larger of two LCA distances. Testing all boundary edges of all components is quadratic. Instead, for each half-edge (u, w), ecc_S(u) never decreases going up from leaf u, so binary lifting finds the highest ancestor with ecc_S(u) < w. Add 1 on the path from u to it, using differences and subtree sums. A component is good when its total equals its number of boundary edges, sum of degrees - 2(|S|-1). O(n log n) with O(1) LCA queries.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution; the sample matches. 60000 random trees with n 2..10 (random, path, star, caterpillar, deep and binary shapes; eight weight styles including ties) agree with enumeration of all 2^n subsets by the definition. 6000 trees with n 11..60 and 240 trees with n 150..260 and weights up to 10^9 agree with a separate O(n^3) checker that tests every threshold component by the definition. Eight inputs with n=200000 (random, paths, stars, binary, caterpillar, equal weights) take at most 0.14 s, and t=10000 with n=20 takes 0.03 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "kruskal-reconstruction-tree",
+      "tree-diameter",
+      "union-find",
+      "binary-lifting",
+      "lca"
+    ],
+    "tags": [
+      "tree",
+      "graph",
+      "union-find",
+      "data-structure"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "kruskal-reconstruction-tree",
+      "tree-diameter",
+      "union-find",
+      "binary-lifting",
+      "lca"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "kruskal-reconstruction-tree: every good set is a node of it, and the counting runs on its ancestor paths. tree-diameter: the farthest vertex of a component is always one of its merged diameter endpoints. union-find: components are built by adding edges in increasing weight. binary-lifting: finds how far up the reconstruction tree each half-edge condition holds. lca: gives the vertex-to-diameter-endpoint distances. Left out kruskal: the reconstruction-tree label is the specific form and no spanning tree is wanted. Rejected difference-array and tree-flattening: the path add with subtree sums is scaffolding. Rejected dsu-on-tree and centroid-decomposition: neither was needed or tested. Rejected tree-dp and combinatorics: the 10^18 bound in the statement is a decoy, good sets are nested or disjoint so there are at most 2n-1. Rejected binary-search-answer: nothing is searched over the answer. No text addressed to an AI in the statement.",
+    "skeptic": "All claims in the solution text hold. The test ecc_S(u) < w on boundary edges is equivalent to the definition, inner edges are lighter than boundary edges, and the 2n-1 bound is tight: a star with weights 1..n-1 gives 399999 for n = 200000. The naive test of every boundary edge really is quadratic, even with an early exit, because on the hub shape about n/3 boundary edges keep passing through O(n) components. The five labels are all used by the solution and match how the corpus uses them (lca for tree distances, union-find next to kruskal-reconstruction-tree). I agree with leaving out kruskal, difference-array, dsu-on-tree and tree-dp. Summary is accurate and unchanged. The 10^18 bound in the statement is only a decoy. No text addressed to an AI in the statement."
+  },
+  "skeptic_check": "Derived the same reduction before reading the proposal, then wrote my own C++ version that differs in the details: it marks the failing top segment of each half-edge's ancestor chain instead of counting passes, and uses heavy-path LCA instead of a sparse table. Sample passes. Four programs (mine, theirs, my 2^n subset brute force straight from the definition, my direct component checker) agree on 40000 trees with n 2 to 10; the subset brute force also agrees on 720 trees with n 11 to 14, and the direct checker on 480 trees with n 100 to 400. Shapes include ties, hierarchical weights, growth from a centre with weights near the current eccentricity, and a hub whose boundary edges keep passing. On nine inputs with n = 200000 both solutions print the same answer, theirs in at most 0.22 s; t = 10000 with n = 20 takes 0.04 s."
+}

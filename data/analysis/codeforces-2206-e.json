@@ -1,0 +1,46 @@
+{
+  "id": "codeforces-2206-e",
+  "title": "Parallel Sums",
+  "source_url": "https://codeforces.com/contest/2206/problem/E",
+  "solution": "Subtracting neighbouring sums gives a_(i+m) - a_i = s_(i+1) - s_i, so inside one residue class mod m every element is a known offset d plus one free shift x_c, and the only remaining constraint is that the m shifts add up to s_1. If the range is shorter than m, some class is not covered and can absorb any amount, so the answer is unbounded. Otherwise let M_c be the largest offset of class c inside [l,r]. The values x_c + M_c have fixed sum s_1 + sum M_c, and integers with a fixed sum have minimum possible maximum ceil((s_1 + sum M_c) / m). So each query needs the sum over classes of a range maximum. Sweep r with one decreasing monotonic stack per class: each stack element p owns the interval of l between the previous stack element and p, so pushes and pops are range additions on l in a Fenwick tree, and a query is a point lookup at l when r is reached. Total O((n + q) log n). Alternative: threshold on m, with O(m) sparse-table lookups per query for small m and an O(n^2/m) block-pair table for large m.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ sweep solution matches the sample. Stress: 9,613 random inputs (n <= 9, m <= 4, small s, all ranges as queries; 185,712 queries, 75,564 of them unbounded) against a brute force that enumerates every integer sequence with the given sums inside a box and detects unboundedness by enlarging the box: 0 mismatches. A second full solution (threshold on m with sparse table and block-pair table) agrees on all of them and on 36 inputs with n = 200000, q = 100000, 12 values of m from 1 to n and |s| up to 10^9. Worst time 0.05 s for the sweep, 0.08 s for the threshold version."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "offline-queries",
+      "monotonic-stack",
+      "fenwick-tree",
+      "line-sweep",
+      "contribution-technique",
+      "sqrt-decomposition"
+    ],
+    "tags": [
+      "array",
+      "data-structure",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "offline-queries",
+      "monotonic-stack",
+      "fenwick-tree",
+      "line-sweep",
+      "contribution-technique",
+      "sqrt-decomposition"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "offline-queries: queries are grouped by right end and answered while r sweeps; the maxima of all classes are maintained together.\nmonotonic-stack: one decreasing stack per residue class turns the changing range maxima into amortised O(n) interval updates, this is the central step.\nfenwick-tree: range add on l and point query at l; a lazy segment tree would do the same job, so segment-tree is left out as interchangeable.\nline-sweep: equivalent view, each element is the class maximum for a rectangle of (l,r) pairs and the query point is stabbed by a sweep over r.\ncontribution-technique: the answer is summed as contributions of individual elements over the (l,r) region they dominate; lower confidence because it is another name for the same view.\nsqrt-decomposition: verified second solution, O(q*m) for small m and O(n^2/m) for large m, passes the limits comfortably.\nRejected sliding-window: the windows define the input only, nothing slides in the solution.\nRejected binary-search-answer: the minimum maximum is a closed formula (ceiling of an average).\nRejected prefix-sum and difference-array: the offsets come from one pass of differences, scaffolding.\nRejected geometry (judge tag 'geometry'): it only refers to the rectangle or point-stabbing picture; judge tag 'data structures' agrees.",
+    "skeptic": "Nothing wrong found: the reduction, both algorithms, their complexities and the summary stand. offline-queries, monotonic-stack and fenwick-tree are the three real steps of the main solution (sweep the right end, one decreasing stack per residue class, range add on l with point lookup). line-sweep is earned: each element is the maximum of its class for a rectangle of (l, r) and the queries stab those rectangles, which is also what the judge tag geometry refers to. contribution-technique was the label I tried hardest to drop, because no total over all subarrays is asked for; it stays, at low confidence, since splitting a sum of class maxima into the queries each element dominates is the step that makes the sweep work, and the corpus uses it for the same split on kattis-olympiadtraining. sqrt-decomposition is earned by the second accepted solution, which thresholds on m. Considered and not added: segment-tree (interchangeable with the Fenwick tree and added by the taxonomy from it), persistent-segment-tree (would answer online, but the queries are offline), sparse-table (a helper of the threshold version), sliding-window (only defines the input), binary-search-answer (the minimum maximum is a closed ceiling)."
+  },
+  "skeptic_check": "Derived the same reduction from the statement (answer = ceil((s_1 + sum over residue classes of the range maximum of the offsets) / m), unbounded when the range is shorter than m). My own programs: enumeration of integer sequences in two nested boxes, the formula evaluated in O(n) per query, and a sweep over l from the right with a lazy segment tree over r. Both proposer programs match the sample, the enumeration on 2500 inputs with n <= 9 and m <= 4 (30326 queries, 16264 unbounded) and the direct formula on 1500 inputs with n <= 300 (300000 queries): 0 mismatches. On 33 inputs with n = 200000 and q = 100000 (11 values of m, random, monotone and alternating sums) all three fast programs agree (slowest 0.07 s on the random sums), so the threshold solution really fits the limits."
+}

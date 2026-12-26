@@ -930,7 +930,13 @@ id that already owns a record. Browse uses the **published problem order** from
 the registry, and counts distinguish searchable members from members still
 awaiting a statement.
 
-- **Where** `server/collections.js` · `createCollections` (`canonical`, `parse`, `passes`, `order`, `payload`), `validateRegistry`
+Region, country, city, year and round are a way of *naming* contests, so
+`resolve` turns them into collection ids once and everything after it works on
+ids. Values of one facet are alternatives and different facets intersect; a
+combination no contest satisfies becomes an id no contest has, so it narrows to
+zero like any other unknown id.
+
+- **Where** `server/collections.js` · `createCollections` (`canonical`, `parse`, `resolve`, `passes`, `order`, `payload`), `validateRegistry`
 - **Validated** `server/routes/collections.test.js`; described in [docs/competition-practice.md](competition-practice.md).
 - **Limits** The registry is hand-maintained JSON with hand-supplied evidence URLs; validation checks shape and reachability of ids, not whether a membership claim is true.
 

@@ -1,0 +1,24 @@
+{
+ "id": "kattis-crystallineconundrum",
+ "platform": "kattis",
+ "title": "Crystalline Conundrum",
+ "slug": "crystallineconundrum",
+ "source_url": "https://open.kattis.com/problems/crystallineconundrum",
+ "source_topic": "ICPC / 2026 South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+ "source_text": "You are given an $r \\times c$ grid of tiles, where each tile is either a ‘ . ’ or a ‘ * ’. A ‘ * ’ represents a crystal and a ‘ . ’ represents an empty space. Your goal is to replicate this input by “growing” crystals on a different $r \\times c$ grid that is initially empty. When you finish, your grid must match the input exactly, with crystals on all the ‘ * ’ tiles and none on the ‘ . ’ tiles. First, you choose $x$ tiles on this grid and place a crystal on each tile. There are no restrictions on which tiles you choose. Then, you may do either of the following any number of times, in any order: Shine a light on a column. A crystal grows directly above the highest existing crystal in the column. If no crystal exists in this column, or the highest one is at the top edge of the grid, no new crystal grows. Shine a light on a row. A crystal grows directly to the left of the leftmost existing crystal in the row. If no crystal exists in this row, or the leftmost one is at the left edge of the grid, no new crystal grows. You prefer growing crystals rather than simply placing them on the grid, so you want $x$ to be as small as possible. What is the smallest value of $x$ such that the input grid is still reconstructable using the method described above? Input The first line of input contains two integers $r$ and $c$ ( $1 \\leq r, c \\leq 800$ ), the number of rows and columns of the grid. The next $r$ lines describe the rows of the grid from top to bottom. Each of them contains $c$ characters, giving the tiles of its row from left to right. Every character is either ‘ * ’ or ‘ . ’. It is guaranteed that the grid contains at least one crystal. Output Output a single integer, the smallest value of $x$ , which is the number of crystals you must place at the beginning. Sample Input 1 Sample Output 1 4 4 ***. .... .**. ..*. 3 Sample Input 2 Sample Output 2 3 4 **.. *... *.** 4",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 5.2,
+  "label": "medium",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:19:03+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+  "position": 4,
+  "full_solves": 95
+ }
+}

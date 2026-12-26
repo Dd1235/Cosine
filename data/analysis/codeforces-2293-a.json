@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2293-a",
+  "title": "Sticky Key",
+  "source_url": "https://codeforces.com/contest/2293/problem/A",
+  "solution": "The typed string s has length n+1 and came from the password by doubling one letter, so every candidate password is s with one letter of an equal adjacent pair removed. Removing any letter of the same maximal run of equal characters gives the same string. Removing from two different runs gives different strings: the sequence of run lengths changes in a different place, while the letters of the runs stay as they were, because a run of length at least 2 never disappears. So the answer is the number of maximal runs of length at least 2. One pass over s finds them, O(n) per test, at most about 3*10^5 characters in total. Because n is at most 30, the direct route is also accepted: for each i with s[i] = s[i+1], delete that letter, put the result in a set and print the size of the set, O(n^2) per test.",
+  "solution_check": {
+    "verified": true,
+    "how": "Python run count matches the sample (1, 1, 2). Compared with a brute force that types every possible password with every key stuck and groups the passwords by typed string: all 17151 strings with an equal adjacent pair over alphabets of 2, 3 and 4 letters (typed length up to 11, 8 and 6), 0 mismatches. The delete-and-set version agrees with the run count on 17241 strings and with the sample. 10^4 tests with n = 30 take 0.04 s for either version."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "counting",
+      "brute-force"
+    ],
+    "tags": [
+      "string",
+      "implementation",
+      "counting"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "counting",
+      "brute-force"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "counting: the answer is a count of blocks of equal letters with length at least 2. brute-force: with n at most 30, trying every deletion and collecting distinct results in a set is a complete accepted solution, run and checked. Rejected two-pointers: scanning a run is only two indices. Rejected simulation: no process is replayed. Rejected hash-map: the set only removes duplicates in the direct version. Rejected string-matching and palindrome: nothing is searched for. The judge tags (implementation, strings) agree. The statement holds nothing addressed to an AI.",
+    "skeptic": "Solution, claims and summary (66 words) check out. counting and brute-force are the honest pair for this easy string count: n <= 30 makes delete-and-collect-in-a-set a full solution, and the corpus labels the sibling problem codeforces-554-a (count distinct strings after inserting a letter) the same way. Considered and not added: two-pointers (scanning a run is just two indices), hash-map (the set only removes duplicates), simulation."
+  },
+  "skeptic_check": "Own run counter plus two own brute forces: (1) enumerate every possible original password and type it with every key stuck, (2) delete one letter of each equal adjacent pair and count a set. Sample gives 1, 1, 2. All 2898 strings of length 2..7 over abc that contain an equal pair agree across all three; 83255 random strings of length up to 31 agree with (2). Both of the proposer's programs agree with my set version on 10000 fresh random tests. The set version takes 0.04 s for 10^4 tests at the longest length."
+}

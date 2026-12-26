@@ -1,0 +1,34 @@
+{
+  "id": "codeforces-2299-k",
+  "title": "Lily Pads",
+  "slug": "2299-k-lily-pads",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2299/problem/K",
+  "source_topic": "Codeforces / Contest 2299",
+  "source_tags": [
+    "graphs",
+    "math"
+  ],
+  "statement": "Given n up to 10^5 pads where jumping between pads a and b costs a*b mod 10^9+7, find the shortest path cost from every pad to pad n in this complete graph. Going through pad 1 costs a+b, so only edges whose modular product is below a+b matter; products wrap at most 9 times, leaving O(n) useful edges per wrap count for Dijkstra from pad n.",
+  "tags": [
+    "graph",
+    "math",
+    "number-theory"
+  ],
+  "patterns": [
+    "dijkstra",
+    "shortest-path",
+    "modular-arithmetic",
+    "number-theory"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "dijkstra": 0.96,
+      "shortest-path": 0.92,
+      "modular-arithmetic": 0.65
+    }
+  }
+}

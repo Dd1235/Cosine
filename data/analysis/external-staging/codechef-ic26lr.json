@@ -1,0 +1,30 @@
+{
+ "id": "codechef-ic26lr",
+ "platform": "codechef",
+ "title": "Take the L",
+ "slug": "ic26lr",
+ "source_url": "https://www.codechef.com/problems/IC26LR",
+ "source_topic": "ICPC / 2026 Preliminary Online - Post-Contest",
+ "source_text": "You are given $n$ points on the 2D plane. Their $x$-coordinates are pairwise distinct, and their $y$-coordinates are pairwise distinct. For each point $(x_i,y_i)$, you must choose one of the following two pairs of rays, both starting at that point: - a horizontal ray extending to the right and a vertical ray extending upward; or - a horizontal ray extending to the left and a vertical ray extending downward. Determine whether it is possible to choose a pair of rays for every point so that no ray from one point intersects any ray from another point. Note that the two rays from the same point meet at their common starting point - this intersection is allowed. Input The first line contains a single integer $t$ — the number of test cases. The description of the test cases follows. The first line of each test case contains a single integer $n$ — the number of points. Each of the next $n$ lines contains two integers $x_i$ and $y_i$ — the coordinates of the $i$-th point. Output For each test case, print `YES` if it is possible to choose the rays as required, and `NO` otherwise. You can print each letter in any case (uppercase or lowercase). For example, `YES`, `Yes`, `yes`, and `yEs` are all accepted. Constraints - $1 \\le t \\le 3 \\cdot 10^4$ - $1 \\le n \\le 2 \\cdot 10^5$ - $1 \\le x_i, y_i \\le 10^9$ - It is guaranteed that the $x$-coordinates are pairwise distinct within each test case, and similarly the $y$-coordinates are pairwise distinct within each test case. - It is guaranteed that the sum of $n$ over all test cases does not exceed $2 \\cdot 10^5$. Sample Input 5 1 5 5 3 5 10 1 1 10 5 3 10 1 1 10 5 5 4 10 7 1 4 7 10 4 1 6 6 3 1 6 10 5 5 8 3 1 8 10 Sample Output YES YES NO NO YES In the first test case, there is only one point, so either pair of rays is a valid choice. For example: In the second test case, here is one valid solution: In the third test case, these are the points. It can be verified that no valid solution exists.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "1-10-2026",
+ "problem_author": "nishank_adm",
+ "difficulty_rating": 2800,
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCOL26POST",
+  "position": 6,
+  "problem_code": "IC26LR",
+  "replay_solves": {
+   "successful": 186,
+   "total": 554,
+   "accuracy": 38.99,
+   "replay_only": true
+  }
+ }
+}

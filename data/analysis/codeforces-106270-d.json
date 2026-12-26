@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-106270-d",
+  "title": "Save the Wonderland",
+  "source_url": "https://codeforces.com/gym/106270/problem/D",
+  "solution": "This is the k-center problem on a tree. If K guards suffice for radius R they suffice for R + 1, so binary search R between 0 and N/2, the largest radius a tree can have. The work is in the test: find g(R), the fewest guards of radius R that cover the tree, and compare it with K. Process vertices from the leaves up. For each vertex keep need, the distance to the farthest uncovered vertex of its subtree, and reach, the best leftover radius of a guard placed below. If reach >= need, everything pending is covered. Otherwise, if need = R, some guard must sit within R of that vertex, and the current vertex is the highest place for it, so it covers a superset of what any lower choice could still help; place it here and set reach = R. Pass need + 1 and reach - 1 to the parent. At the root, anything still uncovered takes one more guard. This exchange argument makes the greedy optimal. Each pass is O(N) over a BFS order, so a test case costs O(N log N), about 16 passes over 10^5 vertices, well within 2 seconds.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution passes the sample. Stress against a Python brute force that tries every K-subset of vertices: 30,000 random trees with N <= 13 (paths, brooms, random, star-like), 0 mismatches. Then 24,000 trees with N up to 400 against a separate program that scans R from 0 and repeatedly puts a guard on the R-th ancestor of the deepest uncovered vertex, 0 mismatches (answers up to 196). Five maximum files (5 trees of N = 10^5: path, shuffled path, star, random, broom) take at most 0.07 s and the path answers match the closed form."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "binary-search-answer",
+      "greedy",
+      "tree-dp"
+    ],
+    "tags": [
+      "tree",
+      "greedy",
+      "binary-search",
+      "graph"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "binary-search-answer",
+      "greedy",
+      "tree-dp"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "binary-search-answer: minimise the radius with a real feasibility test (minimum number of radius-R guards on a tree); no direct formula or greedy gives R itself.\ngreedy: the test delays every guard to the highest vertex that still covers the farthest pending vertex, proved by an exchange argument.\ntree-dp: the test is a bottom-up pass that merges two values (farthest uncovered distance, leftover guard radius) from children to parent.\nRejected tree-center and tree-diameter: they answer only K = 1 and do not extend to K guards.\nRejected dfs / bfs: only the vertex order for the bottom-up pass.\nRejected multi-source-bfs: it checks a given placement, but does not choose one.\nRejected tree-centroid and centroid-decomposition: not needed, the greedy test is already linear.\nNo text addressed to an AI in the statement.",
+    "skeptic": "No defects found. binary-search-answer is one of the good uses of that label: R is minimised, and the test (fewest radius-R guards that cover a tree) is the hard half of the problem. greedy is the test itself and not filler, and tree-dp is fair at 0.6, since two values per subtree are merged upwards; Binary Tree Cameras, the R = 1 version in the corpus, carries both. Considered, not added: exchange-argument (only the proof of the greedy), dfs (visiting order only), tree-center and tree-diameter (they settle K = 1 only). The summary names the k-center problem and finds this problem at rank 1 to 3 for eleven of my fifteen queries, for example 'k-center problem on a tree', in an offline copy of the search, so I left it alone. No text addressed to an AI in the statement."
+  },
+  "skeptic_check": "Exact brute force over every set of guards (coverage balls as bitmasks) on 24,000 random trees with N <= 13: paths, brooms, stars, binary, random. The proposed program and my own (random root, distance to the farthest uncovered vertex and to the nearest guard) give the exact answer on all of them, and my greedy count equals the true minimum number of guards for every R, not only at the answer. 6,000 trees with N up to 600 also agree with the proposer's separate linear scan over R. 300 paths match the closed form. Six files of 5 trees with N = 10^5 agree; the proposed program takes at most 0.07 s against a 2 s limit. The sample passes."
+}

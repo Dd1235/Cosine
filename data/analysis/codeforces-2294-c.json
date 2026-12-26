@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-2294-c",
+  "title": "Double Split Experiment",
+  "source_url": "https://codeforces.com/contest/2294/problem/C",
+  "solution": "Let S be the total, x = a_1+...+a_i the first part and y = a_{j+1}+...+a_n the third. The middle part is S - x - y, so x*y = S - x - y rearranges to (x+1)(y+1) = S+1. For a fixed i at most one value of y works: if x+1 != 0, then S+1 must be divisible by x+1 and y = (S+1)/(x+1) - 1; if x+1 = 0 the condition reads 0 = S+1, so every j > i works when S = -1 and none otherwise. Sweep i from n-2 down to 1, first adding the suffix sum for j = i+1 to a frequency hash map, so the map holds exactly the suffix sums with j > i, then add the frequency of the required y. O(n) expected time and O(n) memory for total n up to 2*10^5. The answer can reach about 2*10^10 and needs 64 bits; a salted hash (or an ordered map) avoids anti-hash tests.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution passes all 7 sample cases. Stress: 80000 random cases (n 3-14, small signed values, some with the total forced to -1 or to a value whose S+1 has many divisors) against a brute force that sums the three parts literally for every (i,j), 0 mismatches; about 42 percent have a non-zero answer and 18562 have total -1. n = 200000 with random, all-zero and all -1-prefix inputs runs in about 0.01 s, and the all-zero answer equals (n-1)(n-2)/2 as expected."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "prefix-sum",
+      "hash-map",
+      "counting"
+    ],
+    "tags": [
+      "array",
+      "math",
+      "prefix-sum",
+      "hash-map"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "prefix-sum",
+      "hash-map",
+      "counting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "prefix-sum: the whole condition is rewritten in terms of one prefix sum and one suffix sum, which is what makes it a pair-counting problem.\nhash-map: the algorithm itself is 'look up how many later suffix sums equal the one required value', as in Subarray Sum Equals K.\ncounting: pairs are counted through value frequencies, never enumerated.\nThe factoring step (x+1)(y+1) = S+1 has no canonical label, so it is in the summary and under the math tag.\nRejected divisor-enumeration and number-theory: one divisibility test per prefix, divisors of S+1 are never listed.\nRejected binary-search: position lists per value with a binary search also work, but the right-to-left sweep makes them unnecessary.\nRejected brute-force (judge tag): checking all pairs is O(n^2) with n = 2*10^5.\nNo text addressed to an AI in the statement.",
+    "skeptic": "Solution, labels and tags stand; only the summary changed. It wrote the condition as sum(first) * sum(third) = sum(second), which the tokenizer reads as 'sum first sum third sum second': product, contiguous, subarrays and middle appeared nowhere in the record. It also said each prefix fixes the suffix sum it needs, which is false for x = -1, where every suffix works if S = -1 and none otherwise (the solution text has this right). In an offline copy of the search the problem is on the first page for 14 of 20 queries instead of 9, for example 'count partitions into three subarrays product of first and third sum equals second' goes from 37 to 3; the largest loss is 7 to 10. I wrote the queries, so this is a sanity check, not a benchmark. Considered and not added: binary-search (my version uses it only as the lookup), divisor-enumeration and number-theory (one divisibility test per prefix, divisors are never listed), brute-force (judge tag; all pairs is O(n^2)). Nothing in the statement is addressed to an AI."
+  },
+  "skeptic_check": "Derived (x+1)(y+1) = S+1 independently and coded it differently (left to right over j, binary search in sorted position lists, no hash map), plus a literal brute force that sums the three parts. The 7 samples pass. All 19,551 arrays with n = 3..5 over [-3, 3] and 30,000 random arrays with n <= 16 (8,204 of them with total -1): 0 mismatches between the three. Nine inputs with n = 200,000 and one with 10^4 tests of n = 20 agree too; the proposer's program takes at most 0.02 s, and the largest answer is 19,999,700,001, so 64 bits are needed as stated. Two planted bugs (S = -1 case dropped, off-by-one insertion) are caught by the same tests."
+}

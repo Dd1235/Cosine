@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-106923-l",
+  "title": "Traffic Jam",
+  "source_url": "https://codeforces.com/gym/106923/problem/L",
+  "solution": "Let x_k(s) be the cell of car k after s seconds. Car k advances unless car k+1 is directly in front of it at the start of the second, and in that case its cell is x_{k+1}(s)-1. Both cases are one formula: x_k(s+1) = min(x_k(s)+1, x_{k+1}(s)-1), and the last car always advances. Unroll this min-plus recurrence over s steps. Every step either stays on the same car and adds 1, or hops to the next car and subtracts 1. With j hops in total, the path ends at car k+j and contributes p_{k+j} + (s-j) - j. So, with i = k+j, x_k(s) = s + 2k + min(p_i - 2i) over i from k to min(n, k+s). The right end of the window matters: a jam further ahead than s cars cannot be felt yet. Precompute b_i = p_i - 2i and answer each query as one static range minimum with a sparse table: O(n log n) preprocessing and O(1) per query. A segment tree at O(log n) per query is also fast enough for n, q up to 2*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++17 programs: a sparse table, and an offline monotonic stack with binary search. Both match the sample. 300 random files of 60 tests each (n 2..12, s up to 40, 371666 queries) compared with a second-by-second simulation: 0 mismatches for either program. The formula was also checked on 156066 (car, time) cells directly in Python, which confirmed the window end k+s is needed (dropping it is wrong on 9857 of them). n=q=200000 runs in 0.01 s and t=10000 with n=q=20 in 0.01 s, and both programs agree there."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "sparse-table",
+      "segment-tree"
+    ],
+    "tags": [
+      "array",
+      "math",
+      "data-structure"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "sparse-table",
+      "segment-tree"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "sparse-table: after unrolling the recurrence every query is one static range minimum over [k, min(n,k+s)]. segment-tree: a plain range-minimum segment tree is the common alternative and fits the limits. The hard part is deriving the closed form, and no canonical label describes that. Rejected monotonic-stack and offline-queries: a right-to-left suffix-minimum stack with binary search does work (implemented, agrees), but it is just another way to do the RMQ. Rejected dynamic-programming: the min recurrence is only used on paper, no DP table is filled. Rejected simulation: s and n are far too large to step through time. Rejected linear-recurrence and matrix-exponentiation: the recurrence is min-plus and unrolls by hand. Rejected binary-search-answer: the position is computed directly. No text addressed to an AI in the statement.",
+    "skeptic": "Every claim in the solution text holds. Dropping the window end k+s gives a wrong cell in 130233 of the 1356150 checked cells, so that remark matters. Answers reach 2*10^9 (1999600002 seen), so 64-bit is needed; the text does not say so, but the code handles it. I agree with keeping sparse-table and segment-tree only: the offline monotonic stack also works, but it is one more way to answer a static range minimum, and the corpus labels its own static RMQ problem (CSES 1647) the same way. No canonical label describes the real difficulty, unrolling the min recurrence. Summary is accurate and unchanged. No text addressed to an AI in the statement."
+  },
+  "skeptic_check": "Derived s + 2k + min(p_i - 2i) over k <= i <= min(n, k+s) before reading the proposal. My own second-by-second simulation agrees with the formula on 1356150 (car, second) cells. Two programs of mine (next-smaller chain with binary lifting, plain segment tree) and both proposer programs match the sample and the simulation on 629335 queries, with fully packed, blocky and sparse starts: 0 mismatches. On four inputs with n = q = 200000 and on t = 10000 with n = q = 20 all four programs agree; theirs takes about 0.05 s, the segment tree 0.07 s."
+}

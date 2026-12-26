@@ -1,0 +1,32 @@
+{
+ "id": "codechef-mexmaxct",
+ "title": "Mex and Max",
+ "slug": "mexmaxct",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/MEXMAXCT",
+ "source_topic": "ICPC / Chennai Regional 2025",
+ "source_tags": [],
+ "statement": "Given a set of up to 2*10^5 distinct non-negative integers, one move inserts the mex or deletes the maximum. Count the distinct sets reachable in at most k moves, k up to 10^9, modulo 998244353. Every reachable set is an interval 0..p-1 or the smallest elements with their lowest gaps filled, its cheapest cost is insertions plus deletions, and each remaining maximum gives a closed-form count.",
+ "tags": [
+  "array",
+  "math",
+  "combinatorics",
+  "counting"
+ ],
+ "patterns": [
+  "mex",
+  "counting"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "mex": 0.88,
+   "counting": 0.75
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

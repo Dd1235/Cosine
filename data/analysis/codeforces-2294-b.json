@@ -1,0 +1,35 @@
+{
+  "id": "codeforces-2294-b",
+  "title": "Koshary II",
+  "source_url": "https://codeforces.com/contest/2294/problem/B",
+  "solution": "Split the k jumps into m = floor(k/2) consecutive pairs, plus one leftover jump when k is odd. Consecutive jumps differ, so each pair sums to 3, 4 or 5 and the leftover is 1..3. Hence the total lies between L = 3m + (k mod 2) and H = 5m + 3*(k mod 2), reached by 1,2,1,2,... and 3,2,3,2,.... Every value in between is constructible. For even k use the block orders (1,2)^a (1,3)^b for sums 3m..4m and (1,3)^a (2,3)^b for 4m..5m; the joins 2-1, 3-1 and 3-2 are all legal. For odd k append a final 1, legal after a 2 or a 3, which covers 3m+1..5m+1; then (2,3)^m 2 gives 5m+2 and (3,2)^m 3 gives 5m+3. So the answer is YES exactly when L <= x <= H. This is O(1) per test, as k and x up to 10^9 require; H reaches 2.5*10^9, so use 64-bit integers.",
+  "solution_check": {
+    "verified": true,
+    "how": "Python solution passes all 9 sample cases. Compared with literal enumeration of all jump sequences for k <= 9 (171 pairs (x,k)) and with an independent DP over (last step, reachable sums) for k <= 120 (22260 pairs (x,k)), 0 mismatches. For all 7440 reachable pairs in that range the explicit block construction from the proof was built and checked. 10^4 queries with k up to 10^9 run in 0.03 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "constructive-algorithm"
+    ],
+    "tags": [
+      "math",
+      "constructive-algorithm"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "constructive-algorithm"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "constructive-algorithm: the only non-trivial step is showing every sum between the two extremes is reachable, done by building pair blocks (1,2), (1,3), (2,3); the setter tags it the same way.\nRejected greedy: the alternating extremes are closed-form bounds, no greedy choice is ever executed.\nRejected parity-argument: k mod 2 only adds a leftover jump to the bounds, no parity invariant rules anything out.\nRejected dynamic-programming: a (last step, sum) DP is only a brute force here, k and x go up to 10^9.\nRejected binary-search-answer and number-theory: nothing is searched and no divisibility is involved.\nNo text addressed to an AI in the statement.",
+    "skeptic": "Nothing wrong found. constructive-algorithm is the right single label: the two bounds are immediate and the content is the construction showing that no sum in between is skipped; 24 corpus records carry it alone. I tried a summary that adds 'number line' and 'reach' in an offline copy of the search and it was a wash (mean reciprocal rank 0.231 against 0.244 over 16 queries), so the proposed text stays. Considered and not added: greedy (no choice is ever executed), parity-argument (k mod 2 only adds a leftover jump), dynamic-programming (the last-jump DP is only usable as a brute force, k goes up to 10^9). Nothing in the statement is addressed to an AI."
+  },
+  "skeptic_check": "Derived independently as k + floor(k/2) <= x <= 2k + ceil(k/2), the same bounds in another form. The 9 samples pass. Literal enumeration for k <= 13 (338 pairs) and a bitset DP over the last jump for k <= 400 (242,600 pairs, 80,800 of them YES) give 0 mismatches for my formula and for the proposer's program, and 10,000 pairs around both bounds with k up to 10^9 agree as well. I rebuilt the pair construction from the text alone: for every k <= 120 each sequence is legal and the sums are exactly L..H. H does reach 2.5*10^9, so 64-bit integers are needed as stated."
+}

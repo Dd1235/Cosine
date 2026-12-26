@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-106923-c",
+  "title": "Cyclic Painting",
+  "source_url": "https://codeforces.com/gym/106923/problem/C",
+  "solution": "Merge cyclic runs of equal elements into b_1..b_m, so neighbours (also b_m and b_1) differ; if m = 1 the answer is 1. Extending a painted arc only yields a larger arc whose ends are original elements of its colour, so every reachable array is a set of disjoint arcs, each with both ends of its colour. Going round the circle over the unpainted positions and arc ends uses only steps i -> i+1 and jumps i -> next equal colour, and since neighbours differ this walk is unique for each result. So count closed walks going round once. Cut the circle between b_m and b_1. If a plain step crosses the cut, the rest is a path from 1 to m, counted by dp[i] = dp[i-1] + dp[previous position of the same colour]. Otherwise exactly one jump last(c) -> first(c) crosses it, and the rest is a path from first(c) to last(c): the same DP started at first(c). A colour with a single run gives only the constant array, reachable when it occurs at least twice originally. One O(n) DP per colour, O(100 * n) in total, about 2*10^7 additions.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution passes the 5 sample cases. Brute force = literal BFS over all arrays reachable by the operation: all 8155 arrays with n <= 6 over 4 colours, n = 7 over 3 colours and n = 9 over 2 colours, plus 700 random arrays with n 8-11 and up to 6 colours, 0 mismatches. n = 2*10^5 with 100 colours runs in about 0.03 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "dynamic-programming",
+      "counting"
+    ],
+    "tags": [
+      "dynamic-programming",
+      "combinatorics",
+      "array",
+      "counting"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "dynamic-programming",
+      "counting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "dynamic-programming: linear path-counting DP dp[i] = dp[i-1] + dp[prev same colour], repeated once per colour to handle the circular cut; no more specific canonical name exists for a circular linear DP. counting: the core is a bijection between reachable arrays and walks, i.e. counting distinct results without duplicates. Rejected combinatorics as a pattern (kept as a tag): no binomials or closed formulas. Rejected interval-dp: n is 2*10^5 and the DP is one-dimensional, not over pairs [l, r]. Rejected dp-on-dag: it is a plain left-to-right recurrence, there is no given DAG or topological order. Rejected partition-dp: only the previous equal colour is a candidate, there is no split loop. Rejected modular-arithmetic: only addition mod p. Rejected hash-map: last-seen table is scaffolding.",
+    "skeptic": "Solution and labels stand; only the summary wording changed: it ended with 'DP per colour' although the summary never introduces colours, so it now says 'per value', which also ties the DP to the deciding limit 'values up to 100'. The walk bijection and the single-run special case (constant array only if the value occurs twice in the original array) are correct. combinatorics stays a tag: there is no closed formula. interval-dp is rightly absent because n is 2*10^5 and the DP is one-dimensional."
+  },
+  "skeptic_check": "Own literal BFS over all arrays reachable by the operation: all arrays n=2..7 over 4 values (21840), n=8 over 3 values (6561), n=10 over 2 values (1024), 1500 random n=9..12 with up to 6 values; 30925 cases, 0 mismatches against the proposer's program and against my own O(m^2) count (sets of disjoint arcs, wrap-around arc handled separately, plus one constant array per value occurring at least twice). My O(m^2) count also agrees on 1500 random arrays with n=20..300 and up to 100 values. 5 sample cases pass. n = 2*10^5 with 100 values runs in about 0.04 s."
+}

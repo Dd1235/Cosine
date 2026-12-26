@@ -1,0 +1,35 @@
+{
+  "id": "codeforces-106923-h",
+  "title": "Population Growth",
+  "source_url": "https://codeforces.com/gym/106923/problem/H",
+  "solution": "The increase during year 2000 + i is p_(i+1) - p_i, the difference between two consecutive censuses. Scan i from 1 to n, keeping the best increase seen so far, initialised to 0, and the year where it happened, initialised to -1. Update both only when the current difference is strictly larger than the best. Starting from 0 means that only a real, positive increase can ever be chosen, so the output stays -1 when the population never grew. The strict comparison means that a later year with an equal increase does not replace an earlier one, so ties go to the earliest year. Each test takes O(n) time and O(1) extra memory, about 26000 differences in total for the largest input (1000 tests, n up to 26). Differences are below 10^9, so 32-bit integers are enough. The constraints are so small that comparing every pair of years directly would pass as well.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ single pass: the sample passes (2001, 2001, -1, 2003). Compared with an independent check written from the definition (the increase is positive, no year has a larger one, every earlier year has a strictly smaller one) on 60 random files of 1000 tests, 60000 cases in total with n in 1..26, small and large values and decreasing sequences: 0 mismatches. A full input runs in under 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "brute-force"
+    ],
+    "tags": [
+      "array",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "brute-force"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "brute-force: the solution evaluates every candidate year and keeps the best one; it is the closest canonical name for a plain argmax scan with n <= 26.\nRejected difference-array: in this taxonomy it means range updates through a difference array; here adjacent differences are only read.\nRejected greedy and simulation: there is no choice to justify and no process to replay, so both would be filler.\nRejected sorting: ordering the differences is unnecessary.\nThis is a warm-up implementation problem, so one modest label is the honest answer; the summary carries the search terms (consecutive, adjacent differences, largest increase).\nNo AI-directed text in the statement.",
+    "skeptic": "The solution text holds: starting from best = 0 gives -1 when nothing grows, the strict comparison gives the earliest year, differences stay below 10^9 in absolute value so 32-bit is enough, and there are at most 26000 differences. brute-force is a weak but honest label: the corpus already uses it alone for a plain argmax scan (for example Codeforces 1822A TubeTube Feed), and no other canonical name describes the solution. I agree with rejecting difference-array (nothing is range-updated), greedy, simulation and sorting. Summary is accurate and unchanged. No text addressed to an AI in the statement."
+  },
+  "skeptic_check": "Own C++ single pass over p[i+1]-p[i], written before reading the proposal. It and the proposer's binary were compared with my own brute force from the definition (positive increase, no larger increase in any year, no equal increase in an earlier year). The sample passes (2001, 2001, -1, 2003). 80000 random cases with n 1..26, values up to 2, 3, 5, 20 or 10^9, including sorted, reversed and constant arrays: 0 mismatches for both programs; 14759 of the cases have answer -1. Jumps between 1 and 10^9 are also right."
+}

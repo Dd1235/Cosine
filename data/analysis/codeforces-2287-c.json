@@ -1,0 +1,45 @@
+{
+  "id": "codeforces-2287-c",
+  "title": "Cirno and the Math Problem",
+  "source_url": "https://codeforces.com/contest/2287/problem/C",
+  "solution": "Let F_x be a polynomial over GF(2) whose coefficient of z^k is the parity of the number of valid arrays of length k ending in x. Then F_x = z * (1 + sum of F_y over y < x with gcd(x, y) = 1). By Mobius inversion the coprime sum equals the sum over d | x of mu(d) * G_d, where G_d is the sum of F_y over processed multiples y of d. Modulo 2, mu(d) is 1 for squarefree d and 0 otherwise, so it is a plain xor over the squarefree divisors of x. Store F_x and G_d as bitsets indexed by length. For each x, xor its G_d together, add the constant 1, shift by one, then xor F_x back into the same G_d. The answer to (n, m) is bit n of G_1 right after x = m, so queries are grouped by m. The squarefree divisor counts for x <= 5*10^4 add up to about 3.7*10^5, each used twice on x/64 words, about 2.7*10^8 word operations. G_d is needed only for d <= m/2, about 95 MB.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 bitset solution passes all 5 sample queries, including n = 40000 and 30001 with m = 50000. Compared with literal enumeration of all increasing arrays for m <= 16 (152 queries, 0 mismatches) and with a quadratic DP that tests gcd(x, y) for every pair directly, m <= 1500 (115278 queries, 0 mismatches). A test of 10^4 queries with m = 50000 present takes 0.11 s and 118 MB."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "dynamic-programming",
+      "mobius-inversion",
+      "bit-manipulation",
+      "inclusion-exclusion",
+      "divisor-enumeration"
+    ],
+    "tags": [
+      "number-theory",
+      "dynamic-programming",
+      "bit-manipulation",
+      "combinatorics"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "dynamic-programming",
+      "mobius-inversion",
+      "bit-manipulation",
+      "inclusion-exclusion",
+      "divisor-enumeration"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "dynamic-programming: counting DP on (last value, length); no more specific canonical name fits. mobius-inversion: turns the gcd = 1 condition into sums over squarefree divisors. inclusion-exclusion: the same step under the name many people search for. bit-manipulation: bitsets over GF(2) process 64 lengths per word, without which 2.5*10^9 states are too slow; bitset itself is not a canonical label. divisor-enumeration: every value loops over its squarefree divisors to read and update the accumulators. Rejected bitmask-dp and state-compression: the bitset stores answers for all lengths, it is not a mask over a small set. Rejected offline-queries: grouping by m only saves memory, storing all prefixes (312 MB of 1 GB) also works. Rejected parity-argument: mod 2 is exploited algebraically, not as an invariant. Rejected sieve: only used to list divisors. No instructions addressed to an AI were found in the statement.",
+    "skeptic": "mobius-inversion is the reduction that removes the gcd test, and dynamic-programming is the frame; inclusion-exclusion is the same step under its other common name. bit-manipulation stands for the bitset over all lengths, which the taxonomy has no name for, and without it the 2.5*10^9 (value, length) states are too slow. divisor-enumeration is fair: each value reads and updates one accumulator per squarefree divisor. I agree with leaving out bitmask-dp, state-compression, offline-queries (storing every prefix also fits in 1 GB) and parity-argument. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived and coded the same bitset DP independently before reading theirs. Exact integer counts from a DP that calls gcd on every pair (itself checked against outright enumeration for all n, m <= 12) match both programs on all 160,000 pairs with n, m <= 400, 0 mismatches. Mine and theirs agree on 10,000 queries reaching n = m = 50000, 0 mismatches. All 5 sample queries pass. Measured cost at m = 50000: 368,231 squarefree divisor pairs, 2.7*10^8 word operations, under 0.1 s, as the text claims."
+}

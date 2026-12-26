@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2288-a",
+  "title": "Youmu Konpaku and the Duel",
+  "source_url": "https://codeforces.com/contest/2288/problem/A",
+  "solution": "Attack power is 1 plus the number of stacks. All charges can be moved to the front without losing damage. An attack made with no stacks deals 1 and changes nothing, so it can move to the very end, where it deals at least 1. An attack made with at least one stack directly before a charge can be swapped with that charge: the stacks afterwards are the same and the attack deals 1 more. So only the number of charges c matters. The attacks then deal c+1, c, ..., 2, 1, 1, ..., and the first a <= c+1 of them deal a(c+1) - a(a-1)/2 in total. Try every c below the best answer found so far, attack until the damage reaches x, and keep the smallest c + attacks. With m moves the best split deals about (m+1.5)^2/6 damage, so the answer is about sqrt(6x) - 1.5 rounded up, 244 for x = 10^4. Plain simulation of every c takes under 10^6 steps for x = 10^4, so 100 test cases run instantly.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 (g++ -O2) passes all 6 sample cases. Then compared on every legal input x = 1..10000 with an independent DP over (moves, stacks) that allows charges and attacks in any order: 0 mismatches. That DP was itself checked against literal enumeration of all 2^m move sequences for m <= 15. The two swap rules were checked on all sequences of length 2 to 12. 100 cases of x = 10000 take about 5 ms."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "brute-force",
+      "greedy"
+    ],
+    "tags": [
+      "math",
+      "brute-force",
+      "greedy"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "brute-force",
+      "greedy"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "brute-force: the accepted solution tries every number of charges and takes the best total; the judge tag agrees.\ngreedy: ordering all charges before all attacks is the one insight, and it leaves a single number to enumerate.\nRejected exchange-argument: it is only the short proof behind the charge-first order, so greedy covers it. A plain adjacent swap is not enough: at 0 stacks it can lose damage (A C C A A deals 6, C A C A A deals 5), so zero-stack attacks must go to the end instead.\nRejected binary-search-answer: the damage possible in m moves is monotone in m, but the answer is at most 244 and a direct scan is what anyone would write.\nRejected dynamic-programming: a DP over (moves, stacks) works and was used as the checker, but it is far heavier than the enumeration.\nRejected simulation: the attack phase is one short loop or a closed formula.\nStatement contained nothing addressed to an AI.",
+    "skeptic": "brute-force and greedy are both earned: the order (all charges first) is the greedy insight and the number of charges is what gets enumerated. I looked at exchange-argument again, because the order is proved by swaps and codeforces-2269-a carries it at a similar level; it stays out, since it only supports the greedy step and greedy already covers it. dynamic-programming over (moves, stacks) also works but is overkill here, and binary-search-answer would be filler. In fact ceil(sqrt(6x) - 1.5), which the text gives as an approximation, equals the answer for every x up to 10^4. The summary is accurate and has the bound on x that makes brute force enough. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived charge-first plus a loop over the number of charges before reading the proposal. My own DP over (moves, stacks), which allows any order of charges and attacks, matches the proposer's program on every legal input x = 1..10000, 0 mismatches; a separate breadth-first search on (health, stacks) with the literal rules confirms that DP for x <= 160. On all 32766 move sequences of length 1..14, moving every charge to the front never lowers the damage. 6/6 sample answers. The figures in the text hold: simulating every charge count for x = 10^4 takes 949769 steps, and the closed form a(c+1) - a(a-1)/2 gives the same best damage as the DP for every number of moves."
+}

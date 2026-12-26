@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-2289-f",
+  "title": "Problem from Malinovka",
+  "source_url": "https://codeforces.com/contest/2289/problem/F",
+  "solution": "Write every number as s*p^2 with s squarefree; exactly c(m) = floor(sqrt(n/m)) numbers up to n have squarefree part m. The product xyz is a square exactly when each prime divides an even number of the three squarefree parts, so these parts are g*u, g*v and u*v for unique pairwise coprime squarefree g, u, v, where g is the gcd of the first two. The answer is the sum of c(gu)*c(gv)*c(uv) over all such triples whose pairwise products are at most n. Take u < v < g and multiply by 6; equal coprime numbers can only be 1, so triples (1, 1, g) count 3 times and (1, 1, 1) once. Now v*g <= n forces v <= sqrt(n), and there are fewer than n*sqrt(n) triples; keeping only squarefree coprime u, v leaves 1.9*10^8 inner steps for n = 10^6. For each u up to sqrt(n), precompute c(gu) for all g <= n/u, set to zero if g is not squarefree or shares a prime with u, so the innermost loop is a dot product of two arrays. The tables hold O(n log n) numbers.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution passes all 5 sample cases, including n = 999990. It equals a literal triple loop over (x, y, z) for every n from 1 to 600, and an independent O(n^2) count by squarefree part for 267 values of n up to 20000, 0 mismatches. n = 10^6 takes 0.02 s, or 0.08 s of CPU time with vectorization disabled; 10^4 tests with n = 100 take 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "number-theory",
+      "brute-force",
+      "prime-factorization",
+      "gcd"
+    ],
+    "tags": [
+      "math",
+      "number-theory"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "number-theory",
+      "brute-force",
+      "prime-factorization",
+      "gcd"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "number-theory: the whole reduction is about squarefree parts and pairwise coprime factors.\nbrute-force: after the reduction all valid triples are enumerated directly, and the point is that ordering them bounds the work by n sqrt n (judge tag brute force).\nprime-factorization: 'square exactly when every prime exponent is even' gives the squarefree-part form; medium confidence, because the code sieves squarefree numbers and never factors x.\ngcd: g is the gcd of two squarefree parts and pairwise coprimality defines the enumeration; medium to low, because in code it is a filter.\nRejected sieve: marking squarefree numbers up to 10^6 is preparation.\nRejected divisor-enumeration: splitting each squarefree part over its divisors also reaches these triples, but loses the ordering that makes the enumeration cheap; not used.\nRejected mobius-inversion: coprimality is filtered directly, no inversion is needed.\nRejected combinatorics and counting: only the 6/3/1 multiplicities and products of counts.\nRejected two-pointers and binary-search: floor(sqrt(n/m)) is computed directly.",
+    "skeptic": "Nothing wrong found. The two weaker labels were checked and stay. prime-factorization: nothing is factored in the code, but 'every prime has an even total exponent, so only squarefree parts matter' is the first idea of the solution, and the corpus labels the same idea this way (codeforces-2275-f, cses-3193, leetcode-sum-of-perfect-square-ancestors). gcd: writing two parts as gu and gv with g their gcd is what makes the third part uv and the count enumerable, so it is more than a filter. brute-force is earned because the point is that direct enumeration is only n sqrt n. Considered and not added: divisor-enumeration (my own version uses it, but it takes 7*10^8 steps with a gcd each and is slower than the limit allows), sieve (only marks squarefree numbers), mobius-inversion (coprimality is filtered directly), counting and combinatorics (only products of group sizes and the 6/3/1 multiplicities)."
+  },
+  "skeptic_check": "Derived independently: the squarefree parts of x, y, z must be gu, gv, uv with g, u, v squarefree and pairwise coprime, weighted by how many numbers have each part. My program uses that without the ordering trick (group by squarefree part a, split a over its divisors, walk v) and with counted rather than closed-form weights. It equals a literal count over all triples for n = 1..60 and five values up to 144, and equals theirs for every n from 1 to 3000, 47 values from 3000 to 99999, 999990 (the sample value 141799145052) and 10^6 (141832821940). Theirs passes 5/5 samples and takes 0.02 s and 28 MB at n = 10^6. The operation counts in the text are true: I counted 192215369 inner steps and 5242719 table entries for n = 10^6."
+}

@@ -1,0 +1,29 @@
+{
+ "id": "codechef-minmin",
+ "platform": "codechef",
+ "title": "Minimize Minimum",
+ "slug": "minmin",
+ "source_url": "https://www.codechef.com/problems/MINMIN",
+ "source_topic": "ICPC / Kanpur Regional 2025",
+ "source_text": "You are given an array $a$ of length $n$, where $n$ is even. You need to partition $a$ into two disjoint subsequences$^\\dagger$ $s_1$ and $s_2$ of length $\\dfrac{n}{2}$ each such that the minimum value of $\\left|s_1[i] - s_2[i]\\right|$ over $1 \\le i \\le \\dfrac{n}{2}$ is as small as possible. More formally, you need to choose two disjoint subsequences $s_1$ and $s_2$ from $a$, each containing exactly $\\dfrac{n}{2}$ elements. Among all such partitions, find the one that minimizes $\\min_{1 \\le i \\le \\frac{n}{2}} \\left|s_1[i] - s_2[i]\\right|$, and output this minimum value. Here, $|x|$ refers to the absolute value of $x$. For example, $|2| = 2, |-3| = 3, |0| = 0$. --- $^\\dagger$ An array $b$ is said to be a subsequence of another array $a$ if $b$ can be obtained from $a$ by deleting some of its elements, without changing the order of the remaining elements. For example, if $a = [2, 1, 3, 2]$, some examples of its subsequences are $[2], [1, 3], [2, 3, 2], [2, 2]$. However, $[4, 2]$ and $[1, 2, 2]$ are *not* subsequences of this array. Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists of two lines of input. - The first line of each test case contains a single integer $n$ — the length of the array $a$. - The second line contains $n$ space-separated integers $a_1, a_2, \\ldots, a_n$. Output For each test case, output a single integer — the minimum possible value of $\\min_{1 \\le i \\le \\frac{n}{2}} \\left|s_1[i] - s_2[i]\\right|$ over all valid partitions of $a$ into $(s_1, s_2)$. Constraints - $1 \\leq t \\leq 10^4$ - $2 \\leq n \\leq 2\\cdot 10^5$ - $n$ is even. - $1 \\le a_i \\le 10^9$ - The sum of $n$ over all test cases won't exceed $2\\cdot 10^5$. Sample Input 3 2 1 5 4 40 40 2 30 6 5 10 2 3 30 40 Sample Output 4 0 1 **Test case $1$:** Choose $s_1 = [1]$ and $s_2 = [5]$. This gives us a difference of $|1 - 5| = 4$. No other difference is possible since this is the only possible split into subsequences. **Test case $2$:** Choose $s_1 = [40, 30]$ (indices $1$ and $4$), and $s_2 = [40, 2]$ (indices $2$ and $3$). This gives us $|s_1[1] - s_2[1]| = |40 - 40| = 0$, which is clearly optimal. **Test case $3$:** Choose $s_1 = [5, 2, 30]$ (indices $1$, $3$, and $5$), and $s_2 = [10, 3, 40]$ (indices $2$, $4$, and $6$). This gives us $|s_1[2] - s_2[2]| = |2 - 3| = 1$, which is clearly optimal.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "22-12-2025",
+ "problem_author": "nishank_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCKANRP25",
+  "position": 6,
+  "problem_code": "MINMIN",
+  "replay_solves": {
+   "successful": 53,
+   "total": 383,
+   "accuracy": 14.62,
+   "replay_only": true
+  }
+ }
+}

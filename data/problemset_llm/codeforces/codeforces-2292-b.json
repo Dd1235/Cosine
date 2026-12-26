@@ -1,0 +1,31 @@
+{
+  "id": "codeforces-2292-b",
+  "title": "Grapefruit Juice",
+  "slug": "2292-b-grapefruit-juice",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2292/problem/B",
+  "source_topic": "Codeforces / Contest 2292",
+  "source_tags": [
+    "greedy",
+    "sortings"
+  ],
+  "statement": "Given n fruits with values a_i (n up to 2*10^5), each fruit is either eaten for a_i points or used for juice, where any k unused fruits make a glass worth a fixed p points. The task is to maximize total points over any number of glasses. Juice should use the smallest values, so sort ascending and take max(p, block sum) for each full block of k; leftovers are eaten.",
+  "tags": [
+    "greedy",
+    "sorting",
+    "array"
+  ],
+  "patterns": [
+    "greedy",
+    "sorting"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "greedy": 0.97,
+      "sorting": 0.92
+    }
+  }
+}

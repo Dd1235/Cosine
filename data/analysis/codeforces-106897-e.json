@@ -1,0 +1,48 @@
+{
+  "id": "codeforces-106897-e",
+  "title": "Not Coprime",
+  "source_url": "https://codeforces.com/gym/106897/problem/E",
+  "solution": "Only the set of primes of X matters, and gcd(X,a_i) != 1 exactly when that set contains a prime factor of a_i. So X is the product of a minimum-product set of primes that hits the prime set of every a_i: a weighted hitting set, hard in general. The limit a_i <= 2500 = 50^2 makes it easy: a number has at most one prime factor above 50 (53^2 = 2809 > 2500), and only 15 primes are below 50. Enumerate all 2^15 subsets of the small primes as bitmasks. For a fixed subset, every a_i sharing a prime with it is done; any other a_i must be hit by its single large prime, and if it has none the subset is infeasible. The cost is the product of the subset times the product of the distinct large primes forced. Group the a_i by large prime so each is multiplied once and keep the minimum in double precision (the answer is below 10^300 and 1e-6 relative error is allowed). O(2^15 * n) per test, about 1.6*10^7 steps for a total n of 500.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution prints the 3 sample answers exactly. No mismatch against four independent checks: literal search X=1,2,3,... with gcd (3,000 cases, a_i<=45, n<=5); every choice of one prime factor per number (1,200 cases, a_i<=2500, n<=8); set-cover DP over the numbers already hit (1,000 cases, n=8..16); exact branch and bound that does not use the one-large-prime fact (350 cases, n=30..90, including semiprime and 3-prime instances). Largest inputs (total n=500, n=90 per test) take 0.02 s; the 90 largest primes give 4.87e299, below the stated 10^300."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "prime-factorization",
+      "hitting-set",
+      "state-compression",
+      "brute-force"
+    ],
+    "tags": [
+      "number-theory",
+      "math",
+      "bit-manipulation"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "prime-factorization",
+      "hitting-set",
+      "bit-manipulation",
+      "brute-force",
+      "state-compression"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [
+      {
+        "pattern": "bit-manipulation",
+        "reason": "The taxonomy maps bitmask and bitmask-enumeration to this label, and looping over all 2^15 masks with an AND hit test is the solution. It was only a tag, while technique pages and similar-problem matching read patterns; an existing 2^16 subset-enumeration problem in the corpus carries it together with state-compression."
+      }
+    ],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "prime-factorization: the reduction works on prime sets, and the split at sqrt(2500) (at most one large prime each) is the key idea. hitting-set: after the reduction this is exactly a minimum-weight hitting set with weights log p. state-compression: a real mask over 15 small primes. brute-force: all 32768 subsets are tried. Rejected bitmask-dp and subset-dp: masks are enumerated independently, there is no transition between them. Rejected submask-enumeration: no loop over submasks of a mask. Rejected greedy: taking the prime with the best log p per newly hit number was suboptimal on 51 of 1,000 random cases. Rejected gcd and sieve: gcd is only in the statement, trial division by 15 primes is enough. Rejected backtracking: a pruned search also ran fast in my checks, but its cost is not bounded without the same small-prime split. number-theory is implied by prime-factorization, so it is only a tag.",
+    "skeptic": "Label-only change; the solution, its complexity (about 1.6*10^7 steps) and the summary all stand as written. state-compression is kept because there is a real 15-bit mask, but it is the weakest fit (the taxonomy files it under DP and this problem has no DP), so it moves last and its confidence drops from 0.75 to 0.55."
+  },
+  "skeptic_check": "Derived independently before reading the proposal and reached the same algorithm. My C++ (log costs, separate code) prints the 3 sample answers. Stress of mine: literal search X=1,2,3,... with gcd on 2,974 cases with answer <= 3*10^6, 0 mismatches; exact big-integer search over every choice of primes on 2,000 cases with a_i<=2500 and n<=9 (composite-heavy, small*large and shared-large-prime mixes), 0 mismatches. The proposer's sol.cpp equals mine on 480 mixed cases with n<=40 and on full-size inputs (n=90, total 500: random, all primes, the 90 largest primes, small*large, 50-smooth, odd composites), at most 0.06 s against 2 s. Confirmed 15 primes below 50, 53^2=2809>2500, and that the 90 largest primes multiply to 4.87e299, so doubles are enough."
+}

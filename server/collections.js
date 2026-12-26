@@ -9,8 +9,20 @@ const MEMBER_KEYS = new Set(['id', 'letter', 'order', 'title', 'url', 'kattis_di
 const SOLVE_SOURCES = ['kattis-source-page', 'codechef-replay', 'icpc-standings'];
 const memberId = p => (p && typeof p === 'object' ? p.id : p);
 
+// Where and when a contest ran, as a student would ask for it: "Asia West",
+// "India", "Kanpur", 2026, regionals. Regions are ICPC's own. `country` and
+// `site` are null for a contest that belongs to a region rather than to one
+// place, and `year` is the one in the contest's name: Amritapuri 2025 is 2025
+// even though it was held in January 2026.
+const FACETS = ['region', 'country', 'site', 'year', 'stage'];
+const REGIONS = ['Asia West', 'Asia Pacific', 'Asia East', 'Europe', 'Northern Eurasia', 'North America', 'Latin America', 'Africa and Arab', 'World'];
+const STAGES = ['prelims', 'online-round', 'subregional', 'regional', 'finals', 'championship', 'world-finals', 'archive'];
+const facetSlug = value => String(value ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
 function validateRegistry(data, problems) {
   const errors = [], ids = new Set(), problemIds = new Set(problems.map(p => p.id));
+  const placeOf = { site: new Map(), country: new Map() };
   const url = value => { try { return ['https:', 'http:'].includes(new URL(value).protocol); } catch { return false; } };
   const date = value => /^\d{4}-\d{2}-\d{2}$/.test(value || '');
   const str = value => typeof value === 'string' && !!value.trim();
@@ -49,9 +61,39 @@ function validateRegistry(data, problems) {
     }
     return out;
   }
+  // Every one of these is a menu entry, so a misspelling is not a cosmetic
+  // problem: it is a second "Kanpur" in the list holding one contest.
+  function facetErrors(c) {
+    const out = [];
+    for (const key of ['region', 'country', 'site']) {
+      if (c[key] !== undefined && c[key] !== null && !str(c[key])) out.push(`${c.id}: invalid ${key}`);
+    }
+    if (c.region && !REGIONS.includes(c.region)) out.push(`${c.id}: unknown region ${c.region}`);
+    if (!STAGES.includes(c.stage)) out.push(`${c.id}: unknown stage ${c.stage}`);
+    if (c.year !== undefined && c.year !== null) {
+      if (!Number.isInteger(c.year) || c.year < 1970 || c.year > 2100) out.push(`${c.id}: invalid year`);
+      const named = /(?<!\d)20\d\d(?!\d)/.exec(c.id);
+      if (named && Number(named[0]) !== c.year) out.push(`${c.id}: year ${c.year} disagrees with the id`);
+    }
+    if (c.family === 'icpc') {
+      if (!c.region) out.push(`${c.id}: an ICPC contest needs a region`);
+      if (c.stage !== 'archive' && !c.year) out.push(`${c.id}: an ICPC contest needs a year`);
+      if (c.site && !c.country) out.push(`${c.id}: a site needs its country`);
+      // One place, one parent, across the whole registry.
+      for (const [child, parent] of [['site', 'country'], ['country', 'region']]) {
+        if (!c[child] || !c[parent]) continue;
+        const seen = placeOf[child].get(facetSlug(c[child]));
+        const here = `${c[child]} in ${c[parent]}`;
+        if (seen && seen !== here) out.push(`${c.id}: ${here}, but another contest says ${seen}`);
+        else placeOf[child].set(facetSlug(c[child]), here);
+      }
+    }
+    return out;
+  }
   for (const c of data.collections || []) {
     if (!/^[a-z0-9-]+$/.test(c.id) || ids.has(c.id)) errors.push(`invalid/duplicate collection id: ${c.id}`);
     ids.add(c.id);
+    errors.push(...facetErrors(c));
     for (const field of ['name','family','organizer','stage']) if (!c[field]) errors.push(`${c.id}: missing ${field}`);
     // Optional chip label. It replaces the name on a card and in the judge row,
     // where anything longer than a judge chip stops reading as a chip.
@@ -99,7 +141,10 @@ function createCollections(problems, data = registry) {
       seen.add(id);
       members.push({ ...raw, id });
     }
-    return { ...c, members, problems: members.map(m => m.id) };
+    // The slugs are what a URL carries and what the menus use as values, so
+    // both ends read them from here instead of each deriving their own.
+    const facets = Object.fromEntries(FACETS.map(f => [f, facetSlug(c[f])]));
+    return { ...c, facets, members, problems: members.map(m => m.id) };
   });
   const known = new Map(collections.map(c => [c.id, c]));
   const memberships = new Map();
@@ -112,6 +157,24 @@ function createCollections(problems, data = registry) {
   function parse(raw) {
     // Preserve unknown selections as empty matches, never silently broaden.
     return new Set(String(raw || '').split(',').map(s => s.trim()).filter(Boolean));
+  }
+  // "India, 2026, regionals" is a way of naming contests, so it is turned into
+  // contest ids once, here, and everything downstream (passes, order, practice)
+  // goes on working with ids. Values of one facet are alternatives; different
+  // facets, and ?contest= itself, all have to hold for the same contest.
+  // Newest first, because that is the order the contests are browsed in.
+  function resolve(query = {}) {
+    const named = parse(query.contest);
+    const wanted = FACETS
+      .map(f => [f, new Set(String(query[f] || '').split(',').map(v => facetSlug(v) || v.trim()).filter(Boolean))])
+      .filter(([, values]) => values.size);
+    if (!wanted.length) return named;
+    const hits = collections.filter(c => (!named.size || named.has(c.id))
+      && wanted.every(([f, values]) => values.has(c.facets[f])));
+    // An empty set would read as "no filter", so a selection nothing satisfies
+    // stays a selection: an id no contest can have.
+    if (!hits.length) return new Set([wanted.map(([f, values]) => `${f}=${[...values]}`).join('&')]);
+    return new Set(hits.sort((a, b) => (b.year || 0) - (a.year || 0)).map(c => c.id));
   }
   function passes(p, selected) {
     return !selected.size || (memberships.get(canonical(p.id)) || []).some(c => selected.has(c.id));
@@ -129,6 +192,6 @@ function createCollections(problems, data = registry) {
     }
     return [...items].sort((a,b) => (order.get(canonical(get(a).id)) ?? Infinity) - (order.get(canonical(get(b).id)) ?? Infinity));
   }
-  return { canonical, parse, passes, payload, order, memberships };
+  return { canonical, parse, resolve, passes, payload, order, memberships };
 }
-module.exports = { createCollections, validateRegistry };
+module.exports = { createCollections, validateRegistry, FACETS };

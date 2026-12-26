@@ -1,0 +1,31 @@
+{
+ "id": "codechef-stmrg",
+ "title": "Set Merging",
+ "slug": "stmrg",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/STMRG",
+ "source_topic": "ICPC / Chennai Regional 2025",
+ "source_tags": [],
+ "statement": "Given n singleton sets (sum of n up to 2*10^5) where merging two sets costs the size of the smaller one, print n-1 merges whose total cost is exactly k, or -1. The reachable costs form the whole range from n-1 (adding one element at a time) to the maximum given by balanced halving, about (n log n)/2, so a merge tree is built by recursive splitting.",
+ "tags": [
+  "constructive-algorithm",
+  "divide-and-conquer",
+  "math"
+ ],
+ "patterns": [
+  "constructive-algorithm",
+  "divide-and-conquer"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "constructive-algorithm": 0.93,
+   "divide-and-conquer": 0.75
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

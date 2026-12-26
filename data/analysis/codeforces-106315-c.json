@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-106315-c",
+  "title": "Least Compatible Ancestor",
+  "source_url": "https://codeforces.com/gym/106315/problem/C",
+  "solution": "If i is a proper ancestor of j, then lca(i, j) = i, and lca(a_i, a_j) = a_i exactly when a_j lies in the subtree of a_i. So the condition for such pairs is: a_j is outside subtree(a_i). For a pair whose lca u is neither node, lca(a_i, a_j) = a_u would put both a_i and a_j inside subtree(a_u), which the ancestor rule already forbids, so these pairs add nothing. Going down from the root, the values allowed at a node are therefore those outside the union of subtrees of its ancestors' values. Let dp[u][S] be the number of ways to fill the subtree of u when the bitmask S is forbidden: dp[u][S] = sum over x not in S of the product over children c of dp[c][S | sub(x)], with n - |S| for a leaf; the answer is dp[root][0]. S is always closed under descendants, so at most 2^19 + 1 masks occur for n = 20. The bound O(2^n * n^2) is loose, because trees with many closed sets have few internal nodes.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 DP reproduces the sample (1 and 8). A brute force over all n^n assignments that checks the literal lca condition for every pair agrees on all 456 trees tried: every labelled tree with n <= 5, 250 random trees with n = 6 and 60 with n = 7. At n = 20, two copies per input, 17 shapes (star, path, caterpillar, brooms, legs of length 2, random) ran in at most 0.13 s; the star has the most masks, 524289."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "bitmask-dp",
+      "tree-dp",
+      "state-compression",
+      "counting"
+    ],
+    "tags": [
+      "tree",
+      "dynamic-programming",
+      "bit-manipulation",
+      "combinatorics"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "bitmask-dp",
+      "tree-dp",
+      "state-compression",
+      "counting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "bitmask-dp: the state is a real mask over at most 20 tree nodes (the forbidden values). tree-dp: the transition multiplies the children's tables, so the recursion follows the tree. state-compression: the same mask state under its other common name. counting: the DP counts valid assignments modulo a prime. Rejected lca: the word is in the statement, but the first step removes it and only ancestor/subtree masks are used. Rejected sos-dp and submask-enumeration (transitions add one subtree, they never sum over submasks). Rejected inclusion-exclusion (no signed sum). Rejected subtree-dp as a duplicate of tree-dp, and memoization because top-down versus bottom-up is only an implementation choice.",
+    "skeptic": "Solution text claims hold, including the 2^19 + 1 bound on descendant-closed masks. The mask is a real one over n <= 20 values, so bitmask-dp is right. state-compression is a near synonym but matches corpus use (60 of 109 bitmask-dp problems carry both). counting is the weakest label; it stays because the task is to count configurations. Considered and not added: lca (first step removes it, and the summary already contains the words), memoization (a top-down memo works and visits few states, but it is an implementation choice), subset-dp and submask-enumeration (no loop over submasks), dfs (only the traversal)."
+  },
+  "skeptic_check": "Derived the same reduction before reading the proposal: only ancestor pairs matter, each forbids subtree(a_ancestor), so state = (node, descendant-closed set of forbidden values). Sample ok (1, 8). Own literal brute force over all n^n assignments (LCA from root paths) on 436 trees: all 37 rooted shapes with n <= 6 (154 trees), 274 more with the root at a random node (120 of them n = 7) and 8 with n = 8, about 244 million assignments. The full condition and the ancestor-pair rule never differ, and the counts equal both their DP and my own top-down DP keyed on the antichain of topmost used values. n = 20, two copies per input, 32 shapes: both DPs agree, worst 0.09 s (theirs) and 0.01 s (mine) against 5 s; at most 45616 (node, mask) states are reachable."
+}

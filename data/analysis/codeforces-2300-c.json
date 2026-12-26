@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-2300-c",
+  "title": "Between Neighbors",
+  "source_url": "https://codeforces.com/contest/2300/problem/C",
+  "solution": "Discrete intermediate value argument: if a_l <= x <= a_r for two positions l and r, then walking from l to r some adjacent pair must straddle x. So a valid index exists exactly when x lies between the global minimum and the global maximum; outside that range no pair can contain it. Maintain both extremes together with their positions under point updates, using an ordered set of (value, index) pairs or a min/max segment tree. For a query with x in range, set l to the position of the minimum and r to the position of the maximum and keep the invariant a_l <= x <= a_r (l may be on either side of r). Take the middle index: if its value is <= x move l there, otherwise move r there. When |l - r| = 1 the answer is min(l, r). A single structure also works: descend the min/max segment tree into a child whose [min, max] contains x, and if neither child qualifies, the two elements across the midpoint straddle x. Both run in O((n + q) log n) for total n and q up to 2*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++ solutions (ordered set plus bisection; segment tree descent) were run through a checker that replays the operations and accepts -1 only if a linear scan finds no index. Both pass the 3 sample cases and 20,000 random cases with n <= 9 and up to 12 operations (72,687 queries, 29,902 of them answered -1): 0 failures. n = q = 2*10^5 takes 0.13 s and 0.07 s, and all 100,000 answers of that run were validated too."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "binary-search",
+      "segment-tree",
+      "ordered-set"
+    ],
+    "tags": [
+      "array",
+      "binary-search",
+      "data-structure",
+      "segment-tree"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "binary-search",
+      "segment-tree",
+      "ordered-set"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "binary-search: bisecting indices between argmin and argmax with the invariant a_l <= x <= a_r is the idea of the problem.\nsegment-tree: a min/max tree with point updates supplies the extremes, and descending it answers the query with no separate bisection (implemented and verified).\nordered-set: a set of (value, index) pairs is the other standard way to keep both extremes under updates (implemented and verified).\nRejected binary-search-answer: the search is over positions with a crossing invariant, there is no feasibility test on an answer value.\nRejected heap: two lazy-deletion heaps could replace the set, but that is a substitute container and not a different idea.\nRejected offline-queries and two-pointers: queries are answered online and l and r are bisection bounds.",
+    "skeptic": "Solution and labels stand; only the summary changed. The key idea has a standard name, the discrete intermediate value theorem, and no problem in the corpus used it, so 'intermediate value theorem' did not find this problem in the top 100; now it is rank 2. Queries that do not name the idea moved by at most two places; unrelated theorem queries (chinese remainder, hall, kirchhoff) now list it, at rank 36 or lower. Ranks are from an offline copy of the search with this batch added, on queries I wrote: a sanity check, not a benchmark. 'in O(log n)' was dropped to stay within 70 words. One corner the solution text leaves out: with a segment tree that reports the rightmost position for both extremes, a constant array gives l = r = n and min(l, r) is not a valid index. The ordered set cannot do this, and both of their programs are right. segment-tree and ordered-set each give a full solution. Considered and not added: heap (only replaces the set), binary-search-answer (no feasibility test). The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived the same bisection before reading the proposal and wrote my own program with two lazy-deletion heaps. My checker, which lists every valid index naively, accepts my program and both of theirs on 30,000 random cases (280,613 queries, 117,014 of them answered -1), including constant arrays and n = 2. The same run asserts that an index exists exactly when x is between the global minimum and maximum. All 3 sample tests pass. n = q = 2*10^5 takes at most 0.14 s on three input shapes."
+}

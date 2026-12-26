@@ -1,0 +1,40 @@
+{
+ "id": "codechef-palperm",
+ "title": "Palindrome and Permutation",
+ "slug": "palperm",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/PALPERM",
+ "source_topic": "ICPC / Chennai Regional 2025",
+ "source_tags": [],
+ "statement": "Given an array of length n (n up to 5000), step i must overwrite one chosen index with p_i. Sum over all permutations p the minimum number of steps until the array is a palindrome (n+1 if impossible). Mismatched mirror pairs become graph edges between values and each edge needs a distinct endpoint in the prefix, so count sufficient subsets by connected component with an O(n^2) polynomial DP.",
+ "tags": [
+  "combinatorics",
+  "graph",
+  "dynamic-programming",
+  "array"
+ ],
+ "patterns": [
+  "graph-modeling",
+  "connected-components",
+  "combinatorics",
+  "permutation-counting",
+  "dynamic-programming",
+  "union-find"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "graph-modeling": 0.85,
+   "connected-components": 0.82,
+   "combinatorics": 0.85,
+   "permutation-counting": 0.6,
+   "dynamic-programming": 0.6,
+   "union-find": 0.6
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

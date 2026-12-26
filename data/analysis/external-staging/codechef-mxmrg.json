@@ -1,0 +1,29 @@
+{
+ "id": "codechef-mxmrg",
+ "platform": "codechef",
+ "title": "Merging Maximum",
+ "slug": "mxmrg",
+ "source_url": "https://www.codechef.com/problems/MXMRG",
+ "source_topic": "ICPC / Kanpur Regional 2025",
+ "source_text": "You're given a permutation $p$ of $\\{1, 2, \\ldots, n\\}$. That is, $p$ is an array of length $n$ containing every integer from $1$ to $n$ exactly once each. You can perform the following operation on it: - Choose an index $i$ ($1 < i < |p|$). Here, $|p|$ denotes the current length of $p$. - Set $p_i = \\max(p_{i-1}, p_i, p_{i+1})$. - Delete $p_{i-1}$ and $p_{i+1}$ from $p$. The remaining elements are then re-indexed to start from $1$. For example, if $p = [3, 1, 4, 2, 5]$, performing the operation with $i = 4$ would do the following: - First, set $p_4 = \\max(p_3, p_4, p_5) = 5$. So, $p = [3, 1, 4, 5, 5]$. - Then, delete $p_3$ and $p_5$. So, $p = [3, 1, 5]$ finally. Note that each such operation reduces the length of $p$ by $2$. In particular, if the length of $p$ is $1$ or $2$, it cannot be modified by this operation at all. Find the number of distinct arrays that can be reached by performing this operation zero or more times starting from $p$. Since this value might be large, you only need to find it modulo $998\\,244\\,353$. Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists of two lines of input. - The first line of each test case contains a single integer $n$ — the length of the permutation. - The second line contains $n$ space-separated integers $p_1, p_2, \\ldots, p_n$. Output For each test case, output a single integer — the number of arrays that can be reached by performing the operation zero or more times on $p$, modulo $998\\,244\\,353$. Constraints - $1 \\leq t \\leq 10^5$ - $1 \\leq n \\leq 5000$ - $1 \\leq p_i \\leq n$ - $p_i \\ne p_j$ for $i \\ne j$ - The sum of $n^2$ over all test cases won't exceed $5000^2$. Sample Input 5 2 2 1 3 2 1 3 5 3 1 4 5 2 10 1 2 3 4 5 6 7 8 9 10 15 5 7 6 12 2 13 10 1 11 4 3 9 14 15 8 Sample Output 1 2 5 55 365 **Test case $1$:** No operations can be performed on $p$. **Test case $2$:** There are two possibilities: 1. Perform no operations. This results in the final array $[2, 1, 3]$. 2. Perform one operation, choosing $i = 2$. This results in the array $[3]$. These are the only reachable arrays.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "22-12-2025",
+ "problem_author": "nishank_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCKANRP25",
+  "position": 5,
+  "problem_code": "MXMRG",
+  "replay_solves": {
+   "successful": 10,
+   "total": 47,
+   "accuracy": 21.28,
+   "replay_only": true
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "codechef-mindivmax",
+ "platform": "codechef",
+ "title": "Minimum Divides Maximum",
+ "slug": "mindivmax",
+ "source_url": "https://www.codechef.com/problems/MINDIVMAX",
+ "source_topic": "ICPC / Chennai Regional 2025",
+ "source_text": "You are given an integer $n$. You want to find a permutation$^\\dagger$ $p$ of the integers $\\{1, 2, \\ldots, n\\}$ such that the number of indices $i$ ($1 \\le i \\le n$) where $\\max(p_1, p_2, \\ldots, p_i)$ is divisible by $\\min(p_1, p_2, \\ldots, p_i)$ is as small as possible. Print the minimum value possible if you choose $p$ optimally. $^\\dagger$ A permutation of the integers $\\{1, 2, \\ldots, n\\}$ is an array of length $n$ that contains every integer from $1$ to $n$ exactly once each. Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists of a single line of input, containing one integer $n$. Output For each test case, output on a new line the minimum number of indices $i$ such that $\\min(p_1, \\ldots, p_i)$ divides $\\max(p_1, \\ldots, p_i)$, if you choose $p$ optimally. Constraints - $1 \\leq t, n \\leq 5000$ Sample Input 3 7 2 1 Sample Output 2 2 1 **Test case $1$:** Consider $p = \\{7, 2, 3, 6, 4, 5, 1\\}$. The maximum in $p_1, p_2, \\ldots, p_i$ is divisible by the minimum in $p_1, p_2, \\ldots, p_i$, only for $i = 1$ and $i = 7$.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "satyam-adm"
+ ],
+ "date_added": "29-12-2025",
+ "problem_author": "satyam_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCCHNRP25",
+  "position": 6,
+  "problem_code": "MINDIVMAX",
+  "replay_solves": {
+   "successful": 57,
+   "total": 221,
+   "accuracy": 26.24,
+   "replay_only": true
+  }
+ }
+}

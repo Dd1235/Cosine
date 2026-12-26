@@ -1,0 +1,29 @@
+{
+ "id": "codechef-pregame",
+ "platform": "codechef",
+ "title": "Prefix Game",
+ "slug": "pregame",
+ "source_url": "https://www.codechef.com/problems/PREGAME",
+ "source_topic": "ICPC / Kanpur Regional 2025",
+ "source_text": "Alice and Bob are playing a game. There are $n$ piles of stones, denoted by the array $a$, with the piles satisfying the condition that $a_1 \\ge a_2 \\ge \\dots \\ge a_n$ (that is, the piles are arranged in non-increasing order). On their turn, a player can choose an index $i$ ($1 \\le i \\le n$) and a **positive** integer $x$, and take $x$ stones from each of the piles $a_1, a_2, \\dots, a_i$. However, after each turn, the condition $a_1 \\ge a_2 \\ge \\dots \\ge a_n$ must still be satisfied. The players take turns, with Alice going first. The player who cannot make a valid move loses. Both players play optimally. Determine who wins the game. Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists of two lines of input. - The first line of each test case contains a single integer $n$ — the number of piles of stones. - The second line contains $n$ space-separated integers $a_1, a_2, \\ldots, a_n$. Output For each test case, output $\\texttt{Alice}$ if Alice wins, and $\\texttt{Bob}$ otherwise. You can output the answer in any case (upper or lower). For example, the strings $\\texttt{bOb}$, $\\texttt{bob}$, $\\texttt{Bob}$, and $\\texttt{BOB}$ will all be recognized as valid responses for cases where Bob is the winner. Constraints - $1 \\le t \\le 10^4$ - $1 \\le n \\le 2 \\cdot 10^5$ - $1 \\le a_i \\le 10^9$ - $a_1 \\ge a_2 \\ge \\ldots \\ge a_n$ - The sum of $n$ over all test cases won't exceed $2\\cdot 10^5$. Sample Input 2 2 2 1 3 1 1 1 Sample Output Bob Alice **Test case $1$:** Alice has two possible first moves: - Choose $i = 1$ and $x = 1$, which will turn the piles into $[1, 1]$. Bob can win this by choosing $i = 2$ and $x = 1$ on his turn, after which Alice has no move. - Choose $i = 2$ and $x = 1$, which will turn the piles into $[1, 0]$. Bob can win this by choosing $i = 1$ and $x = 1$ on his turn, after which Alice has no move again. So, Bob is able to win no matter what Alice does. Note that for example Alice cannot choose $i = 1$ and $x = 2$ on her turn, since that would turn the piles into $[0, 1]$ and break the non-increasing criterion. **Test case $2$:** Alice can choose $i = 3$ and $x = 1$, turning the piles into $[0, 0, 0]$ and hence winning.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "22-12-2025",
+ "problem_author": "nishank_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCKANRP25",
+  "position": 8,
+  "problem_code": "PREGAME",
+  "replay_solves": {
+   "successful": 117,
+   "total": 416,
+   "accuracy": 30.53,
+   "replay_only": true
+  }
+ }
+}

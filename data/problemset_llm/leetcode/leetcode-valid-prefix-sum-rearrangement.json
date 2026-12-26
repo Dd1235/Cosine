@@ -1,0 +1,33 @@
+{
+  "id": "leetcode-valid-prefix-sum-rearrangement",
+  "title": "Valid Prefix Sum Rearrangement",
+  "slug": "valid-prefix-sum-rearrangement",
+  "platform": "leetcode",
+  "source_url": "https://leetcode.com/problems/valid-prefix-sum-rearrangement/",
+  "source_topic": "LeetCode / Biweekly Contest 197",
+  "difficulty": "Medium",
+  "acceptance_rate": 26.6,
+  "source_tags": [],
+  "statement": "Given an array of up to 10^5 positive integers and a target k up to 10^14, rearrange the array so that no prefix sum equals k, or return an empty array if impossible. Positive values make prefix sums strictly increasing, so at most one prefix can hit k and one constructive swap with a different value repairs it, unless the total is k or all values are equal.",
+  "tags": [
+    "array",
+    "constructive-algorithm",
+    "greedy",
+    "prefix-sum"
+  ],
+  "patterns": [
+    "constructive-algorithm",
+    "greedy",
+    "prefix-sum"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "constructive-algorithm": 0.95,
+      "greedy": 0.75,
+      "prefix-sum": 0.7
+    }
+  }
+}

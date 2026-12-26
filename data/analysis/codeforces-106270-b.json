@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-106270-b",
+  "title": "Boulevard of Broken Cars",
+  "source_url": "https://codeforces.com/gym/106270/problem/B",
+  "solution": "For truck i, the time |y - x_i| / v_i is (y - x_i) / v_i for y >= x_i and (x_i - y) / v_i for y <= x_i. Each piece is a straight line on its own half-line, but extended past x_i it turns negative and spoils the minimum, so it must be inserted only on its half-line. Read all operations first, compress the query positions, and keep a Li Chao tree over them. A half-line covers a suffix or prefix of the positions: split it into O(log q) segment tree nodes and push the line down from each. Inside one node all stored functions are full lines, so two cross at most once and the usual Li Chao swap is valid. A query takes the minimum along a root-to-leaf path. Comparisons are exact cross products up to 2*10^23, in 128-bit integers. Total O((n + q) log^2 q). Alternative, also implemented: keep groups of doubling sizes (logarithmic method); for each, sweep the sorted trucks with a convex hull trick stack to build the lower envelope of its half-lines and binary search it per query, also O((n + q) log^2).",
+  "solution_check": {
+    "verified": true,
+    "how": "Three C++17 programs pass the sample: offline Li Chao, a fully online dynamic Li Chao over [-10^14, 10^14], and the logarithmic-method hull. Stress against an exact-fraction linear scan in Python: 700 files of 300 small tests each (888,159 type-2 queries), coordinates up to 10^14, speeds up to 10^9, many ties and near-equal speeds; largest error 5e-13 for all three, tolerance 1e-6. On six large inputs (n = 10^5, q = 3*10^5: random, long hull, near-equal ratios, 10^4 tests and others) all three agree. The first hull version overflowed 64 bits on one large query; an exact scan showed Li Chao was right, the hull was fixed and the whole stress was rerun. Slowest runs: 0.18 s offline Li Chao, 0.29 s hull, 0.43 s and 165 MB online Li Chao; the limits are 10 s and 1024 MB."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "li-chao-tree",
+      "convex-hull-trick"
+    ],
+    "tags": [
+      "data-structure",
+      "segment-tree",
+      "geometry"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "li-chao-tree",
+      "convex-hull-trick"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "li-chao-tree: the core of the solution; lines are added online and queried for the minimum at a point, with segment insertion because each line is valid only on one side of its truck.\nconvex-hull-trick: lower envelope of lines under insertions; a full alternative (doubling groups plus a hull stack) was written and passes every test.\nRejected segment-tree as a pattern: it is the family of li-chao-tree and is only used to split a half-line into nodes; kept as a tag.\nRejected offline-queries and coordinate-compression: reading the queries first only shrinks the tree, the order is not changed, and the online dynamic Li Chao tree also passes.\nRejected binary-search-answer: whether some truck reaches y in time t is monotone in t, but testing it is no easier than the problem.\nRejected ternary-search: the minimum is over trucks, not over a unimodal function.\nNo text addressed to an AI in the statement.",
+    "skeptic": "No defects found. The point the text makes about extending a line past its truck is right and is the trap here: a plain Li Chao tree or line container over full lines returns negative times, so half-line insertion (or a per-group envelope) is needed. convex-hull-trick is earned: my divide and conquer version uses only a hull stack, no Li Chao tree. Considered, not added: divide-and-conquer and offline-queries (0.19 s at full size) and sqrt-decomposition (at most 1.3 s) all pass, but each is a general way to turn insertions into static sets, and nothing in this problem favours them; the envelope of half-lines is the idea and both labels name it. segment-tree is fine as a tag: it only splits a half-line into nodes. The summary finds the problem for 'li chao tree segment insertion' (rank 1), 'dynamic convex hull trick add line query minimum' (2) and 'minimum time for any truck to reach a point' (1) in an offline copy of the search, so I left it alone. No text addressed to an AI in the statement."
+  },
+  "skeptic_check": "Wrote an exact oracle (every query scans all trucks, fractions compared in 128-bit integers) and three solutions of my own: offline Li Chao tree with half-line insertion, offline divide and conquer over time with a hull stack, and a hull rebuilt every fixed number of insertions plus a scan of the newest trucks. The sample passes. On 60,000 random small tests (372,239 queries; coordinates up to 10^14, speeds up to 10^9, equal positions, near-equal speeds) my three and the proposer's three programs all agree with the oracle, largest error 5e-13 against a tolerance of 1e-6. On nine inputs with n = 10^5 and q = 3*10^5 (random, long envelopes, near-equal speeds, insertions first, few insertions) all six agree within 5e-13. The proposer's programs take at most 0.42 s, the limit is 10 s."
+}

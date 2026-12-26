@@ -1,0 +1,33 @@
+{
+  "id": "codeforces-2289-a",
+  "title": "Problem from Dolgoderevenskoye",
+  "slug": "2289-a-problem-from-dolgoderevenskoye",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2289/problem/A",
+  "source_topic": "Codeforces / Contest 2289",
+  "source_tags": [
+    "math",
+    "number theory"
+  ],
+  "statement": "Given x up to 10^18, two players alternately remove cards numbered by the divisors of x, each removed card having parity opposite to the previous one; whoever cannot move loses. The task is to decide whether the first player wins. Play is forced after the first pick, so the first player loses only when odd and even divisors are equally many, which means x mod 4 = 2.",
+  "tags": [
+    "math",
+    "number-theory",
+    "game-theory"
+  ],
+  "patterns": [
+    "game-theory",
+    "number-theory",
+    "parity-argument"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "game-theory": 0.85,
+      "number-theory": 0.85,
+      "parity-argument": 0.7
+    }
+  }
+}

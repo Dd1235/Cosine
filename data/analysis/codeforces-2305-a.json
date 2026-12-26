@@ -1,0 +1,35 @@
+{
+  "id": "codeforces-2305-a",
+  "title": "Quiet-Hour Alarm",
+  "source_url": "https://codeforces.com/contest/2305/problem/A",
+  "solution": "Simulate the k rings directly. Keep cur, the minute of the current ring, starting from a. If l <= cur <= r, the ring is postponed, so set cur = r+1. That value is outside the quiet hour, so one check per ring is enough. The next ring is set only when the alarm actually rings, so its scheduled minute is the corrected cur plus d, and the same check is applied again. After k rings, print cur. This takes O(k) per test, at most 10^3 * 100 = 10^5 steps in total. An O(1) formula also exists. Find the first index i0 with a + i0*d >= l (i0 = 0 if a >= l). If that minute is above r, or if k <= i0, the quiet hour has no effect and the answer is a + (k-1)*d. Otherwise ring i0+1 moves to r+1 and every later ring follows from there, giving r + 1 + (k-1-i0)*d. With k <= 100 the formula is not needed.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 (g++ -O2) passes all 7 sample cases. Compared with two independent references, a minute-by-minute clock walk with an explicit schedule and an O(1) formula: all 42588 cases with a <= 12, d <= 7, 0 <= l <= r <= 11, k <= 6 (exhaustive) and 20005 random and boundary cases over the full limits match, 0 mismatches. The largest input (t = 1000, k = 100) runs in under 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "simulation"
+    ],
+    "tags": [
+      "implementation",
+      "simulation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "simulation"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "simulation: the whole solution replays the k rings and applies the postponement rule to each one.\nRejected brute-force (judge tag): there is no search over candidates; each ring follows directly from the previous one.\nRejected greedy: there is no choice to make.\nThe math tag was left out: an O(1) formula exists, but with k <= 100 nobody needs it.\nStatement contained nothing addressed to an AI.",
+    "skeptic": "Nothing wrong. In the clock runs at most one ring is ever postponed, so the O(1) formula in the solution text holds; I derived the same one independently. simulation is the only label the solution earns. Considered and not added: brute-force (judge tag; there are no candidates to try), greedy (there is no choice). Statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Own ring-by-ring program and own O(1) closed form against a minute-by-minute clock written from the statement: all 23,100 cases with a, l, r <= 9, d <= 6, k <= 7 and 200,000 random cases over the full limits, 0 mismatches. All 7 sample cases pass. The proposer's program matches mine on 20,000 more full-range cases. The largest input (t = 1000, k = 100) takes under 0.01 s."
+}

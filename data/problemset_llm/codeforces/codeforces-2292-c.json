@@ -1,0 +1,32 @@
+{
+  "id": "codeforces-2292-c",
+  "title": "Finding Shapes in the Clouds",
+  "slug": "2292-c-finding-shapes-in-the-clouds",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2292/problem/C",
+  "source_topic": "Codeforces / Contest 2292",
+  "source_tags": [
+    "constructive algorithms",
+    "greedy",
+    "strings"
+  ],
+  "statement": "Given a binary string of length n (up to 2*10^5), one move deletes two equal characters and flips every character strictly between them. The task is to decide whether the string can be emptied. Xoring each character with its index parity turns a move into a plain deletion; this parity invariant gives YES exactly when n is even and the string is not alternating, so some two neighbors are equal.",
+  "tags": [
+    "string",
+    "math",
+    "constructive-algorithm"
+  ],
+  "patterns": [
+    "parity-argument",
+    "constructive-algorithm"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "parity-argument": 0.9,
+      "constructive-algorithm": 0.5
+    }
+  }
+}

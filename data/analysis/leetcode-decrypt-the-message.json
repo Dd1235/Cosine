@@ -1,0 +1,38 @@
+{
+  "id": "leetcode-decrypt-the-message",
+  "title": "Decrypt the Message",
+  "source_url": "https://leetcode.com/problems/decrypt-the-message/",
+  "solution": "Tokens are independent, so one left-to-right pass is enough. Copy the letters of a token to the output until '#', then read the key digits up to the next space or the end of the string. Shifting by 26 positions changes nothing, so only the key modulo 26 matters. It can be reduced while reading, key = (key * 10 + digit) % 26, so even a key of 10^9 needs no large number. Then rewrite the token's letters as (c - 'a' - key + 26) % 26 + 'a'; adding 26 keeps the value non-negative for letters that wrap from 'a' to 'z'. Put one space between words. Each input character is read once and each letter is written twice, so the cost is O(|s|) time for |s| up to 10^5 and O(1) memory beyond the output. Stepping letters back one position at a time would take up to 10^9 steps per letter, which is why the reduction is needed.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 (g++ -O2): both samples pass. 20200 small-key cases (including the full alphabet with every key 1..200) match a brute force that steps each letter back one position at a time; 20006 cases with keys up to 10^9 match a second model that rotates the alphabet with exact integers. 0 mismatches. Worst cases with |s| about 10^5 (one long token, 25000 minimal tokens, 7692 maximum keys) each run in under 10 ms."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "modular-arithmetic",
+      "simulation"
+    ],
+    "tags": [
+      "string",
+      "simulation",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "modular-arithmetic",
+      "simulation"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "modular-arithmetic: the transformation is a cyclic shift on 26 letters, and reducing keys up to 10^9 modulo 26 is the one idea the limits demand.\nsimulation: apart from that reduction, the solution carries out the described decryption token by token.\nSide effect to know about: the family rule will also attach number-theory because of modular-arithmetic; the solution needs only a mod 26 shift, no other number theory.\nRejected expression-parsing: tokens have a fixed letters#number shape; there is no grammar, operator or nesting to evaluate. The summary says parse and tokens so text search still finds it.\nRejected two-pointers: scanning a token with a start index is not the two-pointer technique.\nRejected prefix-sum and difference-array (used by the Shifting Letters problems): each token has its own key, shifts never accumulate or overlap.\nRejected string-matching and string-hashing: nothing is searched or compared.\nStatement contained nothing addressed to an AI.",
+    "skeptic": "Solution, labels and tags stand; only the summary changed. The proposal's notes say text search still finds this problem because the summary says 'parse' and 'tokens'. That is not true for the obvious query: the tokenizer folds plurals only, so 'Parse' never matches 'parsing', and 'string parsing' ranked 615th in the repo's BM25 index (corpus plus staged proposals). The new wording says 'string parsing' and keeps 'parse' and 'token': that query now ranks 48th. Of 12 probe queries 6 improved, 6 were unchanged (including 'caesar cipher' at 1st) and none got worse. modular-arithmetic is kept: reducing the key mod 26 is the one idea the limits demand, and one recently reviewed record with wrapping letter increments (Minimum Operations to Make a Rotated Palindrome I) carries it too. As the proposer notes, the family rule will also attach number-theory. Nothing in the statement is addressed to an AI."
+  },
+  "skeptic_check": "Derived independently before reading the proposal. My own Python has a regex model and a character state machine that reduces the key mod 26 while reading. Both match a brute force that steps every letter back one position at a time on 12,130 strings (including the full alphabet with every key 1-130), and they agree with each other on 12,000 strings with keys to 10^9. The proposer's binary matches on all 24,130. Both samples pass. |s|=10^5 takes under 10 ms even in Python."
+}

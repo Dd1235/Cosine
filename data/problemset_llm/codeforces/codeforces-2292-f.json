@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-2292-f",
+  "title": "Pink-Black",
+  "slug": "2292-f-pink-black",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2292/problem/F",
+  "source_topic": "Codeforces / Contest 2292",
+  "source_tags": [
+    "constructive algorithms",
+    "dfs and similar",
+    "dsu",
+    "graphs"
+  ],
+  "statement": "Given an undirected multigraph with n, m up to 10^5 whose edges have two colors, count the connected components that contain a closed walk with alternating edge colors, where vertices and edges may repeat. The walk is a directed cycle in the state graph of (vertex, last edge color), detected by topological peeling: repeatedly delete vertices whose remaining edges all share one color.",
+  "tags": [
+    "graph",
+    "dfs",
+    "topological-sort"
+  ],
+  "patterns": [
+    "cycle-detection",
+    "topological-sort",
+    "graph-modeling",
+    "layered-graph",
+    "connected-components",
+    "dfs"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "cycle-detection": 0.9,
+      "topological-sort": 0.82,
+      "graph-modeling": 0.72,
+      "layered-graph": 0.5,
+      "connected-components": 0.62,
+      "dfs": 0.55
+    }
+  }
+}

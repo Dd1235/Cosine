@@ -1,0 +1,36 @@
+{
+  "id": "codeforces-2295-a",
+  "title": "Keys and Lockers",
+  "source_url": "https://codeforces.com/contest/2295/problem/A",
+  "solution": "Lockers come in blocks of three coloured white, blue, white, so the colour of locker v has period 3 and depends only on v mod 3. The middle locker of each block has number 3k+2, hence a locker is blue exactly when v mod 3 = 2 and white when v mod 3 is 0 or 1. The answer is therefore the minimum a_i with a_i mod 3 != 2, or -1 when every offered key has residue 2. One pass over the keys with a residue test and a running minimum is enough: O(n) per test and O(1) memory. With n <= 5 and t <= 10^4 that is at most 5*10^4 checks, far below the 1 second limit.",
+  "solution_check": {
+    "verified": true,
+    "how": "Python solution matches the sample (4 cases). Exhaustive check over every multiset of 1 to 5 locker numbers from 1..15, in ascending and descending order (31006 cases), against a brute force that paints the lockers block by block and walks from locker 1 upward: all match."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "modular-arithmetic"
+    ],
+    "tags": [
+      "array",
+      "math",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "modular-arithmetic"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "modular-arithmetic: the only idea is that the colour pattern has period 3, so whiteness is a residue test (v mod 3 != 2).\nRejected simulation: no process is stepped through.\nRejected brute-force: a single filtered minimum is the direct solution, not a search.\nRejected greedy and sorting: taking a minimum involves no choice argument and needs no order.\nJudge tags are implementation and math, which agree; implementation has no canonical pattern, so it is only a tag.\nCaution: the automatic family rule turns modular-arithmetic into number-theory as well, which overstates a one-line mod 3 test.",
+    "skeptic": "Nothing wrong found. modular-arithmetic is the only idea in the problem, and the corpus uses it the same way for other one-step remainder problems (codeforces-1294-a, codeforces-913-a). Considered and not added: simulation and brute-force, because the solution is one filtered minimum and nothing is stepped through or searched. The proposer's caution is right: the family rule will also add number-theory, which overstates a single remainder test. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived the same rule before reading the proposal: a locker is blue exactly when its number is 2 mod 3. My own program uses a hand-written colour table and walks the lockers upward. It and the proposed program pass the 4 sample cases and agree on every ordered input the constraints allow: all 813,615 sequences of 1 to 5 numbers from 1..15, 0 mismatches. The proposer's own count of 31,006 cases is correct."
+}

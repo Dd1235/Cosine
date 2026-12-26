@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-2305-h",
+  "title": "Tool Rental",
+  "slug": "2305-h-tool-rental",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2305/problem/H",
+  "source_topic": "Codeforces / Contest 2305",
+  "source_tags": [
+    "bitmasks",
+    "combinatorics",
+    "dp",
+    "greedy"
+  ],
+  "statement": "Given n <= 2*10^5 jobs, each doable with tool set a_i or b_i (masks over k <= 20 tools), the task is to choose sets and job order to minimize the sum over tools of the last day used. Backwards, the needed tools form a growing chain of subsets; a bitmask DP maximizes the summed counts of jobs doable inside each set, found by SOS DP (subset sums) with inclusion-exclusion.",
+  "tags": [
+    "dynamic-programming",
+    "bit-manipulation",
+    "combinatorics"
+  ],
+  "patterns": [
+    "bitmask-dp",
+    "sos-dp",
+    "inclusion-exclusion",
+    "subset-dp",
+    "dynamic-programming",
+    "combinatorics"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "bitmask-dp": 0.95,
+      "sos-dp": 0.9,
+      "inclusion-exclusion": 0.6,
+      "subset-dp": 0.55
+    }
+  }
+}

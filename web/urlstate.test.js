@@ -10,11 +10,16 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
+const contests = require('./contest-facets');
 
 const source = fs.readFileSync(`${__dirname}/app.js`, 'utf8');
 const state = source.slice(
   source.indexOf('function applyUrlState('),
   source.indexOf('const bootParams = new URLSearchParams')
+);
+const contestScope = source.slice(
+  source.indexOf('function hasContestScope('),
+  source.indexOf('function safeResourceUrl(')
 );
 const token = source.slice(
   source.indexOf('function applyDifficultyToken('),
@@ -31,6 +36,7 @@ function harness(search = '') {
   const ctx = vm.createContext({
     // facet state
     activeCollections: new Set(), activePlatforms: new Set(),
+    cosineContests: contests, contestFacets: contests.empty(),
     activeTiers: new Set(), activeRanges: new Map(), activeAcceptance: null,
     bootRanges: [], sortDir: null, activePattern: '',
     currentSimilar: null, similarLibrary: null, practiceMode: false, contestView: false,
@@ -57,7 +63,7 @@ function harness(search = '') {
     renderCollectionControls: () => calls.push(['collections']),
     hideLoadMore() {}, hideFeedback() {}, setStatus: t => calls.push(['status', t]),
   });
-  vm.runInContext(token + state + popstate, ctx);
+  vm.runInContext(token + contestScope + state + popstate, ctx);
   const apply = search => {
     ctx.location.search = search;
     ctx.applyUrlState(new URLSearchParams(search));
@@ -70,7 +76,8 @@ function harness(search = '') {
   const { ctx, apply } = harness();
   apply('?q=graph&contest=icpc-world-finals-2024&platform=codeforces,cses'
     + '&difficulty=lc-hard,cf:1200-1800&sort=difficulty-desc&pattern=binary-search'
-    + '&filter=notdone&aged=30&order=oldest&recall=again&notes=yes');
+    + '&filter=notdone&aged=30&order=oldest&recall=again&notes=yes'
+    + '&region=asia-west&country=India&site=kanpur&year=2026&stage=prelims,online-round');
   assert.deepEqual([...ctx.activeCollections], ['icpc-world-finals-2024']);
   assert.deepEqual([...ctx.activePlatforms].sort(), ['codeforces', 'cses']);
   assert.deepEqual([...ctx.activeTiers], ['lc-hard']);
@@ -87,8 +94,11 @@ function harness(search = '') {
   assert.equal(ctx.libRecall, 'again');
   assert.equal(ctx.libNotes, 'yes');
   assert.equal(ctx.input.value, 'graph');
+  assert.equal(JSON.stringify(ctx.contestFacets), JSON.stringify(
+    { region: 'asia-west', country: 'india', site: 'kanpur', year: '2026', stage: 'prelims,online-round' }));
 
   apply('?q=trees');
+  assert.equal(contests.active(ctx.contestFacets), false, 'contest menus');
   assert.equal(ctx.activeCollections.size, 0, 'collections');
   assert.equal(ctx.activePlatforms.size, 0, 'judges');
   assert.equal(ctx.activeTiers.size, 0, 'tiers');
@@ -120,6 +130,8 @@ function harness(search = '') {
   assert.equal(ctx.currentSimilar.id, 'codeforces-1-a');
   assert.equal(ctx.activeCollections.size, 0,
     'practice means "anything but the source contest" — the pair returns 0 from the server');
+  apply('?similar=codeforces-1-a&practice=1&country=india');
+  assert.equal(contests.active(ctx.contestFacets), false, 'the menus name contests too, so the same rule holds');
   // Without practice the same link keeps its collection.
   apply('?similar=codeforces-1-a&contest=icpc-world-finals-2024');
   assert.equal(ctx.practiceMode, false);
@@ -141,6 +153,13 @@ function harness(search = '') {
   apply('?contest=icpc-world-finals-2024');
   ctx.dispatchUrlView();
   assert.deepEqual(calls.at(-1), ['search', ''], 'a collection with no query is a browse');
+
+  calls.length = 0;
+  apply('?country=india&year=2026');
+  ctx.dispatchUrlView();
+  assert.deepEqual(calls.at(-1), ['search', ''], 'so is "India, 2026" from the contest menus');
+  apply('?region=%3Cimg%20src%3Dx%3E&year=');
+  assert.equal(contests.active(ctx.contestFacets), false, 'a value that is not a slug is ignored');
 
   ctx.currentQuery = 'graph';
   ctx.resultsEl.innerHTML = '<li>old</li>';

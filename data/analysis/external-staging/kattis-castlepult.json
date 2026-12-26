@@ -1,0 +1,24 @@
+{
+ "id": "kattis-castlepult",
+ "platform": "kattis",
+ "title": "Castle-pult",
+ "slug": "castlepult",
+ "source_url": "https://open.kattis.com/problems/castlepult",
+ "source_topic": "ICPC / 2026 South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+ "source_text": "An alliance of three castles exists on a circle. Along the edge of this circle lie $n$ evenly spaced zones, three of which have a castle. The zones are numbered $1$ to $n$ in order around the circle. These castles want to be able to quickly reinforce each other with troops should one be attacked. Once an attack begins, each other castle embarks troops to move to the castle under siege. Troops walk along the edge of the circle in either direction, taking one day to move to an adjacent zone. However, because the distances between castles may be long, each castle has decided on a more epic way to embark its troops. Installed in each castle is a cannon that launches its troops exactly $x$ zones along the edge of the circle. A cannon launch takes no time. All castles use the same $x$ . Whenever troops set out, the cannon always launches them first: they choose whether it sends them $x$ zones clockwise or counter-clockwise, and then walk the shorter way to their destination. They take the fastest such route, and they cannot use another castle’s cannon. The alliance wants to choose a positive integer for $x$ such that the maximum number of days needed for troops to move between any pair of castles is as small as possible . Figure 1 : Illustration of Sample 1. The alliance chooses $x = 4$ . The diagram shows how troops can launch from a cannon and move at most one zone to get between any pair of castles. Input The input consists of a single line containing four integers: the number of zones $n$ ( $3 \\leq n \\leq 10^9$ ), followed by the positions of the three castles, each between $1$ and $n$ , inclusive. The three positions are distinct. Output Output a single integer, the smallest possible maximum number of days needed for troops to move between any pair of castles, assuming the alliance picks $x$ optimally. Sample Input 1 Sample Output 1 11 1 4 9 1 Sample Input 2 Sample Output 2 12 11 1 5 2",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 4.9,
+  "label": "medium",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:19:03+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+  "position": 2,
+  "full_solves": 167
+ }
+}

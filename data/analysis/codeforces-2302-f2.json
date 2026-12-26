@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-2302-f2",
+  "title": "Unique Bid Auction (Hard Version)",
+  "source_url": "https://codeforces.com/contest/2302/problem/F2",
+  "solution": "Sort intervals by right end and greedily take a set I of pairwise disjoint intervals (pick u if l_u exceeds the last picked right end). Members of I can never share a number, so each needs its own intersecting partner outside I. Whether such partners exist is decided greedily: scan the picks from left to right, push every non-picked interval with l_v <= r_u into a heap keyed by right end, pop those with r_v < l_u (useless for later picks too), and give u the one with the smallest right end. The picks an interval can serve are consecutive, so earliest-deadline-first is optimal; if the heap is empty the answer is NO. Otherwise the answer is YES: every interval outside I contains the right end of some pick, its home. Process picks from right to left: if an unassigned interval waits at u, that group chooses r_u, and the partner joins if it contains r_u or else is released to its own home further left; if nobody waits, u and its partner choose min(r_u, r_partner). Total O(n log n) for sorting and the heap, which fits n = 2*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution gives the sample verdicts with valid assignments. Stress: 15,000 random cases with n <= 8 against a subset DP that partitions players into groups of size >= 2 with a common number (6,284 YES, 8,716 NO), 0 mismatches, every YES output passed a checker (value in range, each used value used at least twice). 12,000 cases with n from 9 to 100 agree with two independent matching solutions (Kuhn on the disjoint set, perfect matching in the bipartite double cover). The branch that releases a partner to an earlier group was confirmed to be exercised (94 hits in a separate 3,000-case run). Five inputs with n = 2*10^5 (pairs, nested, chain, long intervals over points, random) take 0.06 s or less and give valid outputs."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "interval-scheduling",
+      "constructive-algorithm",
+      "heap"
+    ],
+    "tags": [
+      "greedy",
+      "heap",
+      "constructive-algorithm",
+      "sorting"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy",
+      "interval-scheduling",
+      "constructive-algorithm",
+      "heap"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: both halves are greedy, the disjoint set by earliest right end and the partner with the earliest right end.\ninterval-scheduling: the first half is exactly the classic maximum set of disjoint intervals, and the second is earliest-deadline-first assignment.\nheap: with 2*10^5 intervals the partner choice needs a priority queue of open intervals keyed by right end; it is the working structure of the solution.\nconstructive-algorithm: any valid assignment is accepted and the right-to-left regrouping that builds it is not obvious.\nRejected bipartite-matching: it is the label of the easy version; here the graph can have 10^10 edges and no matching algorithm is run, only the greedy for consecutive ranges.\nRejected sorting as a pattern: the judge lists it, but sorting by endpoint only prepares the greedy.\nRejected line-sweep: the picks are scanned left to right, but the heap and interval-scheduling labels already say this more precisely.\nRejected hall-theorem: no neighbourhood counting is used.",
+    "skeptic": "No defects found. A tempting shortcut fails and shows why the approach here matters: greedily matching both copies of each interval in the double cover answers NO on sample 1. The left ends of the picks increase, so discarding heap entries that end before the current pick is safe, as the text says. Labels follow these limits: with n = 2*10^5 the partner step is earliest-deadline-first with a heap, so bipartite-matching stays off and belongs to F1. Considered and not added: sorting (judge tag, but it only orders the endpoints), exchange-argument (justifies the earliest-end choice but is not what someone would search for here), hall-theorem (no neighbourhood counting), line-sweep (already covered by heap plus interval-scheduling)."
+  },
+  "skeptic_check": "Derived independently first and reached the same algorithm. My own heap program (18,000 cases) and the solver's (18,000 cases, different seeds, n <= 8, about 46% YES) match a definitional brute force that tries every x in the product of the ranges, 0 mismatches, and every printed assignment was checked for range and for each value used at least twice. 6,000 cases with n up to 100, half of them long chains that force partners to be released leftwards, agree with three matching-based programs. n = 2*10^5 (random, nested, shifted chain, points under long intervals, a cascade) takes 0.1 s or less with valid output."
+}

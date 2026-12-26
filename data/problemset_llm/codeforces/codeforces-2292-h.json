@@ -1,0 +1,35 @@
+{
+  "id": "codeforces-2292-h",
+  "title": "Missed Call",
+  "slug": "2292-h-missed-call",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2292/problem/H",
+  "source_topic": "Codeforces / Contest 2292",
+  "source_tags": [
+    "dp",
+    "graphs",
+    "trees"
+  ],
+  "statement": "Given a tree of n friends and an ordered list of m calls on its edges (n, m up to 4*10^5), each call makes both endpoints share all news they know. For every call, find how much the total news known drops if only it is missed. Forward and reverse-time DP count news gained since the previous call on the same edge, and a call loses products of these counts.",
+  "tags": [
+    "tree",
+    "graph",
+    "dynamic-programming",
+    "counting"
+  ],
+  "patterns": [
+    "dynamic-programming",
+    "contribution-technique",
+    "reachability"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "dynamic-programming": 0.84,
+      "contribution-technique": 0.72,
+      "reachability": 0.5
+    }
+  }
+}

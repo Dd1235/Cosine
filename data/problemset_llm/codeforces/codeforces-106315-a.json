@@ -1,0 +1,36 @@
+{
+  "id": "codeforces-106315-a",
+  "title": "Delete, Deduct, and Destroy",
+  "slug": "106315-a-delete-deduct-and-destroy",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106315/problem/A",
+  "source_topic": "ICPC / Dhaka Online Round 2025",
+  "source_tags": [],
+  "statement": "Given a number with up to 10^6 digits and up to 10^6 point updates that each change one digit, count after every update, modulo 998244353, the pairs (x, k) such that x minus x with its k-th digit from the right deleted equals the number. Except for one-digit numbers, the count depends only on the digit sum mod 9 and the trailing zeros, so the lowest nonzero digit is maintained.",
+  "tags": [
+    "math",
+    "number-theory",
+    "data-structure",
+    "string"
+  ],
+  "patterns": [
+    "modular-arithmetic",
+    "ordered-set",
+    "counting",
+    "segment-tree",
+    "heap",
+    "number-theory"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798324315,
+    "pattern_confidence": {
+      "modular-arithmetic": 0.75,
+      "ordered-set": 0.75,
+      "counting": 0.6,
+      "segment-tree": 0.5,
+      "heap": 0.4
+    }
+  }
+}

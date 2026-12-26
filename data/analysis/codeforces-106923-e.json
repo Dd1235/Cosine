@@ -1,0 +1,49 @@
+{
+  "id": "codeforces-106923-e",
+  "title": "Distinct Subarray",
+  "source_url": "https://codeforces.com/gym/106923/problem/E",
+  "solution": "b is good iff every i lies in a window of length b_i whose values are all >= b_i. Necessary: a distinct window of length h gives all its indices at least h. Sufficient: any chain of windows with increasing ends is realizable, by copying element L-1 when the window start jumps to L and using a fresh value otherwise. This condition is closed under pointwise max, so a unique largest good array fits below the prefix: g_k(i) = max |I| over windows I in [1, k] containing i with min(I) >= |I|. The answer is sum(a_1..a_k) - sum(g_k). Valid windows stay valid when shrunk, so the leftmost valid start L(k) only moves right: two pointers, with a monotonic queue for the window minimum. Adding k raises positions L(k)..k to at least w = k - L(k) + 1. Values there are non-increasing, so only a suffix changes: a stack of equal-value blocks pops those <= w, cutting at most one at L(k), and updates the running sum. O(n) amortized. A segment tree with range assign and range sum does the same in O(n log n).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution passes the 3 sample cases. Brute force builds all good arrays from the literal definition f(c) over every equality pattern c: all 50068 arrays with n = 2..6 and values 1..n, plus 400 random arrays with n 7-9, 0 mismatches on every prefix. An independent segment tree solution agrees on 3500 random arrays with n 10-200 and on 8 tests at the limits. n = 2*10^5 runs in about 0.03 s (segment tree 0.08 s)."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "two-pointers",
+      "monotonic-stack",
+      "sliding-window",
+      "segment-tree",
+      "monotonic-queue"
+    ],
+    "tags": [
+      "array",
+      "data-structure",
+      "two-pointers",
+      "sliding-window"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "two-pointers",
+      "monotonic-stack",
+      "sliding-window",
+      "segment-tree"
+    ],
+    "rejected_patterns": [
+      {
+        "pattern": "monotonic-queue",
+        "reason": "Scaffolding: it only answers 'is the window minimum still >= the length'. The proposer's second solution does the same lookup with a sparse table, and my O(n) solution needs no window-minimum structure at all because the window grows by at most one, so a last-occurrence check is enough."
+      }
+    ],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "two-pointers and sliding-window: for each right end, the longest window with minimum >= length; both ends only move right because validity survives shrinking. monotonic-stack: suffix 'raise to at least w' updates merge equal-value blocks with amortized pops, giving the sum for every prefix. monotonic-queue: maintains the window minimum in the linear solution. segment-tree: verified alternative for the same updates, since the values are non-increasing the raise becomes a range assign with range sum. Rejected lazy-propagation: only a detail of that alternative. Rejected binary-search-answer: L(k) can be binary searched on a sparse table, but it is a lookup, not a search on the answer. Rejected dynamic-programming: no recurrence over choices. Rejected greedy as a pattern: optimality comes from closure under pointwise max, not from greedy choices. Rejected hash-map: distinctness only matters in the characterization, no element is looked up.",
+    "skeptic": "Solution text is correct as written, including sufficiency (any non-decreasing sequence of window starts is realizable) and the non-increasing order on L(k)..k-1. Only change: monotonic-queue removed. Simpler equivalent I verified: w_k = min(a_k, w_{k-1} + 1 if the value w_{k-1} does not occur in the previous window, else w_{k-1}); the sum changes only when w_k = w_{k-1} + 1, for positions after the previous index with w >= w_k, which is a plain previous-greater-or-equal monotonic stack. segment-tree kept at 0.5: it is a real, verified alternative for the core update."
+  },
+  "skeptic_check": "Own literal brute force (f computed from the definition for every array over k symbols, cheapest good array below each prefix): all 3412 arrays with n=2..5, all 46656 with n=6 and values 1..6, 3000 random n=7; 53068 cases, 0 mismatches on every prefix against the proposer's stack and segment tree programs, my own O(n) solution and a cubic program built from the characterisation. The last four also agree on 2500 random arrays with n=8..70 and, without the cubic one, on 8 tests at the limits. 3 sample cases pass. n = 2*10^5: stack 0.04 s, segment tree 0.1 s."
+}

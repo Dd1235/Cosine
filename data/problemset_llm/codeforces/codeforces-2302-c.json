@@ -1,0 +1,33 @@
+{
+  "id": "codeforces-2302-c",
+  "title": "Respected Bosses",
+  "slug": "2302-c-respected-bosses",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2302/problem/C",
+  "source_topic": "Codeforces / Contest 2302",
+  "source_tags": [
+    "constructive algorithms",
+    "dfs and similar",
+    "trees"
+  ],
+  "statement": "Given a tree with n up to 2*10^5 vertices and a number c_r for every vertex r, the task is to construct a permutation of ranks so that, with the tree rooted at r, exactly c_r vertices outrank their whole subtree, or report -1. Rerooting across an edge changes the count by at most 1, so c must fall by 0 or 1 along every edge away from its maximum.",
+  "tags": [
+    "tree",
+    "constructive-algorithm",
+    "dfs",
+    "permutation"
+  ],
+  "patterns": [
+    "constructive-algorithm",
+    "dfs"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798324315,
+    "pattern_confidence": {
+      "constructive-algorithm": 0.9,
+      "dfs": 0.65
+    }
+  }
+}

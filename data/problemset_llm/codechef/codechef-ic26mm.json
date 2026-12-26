@@ -1,0 +1,36 @@
+{
+ "id": "codechef-ic26mm",
+ "title": "Mountain Medians",
+ "slug": "ic26mm",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/IC26MM",
+ "source_topic": "ICPC / 2026 Preliminary Online - Post-Contest",
+ "source_tags": [],
+ "statement": "Given an array a of length n, count mountain-shaped permutations of 1..n (increasing, then decreasing) where every a_i equals the median of the prefix ending at i or of the suffix starting at i, modulo 998244353, with the sum of n^2 at most 5000^2. Placing values 1 to n at the left or right end gives an O(n^2) lattice path DP where each median restricts a single step.",
+ "tags": [
+  "dynamic-programming",
+  "combinatorics",
+  "permutation",
+  "counting"
+ ],
+ "patterns": [
+  "dynamic-programming",
+  "permutation-counting",
+  "interval-dp",
+  "combinatorics"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "dynamic-programming": 0.95,
+   "permutation-counting": 0.8,
+   "interval-dp": 0.5,
+   "combinatorics": 0.7
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

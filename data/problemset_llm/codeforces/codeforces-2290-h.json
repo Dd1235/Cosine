@@ -1,0 +1,37 @@
+{
+  "id": "codeforces-2290-h",
+  "title": "Extra Road",
+  "slug": "2290-h-extra-road",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2290/problem/H",
+  "source_topic": "Codeforces / Contest 2290",
+  "source_tags": [
+    "binary search",
+    "dfs and similar",
+    "greedy",
+    "trees"
+  ],
+  "statement": "Given a tree of n vertices rooted at vertex 1 (n up to 2*10^5), one new edge is added and then the worst single edge is removed; the task is to maximize the number of vertices still reachable from the root. Edges on the new cycle are safe, while any remaining bridge loses its whole subtree, so subtree sizes from a DFS let a greedy path follow the heaviest children.",
+  "tags": [
+    "tree",
+    "graph",
+    "greedy",
+    "dfs"
+  ],
+  "patterns": [
+    "greedy",
+    "dfs",
+    "tree-dp",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "greedy": 0.8,
+      "dfs": 0.75,
+      "tree-dp": 0.5
+    }
+  }
+}

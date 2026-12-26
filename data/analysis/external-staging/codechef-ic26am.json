@@ -1,0 +1,30 @@
+{
+ "id": "codechef-ic26am",
+ "platform": "codechef",
+ "title": "Random Merging",
+ "slug": "ic26am",
+ "source_url": "https://www.codechef.com/problems/IC26AM",
+ "source_topic": "ICPC / 2026 Preliminary Online - Post-Contest",
+ "source_text": "You are given an array $a$ containing $n$ integers. Consider the following process. Initially, $s=0$. While the array contains more than one element, perform the following steps: 1. Choose an index $i$ uniformly at random among all indices satisfying $1 \\le i < |a|$. Here, $|a|$ denotes the current length of $a$. 2. Add $a_i+a_{i+1}$ to $s$. 3. Remove the elements $a_i$ and $a_{i+1}$ from the array, and insert their sum in the same location. That is, the array becomes $[a_1, \\ldots, a_{i-1}, a_i + a_{i+1}, a_{i+2}, \\ldots]$. The choice of index at each step is made independently of previous choices, given the current array. Find the expected value of $s$ modulo $998244353$. Formally, let $p/q$ be the expected value written as an irreducible fraction. It can be shown that $q$ is not divisible by $998244353$. You must output $p \\cdot q^{-1} \\bmod 998244353$, where $q^{-1}$ is the multiplicative inverse of $q$ modulo $998244353$. Input The first line contains a single integer $t$ — the number of test cases. The description of the test cases follows. The first line of each test case contains a single integer $n$ — the length of the array. The second line of each test case contains $n$ space-separated integers $a_1, a_2, \\ldots, a_n$ — the elements of the array. Output For each test case, print a single integer — the expected value of $s$ modulo $998244353$. Constraints - $1 \\le t \\le 4 \\cdot 10^4$ - $1 \\le n \\le 2 \\cdot 10^5$ - $0 \\le a_i < 998244353$ - It is guaranteed that the sum of $n$ over all test cases does not exceed $2 \\cdot 10^5$. Sample Input 5 1 42 2 5 7 3 1 2 3 3 1 0 0 4 6 1 4 2 Sample Output 0 12 10 499122178 166374086 In the first test case, the array contains only one element, so no operation is performed and the answer is $0$. In the second test case, the only operation adds $5+7=12$ to $s$. In the third test case, the two possible total values of $s$ are $9$ and $11$, each with probability $1/2$. Therefore, the expected value is $10$.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "1-10-2026",
+ "problem_author": "nishank_adm",
+ "difficulty_rating": 2690,
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCOL26POST",
+  "position": 8,
+  "problem_code": "IC26AM",
+  "replay_solves": {
+   "successful": 64,
+   "total": 85,
+   "accuracy": 83.53,
+   "replay_only": true
+  }
+ }
+}

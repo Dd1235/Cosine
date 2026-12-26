@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-2292-e",
+  "title": "Blush",
+  "source_url": "https://codeforces.com/contest/2292/problem/E",
+  "solution": "A compliment is a reset: Aubrey moves 1 and her speed becomes 2, exactly as if a fresh doubling run started that round. So n rounds with at most k compliments are a split of n into at most k+1 runs, and a run of length L moves her 2^L - 1. For fixed n her final position is smallest when run lengths differ by at most 1, since 2^L is convex. She must also stay behind after every earlier round: inside a run the gap a + r*x - A(r) is concave, so only run ends matter, and with the shorter runs first the gap at run ends rises and then falls, so a positive final gap is enough. With q = n/(k+1), r = n mod (k+1), n is feasible iff (k+1-r)*2^q + r*2^(q+1) - (k+1) < a + n*x. Feasible n are downward closed, so binary search n up to 30(k+1), about 32 steps per test. Equivalently, buy rounds greedily by marginal cost: k+1 rounds cost 1, k+1 cost 2, k+1 cost 4, and so on, one division per level. The answer is a + n*x.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++17 solutions (binary search with the balanced-split test, and the level-by-level greedy) compared with a brute force that simulates the game literally over every compliment choice (memo on round, position, speed, compliments left). All 6 sample cases pass. Brute agreement: 432 exhaustive small cases (a 1..12, x 1..9, k 0..3), 1500 random cases (a<=60, x<=40, k<=3) and 150 with k 4..7: 0 mismatches. The two solutions also agree on 300000 random cases up to the full limits. t=10000 at maximum parameters runs in under 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "binary-search-answer",
+      "exchange-argument"
+    ],
+    "tags": [
+      "greedy",
+      "math",
+      "binary-search"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy",
+      "binary-search-answer",
+      "exchange-argument"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: the core step is spreading rounds evenly over k+1 doubling runs, or equivalently always buying the cheapest next round (cost 1, 2, 4, ...). binary-search-answer: kept because the feasibility test (minimum chaser distance for exactly n rounds, by balanced split, with prefix safety from ordering) is the actual content of the solution and n reaches 3*10^9; a closed form over the 30 levels also works, hence not higher. exchange-argument: justifies the balanced split by convexity of 2^L; lower because it is the proof, not the code. Rejected bit-manipulation (judge tag bitmasks): powers of two only appear as the doubling cost, no bit reasoning. Rejected simulation: up to 3*10^9 rounds. Rejected the lazy greedy (compliment only when caught otherwise): it is wrong on small cases found by brute force. No text addressed to an AI in the statement.",
+    "skeptic": "binary-search-answer was checked hardest, since it is the overused label, and it is earned here: once n is fixed, the smallest chaser distance (balanced runs, plus an order that is safe at every earlier round) is the whole difficulty, and the statement even supplies the search bound 30(k+1). Counting level by level is equally short and equally correct, so the 0.74 is right. exchange-argument stays at low confidence: moving a round from a longer run to a shorter one is the reasoning that makes the check correct, and the corpus labels the mirror problem SauSaGe Bank (codeforces-2269-a, doubling balance with resets) the same way. Considered and not added: bit-manipulation (judge tag bitmasks; powers of two are only the cost), simulation (up to 3*10^9 rounds), sorting (the run order matters only in the proof). The solver's remark that the lazy greedy fails is true: it is wrong on 14 of the 660 small inputs, e.g. a=5, x=1, k=2 gives 10 instead of 11. Summary is accurate at 69 words. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived the reset view, the split into k+1 runs and the balanced split before reading the proposal. My level-counting program and both of the proposer's programs pass 6/6 samples and match my own literal search, which keeps every live (position, speed, compliments used) state after each round: 660 exhaustive inputs (a <= 15, x <= 11, k <= 3), 1500 random ones (a <= 200, x <= 60, k <= 3), and 700 with k 4-25 and values up to the limits using a pruned version that agrees with the full search on the first 2160. 0 mismatches. All three programs also agree on 105000 inputs at full limits. The least obvious claim, that putting the shorter runs first keeps Sunny ahead after every earlier round, was replayed round by round on 400 parameter sets with k up to 2000 and never failed. Round 30(k+1) is infeasible at the extreme a and x, so the search bound is safe. Harness check: k runs instead of k+1, and one long run instead of balanced ones, fail on 495 and 488 of the 660. t = 10^4 at the limits takes under 0.01 s."
+}

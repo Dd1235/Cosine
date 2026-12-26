@@ -1,0 +1,46 @@
+{
+  "id": "codeforces-2296-b",
+  "title": "Broken Log",
+  "source_url": "https://codeforces.com/contest/2296/problem/B",
+  "solution": "Let p = 10^9+7. Log value v can follow u when v - u is a square mod p. The difference 0 is allowed, so equal values go next to each other and only the distinct values plus the starting counter 0 matter. Since p = 3 mod 4, -1 is a non-residue, so for u != v exactly one of v-u and u-v is a quadratic residue: the values form a tournament, and we need a Hamiltonian path that starts at 0. It exists iff 0 reaches every value, and then the reverse postorder of a DFS from 0 is one. Proof: let x stand just before y in that order. If the edge were y -> x, then x, which finishes right after y, would be the DFS parent of y, so the edge x -> y would exist, a contradiction. Test residues with Euler's criterion d^((p-1)/2) = 1 and output x_i = d^((p+1)/4) for each step d. Each pair is tested at most once: O(n^2 log p), about 2*10^6 residue tests in total for n = 200, t = 100.",
+  "solution_check": {
+    "verified": true,
+    "how": "The C++ DFS solution and a second C++ solution (always walk to the unused out-neighbour of largest out-degree) pass the sample through a checker (range, and prefix sums equal to the log as a multiset). Both match a subset DP brute force on the raw multiset, with an independent Jacobi symbol test, on 16000 random cases with n <= 8 (12442 feasible; duplicates, zeros, small and large values). The DFS claim was also checked on all 33866 labelled tournaments with 2..6 vertices. 100 tests of n = 200 run in 0.03 s, or 0.26 s when every pair is tested."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "graph-modeling",
+      "number-theory",
+      "dfs",
+      "constructive-algorithm",
+      "modular-exponentiation"
+    ],
+    "tags": [
+      "graph",
+      "number-theory",
+      "math",
+      "constructive-algorithm",
+      "dfs"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "graph-modeling",
+      "number-theory",
+      "dfs",
+      "constructive-algorithm",
+      "modular-exponentiation"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "graph-modeling: the solution starts by seeing the values as a tournament and the log as a Hamiltonian path from 0.\nnumber-theory: quadratic residues modulo a prime that is 3 mod 4 are why every pair has exactly one direction.\ndfs: decides whether 0 reaches everything, and its reverse postorder is the path itself.\nconstructive-algorithm: any valid sequence has to be printed.\nmodular-exponentiation: Euler's criterion for the residue test and d^((p+1)/4) for the square root.\nRejected strongly-connected-components: 'feasible iff 0 is in the source component' is the theory behind it, but neither verified solution computes components.\nRejected binary-search (judge tag): it only speeds up inserting a vertex into a path; with n <= 200 all pairs can be tested, and insertion alone does not handle values that beat 0.\nRejected brute-force (judge tag): testing all pairs is only input to the graph step.\nRejected hamiltonian-dp and bitmask-dp: n is up to 200, no subset DP is possible.\nRejected greedy: the largest-out-degree walk works and was verified, but it is an unusual route compared with the DFS.\nNo instructions addressed to an AI in the statement.",
+    "skeptic": "Nothing wrong found. The reverse postorder proof holds: if y -> x were an edge, x would have to be an open ancestor of y and finish next, which makes it y's DFS parent. The count of about 2*10^6 residue tests is right, because a pair is never tested from both sides. Considered and not added: binary-search (judge tag), since it only shortens the search for an insertion point and all pairs fit easily at n = 200; strongly-connected-components, since 'feasible iff 0 lies in the source component' is true but reachability from 0 is all that gets computed; topological-sort, because a tournament has cycles and the postorder trick is the DFS label."
+  },
+  "skeptic_check": "Derived independently first (tournament on the distinct values, Hamiltonian path from 0). The program with its modulus replaced by 3, 7, 11, 19, 23, 31 (all 3 mod 4) was compared with the definition itself: all logs that some x produces, built layer by layer from the squares x*x, with no Euler criterion. All 38,587 multisets agree (26,179 feasible) and every printed answer reproduces its log. With the real modulus: 6,000 small logs against a search over all orders of the raw list, and 100 logs of n = 200 (31 infeasible, built so that only a few values are reachable from 0) against my own construction that inserts a value after the last path vertex beating it, no DFS. Sample passes through a checker. 100 tests of n = 200 take 0.02 s."
+}

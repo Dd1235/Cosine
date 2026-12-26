@@ -1,0 +1,42 @@
+{
+  "id": "codeforces-2206-m",
+  "title": "Deformed Balance",
+  "source_url": "https://codeforces.com/contest/2206/problem/M",
+  "solution": "Read a string and track the bracket height h, a signed walk p where '(' adds +1 if the number of ')' so far is even and -1 if odd, and the parity d of ')'. By induction on the grammar, a string is deformed exactly when p never drops below 0, ends at 0, and d ends odd. T + ')' is balanced exactly when h stays >= 0 and ends at 1. So X moves state (0,0,0) to (h1,p1,d1), S shifts it, and Y moves the result to (1,0,1). Prefix minima of h and of the walk (maxima when d1 = 1) give the least h1 and p1 for each d1. The shortest X has length h1 + 2v with v = p1 - h1 if p1 >= h1, else 2 - d1. The shortest Y from (h,p,d) has length 2u + h - 1 with u = p, or p + 2 when h = d = 0. Apart from that corner and the parity constraint h + p + d even, the total never improves with larger h1 or p1, so a constant window above the minimum suffices. O(n) per test, 10^6 in total.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution passes the sample. (1) The walk characterisation equals literal grammar membership (CYK) on all 262,142 strings of length <= 17. (2) Literal optimum: all 1,345 deformed-balance strings T of length <= 21 enumerated, shortest T containing S compared for every S of length <= 9: 957 exact matches, and for the other 65 the solution agrees the optimum is longer than 21; 0 mismatches. (3) BFS over (h,p,d) states against 200,000 random S of length <= 30: 0 mismatches. n = 10^6 ran in 0.05 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "prefix-sum",
+      "parity-argument"
+    ],
+    "tags": [
+      "string",
+      "parentheses",
+      "greedy",
+      "prefix-sum",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy",
+      "prefix-sum",
+      "parity-argument"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: X and Y are the shortest completions, reached by starting S at the lowest feasible state; this is the minimum-insertions-to-balance greedy with two simultaneous walks.\nprefix-sum: both conditions are nonnegativity of prefix sums, and the prefix minima and maxima of S are the only information used.\nparity-argument: the parity of the number of ')' decides the direction of the second walk, and h + p + d is always even, which decides the case analysis.\nRejected stack: no matching has to be stored, two counters are enough.\nRejected expression-parsing and interval-dp: the recursive grammar suggests CYK or parsing, but it collapses to a linear scan and n is 10^6.\nRejected constructive-algorithm: only the length is asked, the strings are never built.\nRejected shortest-path and bfs: a state graph over (h,p,d) was only the brute force.",
+    "skeptic": "No defects found, including the claim that raising the start state above the minimum never helps apart from the corner h = d = 0 and parity (for fixed p the total does not depend on the start height until it passes p, then grows by 2 per step). prefix-sum is the core: both conditions are prefix walks and only the prefix minima and maxima of S are used. parity-argument is earned twice, by the direction of the second walk and by the invariant h + p + d even. greedy is the weakest label but not filler: the minimum completions start S at the lowest feasible state, and the corpus labels the related bracket-completion problems the same way (codeforces-524-f, leetcode-check-if-a-parentheses-string-can-be-valid). Considered and not added: stack (no matching is stored), expression-parsing and interval-dp (the grammar suggests CYK, but n is 10^6 and it collapses to one scan), bfs (only a brute force here), constructive-algorithm (only a length is printed)."
+  },
+  "skeptic_check": "Derived the same characterisation independently (a sign flipped by ')', '(' moving p by that sign, p >= 0, end at p = 0 with sign -) and checked it against the literal grammar on all 16,777,214 strings of length <= 23: 0 mismatches. For all 4,094 strings S with n <= 11, the shortest T of length <= 23 with a deformed balance containing S matches their program; for the 232 S with no such T their answer also exceeds that length. My own two-sided BFS over (p, sign, height) agrees on 18,000 random and structured S with n <= 70 and on 84 with n from 150 to 260. The stated closed forms for the shortest X and Y equal BFS distances on all 324 states with height and p below 18. The sample passes; seven inputs of total length 10^6 take 0.05 s each."
+}

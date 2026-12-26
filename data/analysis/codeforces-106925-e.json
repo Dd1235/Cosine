@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-106925-e",
+  "title": "Protein Folding",
+  "source_url": "https://codeforces.com/gym/106925/problem/E",
+  "solution": "Follow one cell instead of the table. After t folds the table has 2^t rows and c_t = floor(N / 2^t) columns, ending with c_M = 1. By the definition of a fold, row i, column j of table t equals row i, column j of table t-1 when i <= 2^(t-1), and otherwise it equals row i - 2^(t-1), column c_(t-1) + 1 - j. The discarded middle column needs no special case because the mirror uses the old width. Start at row K, column j = 1 of the last table and undo the folds for t = M down to 1: if bit t-1 of K-1 is set, set j = c_(t-1) + 1 - j, otherwise leave j alone. When every fold is undone the cell lies in the original strip, where column j contains j. As a recursion: f(N, k) = f(N/2, k/2) for even k and N + 1 - f(N/2, k/2) for odd k, with k = K-1. At most 59 steps per query, about 1.2*10^7 steps for 2*10^5 queries, and all values fit in 64 bits.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution, all 7 sample answers match (including N = 10^18). Brute force: tables built literally from the statement in two ways (split/reverse and the formal b(i,j) definition) for every N from 1 to 1024 and every K, 350549 cells, 0 mismatches. 60000 large queries (N near 10^18, powers of two and neighbors, K = 1, K = 2^M, random K) agree with a separate forward formulation that keeps each row as a run with a start and a direction. 2*10^5 worst-case queries run in about 0.02 s against a 1 s limit."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "simulation",
+      "bit-manipulation"
+    ],
+    "tags": [
+      "math",
+      "bit-manipulation",
+      "simulation",
+      "recursion"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "simulation",
+      "bit-manipulation"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "simulation: the solution is a reverse simulation of the folds that tracks a single cell for log2(N) steps. bit-manipulation: the binary digits of K-1 are exactly the fold-by-fold choices (upper half = same column, lower half = mirrored column). Rejected divide-and-conquer: the halving recursion follows one branch and combines nothing, so it is a reverse simulation rather than divide and conquer (closest rejected label). Rejected binary-search: nothing is searched. Rejected brute-force: the table has up to 2^59 rows. The statement's biology title has no bearing on the solution. No text in the statement addressed to an AI.",
+    "skeptic": "Nothing to correct. Both labels are earned: the solution undoes the folds one by one for a single cell, and the bits of K-1 are the choices. Considered and not added: divide-and-conquer. It is a close call because older corpus records of the same kind (K-th Symbol in Grammar, K-th Character in String Game II) carry it, but the recursion follows one branch of size N/2 with nothing to merge, and the recursion tag already covers that search."
+  },
+  "skeptic_check": "Derived the reverse trace from the statement first; same as theirs. Tables built literally from the formal b(i,j) definition for N=1..300 and eleven larger N up to 3000, every K: 43349 cells, 0 mismatches for my formula and their program. All 7 samples match. 200000 large queries (N near 10^18, powers of two and neighbors, K=1, K=2^M, random K) agree with mine in 0.08 s against 1 s. The recursion stated in the text equals the loop on 203637 pairs, with at most 59 steps."
+}

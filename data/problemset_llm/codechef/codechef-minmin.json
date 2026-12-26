@@ -1,0 +1,32 @@
+{
+ "id": "codechef-minmin",
+ "title": "Minimize Minimum",
+ "slug": "minmin",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/MINMIN",
+ "source_topic": "ICPC / Kanpur Regional 2025",
+ "source_tags": [],
+ "statement": "Given an array of even length n up to 2*10^5, split it into two subsequences of length n/2 to minimize the minimum absolute difference |s1[i] - s2[i]| of aligned elements. Two positions can be aligned exactly when at most n/2 apart and not adjacent starting at an even 1-based index, so the task becomes the closest pair of values in a sliding window, using ordered multiset predecessor and successor lookup.",
+ "tags": [
+  "array",
+  "data-structure",
+  "sliding-window",
+  "ordered-set"
+ ],
+ "patterns": [
+  "ordered-set",
+  "sliding-window"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "ordered-set": 0.92,
+   "sliding-window": 0.88
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

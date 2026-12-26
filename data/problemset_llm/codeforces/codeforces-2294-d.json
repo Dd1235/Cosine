@@ -1,0 +1,34 @@
+{
+  "id": "codeforces-2294-d",
+  "title": "Drama",
+  "slug": "2294-d-drama",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2294/problem/D",
+  "source_topic": "Codeforces / Contest 2294",
+  "source_tags": [
+    "bitmasks",
+    "brute force",
+    "dfs and similar",
+    "dp"
+  ],
+  "statement": "Given n values below 2^7 (n up to 10^5), reorder the array to maximize the number of indices where the prefix bitwise OR is greater than the suffix bitwise OR. The answer is n minus the smallest front set whose OR beats the rest: fix the highest differing bit, force every element containing it, then cover missing higher bits with fewest elements by set cover bitmask DP over 7 bits.",
+  "tags": [
+    "bit-manipulation",
+    "dynamic-programming",
+    "array"
+  ],
+  "patterns": [
+    "bitmask-dp",
+    "bit-manipulation",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "bitmask-dp": 0.88,
+      "bit-manipulation": 0.75
+    }
+  }
+}

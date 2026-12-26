@@ -1,0 +1,42 @@
+{
+  "id": "codeforces-106925-j",
+  "title": "Engine Building",
+  "source_url": "https://codeforces.com/gym/106925/problem/J",
+  "solution": "Inside a round, swapping a produce that is directly followed by an upgrade never lowers the score, so each round does k_i upgrades first and then D_i - k_i produces. An upgrade in round i adds A_i to every later produce, so the score is the sum of A_i * k_i * C_i, where C_i counts produce tokens used in rounds i..N. Process rounds backward with f_i(C) = best contribution of rounds i..N using exactly C produces. Writing u = C_{i+1}, k_i = u + D_i - C and f_i(C) = A_i*(D_i - C)*C + max over C - D_i <= u <= C of (f_{i+1}(u) + A_i*u*C). The product A_i*u*C is supermodular, so the best u never moves left as C grows, and divide and conquer optimization applies. Equivalently each u is a line of slope A_i*u queried at x = C, a convex hull trick with increasing slopes and queries. Every layer is also concave (by induction), so one forward-moving pointer finds each argmax. There are at most 500 layers of up to 250000 states, about 6.3*10^7 in total, so O(N * sum D), or one more log factor with divide and conquer.",
+  "solution_check": {
+    "verified": true,
+    "how": "Four C++17 versions (moving pointer, divide and conquer, convex hull trick deque, naive O(D) transition) reproduce the sample (8, 20). 3600 small cases match a Python brute force over every order of upgrade and produce actions; 6000 larger cases (N <= 25, D <= 500) match the naive DP; 0 mismatches. Concavity, which the pointer version needs, held in all 77597 layers of that run and in 1.6 million exhaustively enumerated small layers. Five inputs with N = 500 and all D = 500: pointer 0.09 s, hull 0.16 s, divide and conquer 0.31 s, all equal; the naive transition takes 10.4 s (limit 5 s)."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "dp-optimization",
+      "convex-hull-trick",
+      "divide-and-conquer-dp",
+      "two-pointers"
+    ],
+    "tags": [
+      "dynamic-programming",
+      "array",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "dp-optimization",
+      "convex-hull-trick",
+      "divide-and-conquer-dp",
+      "two-pointers"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "dp-optimization: the naive transition is 3*10^10 steps, so speeding up the argmax is the whole difficulty. convex-hull-trick: lines of slope A_i*u queried at C, implemented and verified; expiring lines from the front of the deque is safe because concave layers never drop a line from the hull (0 back pops seen). divide-and-conquer-dp: monotone argmax from the supermodular term A_i*u*C, implemented and verified, needs no concavity. two-pointers: concave layers let one pointer per layer only move forward; real and fastest, but a secondary view. The induction carries concavity together with (f(C-1) - f(C))/C being nondecreasing. dynamic-programming is left to the family rule. Rejected greedy: all-upgrade or all-produce per round was suboptimal in 2292 of 3000 random cases; only the order inside a round is an exchange step. Rejected monotonic-queue-optimization: A*u*C does not separate, so a plain sliding window maximum does not apply. Rejected bounded-knapsack: item value depends on the state.",
+    "skeptic": "The 'concave by induction' claim is true but needs the second invariant the proposer keeps in the notes ((f(C-1)-f(C))/C nondecreasing): on 60000 arbitrary layers with both properties the step never broke either one and the argmax always moved by 0 or 1, while with concavity alone 324 of 60000 lost it. That invariant is why the hull never pops a line and why expiring lines from the front is safe; the divide and conquer version needs none of it. two-pointers is the weakest label and I kept it on purpose: the shortest and fastest verified solution is one forward-moving pointer per layer driven by a comparison, and the label does not push the problem up for plain 'two pointers' (326th) while it helps 'two pointers dp' (12th against 46th). Considered and not added: greedy (one global switch point is wrong on 319 of 3000 small cases, walking forward from a guessed total on at least 83, round by round ascent on 29 to 52), monotonic-queue-optimization (A*u*C does not separate), li-chao-tree (a line expires after D steps, so a plain insert-only tree is wrong: dropping the lower window end fails on 409 of 3000 small cases), contribution-technique (one line of rewriting, the corpus uses it for sums over all subarrays or pairs), bounded-knapsack. Summary is accurate, 70 words, 391 characters, unchanged."
+  },
+  "skeptic_check": "Derived the same backward DP over the number of later produce tokens before reading the proposal. Two programs of my own: one that never assumes concavity (window [C-D, C] cut into blocks, a hull per half) and one that moves the argmax by at most one per state. Own exact brute force keeps the best score for every reachable P after every token, with no ordering assumption: 4800 cases (N up to 7, D up to 40), 0 mismatches for my two programs and all four of the proposer's. 2317 larger cases (N up to 60, D up to 500, nine A patterns): all six programs agree. Eight inputs with N = 500: all fast versions agree, pointer 0.10 s, hull 0.18 s, divide and conquer 0.36 s, mine 0.14 s and 1.28 s; the naive transition needs 10.7 s against a 5 s limit. The sample passes."
+}

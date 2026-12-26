@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2206-f",
+  "title": "Minesweeper String",
+  "source_url": "https://codeforces.com/contest/2206/problem/F",
+  "solution": "Every width must be evaluated, so compute the whole vector f(1..n) and select the k-th largest at the end. Let z[i] = 1 if digit i is 0, and d[i] the digit value. Only adjacent pairs with one zero and one non-zero cell contribute, and each contributes the digit. Split f(w) into two parts. Vertical neighbours are exactly the index pairs (i, i+w), so their total is sum z[i]*d[i+w] + d[i]*z[i+w]: the cross-correlation of z and d at lags w and -w. Reversing z turns all lags into one convolution, done with a single FFT/NTT product in O(n log n); values stay below 9n, so one prime modulus is exact. Horizontal neighbours are pairs (i-1, i) except where a row break falls, that is where i is a multiple of w. With c[i] = z[i-1]*d[i] + d[i-1]*z[i], the horizontal part is sum(c) minus the sum of c[w], c[2w], ..., which costs n/w per width and O(n log n) in total by the harmonic sum. A partial last row needs no special case. Finally nth_element returns the answer. Total O(n log n) for n = 500000.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 NTT solution passes all 3 samples (7, 11, 35). Against a literal grid simulation (build the grid for every width, add the 4 neighbours of each zero cell): full vector f(1..n) equal on all 21844 strings over digits 0-3 with length 1 to 7 and on 3000 random strings with n <= 300; k-th largest equal on 1500 more random inputs against a separate Python simulation. 0 mismatches. n = 500000 (random, alternating 0/9, all zero, half 9 half 0) runs in at most 0.11 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "fft",
+      "contribution-technique"
+    ],
+    "tags": [
+      "string",
+      "math",
+      "fft"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "fft",
+      "contribution-technique"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "fft: the vertical part is a correlation at every lag 1..n with n = 5*10^5, which needs a fast convolution; it is the core of the solution. contribution-technique: f(w) is never simulated, it is regrouped into contributions of index pairs (distance w for vertical, consecutive for horizontal). Rejected number-theory (judge tag) and divisor-enumeration: the only number-theoretic step is a loop over multiples of w whose cost is harmonic, no divisibility structure is used; the words are in the summary instead. Rejected prefix-sum: no range sums are taken. Rejected order-statistics, quickselect and sorting: picking the k-th largest at the end is scaffolding that only forces all widths to be computed. Rejected modular-arithmetic: the modulus is an implementation detail of an exact NTT. Rejected simulation: building all grids is O(n^2). No text addressed to an AI in the statement.",
+    "skeptic": "Nothing wrong found; every claim in the solution text holds, including that one prime modulus is exact because each correlation value stays below 9n. contribution-technique is the weaker label but it is used as an idea: no grid is evaluated, each index pair is asked for which widths it counts (distance w for vertical, every width not dividing the later index for horizontal), and that regrouping is what turns f into a convolution. Considered and not added: number-theory (judge tag), sieve and divisor-enumeration (the loop over multiples of w only removes row breaks at harmonic cost; the corpus uses these labels for primes and divisors), order-statistics and quickselect (picking the k-th largest is the last line, it only forces all widths to be computed), prefix-sum (no range sums), string-matching (nothing is matched)."
+  },
+  "skeptic_check": "Derived the same split from the statement (vertical pairs are index pairs at distance w, so a correlation; horizontal pairs are all consecutive pairs except those at multiples of w). My literal grid simulation gives f = 7 3 11 4 7 for 20103, as in the statement, and all 3 sample answers (7, 11, 35). The proposer's program and my own one (a single complex FFT carrying both signals, full sort at the end) match the grid simulation on 4000 random strings with n <= 400 and random k: 0 mismatches. On six strings with n = 500000 (random, half zeros, alternating 0 and 9, 9s then 0s, all zeros, a single zero) and k = 1, n/2 and n the two fast programs agree; the proposer's takes 0.06 s."
+}

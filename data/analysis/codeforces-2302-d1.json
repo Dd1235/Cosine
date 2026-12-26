@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-2302-d1",
+  "title": "Second Derivative (Permutation)",
+  "source_url": "https://codeforces.com/contest/2302/problem/D1",
+  "solution": "Let d = p_2 - p_1, let P be the prefix sums of b and S the prefix sums of P. Then p_i = p_1 + (i-1)*d + S_i, so b leaves two unknowns, p_1 and d. p_1 is fixed by shifting the minimum to 1. For d, use that p is a permutation of 1..n: |p_n - p_1| <= n-1, so (n-1)*d + S_n lies in [-(n-1), n-1]. That interval has length 2(n-1), so at most 3 integers d are possible. For each one, build the values, shift them and check with a seen array that they are exactly 1..n. This costs O(n) per candidate and O(n) overall for n = 2*10^5. Each prefix sum of b is a difference of two first differences, so if one leaves [-2(n-1), 2(n-1)] the answer is -1; this early exit also keeps S inside 64 bits when b_i is as large as 2*10^9. The bound on d depends on the values being 1..n, so it does not carry over to version D2.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution passes all 5 sample cases. For n <= 6 every b in [-(2n-1), 2n-1]^(n-2) was compared with the second derivatives of all permutations, and for n = 7, 8, 9 the b of every permutation was solved: 694901 cases, 0 mismatches. 60000 random cases with n <= 40 match a brute force over every pair (p_1, p_2). At most 3 candidates were ever tried. n = 2*10^5 runs in about 0.04 s, including b = +-2*10^9."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "constructive-algorithm",
+      "prefix-sum"
+    ],
+    "tags": [
+      "array",
+      "math",
+      "constructive-algorithm",
+      "permutation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "constructive-algorithm",
+      "prefix-sum"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "constructive-algorithm: the permutation is rebuilt directly from b after a counting bound leaves at most three starting differences.\nprefix-sum: integrating b twice (prefix sums of prefix sums) is the reconstruction itself, not a side step.\nRejected binary-search and ternary-search (judge tag binary search): that is the method for D2, where values reach 10^9; with a permutation the endpoint bound leaves at most 3 candidates and a linear check is what anyone would write.\nRejected brute-force: trying 3 candidates is a consequence of the bound, not an exhaustive search.\nRejected difference-array: the input is a second difference, but the label is for range updates; the words second difference array are in the summary.\nRejected hash-map and sorting: the permutation test is a seen array.\nStatement contains nothing addressed to an AI.",
+    "skeptic": "No defects found. The bound is right and is what sets this version apart: the ends of a permutation of 1..n differ by at most n-1, so (n-1)*d is confined to a window of length 2(n-1) and at most 3 values of d survive. prefix-sum is earned because integrating b twice is the reconstruction itself, and the small version codeforces-2304-g1 keeps it for the same reason. Considered and not added: binary-search and ternary-search (judge tag binary search; the D2 method does work here and I ran it, but these limits need no search at all, so that label belongs on D2), brute-force (three candidates left by a bound is not an exhaustive search; it is right for n <= 2500 in 2304-g1), difference-array (the second difference is the input, not a range-update tool), sorting and hash-map (the permutation test is a seen array)."
+  },
+  "skeptic_check": "I first solved it by another route (the spread max - min is convex in the first difference and must equal n-1, two binary searches) and also wrote an exact big-integer version that gets the first difference from the sum and the sum of squares. The solver's routine matches the tables of second differences of all n! permutations for n = 3 to 9, near misses of each, and every b with |b_i| <= 4n for n <= 5: 887,681 cases, 0 mismatches. It matches my spread solver on 200,000 random cases with n <= 122 (66,437 known to be solvable). It never tried more than 3 first differences. The rebuilt program is right on the samples, on n = 2*10^5 (random, zigzag, all zero, all +-2*10^9, one entry off) and on 10^4 tests of n = 20, checked against the quadratic, in at most 0.02 s."
+}

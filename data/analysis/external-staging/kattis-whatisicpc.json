@@ -1,0 +1,24 @@
+{
+ "id": "kattis-whatisicpc",
+ "platform": "kattis",
+ "title": "What Really Is ICPC?",
+ "slug": "whatisicpc",
+ "source_url": "https://open.kattis.com/problems/whatisicpc",
+ "source_topic": "ICPC / 2026 South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+ "source_text": "What does ICPC really stand for? You and your friend are trying to figure this out. Your friend has a suggestion of four words that they think ICPC stands for, but you’re suspicious. An acronym is formed from the first letter of each word, in order. Given the four words your friend suggests, is the acronym of those four words ICPC? Input The input consists of a single line containing the four words your friend suggests, separated by spaces. Each word consists of at most $100$ uppercase and lowercase English letters ( A – Z and a – z ). The first letter of each word is uppercase. Output Output $1$ if the acronym of these words is equal to ICPC, and $0$ otherwise. Sample Input 1 Sample Output 1 International Collegiate Programming Contest 1 Sample Input 2 Sample Output 2 Introspective CoLIEgiAte PanCake CookinG 1 Sample Input 3 Sample Output 3 Undergraduate Competitive Programming Club 0",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 1.2,
+  "label": "easy",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:19:03+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+  "position": 20,
+  "full_solves": 331
+ }
+}

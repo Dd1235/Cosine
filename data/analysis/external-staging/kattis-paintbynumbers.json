@@ -1,0 +1,24 @@
+{
+ "id": "kattis-paintbynumbers",
+ "platform": "kattis",
+ "title": "Painting By Numbers",
+ "slug": "paintbynumbers",
+ "source_url": "https://open.kattis.com/problems/paintbynumbers",
+ "source_topic": "ICPC / 2026 North America Mid-Central Regional",
+ "source_text": "Monocarp and Polycarp receive a black-and-white $n\\times m$ template. Every black square must receive exactly one coat of paint, while every white square must remain unpainted. The paint itself comes from a palette of $k$ distinct RGB colors and need not be black. Each palette color may be reused on any number of different squares. A palette color $(r,g,b)$ is dark when $r+g+b<384$ . Only dark palette colors may be used for painting; all other palette colors are unavailable during the game. Before the game, Polycarp may secretly paint any number of distinct black squares, one at a time, using any dark color from the palette. Order matters. Then Monocarp moves first, and the players alternate painting one remaining black square with any dark color from the palette. The player who paints the final black square wins. If no square remains when the game starts, Polycarp is considered the winner. Count the secret painting sequences after which Polycarp will win. The empty sequence is allowed. Two sequences are distinct if their lengths differ, or if at some position they choose a different square or a different palette color. Input The first line contains $n$ , $m$ , and $k$ ( $1\\le n,m\\le 500$ , $1\\le k\\le 100$ ). The next $n$ lines describe the template using . for white and # for black. Each of these lines contains exactly $m$ characters, without spaces. The final $k$ lines contain the RGB triples in the available palette. Each line contains three space-separated integers $r$ , $g$ , and $b$ ( $0\\le r,g,b\\le 255$ ). The $k$ RGB triples are pairwise distinct, and at least one color is dark. Output Output the number of winning secret sequences modulo $998\\, 244\\, 353$ . Sample Explanation In the fourth sample, there are $2\\, 725\\, 417\\, 857$ winning secret sequences before taking the modulus, so the required output is $728\\, 929\\, 151$ . Sample Input 1 Sample Output 1 5 5 3 ..... .#... .#... .#### ..... 255 0 0 0 255 0 0 0 255 554311 Sample Input 2 Sample Output 2 1 1 2 # 0 0 0 255 255 255 1 Sample Input 3 Sample Output 3 2 3 1 ... ... 0 0 0 1 Sample Input 4 Sample Output 4 1 8 4 ######## 0 0 0 1 0 0 0 1 0 0 0 1 728929151",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 6.7,
+  "label": "hard",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:18:05+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC North America Mid-Central Regional",
+  "position": 4,
+  "full_solves": 19
+ }
+}

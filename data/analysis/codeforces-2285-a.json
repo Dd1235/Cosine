@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-2285-a",
+  "title": "Composite Permutation",
+  "source_url": "https://codeforces.com/contest/2285/problem/A",
+  "solution": "If i >= 2 and p_i >= 2 then i is a divisor of i * p_i strictly between 1 and the product, so the product is always composite. The only products that can fail are the ones that use the number 1: at index 1 the product is p_1 itself, so p_1 must be composite, and at the index i holding the value 1 the product is i, so i must be composite. The smallest composite number is 4, so for n <= 3 neither is possible and the answer is -1. For n >= 4 take the identity permutation and swap the entries at positions 1 and 4: p_1 = 4, p_4 = 1, and every other product is i * i with i >= 2, which is composite. This is O(n) per test case, trivial for n <= 100 and t <= 100.",
+  "solution_check": {
+    "verified": true,
+    "how": "Ran the program on the sample (n = 1, 4, 5): -1 matches and the two printed permutations pass a checker written from the statement's definition of composite. Brute force over all permutations for n = 1..8 shows a valid one exists exactly for n >= 4, matching the program. Checked the printed permutation for every n from 1 to 100: all valid, -1 only for n = 1, 2, 3."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "constructive-algorithm",
+      "number-theory"
+    ],
+    "tags": [
+      "constructive-algorithm",
+      "math",
+      "number-theory",
+      "array"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "constructive-algorithm",
+      "number-theory"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "constructive-algorithm: the whole answer is an explicit permutation (identity with 1 and 4 swapped) plus a small-n impossibility argument.\nnumber-theory: the one observation needed is about prime versus composite products, so it is a fair secondary label but not a deep one.\nRejected primality-test and sieve: nothing is ever tested for primality in the solution.\nRejected greedy: no sequence of choices is being optimised.\nRejected bipartite-matching: matching indices to values would work at n <= 100 but nobody would write it.\nJudge tags (constructive algorithms, math) agree. No embedded instructions in the text.",
+    "skeptic": "constructive-algorithm is the honest main label. number-theory at 0.5 is fair: the one fact used is about prime and composite products, and nothing deeper. Agree with leaving out primality-test and sieve, since nothing is tested, and bipartite-matching, which does decide existence for n <= 100 but is not what anyone would look this problem up for. The summary is accurate and already contains the words permutation, composite and prime. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived the same construction before reading the proposal (only index 1 and value 1 are constrained; swap 1 and 4). My own checker, built from the statement's definition of composite, accepts the proposer's program on the sample and on every n = 1..100. Exhaustive search over all permutations for n = 1..9 and a bipartite matching (index to value) for every n = 1..100 both confirm that a valid permutation exists exactly when n >= 4. For n = 4..8 I also checked every permutation: it is valid if and only if p_1 is composite and the value 1 sits at a composite index, which is the characterisation the solution relies on."
+}

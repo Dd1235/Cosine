@@ -1,0 +1,33 @@
+{
+  "id": "codeforces-2285-a",
+  "title": "Composite Permutation",
+  "slug": "2285-a-composite-permutation",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2285/problem/A",
+  "source_topic": "Codeforces / Contest 2285",
+  "source_tags": [
+    "constructive algorithms",
+    "math"
+  ],
+  "statement": "Given n up to 100, construct a permutation p of 1..n such that the product i * p_i is composite (not prime and not 1) for every index i, or print -1 if none exists. A product of two numbers that are both at least 2 is always composite, so only the number 1 matters: pair it with a composite number by swapping 1 and 4 when n >= 4.",
+  "tags": [
+    "constructive-algorithm",
+    "math",
+    "number-theory",
+    "array"
+  ],
+  "patterns": [
+    "constructive-algorithm",
+    "number-theory"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "constructive-algorithm": 0.95,
+      "number-theory": 0.5
+    }
+  },
+  "difficulty": 800
+}

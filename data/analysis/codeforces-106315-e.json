@@ -1,0 +1,42 @@
+{
+  "id": "codeforces-106315-e",
+  "title": "The Perfect View",
+  "source_url": "https://codeforces.com/gym/106315/problem/E",
+  "solution": "Fix a cafe C. If P is strictly inside triangle (C, Lj, Lk), so is every point of the open segment from C to P, so P may be taken arbitrarily close to C. Then only its direction matters: the triangle contains it exactly when the direction lies strictly inside the angle, below 180 degrees, between C->Lj and C->Lk. So each cafe asks for the direction covered by the most pairs. Sort the landmarks by polar angle using half-plane and cross product tests (values stay below 9*10^18, so 64 bits suffice). A rotating pointer gives left[i], the number of landmarks within 180 degrees counterclockwise of landmark i; the other m-1-left[i] lie clockwise, because no two are opposite. The count for the first gap is an O(m) sum. When the ray passes landmark i, pairs ending at i stop and pairs starting at i begin, so the count changes by left[i] - (m-1-left[i]). Take the maximum over all gaps and cafes. This is O(N M log M) per test, and the bounds on the sums give at most 8*10^6 * log 400 steps.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 ray sweep and a second C++17 version (difference arrays on the gaps) print the sample 3 and 2. Stress against an exact brute force that ignores the near-the-cafe reduction: it intersects all lines through the triangle sides and tests the centroid of every triple of intersection points in exact arithmetic, so every cell of the plane is covered. 3185 random tests with N <= 3, M <= 7 agree. 400 more tests with M <= 24 and coordinates up to 10^9 agree with a Python big-integer count per direction. 50 tests of N = M = 400 run in 0.27 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "geometry",
+      "line-sweep",
+      "two-pointers",
+      "orientation-test"
+    ],
+    "tags": [
+      "geometry",
+      "sorting",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "geometry",
+      "line-sweep",
+      "two-pointers",
+      "orientation-test"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "geometry: the key step is the reduction from points in triangles to directions inside angles. line-sweep: a ray sweeps by angle around each cafe and the pair count is updated at each landmark. two-pointers: a rotating pointer over the cyclic angular order gives the half-plane counts in O(m). orientation-test: every comparison is a cross product sign, for the polar sort and the 180 degree test. The canonical list has no angular-sweep label, so the phrase is in the summary. Rejected sorting as a pattern (the polar sort only prepares the sweep; kept as a tag). Rejected point-in-polygon (no containment test is run after the reduction). Rejected difference-array (works for adding arcs to gaps, but the running update is simpler). Rejected convex-hull and ternary-search (the depth is not unimodal in the angle).",
+    "skeptic": "Solution text, labels and tags stand; only the summary changed. It kept the story nouns (cafe, landmarks), never said 'containing a point' and did not mention cross products. In an offline copy of the search (corpus plus this batch, fused BM25 + dense rank) 'maximum number of triangles containing a point' goes 11 -> 1, 'triangles strictly containing a point' 10 -> 1, 'half plane counting with cross product' 60 -> 5, 'angular sort two pointers' 15 -> 6. Cost: 'polar angle sort' 1 -> 2 and 'cafe landmarks triangle view' 1 -> 2. I wrote the queries, so this is a sanity check, not a benchmark. Labels tried and kept: orientation-test is more than plumbing, because replacing the exact cross products by atan2 on doubles gave wrong answers on 382 of 872 valid tests with landmarks near two opposite corners; two-pointers is a real rotating pointer over the cyclic order; line-sweep is the closest canonical name for an angular sweep. Considered and not added: sorting (the polar sort only prepares the sweep, already a tag), binary-search (can replace the pointer, no better), difference-array (works on the gaps, but the running update is simpler), point-in-polygon and rotating-calipers (neither is used)."
+  },
+  "skeptic_check": "Derived the same reduction (only the direction from the cafe matters, sweep the polar order) before opening the proposal, then wrote my own O(n m^2) program on a different scheme: lines sorted modulo pi, tracking both the ray and its opposite, 128-bit cross products. Independent exact brute force that does not use the near-the-cafe reduction: it visits every cell of the arrangement of all lines through the cafe and the landmarks (each crossing plus an infinitesimal step, decided symbolically). 46,920 random tests with N <= 3, M <= 14: brute force, mine and theirs all agree. 17,604 valid tests with M <= 60 and coordinates up to 10^9, most of them packed into the extreme corners, and 42 tests of 400 by 400: mine and theirs agree. (They differ only on inputs with collinear triples, which the statement forbids.) Sample passes. 50 tests of 400 by 400 take at most 0.23 s against 3 s. Products stay below 8*10^18, so 64 bits are enough, as the text says."
+}

@@ -1,0 +1,50 @@
+{
+  "id": "codeforces-106897-m",
+  "title": "Twin Routes",
+  "source_url": "https://codeforces.com/gym/106897/problem/M",
+  "solution": "The new edge closes one cycle. Two cities have two shortest routes only if they hang from opposite vertices of an even cycle c_1..c_2k, so the number of twin pairs is T = sum of s_i * s_(i+k), where s_i is the size of the component hanging from c_i. Lemma: some 4-cycle is always at least as good. Let b = s_k, a = s_(k+1), P = max(s_2..s_k) at index p and Q = max(s_(k+1)..s_(2k-1)) at index r. If b/P + a/Q >= 1, the 4-cycle with middle edge (c_k, c_(k+1)) gives at least T; otherwise a weighted average of the values for middle edges (c_p, c_(p+1)) and (c_(r-1), c_r) does. So choose a middle edge (b,c) with side sizes X + Y = n, a neighbour of b with component size A and a neighbour of c with component size D. The value is A*(Y-D) + (X-A)*D, linear in A and in D separately, so only the largest and smallest sizes matter. Compute subtree sizes in one traversal, keep the two largest and two smallest neighbour sizes per vertex to exclude the other endpoint, and try 4 combinations per edge. O(n) time and memory, 64-bit values.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution matches the sample; compared with a literal brute force (every new road, BFS counting shortest routes from every city) on 30,000 random trees with n <= 11 and 1,200 with 12 <= n <= 30, no differences. The 4-cycle lemma and its two-case proof were checked on 7.3 million size sequences (k up to 12), no violations. n = 2*10^5 path, star, caterpillar, double star and random trees run in at most 0.02 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "tree-dp",
+      "greedy",
+      "dfs"
+    ],
+    "tags": [
+      "tree",
+      "graph",
+      "greedy",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "tree-dp"
+    ],
+    "rejected_patterns": [
+      {
+        "pattern": "greedy",
+        "reason": "Filler, and misleading. The accepted solution scans every middle edge and tries both the largest and the smallest neighbour component on each side; there is no greedy choice. The natural greedy (always take the largest neighbour components) is wrong: it fails on 5040 of 18244 labelled trees with n = 4..7 and on 15934 of 20000 random trees with n = 8..40. 'Only 4-cycles matter' is a structural lemma, not a greedy step."
+      },
+      {
+        "pattern": "dfs",
+        "reason": "Scaffolding: one rooted traversal to get subtree sizes, and the proposer's own code uses BFS order. The idea it serves is already covered by tree-dp. Only 3 of the 16 recently labelled tree-dp problems in the corpus carry dfs."
+      }
+    ],
+    "added_patterns": [],
+    "rejected_tags": [
+      "greedy"
+    ]
+  },
+  "notes": {
+    "solver": "tree-dp: component sizes on both sides of every edge, plus the best and worst neighbour sizes per vertex, are the whole computation. greedy: only 4-cycles are considered, and for each middle edge only extreme neighbour sizes. dfs: the sizes come from a single rooted traversal. Rejected exchange-argument: the lemma is proved by a weighted average of two candidates, not by swapping an order. Rejected tree-diameter: a long path is not better, length 3 is enough. Rejected rerooting-dp: the other side of an edge is just n minus the subtree size. Rejected bfs/shortest-path: they appear only in the statement. Rejected contribution-technique and counting: the pair count is a single product formula.",
+    "skeptic": "Solution stands. I re-proved both cases of the 4-cycle lemma by hand: when b/P + a/Q >= 1 the central 4-cycle wins term by term, otherwise suitable weights exist exactly because (P-b)(Q-a) > ab, so the solution text is right. Removing the two labels does not hurt the queries that should find this problem: BM25 rank for 'tree dp subtree sizes' goes 6 -> 4, 'two different shortest paths between vertices tree' 6 -> 3, 'add an edge to a tree to maximize pairs with two shortest paths' stays 1; 'greedy on trees' drops 51 -> 323. The tag greedy is removed for the same reason. Considered and not added: rerooting-dp (the other side of an edge is just n minus the subtree size, no second pass), exchange-argument (corpus use is swap/ordering proofs; this lemma is a weighted average), tree-diameter, bfs, cycle-detection, contribution-technique. dynamic-programming follows from the family rule. Summary is accurate, 63 words, 375 characters, unchanged."
+  },
+  "skeptic_check": "Derived the 4-cycle lemma and the per-edge formula independently and wrote my own O(n) solution plus a literal brute force (every new road, BFS route counting). Samples pass. My solution, the brute force and the proposer's recompiled sol.cpp agree on all 18247 labelled trees with n = 3..7 and on 20000 random trees with n = 8..14. Both programs also match an all-pairs evaluation of every even cycle on 15300 random trees with n = 15..300 and on all 141081 rooted tree shapes with n = 3..15, where no longer cycle ever beat the best 4-cycle. On 8 shapes with n = 2*10^5 (path, star, random, caterpillar, double star, binary, broom, spider) both agree and take at most 0.031 s."
+}

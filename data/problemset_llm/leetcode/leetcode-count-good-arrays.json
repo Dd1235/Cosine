@@ -1,0 +1,28 @@
+{
+  "id": "leetcode-count-good-arrays",
+  "title": "Count Good Arrays",
+  "slug": "count-good-arrays",
+  "platform": "leetcode",
+  "source_url": "https://leetcode.com/problems/count-good-arrays/",
+  "source_topic": "LeetCode / Weekly Contest 533",
+  "difficulty": "Medium",
+  "acceptance_rate": 54.3,
+  "source_tags": [],
+  "statement": "Given an array nums with n up to 10^5 and every nums[i] at most 100, the task is to count, modulo 10^9+7, the arrays b with 1 <= b[i] <= nums[i] whose adjacent elements differ by at most 1. Because values stop at 100, dynamic programming over the last chosen value works: ways[v] at each position sums the previous ways of v-1, v and v+1, about 10^7 steps.",
+  "tags": [
+    "array",
+    "dynamic-programming",
+    "counting"
+  ],
+  "patterns": [
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "dynamic-programming": 0.98
+    }
+  }
+}

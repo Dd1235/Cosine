@@ -1,0 +1,31 @@
+{
+ "id": "codechef-ic26lr",
+ "title": "Take the L",
+ "slug": "ic26lr",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/IC26LR",
+ "source_topic": "ICPC / 2026 Preliminary Online - Post-Contest",
+ "source_tags": [],
+ "statement": "Given n points in the plane with pairwise distinct x and pairwise distinct y, n up to 2*10^5, every point must shoot either a right and an up ray or a left and a down ray. The task is to decide whether rays of different points can avoid crossing. Equivalently, one vertical or horizontal line must split the points into two increasing chains, checked by sorting and counting descents.",
+ "tags": [
+  "geometry",
+  "sorting",
+  "permutation"
+ ],
+ "patterns": [
+  "geometry",
+  "sorting"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "geometry": 0.85,
+   "sorting": 0.7
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

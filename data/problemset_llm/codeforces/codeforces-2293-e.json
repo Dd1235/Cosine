@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-2293-e",
+  "title": "Subsegment Inversion",
+  "slug": "2293-e-subsegment-inversion",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2293/problem/E",
+  "source_topic": "Codeforces / Contest 2293",
+  "source_tags": [
+    "bitmasks",
+    "divide and conquer",
+    "hashing",
+    "meet-in-the-middle",
+    "probabilities",
+    "shortest paths",
+    "trees"
+  ],
+  "statement": "Given n binary strings of equal length m with n*m up to 5*10^6, count pairs where inverting exactly one contiguous segment turns one string into the other. In the array of xors of neighboring bits a segment flip changes exactly two positions, so the task is to count pairs at Hamming distance 2, by hashing every string with each single position flipped and matching equal hashes.",
+  "tags": [
+    "string",
+    "bit-manipulation",
+    "counting"
+  ],
+  "patterns": [
+    "string-hashing",
+    "randomized-algorithm",
+    "meet-in-the-middle",
+    "difference-array"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "string-hashing": 0.9,
+      "randomized-algorithm": 0.78,
+      "meet-in-the-middle": 0.65,
+      "difference-array": 0.6
+    }
+  }
+}

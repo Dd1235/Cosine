@@ -1,0 +1,33 @@
+{
+  "id": "leetcode-minimum-cost-to-delete-array",
+  "title": "Minimum Cost to Delete Array",
+  "slug": "minimum-cost-to-delete-array",
+  "platform": "leetcode",
+  "source_url": "https://leetcode.com/problems/minimum-cost-to-delete-array/",
+  "source_topic": "LeetCode / Weekly Contest 529",
+  "difficulty": "Hard",
+  "acceptance_rate": 50.1,
+  "source_tags": [],
+  "statement": "Given an array with n up to 10^5 and possibly negative values, an operation deletes a subarray of length at least two, costing its first plus last element. The task is the minimum cost to delete everything. Deletions nest like bracket pairs, so any even-size set of elements containing both ends can be paid. A greedy takes all negative interior values and fixes odd parity with the smallest absolute value.",
+  "tags": [
+    "array",
+    "greedy",
+    "math",
+    "dynamic-programming"
+  ],
+  "patterns": [
+    "greedy",
+    "parity-argument",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "greedy": 0.87,
+      "parity-argument": 0.85,
+      "dynamic-programming": 0.5
+    }
+  }
+}

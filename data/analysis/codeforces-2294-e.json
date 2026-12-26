@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-2294-e",
+  "title": "Magnetic",
+  "source_url": "https://codeforces.com/contest/2294/problem/E",
+  "solution": "Let D be the distance between the tokens. Pulling a leaf that hangs off the inside of their path shortens D by 2 and keeps the midpoint fixed; a leaf beyond one token keeps D and moves the midpoint by 1; a leaf with a token on it shortens D by 1 and moves the midpoint by 1/2. So operations = D/2 + distance travelled by the midpoint. The tokens can only meet at a branching vertex or a leaf, i.e. where degree != 2. Let f(v) be the distance to the nearest such vertex (multi-source BFS). D even: the midpoint m is a vertex and D/2 + f(m) is always achievable. D odd: a token must be pulled while standing on some leaf l. If the way to l has j edges off the path, pulling l first carries the midpoint from the middle edge to the vertex w at depth j below that edge on the way to l, so the cost is (D+1)/2 + j + f(w). Take the minimum over all leaves. A DFS from the middle edge keeps the current path on a stack, so w is read in O(1). Total O(n) time and memory.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution passes all 4 sample cases. Compared with a literal BFS over pairs of token positions (one move per leaf): all labelled trees with n = 2..7 and all token pairs (373743 cases), 186053 random cases with n <= 18 in six tree shapes, and 38400 cases with n 15-60 and long spines, 0 mismatches. n = 200000 as a path, star, caterpillar and random tree, and 10^4 tests of n = 20, each run in about 0.02 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "multi-source-bfs",
+      "dfs",
+      "parity-argument"
+    ],
+    "tags": [
+      "tree",
+      "graph",
+      "bfs",
+      "dfs"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "multi-source-bfs",
+      "dfs",
+      "parity-argument"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "multi-source-bfs: distance from every vertex to the nearest vertex of degree != 2 is the core table; the odd case reads it at many different vertices.\ndfs: the odd case tries every leaf in one traversal from the middle edge, using the DFS stack to get the vertex at depth j. Checked that trying only the leaves nearest to the path is wrong (439 of 33694 odd cases).\nparity-argument: the distance changes parity only when a token is pulled while on a leaf, so an odd distance forces a visit to a leaf.\nRejected tree-dp and dynamic-programming (judge tag dp): the nearest-special-vertex table could also be filled by a two-pass DP, but it is a plain distance.\nRejected binary-lifting and lca: a k-th ancestor query per leaf also works, but the DFS stack replaces it.\nRejected shortest-path: only unweighted tree distances, already covered by the BFS label.\nRejected greedy and constructive-algorithm (judge tags): the proof is a potential argument on the midpoint, and only the count is printed.\nNo text addressed to an AI in the statement.",
+    "skeptic": "Nothing wrong found. My formula and the midpoint formula in the text are different routes to the same numbers, and the steps of the text check out: every pull costs 1 = half the drop in distance plus the midpoint move, and meetings happen only where the degree is not 2. multi-source-bfs and parity-argument come up in both derivations. dfs is the weakest of the three but real: the odd case needs information about the path to each leaf (they read the vertex at depth j from the DFS stack, I carry a path minimum). The summary is on the first page for 15 of 16 test queries and stays. Considered and not added: tree-dp and dynamic-programming (judge tag; the nearest-vertex table could be filled in two passes, but it is a plain distance), shortest-path (unweighted, covered by the BFS label), greedy and constructive-algorithm (judge tags; the program makes no choice and prints only a count), tree-center and tree-diameter (the midpoint belongs to the token path, not to the tree). Nothing in the statement is addressed to an AI."
+  },
+  "skeptic_check": "Derived before reading the proposal, with a different formula: the tokens can only meet at a leaf or at a vertex of degree >= 3. For an even distance the answer is the minimum over such vertices v of max(dist(a,v), dist(b,v)); for an odd one a token must waste one pull while on a leaf, which I handle with the path minimum of the distance to the nearest leaf. My program, the proposer's and a literal BFS over token positions agree on all 41,592 inputs with n = 2..6 (every labelled tree, every ordered pair) and on 22,400 random ones with n <= 26. The two programs also agree on 12,000 trees with n = 50..600 and on 9 limit inputs (n = 2*10^5, or 10^4 tests of n = 20), where the proposer's takes at most 0.03 s. The 4 samples pass. Three planted bugs are caught."
+}

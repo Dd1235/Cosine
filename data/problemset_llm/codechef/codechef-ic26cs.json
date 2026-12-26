@@ -1,0 +1,28 @@
+{
+ "id": "codechef-ic26cs",
+ "title": "Cyclic Shift",
+ "slug": "ic26cs",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/IC26CS",
+ "source_topic": "ICPC / 2026 Preliminary Online - Post-Contest",
+ "source_tags": [],
+ "statement": "Given an array of n integers, n up to 2*10^5, the task is to pick a cyclic shift (rotation) that minimizes the maximum absolute difference between adjacent elements. On a circle the array has n adjacent differences and each rotation cuts exactly one of them, so cut the largest: the answer is the second largest circular difference. Checking every cut with prefix and suffix maximums is also linear.",
+ "tags": [
+  "array",
+  "greedy"
+ ],
+ "patterns": [
+  "greedy"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "greedy": 0.65
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

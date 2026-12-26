@@ -1,0 +1,51 @@
+{
+  "id": "codeforces-2206-l",
+  "title": "Onion",
+  "source_url": "https://codeforces.com/contest/2206/problem/L",
+  "solution": "The n points are exactly the points of the lattice y = ax + b (mod n) inside an n by n square, so the lattice has determinant n. Reduce the basis (1, a), (0, n) with Gauss's two-vector version of the Euclidean algorithm. The shortest vector u has length at most 1.075 sqrt(n), so the points lie on at most 1.52 sqrt(n) + 1, about 48,000, parallel rows in direction u, each a run of consecutive lattice points stored as an interval [l, r]. In basis coordinates, one monotone chain over left ends and one over right ends give the hull; its doubled area times n is the output. In the first and last row every point is on the boundary, in any other row only an end can be, so a peel drops the two outer rows and trims at most one point per side elsewhere. What is left is the set of lattice points strictly inside a convex polygon, so rows stay intervals. Total O(k sqrt n), about 1.5*10^7 steps, under 0.1 s. The original O(log n) per layer method (move edges inward one lattice step, track corners by continued fractions) is also correct, but harder.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ and big-integer Python versions pass all 3 samples. Against literal peeling of the point set: every (n,a,b) with n <= 32 (11,440 triples), 66,773 random triples with n <= 700, and further random and structured cases (small a, a near n, near n*p/q, near sqrt n, golden ratio, common factors): 9.1M cases n <= 60, 670,696 with n <= 3,000, 9,734 with n <= 100,000, 401 with n from 300,000 to 1,500,000 and 28 with n from 9,000,000 to 10,000,000, all at k = 300; 0 mismatches. For n up to 10^9 literal peeling is infeasible; there C++ equals Python on 2,772 cases, and the length and boundary invariants held on 387,243 random and 1,646,609 structured cases (at most 107 nodes, worst 0.016 s)."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "The n points are exactly the points of the lattice y = ax + b (mod n) inside an n by n square, so the lattice has determinant n. Reduce the basis (1, a), (0, n) with Gauss's two-vector version of the Euclidean algorithm. The shortest vector u has length at most 1.075 sqrt(n), so the points lie on at most 1.52 sqrt(n) + 1, about 48,000, parallel rows in direction u, each a run of consecutive lattice points stored as an interval [l, r]. In basis coordinates, one monotone chain over left ends and one over right ends give the hull; its doubled area times n is the output. In the first and last row every point is on the boundary, in any other row only an end can be, so a peel drops the two outer rows and trims at most one point per side elsewhere. What is left is the set of lattice points strictly inside a convex polygon, so rows stay intervals. Total O(k sqrt n), about 1.5*10^7 steps, under 0.1 s. The original O(log n) per layer method (move edges inward one lattice step, track corners by continued fractions) is also correct, but harder.",
+  "proposed": {
+    "patterns": [
+      "convex-hull",
+      "gcd",
+      "polygon-area"
+    ],
+    "tags": [
+      "geometry",
+      "math",
+      "number-theory",
+      "convex-hull"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "convex-hull",
+      "number-theory",
+      "polygon-area"
+    ],
+    "rejected_patterns": [
+      {
+        "pattern": "gcd",
+        "reason": "No answer or decision here depends on a common divisor, and the simple O(k sqrt n) method computes no gcd at all. The proposer used gcd as a stand-in name for the Euclidean algorithm, but in the corpus the label marks problems about divisors, multiples and coprimality, so someone searching gcd would get a geometry problem. The taxonomy's own family rule maps euclid-type names to number-theory."
+      }
+    ],
+    "added_patterns": [
+      {
+        "pattern": "number-theory",
+        "reason": "Replaces gcd as the honest name for the key step in both methods: (x, (ax+b) mod n) is a lattice of determinant n, handled by a Euclid-type algorithm (basis reduction, or the recursion on (a, n) with continued fractions)."
+      }
+    ],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "convex-hull: onion layers are the task, and the solution maintains the hull of an implicit lattice point set.\ngcd: gcd is the on-list name for the Euclidean algorithm, which runs on (a, n) to get the first hull in O(log n) points and again as a continued fraction at every corner; number-theory is implied by it and not repeated.\npolygon-area: doubled areas are the output, from the shoelace formula and then a Pick-type recurrence with boundary points.\nRejected geometry as a pattern: convex-hull already implies it, kept as a tag.\nRejected simulation: with n = 10^9 the points cannot be peeled literally, the layers are updated symbolically.\nRejected linked-list and stack: only the container for hull edges and pending deletions.\nRejected modular-arithmetic: (ax+b) mod n only defines the lattice, the first step removes the modulus.\nThe problem has no judge tags.",
+    "skeptic": "Their algorithm is right, and I found no false claim in their text, including the length update and the area recurrence. Changed: (1) the summary and solution text now lead with a much simpler method. With k <= 300 and n <= 10^9 the limits fit O(k sqrt n), and lattice, basis reduction, onion peeling and convex layer are the words a person would search; the old summary described only the harder corner-correction method. (2) gcd became number-theory. That is a judgement call: put gcd back if it is meant to cover every Euclid-type algorithm. polygon-area stays because the doubled area of every layer is the output and comes from the shoelace formula. Considered and not added: simulation (the simple method does carry out the k peels, but on intervals and only after the reduction, which is the actual idea), sqrt-decomposition (sqrt(n) is the number of lattice rows, nothing is split into blocks), geometry (kept as a tag), orientation-test and stack (parts of the monotone chain), modular-arithmetic (only defines the lattice)."
+  },
+  "skeptic_check": "Wrote an unrelated solution (Gauss lattice reduction, rows as intervals, k linear hulls) and my own literal peeling (gift wrapping, then every point tested against every hull edge). All 3 samples pass. Mine, theirs and the literal peeling agree on every (n, a, b) with n <= 40 (22,140 triples), on 1,641,505 cases with n up to 400 and on 75,105 with n up to 6,000. Mine and theirs, which share no idea, agree on 4,068 cases with n about 9*10^8 to 10^9 and on 2,849 with n about 10^6 to 10^9, all layers at k = 300, plus 8 edge cases (n = 1, 2, 3, a = 0, 1, n-1). Slopes were random, small, near n, near n*p/q, near sqrt(n), golden ratio, sharing a factor with n, and built from continued fractions. Largest row count seen 47,904; that input takes 0.06 s, worst sampled 0.09 s."
+}

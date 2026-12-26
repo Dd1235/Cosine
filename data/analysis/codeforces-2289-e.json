@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-2289-e",
+  "title": "The Problem from Silach",
+  "source_url": "https://codeforces.com/contest/2289/problem/E",
+  "solution": "The matches form a binary tree with the athletes as leaves. For each match keep the set W of athletes who can win it. Sibling subtrees are independent, so athlete v can win a match exactly when some possible opponent j has v - j < d, and the best choice is the weakest one, j = max W(sibling). So store each W as a max-heap keyed by number. Process matches in order: pop from each child's heap every v with v - (top of the other heap before popping) >= d. Such a v takes part in this match but no later one, so its answer is depth(v) - depth(match). One side may lose all its candidates, never both. Then merge the smaller heap into the larger one. Athletes left at the final play depth(v) matches. Each athlete is popped once and moved O(log n) times, so the total is O(n log^2 n), or O(n log n) with leftist heaps, for n up to 2*10^5. Climbing the tree separately for each athlete is O(n^2) on a path-like scheme.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++ solutions (small-to-large priority queues; leftist heaps for the weakest possible winner of each match plus binary lifting for the answers) pass both sample cases. Compared with a brute force that enumerates every legal outcome of the whole tournament: all 17183 (scheme, d) inputs with n from 2 to 6 and 9000 random ones with n up to 12, 0 mismatches, also under address and undefined-behaviour sanitizers. 3000 cases with n from 12 to 60 match naive winner sets. On 11 inputs with n = 2*10^5 (path-like, balanced, random; d from 1 to n) the two agree and take at most 0.08 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "dsu-on-tree",
+      "heap",
+      "tree-dp"
+    ],
+    "tags": [
+      "tree",
+      "data-structure"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "dsu-on-tree",
+      "heap"
+    ],
+    "rejected_patterns": [
+      {
+        "pattern": "tree-dp",
+        "reason": "No recurrence over child values gives either the answer or the weakest possible winner of a subtree: after pruning, the next largest candidate has to come out of the merged set. What is left is bottom-up processing order, and the solution text never uses a DP. The label would also pull in the dynamic-programming family and show a heap-merging problem to DP searchers. The proposer gave it 0.4, on the strength of the judge tag."
+      }
+    ],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "dsu-on-tree: this is the canonical name for small-to-large merging, which keeps the merging of possible-winner sets up the match tree fast.\nheap: only the largest number in a set matters and removals are always from the top, so a max-heap (or a mergeable leftist heap) is the exact structure.\ntree-dp: the value 'weakest possible winner of this subtree' is computed bottom-up and decides every match (judge tags dp and trees); low confidence because it needs the merged sets, not only the child values.\nRejected union-find (judge tag dsu): no disjoint sets are maintained, the tag most likely means small-to-large.\nRejected binary-lifting: works for reading the answers once the weakest winners are known (verified), but the heaps give them directly.\nRejected two-pointers and brute-force (judge tags): no such step in either solution.\nRejected segment-tree with tree-flattening: a range maximum with deactivation over leaf order would replace the heaps, not implemented.\nRejected simulation: outcomes are not simulated, only sets of possible winners.\nRejected greedy: choosing the weakest opponent is a one-line observation.",
+    "skeptic": "Only the label list changed; solution, summary and tags stand. dsu-on-tree is right as the canonical name for small-to-large merging, and heap is the exact structure since only the maximum is read or removed. The maximum tree over flattened leaves with deletions also solves it in O(n log n) with no merging; I did not add segment-tree or tree-flattening, because it only swaps the container for 'largest remaining candidate in a subtree', but it is verified if you prefer wider recall. Considered and not added: union-find (judge tag dsu; no sets are searched, the match numbers already name the groups), binary-lifting (only reads answers once the heaps have done the work), two-pointers and brute-force (judge tags with no matching step), greedy, simulation."
+  },
+  "skeptic_check": "Derived independently: an athlete v passes a match exactly when v - (largest number that can win the sibling subtree) < d, and every athlete is dropped at most once. I implemented it a different way (leaves numbered so each match covers a contiguous range, one maximum tree over leaves still alive, no heaps and no merging). It passes both samples and equals my brute force over all 2^(n-1) result assignments on 983 exhaustive (scheme, d) inputs with n = 2..5 and 2500 random ones with n = 6..10; both of the proposer's programs agree on all of them. The harness was mutation-tested: >= changed to > gives 2433 mismatches, and re-reading the opponent's top after popping gives 1470, so the 'top before popping' wording in the solution matters and is right. On 11 inputs with n = 2*10^5 (path-like, balanced, random; d from 1 to n) all three programs agree; theirs takes at most 0.04 s and 24 MB."
+}

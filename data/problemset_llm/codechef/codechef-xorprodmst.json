@@ -1,0 +1,34 @@
+{
+ "id": "codechef-xorprodmst",
+ "title": "XOR Product MST",
+ "slug": "xorprodmst",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/XORPRODMST",
+ "source_topic": "ICPC / Amritapuri Regional 2025",
+ "source_tags": [],
+ "statement": "For up to 10^5 queries with n <= 10^6, find the minimum spanning tree weight of the complete graph on vertices 1 to n where edge (x,y) costs x*y times the xor of all integers from x to y. The prefix xor of 1 to k has a closed form by k mod 4, so zero weight edges leave at most four components and a formula adds the cheapest edges.",
+ "tags": [
+  "graph",
+  "minimum-spanning-tree",
+  "bit-manipulation",
+  "math"
+ ],
+ "patterns": [
+  "minimum-spanning-tree",
+  "prefix-xor",
+  "bit-manipulation"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "minimum-spanning-tree": 0.9,
+   "prefix-xor": 0.8,
+   "bit-manipulation": 0.55
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

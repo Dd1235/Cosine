@@ -1,0 +1,29 @@
+{
+ "id": "codechef-remnsm",
+ "platform": "codechef",
+ "title": "Fair Removals",
+ "slug": "remnsm",
+ "source_url": "https://www.codechef.com/problems/REMNSM",
+ "source_topic": "ICPC / Amritapuri Regional 2025",
+ "source_text": "*As part of the National Quantum Mission, researchers in Bengaluru are developing India’s first indigenous superconducting quantum processor. During the initialization phase, qubits are represented as binary strings that must be purified to reach a ground state. The hardware allows for a specific decoherence operation where any three-qubit subsequence containing both '0' and '1' states can be collapsed and removed from the chain. To achieve maximum quantum coherence, the researchers need to reduce these strings to their shortest possible length. By calculating the minimum final length, you are helping to optimize the error-correction protocols for the next generation of Indian supercomputers.* --- You are given a **binary** string $s$ of length $n$. In one operation, you can choose a subsequence$^\\dagger$ of $s$ of length $3$ such that it contains at least one occurrence of **both** the characters $\\texttt{0}$ and $\\texttt{1}$, and delete it from the string. You cannot perform the operation if the length of the string is smaller than $3$. The remaining characters are concatenated without changing their relative order. Find the **minimum** possible final length of the string $s$ after performing this operation any number of times. $^\\dagger$ A subsequence is a sequence that can be derived from the given sequence by deleting zero or more elements without changing the order of the remaining elements. For example, $\\tt{100}$ and $\\tt{11}$ are subsequences of $\\tt{1001}$, but $\\tt{010}$ and $\\tt{111}$ are not. Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists of two lines of input. - The first line of each test case contains a single integer $n$ — the length of the binary string. - The second line contains the binary string $s$. Output For each test case, output a single integer — the minimum possible final length of the string. Constraints - $1 \\leq t \\leq 10^5$ - $1 \\leq n \\leq 2\\cdot 10^5$ - $s_i \\in \\{\\texttt{0, 1}\\}$ - The sum of $n$ over all test cases won't exceed $2\\cdot 10^5$. Sample Input 4 2 01 3 010 3 000 6 001000 Sample Output 2 0 3 3 **Test case $1$:** The string's length is less than three, so no operation can be performed. The answer is thus the length of the string, i.e. $2$. **Test case $2$:** We can choose the entire string in one operation, since it has length $3$ and contains both $0$'s and $1$'s. This deletes the entire string, so the answer is $0$. **Test case $3$:** All the characters of $s$ are equal, so no operation can be performed.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "2-01-2026",
+ "problem_author": "nishank_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCAMRRP25",
+  "position": 1,
+  "problem_code": "REMNSM",
+  "replay_solves": {
+   "successful": 116,
+   "total": 259,
+   "accuracy": 45.95,
+   "replay_only": true
+  }
+ }
+}

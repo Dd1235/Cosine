@@ -1,0 +1,29 @@
+{
+ "id": "codechef-stmrg",
+ "platform": "codechef",
+ "title": "Set Merging",
+ "slug": "stmrg",
+ "source_url": "https://www.codechef.com/problems/STMRG",
+ "source_topic": "ICPC / Chennai Regional 2025",
+ "source_text": "You are given an integer $n$. You have $n$ sets, denoted $s_1, s_2, \\ldots, s_n$. Initially, $s_i = \\{i\\}$, that is, the $i$-th set contains the single element $i$. Your goal is to merge all the sets into a single set. To achieve your goal, you can perform the following operation: - Select two indices $i$ and $j$ such that $i\\neq j$, $s_i \\neq \\emptyset$, and $s_j \\neq \\emptyset$. That is, choose two distinct non-empty sets. - If this is the $k$-th operation you're performing, create a new set $s_{n+k}$. - Set $s_{n+k} = s_i \\cup s_j$, that is, the new set will be equal to the union of the two chosen sets. - This operation has a cost of $\\min(|s_i|, |s_j|)$, where $|s_i|$ denotes the size of set $s_i$. - Then, set $s_i = \\emptyset$ and $s_j = \\emptyset$. Note that the number of non-empty sets reduces by $1$ in each operation. So, after exactly $n - 1$ operations, you will have exactly one non-empty set (which will be $s_{2n-1}$), and the process will end. You are also given an integer $k$. Determine whether it is possible to achieve a cost of **exactly** $k$ after performing $n - 1$ operations. If it is possible, you also need to output a valid sequence of operations - see the output format below for how. Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists of a single line of input, containing two space-separated integers $n$ and $k$ — the number of initial sets, and the required merge cost, respectively. Output For each test case: - If it is impossible to achieve a score of exactly $k$, output a single integer $-1$. - Otherwise, output $n - 1$ lines. The $i$-th of these lines should contain two **distinct** integers $x_i$ and $y_i$ ($1 \\le x_i, y_i \\le n + i - 1$) — denoting the indices of the sets you want to merge in the $i$-th operation. Note that the initial sets are indexed $1$ to $n$, and the new set created in the $k$-th operation is assigned index $n+k$. **Once sets with indices $x_i$ and $y_i$ are merged, they are considered deleted and cannot be selected again in future operations.** If there are multiple valid sequences, print any of them. Constraints - $1 \\leq t \\leq 10^5$ - $2 \\leq n \\leq 2\\cdot 10^5$ - $1 \\le k \\le 10^{12}$ - The sum of $n$ over all test cases won't exceed $2\\cdot 10^5$. Sample Input 4 5 3 5 4 4 4 3 43 Sample Output -1 1 2 3 6 4 7 5 8 1 2 3 4 5 6 -1 **Test case $1$:** It can be proven that it is impossible to achieve a cost of $3$ after performing $4$ operations. **Test case $2$:** - In the first operation, we select sets $1$ and $2$. They both have size equal to $1$, so the cost of the operation is $1$, and the set $6$ is created of size $2$. - In the second operation, we select sets $3$ and $6$. The set $3$ has size $1$ and set $6$ has size $2$, so the cost of the operation is $1$, and the set $7$ is created of size $3$. - In the third operation, we select sets $4$ and $7$. The set $4$ has size $1$ and set $7$ has size $3$, so the cost of the operation is $1$, and the set $8$ is created of size $4$. - In the fourth operation, we select sets $5$ and $8$. The set $5$ has size $1$ and set $8$ has size $4$, so the cost of the operation is $1$, and the set $9$ is created of size $5$. **Test case $3$:** - In the first operation, we select sets $1$ and $2$. They both have size equal to $1$, so the cost of the operation is $1$, and the set $5$ is created of size $2$. - In the second operation, we select sets $3$ and $4$. They both have size equal to $1$, so the cost of the operation is $1$, and the set $6$ is created of size $2$. - In the third operation, we select sets $5$ and $6$. They both have size equal to $2$, so the cost of the operation is $2$, and the set $7$ is created of size $4$.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "29-12-2025",
+ "problem_author": "nishank_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCCHNRP25",
+  "position": 9,
+  "problem_code": "STMRG",
+  "replay_solves": {
+   "successful": 8,
+   "total": 29,
+   "accuracy": 27.59,
+   "replay_only": true
+  }
+ }
+}

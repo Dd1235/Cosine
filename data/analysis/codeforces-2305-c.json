@@ -1,0 +1,36 @@
+{
+  "id": "codeforces-2305-c",
+  "title": "Who Clapped?",
+  "source_url": "https://codeforces.com/contest/2305/problem/C",
+  "solution": "Neighbours hear every clap at times that differ by exactly 1, so their first-heard times differ by at most 1. If some |a_i - a_(i+1)| > 1, print -1. Otherwise the reports are consistent: if everyone claps at time a_i, then a_j + |i-j| >= a_i for all i and j, so nobody hears a clap too early. To minimise the clappers, suppose person i first heard somebody else, person j. The neighbour of i on the side of j heard that clap one unit earlier, so this neighbour has value a_i - 1. Hence a person with no strictly smaller neighbour must have clapped. These people are also enough. From any other person, step to a neighbour whose value is smaller by 1. The walk keeps its direction, because the person just left has a larger value, and it ends at a forced clapper j with a_j + |i-j| = a_i. The answer is the number of positions with no strictly smaller neighbour. One pass takes O(n) per test.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 (g++ -O2) passes all 8 sample cases. Compared with a brute force that enumerates every assignment of silent or clap time for each person, computes the first-heard times from the definition and stores the minimum number of clappers: all 10291 report vectors for n <= 7 with small times (exhaustive for each n and time bound, 1463 consistent) and 20000 random vectors with n <= 8 (18575 consistent) match, 0 mismatches. n = 2*10^5 and t = 10^4 inputs each run in about 0.02 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy"
+    ],
+    "tags": [
+      "array",
+      "greedy",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: a person with no strictly smaller neighbour is forced to clap, and taking only the forced people is already enough, so this set is the minimum.\nRejected constructive-algorithm (judge tag): only a count is printed; the assignment where everyone claps at a_i appears only in the proof.\nRejected multi-source-bfs: the reports behave like distances from several sources on a path, but nothing is propagated; one look at the two neighbours is enough.\nRejected counting: the answer is a count of local minima, not a frequency-count technique.\nRejected dynamic-programming and two-pointers: each position is decided independently from its neighbours.\nStatement contained nothing addressed to an AI.",
+    "skeptic": "Nothing wrong. greedy is earned here: this is a minimisation with many valid sets of clappers (everyone clapping at a_i always works), and the rule keeps a person only when nobody else can explain the report. The summary gives both the adjacent-difference test and the local-minimum count, and defines the minima so that every position of a plateau counts. Considered and not added: constructive-algorithm (judge tag; only a number is printed), multi-source-bfs (the reports are distances to sources with start times, but they are given and nothing is propagated), counting (no frequency counting). Statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Own program against a brute force that runs every clap configuration (each person silent or clapping at any small time), computes from the definition what everybody hears and keeps the fewest clappers for each report vector: 2,835,454 configurations covering all 211,804 report vectors for n <= 8 with small times (6,764 consistent), 0 mismatches. The proof steps were also tested directly: in 435,026 configurations all 1,087,914 positions with no strictly smaller neighbour clapped exactly at the reported time, and 259,700 downhill walks never turned round and ended at a j with a_j + |i-j| = a_i. All 8 sample cases pass. The proposer's program matches mine on 40,000 random cases with n <= 60 and values up to 10^9, and on n = 2*10^5 (0.01 s)."
+}

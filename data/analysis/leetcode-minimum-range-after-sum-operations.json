@@ -1,0 +1,38 @@
+{
+  "id": "leetcode-minimum-range-after-sum-operations",
+  "title": "Minimum Range After Sum Operations",
+  "source_url": "https://leetcode.com/problems/minimum-range-after-sum-operations/",
+  "solution": "After any operation the replaced number equals the sum of the two kept numbers, so the triple is {x, y, x+y} and its range is (x+y) - min(x, y) = max(x, y). From there, replacing x+y changes nothing, while replacing x gives {x+2y, y, x+y}, whose kept pair is y and x+y and whose range is x+y, which is larger; replacing y is symmetric. Hence every effective operation after the first only increases the range, and at most one operation is ever useful. The range after one operation is the larger of the two kept numbers, so keep the two smallest and overwrite the maximum, which leaves the middle value. With the numbers sorted as x <= y <= z the answer is min(z - x, y). The same result comes from trying no operation and each of the three single operations and taking the best. O(1) time and memory; the limit of 100 plays no role.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17: all 3 samples pass; the formula equals a BFS over every reachable triple with values <= 300 for all 13,824 triples with a, b, c <= 24, and equals the best result over all operation sequences of length <= 5 for all 1,000,000 triples in the constraint range (a, b, c <= 100). The 'try zero or one operation' version agrees on all of them."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "brute-force"
+    ],
+    "tags": [
+      "math",
+      "greedy",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy",
+      "brute-force"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: the proof is a greedy choice, one operation at most and it must overwrite the maximum so that the two smallest values are kept. brute-force: once one operation is known to suffice, checking the original triple and the three single replacements is a complete solution, verified; lower confidence because the O(1) formula min(max - min, median) is just as short. Rejected sorting: ordering three numbers is scaffolding. Rejected bfs and simulation: exploring reachable triples was only my checker and needs the same observation to know when to stop. Rejected gcd: the operation looks like Euclid in reverse, but no gcd is used. Rejected game-theory and constructive-algorithm: single player, and no sequence has to be output.",
+    "skeptic": "greedy describes a real choice here (overwrite the maximum, keep the two smallest, stop after one move), so it is not filler. brute-force is honest at 0.45: trying the original triple and the three single replacements is a complete solution. Tiny wording point, not worth a rewrite: repeating the same replacement leaves the range unchanged rather than larger. Considered and not added: bfs, simulation, sorting, gcd, game-theory."
+  },
+  "skeptic_check": "Derived the same closed form independently, min(max - min, median), then checked it with my own code: 3/3 samples; the entire input domain (1000000 triples, a, b, c <= 100) against the best range over every operation sequence of length <= 4; and the full reachable closure with values capped at 400 for all 1540 sorted triples with entries <= 20. The closure run also asserts the two claims the proof rests on: from any triple of the form {x, y, x+y} no operation lowers the range, and zero or one operation always reaches the optimum. No mismatch."
+}

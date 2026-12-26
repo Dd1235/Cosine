@@ -1,0 +1,46 @@
+{
+  "id": "codeforces-106270-c",
+  "title": "Gas Reservoir",
+  "source_url": "https://codeforces.com/gym/106270/problem/C",
+  "solution": "A reservoir is a connected component of '.' cells under 6-neighbour adjacency in the X by Y by Z grid. Run a flood fill (BFS or iterative DFS) from every unvisited gas cell, give the component an id and store its size; union-find over the three forward neighbours does the same job. A borehole at (x, y) collects every component that has a cell in that column, each once, however often the drill meets it. So for each column walk down z = 0..Z-1, look up the component id of each gas cell, and add the component size only if this column has not already counted that id. A last-seen array indexed by component and stamped with the column number makes this O(1) per cell with no clearing. The answer is the largest column sum. Both phases touch each cell a constant number of times, so a test costs O(XYZ), at most 125,000 cells, and ten tests are trivial for 2 seconds. One reservoir can be a single winding path of tens of thousands of cells, so a queue or an explicit stack is safer than plain recursion.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++17 solutions (BFS flood fill and union-find) pass both sample cases. Stress against a Python brute force that simulates each borehole literally (drill down, remove the whole reservoir at every remaining gas cell): 20,000 random grids up to 5x5x5 with gas density from 0 to 1, 0 mismatches. On four maximum files (10 tests of 50x50x50: all gas, random densities, one long snake, checkerboard) both programs agree and take under 0.1 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "flood-fill",
+      "connected-components",
+      "grid-traversal",
+      "bfs",
+      "union-find",
+      "dfs"
+    ],
+    "tags": [
+      "graph",
+      "grid",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "flood-fill",
+      "connected-components",
+      "grid-traversal",
+      "bfs",
+      "union-find",
+      "dfs"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "flood-fill: labelling the gas reservoirs with their sizes is the whole algorithm.\nconnected-components: a reservoir is by definition a maximal connected component of the grid graph.\ngrid-traversal: 6-neighbour moves on a 3D grid.\nbfs and dfs: either one performs the flood fill and nothing separates them here; a recursive DFS can go very deep.\nunion-find: joins neighbouring gas cells and keeps sizes; written and tested as a full alternative.\nRejected hash-map: a set of ids per column is only the duplicate check.\nRejected brute-force: trying all X*Y columns is the last linear pass, not the idea.\nRejected grid-dp and prefix-sum: a column sum is over distinct components, so nothing accumulates along the grid.\nNo text addressed to an AI in the statement.",
+    "skeptic": "Solution and labels stand; only the summary changed. The old one ended with 'sum distinct component ids per column', which is wrong as written: the sizes are summed, the ids only remove duplicates. I also spelled out three-dimensional, since the tokenizer does not connect it with 3D. In an offline copy of the search 'three dimensional grid' goes from rank 42 to 1 and 'bfs in three dimensional grid' from 39 to 5; 'flood fill 3d grid' and 'gas reservoir' stay at 1; 'sum of distinct component sizes in a column' drops from 3 to 17. I wrote the queries, so read them as a sanity check, not a benchmark. All six labels are earned: flood-fill and connected-components are the solution, and dfs, bfs and union-find are interchangeable, each run here as a complete program. grid-traversal is the most generic one but matches how the corpus labels Counting Rooms (cses-1192). Agree with leaving out hash-map, brute-force, grid-dp and prefix-sum. No text addressed to an AI in the statement."
+  },
+  "skeptic_check": "My own solution (padded grid, explicit-stack DFS, sorted ids per column) and the two proposed programs (BFS and union-find) pass both sample cases. All three match a Python brute force on 9,000 random grids up to 5 x 5 x 6 with gas density from 0 to 1; it finds components by transitive closure of face adjacency, without any flood fill, and takes the union over each column. On five maximum files (10 grids of 50 x 50 x 50 each: all gas, random densities, density near the percolation threshold, checkerboard, one winding path of 31,874 cells) the three agree, at most 0.09 s against a 2 s limit."
+}

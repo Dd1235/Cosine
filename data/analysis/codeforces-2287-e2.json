@@ -1,0 +1,42 @@
+{
+  "id": "codeforces-2287-e2",
+  "title": "Marisa Kirisame and the Game (Hard Version)",
+  "source_url": "https://codeforces.com/contest/2287/problem/E2",
+  "solution": "Unequal maxima, or tied maxima with unequal multiplicity, decide the game at once. Otherwise c equal top pieces remain on each side, and with x_t, y_t the sub-games reached when Alice or Marisa starts trading after t mutual kills, the value for Alice to move is max(x_0, min(y_0, max(x_1, ...))), ending in a draw. Scanning all t is O(n^2), too slow for 10^5. Let G(v) be the number of Alice's pieces >= v minus Marisa's, and H its change since the tied value. Alice wins once H >= c, Marisa once H <= -(c+1). Only values owned by both with H = c-1 (for Alice) or H = -c (for Marisa) lead to another tied state, whose best result over its possible copy counts is stored. Process values from weakest to strongest and keep arrays indexed by G: the nearest weaker value with that balance and each stored result, and the nearest one where the balance first crosses that level. Each of the at most 2*min(n, m) states then needs O(1) lookups, and the earliest event decides, a drawn one letting the loser bail out. Crossing updates cost at most n + m in total, so sorting dominates: O((n+m) log(n+m)).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 passes all 5 samples. Compared for both movers with an exact retrograde solver that allows every duel and treats endless skipping as a draw: exhaustively on the same 356231 small positions as the easy version, and on 1100905 random positions with tied maxima and up to 37 pieces, 0 mismatches. It also equals the quadratic DP on 97900 larger random positions. The formula rests on this testing, not on a full written proof. Six kinds of n = m = 10^5 input run in under 0.03 s; the quadratic DP needs 10.3 s on one of them, so the limit does force the faster transitions."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "game-dp",
+      "game-theory",
+      "dp-optimization",
+      "prefix-sum"
+    ],
+    "tags": [
+      "game-theory",
+      "dynamic-programming",
+      "prefix-sum"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "game-dp",
+      "game-theory",
+      "dp-optimization",
+      "prefix-sum"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "game-dp: win, draw or loss of each tied state is a max/min over smaller tied states, computed from the weakest value up. game-theory: optimal-play reduction to the largest piece, its multiplicity and two useful moves. dp-optimization: at 10^5 the easy version's O(n) scan per state takes about 10 s, so transitions must become O(1). prefix-sum: the scan is replaced by lookups of the nearest value with a given prefix balance (#a - #b), the usual balance-plus-last-occurrence trick; weakest label. Rejected segment-tree, sparse-table and monotonic-stack: they could find the first crossing of a level, but plain arrays do it in O(1). Rejected binary-search: nothing is bisected. Rejected grundy-numbers: the game is partisan and can last forever. Rejected sorting as a pattern: preparation only. No instructions addressed to an AI were found in the statement.",
+    "skeptic": "Same game as E1 (the max/min formula is provable by a dominance argument, see the E1 verdict); only the speed differs, and the limit really does force it. dp-optimization is therefore earned here and not in E1: each state's O(n) scan becomes O(1) lookups. prefix-sum is the weakest label but it names the actual device, tables keyed by the running difference of piece counts holding the nearest value with that balance. A segment-tree descent also works (I ran one), but it is a heavier substitute for a plain array lookup, so I agree with leaving segment-tree out. The solution text's thresholds (H >= c and H <= -(c+1) with Alice to move) are correct. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "The proposer's fast program equals my own literal game solver (every legal duel, skip/skip = draw) on 523,759 positions for both movers, 123,759 of them exhaustive, 0 mismatches. I also wrote an independent O((n+m) log(n+m)) solution on suffix pairs, using a segment-tree descent and no value groups or balances: it agrees with theirs on 88,412 further cases (both movers), including lopsided sizes and n up to 9,900, and on 17 inputs with up to 10^5 pieces a side. All 5 samples pass. Every input of maximum size took at most 0.02 s, while the easy version's quadratic DP needs 9.75 s on 10^5 equal pairs of distinct values (limit 2 s)."
+}

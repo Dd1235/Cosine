@@ -1,0 +1,29 @@
+{
+ "id": "codechef-treehailco",
+ "platform": "codechef",
+ "title": "Tree Hail Conjecture",
+ "slug": "treehailco",
+ "source_url": "https://www.codechef.com/problems/TREEHAILCO",
+ "source_topic": "ICPC / Kanpur Regional 2025",
+ "source_text": "For a tree $T$ with $n$ vertices, we define the $(3n+1)$ operation as follows: - Set $T_1$, $T_2$, and $T_3$ to be copies of $T$, rename the nodes of $T_2$ by adding $n$ to each original label, and then rename the nodes of $T_3$ by adding $2n$ to each original label. Then, replace $T$ with $T_1$, $T_2$, and $T_3$. - Add an edge $(u_1, v_1)$ where $1 \\leq u_1 \\leq n$, and $n+1 \\leq v_1 \\leq 2n$. You can choose $(u_1, v_1)$ freely. - Add an edge $(u_2, v_2)$ where $n+1 \\leq u_2 \\leq 2n$, and $2n+1 \\leq v_2 \\leq 3n$. You can choose $(u_2, v_2)$ freely. - Add a node labeled $3n+1$, and add an edge $(3n+1, v_3)$ where $1 \\leq v_3 \\leq 3n$. You can choose $v_3$ freely. It can be shown that the result of the $(3n+1)$ operation is a tree with $3n+1$ vertices. For a tree $T$, if there exists an edge that results in an equal number of nodes for the two connected components after removing this edge, the tree is called *good*. --- You are given a tree with $n$ vertices. You would like to make the tree *good*. Find the minimum number of times the $(3n+1)$ operation needs to be performed to make the tree good, assuming your choices are optimal. Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists of multiple lines of input. - The first line of each test case contains a single integer $n$ — the number of vertices in the given tree. - The next $n-1$ lines describe the edges of the tree. The $i$-th of these $n-1$ lines contains two space-separated integers $u_i$ and $v_i$, denoting an edge between $u_i$ and $v_i$. Output For each test case, output a single integer representing the minimum number of operations to make the tree good. Constraints - $1 \\leq t \\leq 10^5$ - $1 \\leq n \\leq 2\\cdot 10^5$ - $1 \\leq u_i, v_i \\leq n$ - The input edges describe a tree on the vertex set $\\{1, 2, \\ldots, n\\}$. - The sum of $n$ over all test cases won't exceed $2\\cdot 10^5$. Sample Input 3 2 1 2 1 6 1 2 1 3 1 4 2 5 3 6 Sample Output 0 1 2 **Test case $1$:** The tree is already good, so the answer is $0$. **Test case $2$:** The minimum number of operations to make the tree good is $1$. The following is a possible scheme. ![](https://cdn-bucket-public.s3.us-east-1.amazonaws.com/download/Contest+images/ICPC2025/01.png) $$ \\text{\\small The original tree } T. $$ ![](https://cdn-bucket-public.s3.us-east-1.amazonaws.com/download/Contest+images/ICPC2025/02.png) $$ T \\text{\\small is replaced by trees } T_1, T_2, \\text{ and } T_3 $$ ![](https://cdn-bucket-public.s3.us-east-1.amazonaws.com/download/Contest+images/ICPC2025/03.png) $$ \\text{\\small You choose edges } (1, 2) \\text{\\small and } (2, 3). $$ ![](https://cdn-bucket-public.s3.us-east-1.amazonaws.com/download/Contest+images/ICPC2025/04.png) $$ \\text{\\small A node labeled } 4 \\text{\\small \\ is added; you choose the edge } (4,1)\\text{\\small. Now the tree is good.} $$",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "22-12-2025",
+ "problem_author": "nishank_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCKANRP25",
+  "position": 11,
+  "problem_code": "TREEHAILCO",
+  "replay_solves": {
+   "successful": 40,
+   "total": 159,
+   "accuracy": 25.79,
+   "replay_only": true
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "codeforces-2289-f",
+  "title": "Problem from Malinovka",
+  "slug": "2289-f-problem-from-malinovka",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2289/problem/F",
+  "source_topic": "Codeforces / Contest 2289",
+  "source_tags": [
+    "brute force",
+    "implementation",
+    "math",
+    "number theory"
+  ],
+  "statement": "Given n up to 10^6, which also bounds the sum over tests, count ordered triples (x, y, z) with values from 1 to n whose product is a perfect square. Only squarefree parts matter: they must be g*u, g*v and u*v with g, u, v squarefree and pairwise coprime. Enumerating u < v < g with v*g <= n takes O(n sqrt n) steps, each weighted by counts floor(sqrt(n/m)).",
+  "tags": [
+    "math",
+    "number-theory"
+  ],
+  "patterns": [
+    "number-theory",
+    "brute-force",
+    "prime-factorization",
+    "gcd"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "number-theory": 0.92,
+      "brute-force": 0.6,
+      "prime-factorization": 0.5,
+      "gcd": 0.45
+    }
+  }
+}

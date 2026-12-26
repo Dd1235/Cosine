@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-2295-e",
+  "title": "Division Path",
+  "source_url": "https://codeforces.com/contest/2295/problem/E",
+  "solution": "2^x1 * 3^y1 is divisible by 2^x2 * 3^y2 exactly when x1 >= x2 and y1 >= y2, so vertices are points in the plane and edges are coordinate dominance. Along a path both exponents never increase, so the visited vertices form a chain; conversely, any set of pairwise comparable points, with all copies of equal points placed next to each other, can be walked as a simple path. The answer is therefore the largest number of points, counted with multiplicity, on a monotone chain. Let cnt[x][y] be how many times the pair occurs. Then dp[x][y] = cnt[x][y] + max(dp[x-1][y], dp[x][y-1]) is the best chain inside the prefix rectangle, and the answer is dp[X][Y] for the maximum x and y. This costs O(n + X*Y) per test, at most 10^6 cells in total by the stated guarantee. Alternative that ignores the bound on X*Y: sort by (x, y) and take the longest non-decreasing subsequence of y with binary search, O(n log n).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ grid DP and a separate C++ sort + longest non-decreasing subsequence both match the sample (3 cases). Both agree with a brute force that builds the divisibility graph from the real numbers and searches every simple path on 12000 random inputs with n <= 7, and with each other on 300 inputs with n up to 600. n = 200000 on a 1000 x 1000 grid ran in 0.02 s; 10000 tests of 20 points ran in 0.02 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "grid-dp",
+      "longest-increasing-subsequence",
+      "dp-on-dag"
+    ],
+    "tags": [
+      "dynamic-programming",
+      "graph",
+      "number-theory"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "grid-dp",
+      "longest-increasing-subsequence",
+      "dp-on-dag"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "grid-dp: the guarantee on max x * max y points at the monotone lattice path DP over the exponent grid, which is the direct solution.\nlongest-increasing-subsequence: sort by x then y and take the longest non-decreasing subsequence of y; a complete second solution that I implemented and tested.\ndp-on-dag: the question is literally a longest path in a graph that becomes a DAG once equal numbers are merged, and the grid DP is that longest-path DP without explicit edges.\nRejected strongly-connected-components: equal numbers are the only cycles and a count per cell handles them, no SCC algorithm is run.\nRejected topological-sort: the grid order is already topological.\nRejected prime-factorization and divisor-enumeration: exponents are given in the input.\nRejected fenwick-tree and binary-search: only possible scaffolding inside the subsequence version.",
+    "skeptic": "Nothing wrong found, and all three labels are earned. longest-increasing-subsequence is a complete second solution, and the corpus labels other 2D chain problems that way (leetcode-russian-doll-envelopes, codeforces-4-d, leetcode-length-of-the-longest-increasing-path). Considered and not added: fenwick-tree (I used one, but only to compute the subsequence), strongly-connected-components (equal numbers are the only cycles and a count per cell handles them), topological-sort, sorting. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived independently. My own O(n log n) solution (sort by x then y, Fenwick tree of prefix maxima over y) and a subset DP for the longest simple path, run on the graph built from real divisibility of 2^x*3^y, agree with both proposed programs (grid DP and longest non-decreasing subsequence) on 31,500 inputs with n up to 12. The 3 sample cases pass. The three fast programs also agree on n = 200000 over a 1000 x 1000 grid (0.01 to 0.02 s) and on 1,000 tests of 200 points in boxes of area at most 1000."
+}

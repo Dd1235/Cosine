@@ -1,0 +1,26 @@
+{
+  "id": "codeforces-2299-e",
+  "title": "Good Order",
+  "slug": "2299-e-good-order",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2299/problem/E",
+  "source_topic": "Codeforces / Contest 2299",
+  "source_tags": [],
+  "statement": "Given n cards (3 <= n <= 199) with distinct colors and a hidden order of the numbers 1..n, announce in advance three ordered pairs of colors, no pair reused, so that at least one pair is guaranteed to have its first number smaller than its second. A directed 3-cycle (a,b), (b,c), (c,a) on any three colors works, because all failing would need a > b > c > a.",
+  "tags": [
+    "constructive-algorithm",
+    "implementation",
+    "math"
+  ],
+  "patterns": [
+    "constructive-algorithm"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "constructive-algorithm": 0.88
+    }
+  }
+}

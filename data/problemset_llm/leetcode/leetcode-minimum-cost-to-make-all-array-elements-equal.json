@@ -1,0 +1,27 @@
+{
+  "id": "leetcode-minimum-cost-to-make-all-array-elements-equal",
+  "title": "Minimum Cost to Make All Array Elements Equal",
+  "slug": "minimum-cost-to-make-all-array-elements-equal",
+  "platform": "leetcode",
+  "source_url": "https://leetcode.com/problems/minimum-cost-to-make-all-array-elements-equal/",
+  "source_topic": "LeetCode / Weekly Contest 529",
+  "difficulty": "Medium",
+  "acceptance_rate": 41.2,
+  "source_tags": [],
+  "statement": "Given an array with n up to 10^5, an operation copies the value at an interior index over the whole prefix before it or suffix after it, paying that value per position written. The task is the minimum cost to make all elements equal. It suffices to spread one block of equal values both ways, so a greedy linear scan takes the cheapest maximal run, skipping a lone end element.",
+  "tags": [
+    "array",
+    "greedy"
+  ],
+  "patterns": [
+    "greedy"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "greedy": 0.6
+    }
+  }
+}

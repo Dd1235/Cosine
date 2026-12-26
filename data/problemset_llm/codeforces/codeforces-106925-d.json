@@ -1,0 +1,37 @@
+{
+  "id": "codeforces-106925-d",
+  "title": "Prompt Caching",
+  "slug": "106925-d-prompt-caching",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106925/problem/D",
+  "source_topic": "ICPC / Dhaka Regional 2026",
+  "source_tags": [],
+  "statement": "Given a rooted version tree with up to 10^5 nodes, where each node's string is its parent's with letters appended (total 5*10^5) or the last k characters removed, find for every subtree the maximum longest common prefix of two distinct nodes. Strings map to nodes of one trie, LCP is LCA depth, and only neighbors in trie DFS order matter, so merge ordered sets small to large.",
+  "tags": [
+    "tree",
+    "string",
+    "trie",
+    "data-structure"
+  ],
+  "patterns": [
+    "trie",
+    "dsu-on-tree",
+    "lca",
+    "ordered-set",
+    "binary-lifting",
+    "segment-tree"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "trie": 0.95,
+      "dsu-on-tree": 0.88,
+      "lca": 0.9,
+      "ordered-set": 0.65,
+      "binary-lifting": 0.6,
+      "segment-tree": 0.42
+    }
+  }
+}

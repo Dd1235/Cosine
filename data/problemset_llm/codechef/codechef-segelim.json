@@ -1,0 +1,36 @@
+{
+ "id": "codechef-segelim",
+ "title": "Segment Elimination",
+ "slug": "segelim",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/SEGELIM",
+ "source_topic": "ICPC / Amritapuri Regional 2025",
+ "source_tags": [],
+ "statement": "Given n intervals on a line (n up to 2*10^5, coordinates up to 2n), one operation deletes any set of pairwise disjoint intervals. The task is to find the minimum operations that leave at most 2 intervals, and count the leftover subsets of size 0 to 2 achieving it. Operations needed equal the maximum overlap depth, so sweep for the deepest points and count the intervals or pairs covering them.",
+ "tags": [
+  "intervals",
+  "array",
+  "combinatorics",
+  "counting"
+ ],
+ "patterns": [
+  "line-sweep",
+  "counting",
+  "difference-array",
+  "interval-scheduling"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "line-sweep": 0.8,
+   "counting": 0.7,
+   "difference-array": 0.75,
+   "interval-scheduling": 0.5
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

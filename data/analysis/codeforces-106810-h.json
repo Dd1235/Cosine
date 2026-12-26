@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-106810-h",
+  "title": "Vanishing Fairy Tale",
+  "source_url": "https://codeforces.com/gym/106810/problem/H",
+  "solution": "Only the frequency c of each distinct value v matters. Let x mark a distinct non-zero integer, and let z be the number of ways an element adds no non-zero integer: z = 1 (not chosen) if nothing vanishes, z = 2 (not chosen or vanished) otherwise. Inclusion-exclusion on whether +v and -v appear gives W_z(c) = z^c + 2x((z+1)^c - z^c) + x^2((z+2)^c - 2(z+1)^c + z^c). Let F_z be the product of W_z over all distinct values. Spells with at least one zero are counted by F_2 - F_1 and have one extra distinct integer, so the beauty distribution is B(x) = F_1 + x(F_2 - F_1), of degree at most N. Multiply the up to N small polynomials by divide and conquer with NTT modulo 998244353 in O(N log^2 N). A query K needs the sum of coefficients at multiples of K; precomputing it for every K <= N is a harmonic sum in O(N log N), and any larger K leaves only the empty spell, giving 1.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution matches the sample (64, 35, 15). Against enumeration of all 4^N spells for N <= 7: 480 random arrays, 3380 queries, 0 mismatches. Against a separate element-by-element state DP for N up to 400: 60 arrays, 12450 queries, 0 mismatches. Two tests with N = Q = 10^5 (all distinct, all pairs, random) ran in 0.20 s; a naive O(N^2) product took 11 to 26 s against the 6 s limit, so a fast transform is needed."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "fft",
+      "combinatorics",
+      "divide-and-conquer",
+      "inclusion-exclusion"
+    ],
+    "tags": [
+      "combinatorics",
+      "math",
+      "fft",
+      "divide-and-conquer"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "fft",
+      "combinatorics",
+      "divide-and-conquer",
+      "inclusion-exclusion"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "fft: the full distribution of beauty is a product of up to 10^5 linear or quadratic polynomials modulo 998244353; the naive quadratic product was timed and is too slow.\ncombinatorics: counting spells by per-value generating functions, with separate handling of the shared zero.\ndivide-and-conquer: the standard way to multiply many small polynomials; evaluating the product at all roots of unity (grouping equal frequencies) and one inverse NTT also works and was tested, hence not higher.\ninclusion-exclusion: used for both signs of a value appearing, and for at least one zero; small but it is the counting step.\nRejected dynamic-programming and knapsack: the distribution DP over distinct values is O(N^2).\nRejected sieve and divisor-enumeration: summing coefficients over multiples of K is a simple harmonic loop with cached answers.\nRejected counting: covered by combinatorics; frequencies are only the input to the formula.",
+    "skeptic": "Solution and labels stand; only the summary changed. It never said subsequence, the object the statement asks about, and left out the last step, summing coefficients over multiples of K. BM25 rank over the repo's 4523 problems, old to new: 'count subsequences whose number of distinct elements is divisible by k' 75 to 10, 'flip sign of elements count distinct values' 93 to 2, 'keep negate or zero each element count distinct' 21 to 1, 'sum coefficients at multiples of k' 145 to 3. FFT and generating function queries keep their rank or drop by at most two places. One side claim in solution_check is too strong: a fast transform is not strictly needed. With k distinct frequencies (at most about sqrt(2N)) the product G satisfies G'P = GR for polynomials P, R of degree about 2k, which gives an O(N sqrt N) recurrence that ran in 0.08 s. FFT is still the standard route, so fft stays first. inclusion-exclusion is small but does the counting of both signs, so it stays last. Considered and not added: linear-recurrence (that recurrence has varying coefficients and is not what a searcher means), counting (covered by combinatorics), sieve and divisor-enumeration (the sum over multiples is a plain harmonic loop)."
+  },
+  "skeptic_check": "All 4^N spells enumerated for every array with N <= 5 (3413 arrays, 26978 queries) and for random arrays with N = 6 to 9 (1502 queries): my own FFT-free program (a coefficient recurrence over the distinct frequencies) and the proposer's both match. They also match each other on 363800 queries with N up to 5000 and on seven full-size inputs, each two tests of N = Q = 10^5 with every K. 0 mismatches. Degree at most N, as claimed, also held in every checked run. Slowest run 0.22 s."
+}

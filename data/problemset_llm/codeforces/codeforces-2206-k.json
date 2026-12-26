@@ -1,0 +1,36 @@
+{
+  "id": "codeforces-2206-k",
+  "title": "Time Display Stickers",
+  "slug": "2206-k-time-display-stickers",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2206/problem/K",
+  "source_topic": "Codeforces / Contest 2206",
+  "source_tags": [
+    "binary search"
+  ],
+  "statement": "Given a string of up to 10^6 digit stickers, find the maximum number of HH:MM displays (hours 00 to 11, minutes 00 to 59) that can be made, each sticker used once. Fix the number k of displays and check it greedily from digit counts: spend zeros on the first hour digit, use 1 with 0 or 1 otherwise, then find k digits 0 to 5; binary search k.",
+  "tags": [
+    "string",
+    "greedy",
+    "math",
+    "binary-search",
+    "counting"
+  ],
+  "patterns": [
+    "greedy",
+    "binary-search-answer",
+    "counting",
+    "binary-search"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "greedy": 0.85,
+      "binary-search-answer": 0.5,
+      "counting": 0.5
+    }
+  },
+  "difficulty": 1300
+}

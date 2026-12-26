@@ -1,0 +1,26 @@
+{
+  "id": "codeforces-106923-f",
+  "title": "Moving Walkways",
+  "slug": "106923-f-moving-walkways",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106923/problem/F",
+  "source_topic": "ICPC / Kanpur Regional 2026",
+  "source_tags": [],
+  "statement": "Given a start point (x, y) on a grid with coordinates up to 10^8 in absolute value, find the minimum time to reach the origin when a unit step costs 2 seconds, but only 1 second along the X-axis or Y-axis. The best route walks straight to the nearer axis and rides it, giving the Manhattan distance plus the smaller coordinate, |x| + |y| + min(|x|, |y|).",
+  "tags": [
+    "math",
+    "geometry",
+    "grid"
+  ],
+  "patterns": [
+    "manhattan-distance"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "manhattan-distance": 0.75
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "leetcode-decrypt-the-message",
+  "title": "Decrypt the Message",
+  "slug": "decrypt-the-message",
+  "platform": "leetcode",
+  "source_url": "https://leetcode.com/problems/decrypt-the-message/",
+  "source_topic": "LeetCode / Biweekly Contest 197",
+  "difficulty": "Medium",
+  "acceptance_rate": 69.1,
+  "source_tags": [],
+  "statement": "Given a string of up to 10^5 characters with space-separated tokens, each a lowercase word followed by # and an integer key up to 10^9, decrypt every word with a Caesar cipher shift: move each letter backward key positions with wraparound from a to z. String parsing in one linear pass is enough: parse each token, reduce its key modulo 26, and join the decrypted words in order.",
+  "tags": [
+    "string",
+    "simulation",
+    "implementation"
+  ],
+  "patterns": [
+    "modular-arithmetic",
+    "simulation"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "modular-arithmetic": 0.85,
+      "simulation": 0.8
+    }
+  }
+}

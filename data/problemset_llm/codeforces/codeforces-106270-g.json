@@ -1,0 +1,31 @@
+{
+  "id": "codeforces-106270-g",
+  "title": "Nonogram",
+  "slug": "106270-g-nonogram",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106270/problem/G",
+  "source_topic": "ICPC / Dhaka Regional 2025",
+  "source_tags": [],
+  "statement": "Given a strip of n cells (total n up to 2*10^6), some fixed white, and a nonogram clue of black block lengths in order, decide if a valid coloring exists and mark cells always black, always white or either. Greedy leftmost and rightmost placement of the blocks gives forced black and possible white cells; a sliding window minimum of block lengths plus range marking finds which can be black.",
+  "tags": [
+    "array",
+    "string",
+    "greedy",
+    "implementation"
+  ],
+  "patterns": [
+    "greedy",
+    "monotonic-queue",
+    "difference-array"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798324315,
+    "pattern_confidence": {
+      "greedy": 0.92,
+      "monotonic-queue": 0.6,
+      "difference-array": 0.5
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "kattis-crystallinecreation",
+ "platform": "kattis",
+ "title": "Crystalline Creation",
+ "slug": "crystallinecreation",
+ "source_url": "https://open.kattis.com/problems/crystallinecreation",
+ "source_topic": "ICPC / 2026 South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+ "source_text": "You are given an $r \\times c$ grid of tiles, where each tile is either a ‘ . ’ or a ‘ * ’. A ‘ * ’ represents a crystal and a ‘ . ’ represents an empty space. Your goal is to replicate this input by “growing” crystals on a different $r \\times c$ grid that is initially empty. When you finish, your grid must match the input exactly, with crystals on all the ‘ * ’ tiles and none on the ‘ . ’ tiles. There are three methods you can use to grow a crystal: Simply place a crystal in any tile, with no restrictions. Shine a light on a column. A crystal grows directly above the highest existing crystal in the column. If no crystal exists in this column, or the highest one is at the top edge of the grid, no new crystal grows. Shine a light on a row. A crystal grows directly to the left of the leftmost existing crystal in the row. If no crystal exists in this row, or the leftmost one is at the left edge of the grid, no new crystal grows. You may use these methods any number of times, in any order. You prefer growing crystals rather than simply placing them on the grid, so you want to minimize the number of times you use method $1$ . What is the minimum number of times you must use method $1$ to replicate the input, starting from an empty grid? Input The first line of input contains two integers $r$ and $c$ ( $1 \\leq r, c \\leq 10$ ), the number of rows and columns of the grid. The next $r$ lines describe the rows of the grid from top to bottom. Each of them contains $c$ characters, giving the tiles of its row from left to right. Every character is either ‘ * ’ or ‘ . ’. It is guaranteed that the grid contains at least one crystal. Output Output a single integer, the minimum number of times method $1$ must be used. Sample Input 1 Sample Output 1 4 4 ***. .... .**. ..*. 2 Sample Input 2 Sample Output 2 3 4 **.. *... *.** 3",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 1.5,
+  "label": "easy",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:19:03+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+  "position": 5,
+  "full_solves": 90
+ }
+}

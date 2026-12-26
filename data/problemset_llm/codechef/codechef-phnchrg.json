@@ -1,0 +1,28 @@
+{
+ "id": "codechef-phnchrg",
+ "title": "Phone Charging",
+ "slug": "phnchrg",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/PHNCHRG",
+ "source_topic": "ICPC / 2026 Preliminary Online - Post-Contest",
+ "source_tags": [],
+ "statement": "Given a phone battery level x from 0 to 100 percent, raising it by 1 percent takes a seconds while the level is below 80 and b seconds once it is at least 80. The task is to find the total time to reach 100 percent. With at most 100 steps per test, simulate one percent at a time, or use the formula max(0, 80-x)*a + min(20, 100-x)*b.",
+ "tags": [
+  "math",
+  "implementation"
+ ],
+ "patterns": [
+  "simulation"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "simulation": 0.6
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

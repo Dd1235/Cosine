@@ -1,0 +1,31 @@
+{
+  "id": "codeforces-2287-e1",
+  "title": "Marisa Kirisame and the Game (Easy Version)",
+  "slug": "2287-e1-marisa-kirisame-and-the-game-easy-version",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2287/problem/E1",
+  "source_topic": "Codeforces / Contest 2287",
+  "source_tags": [
+    "dp",
+    "games"
+  ],
+  "statement": "Two players hold n and m pieces, at most 10^4 each. A turn is a skip or a duel between one piece of each side, where the smaller is discarded and equal pieces both vanish. Decide who wins under optimal play, or a draw. Unequal maxima decide at once; tied maxima need a game DP over (value, tied copies, mover), with quadratic scans over the weaker values.",
+  "tags": [
+    "game-theory",
+    "dynamic-programming"
+  ],
+  "patterns": [
+    "game-dp",
+    "game-theory",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "game-dp": 0.9,
+      "game-theory": 0.8
+    }
+  }
+}

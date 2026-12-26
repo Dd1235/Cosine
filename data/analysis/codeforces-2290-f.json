@@ -1,0 +1,42 @@
+{
+  "id": "codeforces-2290-f",
+  "title": "Value Counters",
+  "source_url": "https://codeforces.com/contest/2290/problem/F",
+  "solution": "Fix a value x at position pos(x). From the definition, b_x = SL - GR, where SL is the number of smaller values to the left of x and GR is the number of larger values to its right. Let GL be the number of larger values to its left. Counting the elements left of x gives SL + GL = pos(x) - 1, and counting all larger values gives GL + GR = n - x. Subtracting, GL cancels: b_x = pos(x) - 1 - (n - x). So pos(x) = b_x + n + 1 - x depends only on b_x and x, which also proves that the permutation is unique. Compute all n positions and place each value; if some position is outside 1..n or used twice, no permutation exists and the answer is -1. Otherwise the positions form a permutation, and the same identity shows that it produces exactly the given b, so no further check is needed. Time and memory are O(n) for a total n of 2*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution passes all 5 sample cases. Compared with a lookup table of counters built literally from the pair definition for every permutation: all 167983 arrays b in [-n, n]^n for n <= 5 (153 valid, one per permutation) and 6000 valid or slightly corrupted arrays for n = 6 to 8, 0 mismatches. A random permutation of length 200000, with counters computed by a Fenwick tree, is recovered exactly in 0.02 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "constructive-algorithm",
+      "counting"
+    ],
+    "tags": [
+      "array",
+      "math",
+      "constructive-algorithm"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "constructive-algorithm"
+    ],
+    "rejected_patterns": [
+      {
+        "pattern": "counting",
+        "reason": "Loose use of the word. In this taxonomy counting means frequency or pair counting, or counting configurations. Here the counts are the input, the program counts nothing, and each value is placed by an O(1) formula, so someone looking for counting practice would not find it here. The proposer gave it 0.5."
+      }
+    ],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "constructive-algorithm: the permutation is rebuilt directly, value by value, with an impossibility check. counting: the only idea is a counting identity over smaller/larger values on each side of x. Rejected binary-search (judge tag) and fenwick-tree: inserting values from the largest down and searching for a free slot works, but the count it searches on collapses to the same O(1) formula, so the label would mislead. Rejected inversion-count: b mixes two one-sided counts, but no inversions are ever counted. Rejected permutation-counting: nothing is enumerated or counted modulo a prime. Rejected greedy and sorting: positions are given by a formula. No embedded instructions in the statement.",
+    "skeptic": "Solution and summary stand. The identity (larger values on the left cancel) and the claim that valid positions need no further check are both right. Added the topic tag permutation, which 60 corpus problems carry; in an offline copy of the search with this batch added, the final labels move 'permutation reconstruction' from 138 to 103 (BM25) and 28 to 7 (dense). Of my 15 queries the only one that lost ground in BM25 was 'counting argument permutation' (71 to 137). Considered and not added: binary-search and fenwick-tree (inserting values and searching for the free slot works, but the searched count collapses to the same formula), inversion-count (b is a signed count of non-inversions, but none are counted), permutation-counting. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "All 5 samples. I derived pos(x) = b_x + n + 1 - x before reading the proposal. My own program, with counters built literally from the pair definition: all 46,233 permutations with n <= 8 are recovered, and for all 167,983 arrays in [-n, n]^n with n <= 5 it answers -1 exactly when no permutation has those counters (153 do). The proposed C++ program recovers a random permutation of length 2*10^5 and 10^4 permutations of length 20, each in about 0.01 s."
+}

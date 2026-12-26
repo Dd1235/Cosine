@@ -1,0 +1,29 @@
+{
+ "id": "codechef-segelim",
+ "platform": "codechef",
+ "title": "Segment Elimination",
+ "slug": "segelim",
+ "source_url": "https://www.codechef.com/problems/SEGELIM",
+ "source_topic": "ICPC / Amritapuri Regional 2025",
+ "source_text": "*As part of the Drone Shakti initiative, the Directorate General of Civil Aviation (DGCA) is managing a high-density \"Green Zone\" for autonomous delivery drones. On a specific aerial corridor, $n$ drones are scheduled to pass through, each occupying a specific time segment $[l_i​,r_i​]$. To prevent mid-air collisions, two drones are considered to be in conflict if their time segments intersect. To streamline the traffic, a controller must clear the corridor by canceling at least $n-2$ drone flights. According to the safety protocol, she can clear a set of drones in a single operation only if no two drones in that set have intersecting time segments. Alisa needs to find the minimum number of operations, $m$, required to remove the necessary flights; as well as the number of subsets of at least $n-2$ drone flights that can be cleared in $m$ moves.* --- There are $n$ segments on a number axis. The $i$-th segment is $[l_i, r_i]$. Two segments are considered intersecting if there exists a point that is inside both segments (i.e. their intersection is non-empty). Now, Alisa wants to remove at least $n - 2$ segments by doing the following operation multiple times: - Select a non-empty set of segments $S$ such that for any two different segments in $S$ they do not intersect, then remove all segments in the set from the number axis. Please help Alisa find out the minimum number of operations needed to remove at least $n - 2$ segments from the number axis. Let $m$ denote this minimum number of operations. You also need to find the number of subsets $s$ ($0 \\le |s| \\le 2$) of intervals so that excluding $s$, all the remaining intervals can be removed in $m$ operations. Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists of multiple lines of input. - The first line of each test case contains a single integer $n$ — the number of segments. - The next $n$ lines describe the segments. The $i$-th of these $n$ lines contains two space-separated integers $l_i$ and $r_i$, denoting the segment $[l_i, r_i]$. Output For each test case, output two space-separated integers: the minimum number of operations needed and the number of subsets $s$ ($0 \\le |s| \\le 2$) of intervals such that excluding $s$, all the remaining intervals can be removed in $m$ operations. Constraints - $1 \\leq t \\leq 10^5$ - $2 \\leq n \\leq 2\\cdot 10^5$ - $1 \\le l_i \\le r_i \\le 2\\cdot n$ - The sum of $n$ over all test cases won't exceed $2\\cdot 10^5$. Sample Input 6 4 1 6 1 2 6 8 2 2 2 1 2 3 4 5 2 6 5 9 2 7 6 9 8 9 2 1 2 2 4 3 3 4 3 4 3 4 4 1 2 3 4 5 6 7 8 Sample Output 1 2 0 1 2 5 0 1 1 3 1 11 **Test case $1$:** The minimum number of operations is $1$, because we can for example remove $[1, 2]$ and $[6, 8]$ with one move, thus leaving two segments. There are also two possible subsets of intervals of size $\\le 2$ that can remain after a single move: 1. $\\{[1, 6], [2, 2]\\}$, which will remain after using the aforementioned removal of $[1, 2]$ and $[6, 8]$. 2. $\\{[1, 6], [1, 2]\\}$, which will remain after removing $[2, 2]$ and $[6, 8]$.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "2-01-2026",
+ "problem_author": "nishank_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCAMRRP25",
+  "position": 7,
+  "problem_code": "SEGELIM",
+  "replay_solves": {
+   "successful": 3,
+   "total": 9,
+   "accuracy": 33.33,
+   "replay_only": true
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-2290-g1",
+  "title": "Lakeside Trail (Easy Version)",
+  "source_url": "https://codeforces.com/contest/2290/problem/G1",
+  "solution": "Fix a steepness d. In any valid final profile v, moving one section along the circle lowers the height by at most d, so v_i >= h_j - d * dist(i, j) for every j, where dist is the circular distance. Let m_i be the maximum of these bounds over all j (j = i gives h_i). The profile m is itself valid: neighbours have distances to any j that differ by at most 1, so neighbouring m values differ by at most d. Hence m is the cheapest profile at every section simultaneously, and the least soil for d is the sum of m_i - h_i. This cost never grows when d grows and is 0 at the initial steepness, so binary search the smallest d with cost at most k. Here n and the sum of n are at most 2000, so the check can simply try every j for every i: O(n^2) per check, about 30 checks, near 10^8 simple steps. Heights times distances need 64-bit integers. The O(n) two-pass check of the hard version also works but is not needed.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution with the O(n^2) check passes all 6 sample cases. Compared with a literal brute force over every way to place at most k units on 7224 exhaustive small cases (n = 3 to 6) and 3000 random ones, and with a separate relax-until-stable program that scans d from 0 on 1500 circles with n <= 40: 0 mismatches. Agrees with the O(n) version on 400 circles with heights up to 10^9. n = 2000 runs in 0.06 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "binary-search-answer",
+      "brute-force",
+      "greedy"
+    ],
+    "tags": [
+      "array",
+      "binary-search",
+      "greedy",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "binary-search-answer",
+      "brute-force",
+      "greedy"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "binary-search-answer: earned, the whole problem is the feasibility test (least soil for a fixed steepness on a circle), and no direct formula replaces the search. brute-force: at n <= 2000 the check may take the maximum over all pairs of sections, which is what separates this version from G2. greedy: each section is raised only as far as some other section forces it, and that is optimal everywhere at once. Rejected dynamic-programming here: the linear two-pass recurrence is only needed at the limits of G2. Rejected dijkstra and shortest-path: the maximum of h_j - d * distance could be read as a longest path, but nobody needs a graph on a ring. Rejected monotonic-queue: no window maximum is needed. No embedded instructions in the statement.",
+    "skeptic": "Nothing wrong. binary-search-answer is earned here: the feasibility test (the pointwise cheapest profile for a fixed steepness on a ring) is the whole problem and there is no direct formula. brute-force is right for this version only, because at n <= 2000 trying every pair of sections per check is enough. greedy is the weakest label but not filler: the check raises each section only as far as another one forces it, and the closest corpus entries (leetcode-candy, leetcode-maximum-building-height) are labelled greedy for the same idea. Considered and not added: dynamic-programming, bellman-ford and shortest-path (h_j - d * distance is a longest path or a system of difference constraints, but nobody would look it up that way), monotonic-queue, ternary-search. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "All 6 samples. The proposed O(n^2) program equals my oracle, which tries every way to place at most k units, on 12,000 random circles with n = 3 to 6, and equals my own check (two laps each way round the ring, no cut at the maximum) on 1,500 circles with n <= 60 and heights up to 10^9. At n = 2000 it takes 0.05 s on random, single-peak, two-peak and alternating heights."
+}

@@ -119,6 +119,7 @@ let currentUser = null;
 let currentFilter = filterSelect.value || "all";
 let activePattern = "";
 const activeCollections = new Set();
+let contestFacets = cosineContests.empty(); // region, country, site, year, stage
 let collections = [];
 let currentSimilar = null;
 let similarLibrary = null;
@@ -198,7 +199,7 @@ input.addEventListener("input", () => {
 });
 
 loadMoreEl.addEventListener("click", () => {
-  if (!currentQuery && !currentSimilar && !activePattern && !activePlatforms.size && !activeCollections.size) return;
+  if (!currentQuery && !currentSimilar && !activePattern && !activePlatforms.size && !hasContestScope()) return;
   currentOffset += TOP_K;
   track("load_more", { searchId: currentSearchId, offset: currentOffset, ranker: currentRankerAnswered });
   runSearch(currentQuery, { append: true });
@@ -648,8 +649,25 @@ function setLibPath(path) {
 
 bootstrapAuth();
 
+// Two ways to name contests: by id (the chips) and by where and when they ran
+// (the menus). Every request and the address bar carry both the same way.
+function hasContestScope() {
+  return activeCollections.size > 0 || cosineContests.active(contestFacets);
+}
+
+function contestScopeEntries() {
+  const entries = activeCollections.size ? [['contest', [...activeCollections].join(',')]] : [];
+  for (const facet of cosineContests.FACETS) if (contestFacets[facet]) entries.push([facet, contestFacets[facet]]);
+  return entries;
+}
+
+function clearContestScope() {
+  activeCollections.clear();
+  contestFacets = cosineContests.empty();
+}
+
 function collectionParam() {
-  return activeCollections.size ? `&contest=${encodeURIComponent([...activeCollections].join(','))}` : '';
+  return contestScopeEntries().map(([key, value]) => `&${key}=${encodeURIComponent(value)}`).join('');
 }
 
 function safeResourceUrl(value) {
@@ -678,6 +696,11 @@ async function loadCollections() {
     collections = Array.isArray(data.collections) ? data.collections : [];
     collectionsLoaded = true;
     renderCollectionControls();
+    // A link dispatches at boot, before there was a registry to read it
+    // against: a ?country=india filter had no name yet, and nothing knew that
+    // ?q=kanpur+2026 is a contest.
+    syncFilterSummary();
+    renderContestHint(currentQuery);
   } catch (_err) {
     // Never drop state on a failed load: a ?contest= link still selected those
     // collections, and the server is still filtering by them. Chips render by
@@ -728,9 +751,103 @@ function collectionNote(similar = currentSimilar) {
 }
 
 function renderCollectionControls(loaded = collectionsLoaded) {
+  renderContestFacets(loaded);
   renderCollectionChips();
   renderCollectionPicker(loaded);
   renderCollectionPanel();
+}
+
+// One menu per question a student actually asks: which region, which country,
+// which city, which year, which round. The markup holds the "any" wording.
+function renderContestFacets(loaded = collectionsLoaded) {
+  const row = document.getElementById('contest-row');
+  if (!row) return;
+  // Nothing to choose from until the registry answers, unless a link already
+  // chose: that filter is on, so it has to be visible and removable.
+  row.classList.toggle('hidden', !(loaded && collections.length) && !hasContestScope());
+  for (const select of row.querySelectorAll('select[data-facet]')) {
+    const facet = select.dataset.facet;
+    const value = contestFacets[facet];
+    const offered = loaded ? cosineContests.options(collections, contestFacets, facet) : [];
+    if (value && !offered.some(o => o.value === value)) {
+      offered.unshift({ value, label: cosineContests.label(collections, facet, value), count: 0 });
+    }
+    select.length = 1;
+    for (const o of offered) {
+      const option = document.createElement('option');
+      option.value = o.value;
+      option.textContent = o.count ? `${o.label} (${o.count})` : o.label;
+      select.appendChild(option);
+    }
+    select.value = value;
+    select.classList.toggle('is-set', !!value);
+    // A menu that could only ever say "any" is a dead control.
+    select.hidden = !offered.length;
+  }
+}
+
+function setContestFacet(facet, value) {
+  contestFacets = cosineContests.choose(collections, contestFacets, facet, value);
+  // A chip the new choice rules out would empty the list, so it goes.
+  for (const id of [...activeCollections]) {
+    const contest = collectionById(id);
+    if (contest && !cosineContests.matches(contest, contestFacets)) activeCollections.delete(id);
+  }
+  track("contest_facet", { facet, value });
+  contestView = false;
+  currentOffset = 0;
+  renderCollectionControls();
+  syncUrl({ push: true });
+  rerunAfterContestChange();
+}
+
+// Dropping the last filter is a return to the empty state, not a browse of
+// nothing — the same fall-through the chip has always had.
+function rerunAfterContestChange() {
+  if (!hasContestScope() && !activePlatforms.size && !activePattern && !currentQuery && !currentSimilar) runSearch('');
+  else reissueCurrentView();
+}
+
+function openContestPage(id) {
+  activeCollections.clear();
+  activeCollections.add(id);
+  contestView = true;
+  currentSimilar = null;
+  similarLibrary = null;
+  practiceMode = false;
+  rankerSelect.disabled = false;
+  compareMode = false;
+  applyMode();
+  renderCollectionControls();
+  syncUrl({ push: true });
+  runContest(id);
+}
+
+// "kanpur 2026" typed as a search matches nothing, because no statement says
+// where it was set. Offer the contest instead of explaining the miss.
+function renderContestHint(query) {
+  const hint = document.getElementById('contest-hint');
+  if (!hint) return;
+  const facets = query && collectionsLoaded ? cosineContests.fromQuery(collections, query) : null;
+  hint.classList.toggle('hidden', !facets);
+  if (!facets) return;
+  const found = cosineContests.select(collections, facets);
+  hint.textContent = found.length === 1
+    ? `open ${found[0].name} →`
+    : `show ${found.length} contests: ${cosineContests.describe(collections, facets).join(' · ')} →`;
+  hint.onclick = () => {
+    input.value = '';
+    currentQuery = '';
+    hint.classList.add('hidden');
+    contestFacets = facets;
+    activeCollections.clear();
+    if (found.length === 1) return openContestPage(found[0].id);
+    contestView = false;
+    currentOffset = 0;
+    renderCollectionControls();
+    syncUrl({ push: true });
+    return runBrowse({ append: false });
+  };
 }
 
 function renderCollectionChips() {
@@ -753,7 +870,7 @@ function renderCollectionChips() {
 }
 
 function inactiveCollections() {
-  return collections.filter(c => !activeCollections.has(c.id));
+  return collections.filter(c => !activeCollections.has(c.id) && cosineContests.matches(c, contestFacets));
 }
 
 function renderCollectionPicker(loaded = collectionsLoaded) {
@@ -855,10 +972,45 @@ function removeCollection(id) {
   currentOffset = 0;
   renderCollectionControls();
   syncUrl({ push: true });
-  // Dropping the last facet is a return to the empty state, not a browse of
-  // nothing — the same fall-through the chip has always had.
-  if (!activeCollections.size && !activePlatforms.size && !activePattern && !currentQuery && !currentSimilar) runSearch('');
-  else reissueCurrentView();
+  rerunAfterContestChange();
+}
+
+// What the menus selected, as contests you can open. This is the part that
+// turns "Asia West, 2026" into something to sit down and attempt.
+const CONTEST_LIST_SHOWN = 12;
+function buildContestList() {
+  const found = cosineContests.select(collections, contestFacets);
+  const box = document.createElement('div');
+  box.className = 'contest-list';
+  const note = document.createElement('span');
+  note.className = 'judge-label';
+  note.textContent = found.length
+    ? `${found.length} contest${found.length === 1 ? '' : 's'}, open one:`
+    : collectionsLoaded ? 'no contest here matches all of these' : 'contest list unavailable';
+  // On a contest's own page the others are a way out, not the content: a list
+  // too long for one glance folds into a single line above the problems.
+  const shown = contestView && found.length > CONTEST_LIST_SHOWN ? 0 : CONTEST_LIST_SHOWN;
+  if (shown) box.appendChild(note);
+  let into = box;
+  found.forEach((contest, i) => {
+    if (i === shown && found.length > shown) {
+      into = document.createElement('details');
+      const more = document.createElement('summary');
+      more.textContent = shown ? `${found.length - shown} more` : note.textContent;
+      into.appendChild(more);
+      box.appendChild(into);
+    }
+    const link = document.createElement('button');
+    link.type = 'button';
+    link.className = 'lib-chip contest-link';
+    link.dataset.collection = contest.id;
+    link.textContent = contest.short || contest.name;
+    link.title = `${contest.name} · ${collectionCountPhrase(contest)}`;
+    link.setAttribute('aria-pressed', String(contestView && activeCollections.has(contest.id)));
+    link.addEventListener('click', () => openContestPage(contest.id));
+    into.appendChild(link);
+  });
+  return box;
 }
 
 function renderCollectionPanel() {
@@ -867,9 +1019,9 @@ function renderCollectionPanel() {
   // Which resource lists were expanded is the reader's state, not ours, and a
   // re-render happens on every chip change — so it is carried across.
   const open = new Set([...panel.querySelectorAll('details[open]')].map(d => d.dataset.collection));
-  panel.hidden = activeCollections.size === 0;
+  panel.hidden = !hasContestScope();
   panel.innerHTML = '';
-  if (!activeCollections.size) return;
+  if (panel.hidden) return;
   const heading = document.createElement('div');
   heading.className = 'collection-heading';
   const note = document.createElement('span');
@@ -893,9 +1045,12 @@ function renderCollectionPanel() {
     open.addEventListener('click', () => {
       if (contestView) {
         contestView = false;
+        // Opened from the menus' list: back means that list, not this one
+        // contest's problems.
+        if (cosineContests.active(contestFacets)) activeCollections.clear();
         syncUrl({ push: true });
         runSearch('');
-        renderCollectionPanel();
+        renderCollectionControls();
         return;
       }
       contestView = true;
@@ -905,6 +1060,8 @@ function renderCollectionPanel() {
     heading.appendChild(open);
   }
   if (heading.childNodes.length > 1 || note.textContent) panel.appendChild(heading);
+  // The way back comes before the way sideways.
+  if (cosineContests.active(contestFacets)) panel[contestView ? 'append' : 'prepend'](buildContestList());
   // The contest page's own header already lists these links, editorials first.
   // Printing them twice, six inches apart, reads as two different lists.
   if (contestView) return;
@@ -941,6 +1098,11 @@ function renderCollectionPanel() {
     panel.appendChild(details);
   }
 }
+
+document.getElementById('contest-row')?.addEventListener('change', (e) => {
+  const facet = e.target.dataset && e.target.dataset.facet;
+  if (facet) setContestFacet(facet, e.target.value);
+});
 
 const collectionAddBtn = document.getElementById('collection-add');
 if (collectionAddBtn) {
@@ -1146,6 +1308,7 @@ async function loadLevelSignals() {
 function activeFacets() {
   const bits = [];
   if (activePattern) bits.push(activePattern);
+  bits.push(...cosineContests.describe(collections, contestFacets));
   for (const id of activeCollections) bits.push(collections.find(c => c.id === id)?.name || id);
   if (activePlatforms.size) bits.push([...activePlatforms].map((p) => (PLATFORM_LABELS[p] || [p])[0]).join("+"));
   for (const id of activeTiers) {
@@ -1483,7 +1646,7 @@ function reissueCurrentView() {
   const typed = input.value.trim();
   if (currentUser && libraryCommand(typed)) return runSearch(typed, { append: false });
   if (typed || currentQuery) return runSearch(typed || currentQuery, { append: false });
-  if (activePattern || activePlatforms.size || activeCollections.size) return runBrowse({ append: false });
+  if (activePattern || activePlatforms.size || hasContestScope()) return runBrowse({ append: false });
   return undefined;
 }
 
@@ -1522,6 +1685,7 @@ async function runSearch(rawQuery, { append = false } = {}) {
   globalThis.cosineNotesExport?.invalidate();
   contestView = false;
   const q = rawQuery.trim();
+  renderContestHint(q);
   if (currentSimilar && !q) return runSimilar(currentSimilar, { append });
   currentSimilar = null;
   similarLibrary = null;
@@ -1530,7 +1694,7 @@ async function runSearch(rawQuery, { append = false } = {}) {
   // An empty box with a filter still on isn't "nothing to show" — it's a
   // browse. Clearing your query keeps the active label and judges and lists
   // everything they select, which is what they claim to be doing.
-  if (!q && (activePattern || activePlatforms.size || activeCollections.size)) {
+  if (!q && (activePattern || activePlatforms.size || hasContestScope())) {
     currentQuery = "";
     if (!append) currentOffset = 0;
     return runBrowse({ append });
@@ -1781,13 +1945,12 @@ function renderSingle(data, q, append) {
 async function runBrowse({ append = false } = {}) {
   globalThis.cosineNotesExport?.invalidate();
   contestView = false;
+  renderContestHint('');
   const issuedAt = ++lastQueryAt;
   hideFeedback();
   currentSearchId = null;
   currentRankerAnswered = "";
-  const facets = activeFacets();
-  const label = facets.filter(Boolean).join(" · ");
-  if (currentUser) setLibPath(`~/browse ${label}`);
+  if (currentUser) setLibPath(`~/browse ${activeFacets().join(" · ")}`);
   syncUrl();
 
   const patternParam = activePattern ? `&pattern=${encodeURIComponent(activePattern)}` : "";
@@ -1809,7 +1972,11 @@ async function runBrowse({ append = false } = {}) {
     setStatus(`error: ${err.message || "browse failed"}`);
     return;
   }
+  // The status line names the contests being browsed, so on a shared link it
+  // waits for the registry that knows their names.
+  if (hasContestScope() && !collectionsLoaded) await collectionsReady;
   if (issuedAt !== lastQueryAt) return;
+  const label = activeFacets().join(" · ");
 
   currentTotal = data.total || 0;
   if (!append) currentTopScore = 0;
@@ -1821,9 +1988,15 @@ async function runBrowse({ append = false } = {}) {
     // broken filter; the panel below it is the whole point of the selection.
     const active = [...activeCollections].map(collectionById).filter(Boolean);
     const resourceOnly = active.length === 1 && !(active[0].count || 0) ? active[0] : null;
+    // The menus can select contests whose problems are listed but not yet
+    // searchable. The contest pages still have them, in order, with links.
+    const listed = active.length || !cosineContests.active(contestFacets) ? [] : cosineContests.select(collections, contestFacets);
+    const listedOnly = listed.length > 0 && listed.every(c => !c.count);
     setStatus(
       currentTotal === 0 && resourceOnly
         ? `${resourceOnly.name} has no indexed problems yet — its resources are listed below.`
+        : currentTotal === 0 && listedOnly
+        ? `no searchable problems yet for ${label} — open a contest above for its full problem list.`
         : `nothing matches ${label}`
     );
     resultsEl.innerHTML = "";
@@ -1933,13 +2106,14 @@ async function runLibrary(type, q) {
 async function runSimilar(problem, { append = false, practice = false } = {}) {
   globalThis.cosineNotesExport?.invalidate();
   contestView = false;
+  renderContestHint('');
   const entering = !currentSimilar || currentSimilar.id !== problem.id;
   if (entering) {
     similarLibrary = currentUser ? libraryCommand(currentQuery)?.type || null : null;
     practiceMode = false;
   }
   if (practice) {
-    activeCollections.clear();
+    clearContestScope();
     similarLibrary = null;
     libAged = null;
     libOldest = false;
@@ -1973,7 +2147,7 @@ async function runSimilar(problem, { append = false, practice = false } = {}) {
   if (practiceMode) params.set('practice', '1');
   if (activePlatforms.size) params.set('platform', [...activePlatforms].join(','));
   if (activePattern) params.set('pattern', activePattern);
-  if (activeCollections.size) params.set('contest', [...activeCollections].join(','));
+  for (const [key, value] of contestScopeEntries()) params.set(key, value);
   const difficulty = difficultyParam();
   if (difficulty) params.set('difficulty', difficulty);
   if (sortDir && !notesActive) params.set('sort', `difficulty-${sortDir}`);
@@ -2032,7 +2206,7 @@ async function runSimilar(problem, { append = false, practice = false } = {}) {
         relax.addEventListener('click', () => {
           activePattern = '';
           activePlatforms.clear();
-          activeCollections.clear();
+          clearContestScope();
           activeTiers.clear();
           activeRanges.clear();
           activeAcceptance = null;
@@ -2180,7 +2354,7 @@ function syncUrl({ push = false } = {}) {
     if (similarLibrary) p.set("library", similarLibrary);
     if (practiceMode) p.set("practice", "1");
   }
-  if (activeCollections.size) p.set("contest", [...activeCollections].join(","));
+  for (const [key, value] of contestScopeEntries()) p.set(key, value);
   if (contestView) p.set("view", "contest");
   if (activePattern) p.set("pattern", activePattern);
   if (activePlatforms.size) p.set("platform", [...activePlatforms].join(","));
@@ -2215,7 +2389,7 @@ function syncFilterSummary() {
   const parts = activeFacets();
   if (sortDir) parts.push(sortDir === "asc" ? "easiest first" : "hardest first");
   if (libOldest) parts.push("oldest first");
-  el.textContent = parts.length ? parts.join(" · ") : "all judges · any difficulty";
+  el.textContent = parts.length ? parts.join(" · ") : "all judges · any difficulty · any contest";
   el.title = el.textContent;
 }
 
@@ -2223,7 +2397,7 @@ function resetFilters() {
   if (inFlight) inFlight.abort();
   ++lastQueryAt;
   clearTimeout(debounceTimer);
-  activeCollections.clear();
+  clearContestScope();
   activePlatforms.clear();
   activeTiers.clear();
   activeRanges.clear();
@@ -2406,7 +2580,7 @@ CORPUS
   },
   {
     name: "filters",
-    blurb: "judges, CSES bands, difficulty, level, PYQs",
+    blurb: "judges, difficulty, level, ICPC contests",
     body: `FILTERS — they stack
 
   A filter is a set, not a radio button: pick as many as you
@@ -2447,14 +2621,23 @@ CORPUS
                under Practice levels, then use "my level" here.
                Your account remembers the choice.
 
-  PYQs         add one or more competition collections. These
-               combine with every other filter, and a card shows
-               which competition it came from. Resource links
-               stay available even when a round has no
-               searchable problem statements.
-               With one competition on, "contest page" in the
-               resources panel lists every problem in the set,
-               indexed or not.
+  contests     past ICPC sets by where and when they ran: "any
+               region" (Asia West, Europe...), country, city,
+               year and round. "India" + "2026" + "regionals"
+               is this year's Indian regionals. The year is the
+               one in the contest's name, so Amritapuri 2025 is
+               2025 though it was held in January.
+               The contests you selected are listed under the
+               menus. Open one for its contest page: the whole
+               set in order, with the problems we have not
+               indexed yet linked to their judge.
+               Or just search for it: "kanpur 2026" offers the
+               contest.
+
+               "+ competition" adds one contest by name, and
+               you can add several. All of this combines with
+               every other filter, and a card shows which
+               contest it came from.
 
   ac           pick a LeetCode tier and an acceptance-rate
                range appears under it: "hard" + "ac 10% to 30%"
@@ -2848,7 +3031,7 @@ function renderCompare(data, q) {
   const totalHits = results.reduce((s, r) => s + r.hits.length, 0);
   if (totalHits === 0) { setStatus(`0 hits for "${q}"`); compareEl.innerHTML = ""; latencySummaryEl.textContent = ""; return; }
   const expanded = describeExpansion(q, data.expandedQuery);
-  const contestNote = activeCollections.size ? " · collections do not apply to :compare" : "";
+  const contestNote = hasContestScope() ? " · contest filters do not apply to :compare" : "";
   setStatus(`compare: "${q}"${expanded}${contestNote}`);
   latencySummaryEl.textContent = results.map((r) => `${r.ranker} ${r.latencyMs.toFixed(3)}ms`).join("  ·  ");
   compareEl.innerHTML = "";
@@ -2972,9 +3155,9 @@ function visibleMatchedTerms(hit, revealed) {
 // (the matched line and the "Also labelled" caption) when this one is opened.
 function renderPatternsInto(el, problem, revealed, onReveal) {
   const patterns = problem.patterns || [];
-  // A labels-pending record (scripts/publish_pending.py) has the statement
-  // and the judge's tags and none of our labels yet. A reveal button that
-  // reveals nothing would be worse than the honest sentence.
+  // A labels-pending record (scripts/publish_pending.py) has the judge's words
+  // and none of our labels yet. A reveal button that reveals nothing would be
+  // worse than the honest sentence.
   if (problem.review_status === 'labels-pending') {
     el.hidden = false;
     el.innerHTML = '<span class="labels-pending">labels pending review</span>';
@@ -3071,10 +3254,10 @@ function renderHitsList(container, hits, opts = {}) {
     const diffClassName = isCses ? csesClass : isKattis ? kattisClass : diffClass(hit.problem.difficulty);
     const diffTitle = isCses ? csesTitle : isKattis ? kattisTitle : "";
     const diffHtml = diff === "" ? "" : `<span class="difficulty ${diffClassName}"${diffTitle}>${escapeHtml(String(diff))}</span>`;
-    // Tier one of the CodeChef ingest: searchable, but nobody here has solved
+    // Tier one of the contest ingest: searchable, but nobody here has solved
     // it, so it says so where the labels would otherwise be trusted.
     const pendingChip = hit.problem.review_status === "labels-pending"
-      ? '<span class="review-pending" title="statement and judge tags only \u2014 nobody here has solved this yet">pending</span>'
+      ? '<span class="review-pending" title="the judge\u2019s own words only \u2014 nobody here has solved or labelled this yet">pending</span>'
       : "";
     let metaHtml = platformBadge(hit.problem.platform) + competitionTag(hit.competitions) + pendingChip + diffHtml + escapeHtml(trailing);
     if (typeof cosineSheets !== "undefined" && cosineSheets.connected()) {
@@ -3449,6 +3632,7 @@ async function contestDoneIds() {
 
 async function runContest(collectionId) {
   globalThis.cosineNotesExport?.invalidate();
+  renderContestHint('');
   // A ?view=contest link dispatches at boot, before /api/collections answers,
   // and this view is built out of the registry rather than out of the hits —
   // so it waits for the registry instead of falling back to a browse.
@@ -3473,8 +3657,8 @@ async function runContest(collectionId) {
   syncUrl();
   renderCollectionPanel();
 
-  // One page: the largest collection here is fifteen problems, so paging would
-  // be furniture over a list that always fits.
+  // One page: the largest contest here is twenty problems, so paging would be
+  // furniture over a list that always fits.
   const k = Math.max(collection.count || 0, 1);
   const rankerParam = activeRanker ? `&ranker=${encodeURIComponent(activeRanker)}` : "";
   const url = `/api/search?q=&k=${k}&contest=${encodeURIComponent(collectionId)}${rankerParam}`;
@@ -4210,7 +4394,7 @@ let lastAppliedSearch = location.search;
 
 function applyUrlState(params) {
   lastAppliedSearch = location.search;
-  activeCollections.clear();
+  clearContestScope();
   activePlatforms.clear();
   activeTiers.clear();
   activeRanges.clear();
@@ -4242,6 +4426,10 @@ function applyUrlState(params) {
   if (!practiceMode) {
     for (const id of (params.get("contest") || "").split(",")) {
       if (/^[a-z0-9][a-z0-9-]{0,120}$/.test(id)) activeCollections.add(id);
+    }
+    for (const facet of cosineContests.FACETS) {
+      const value = (params.get(facet) || "").trim().toLowerCase();
+      if (/^[a-z0-9][a-z0-9,-]{0,120}$/.test(value)) contestFacets[facet] = value;
     }
   }
   // The contest page describes ONE contest. Two chips, or none, and the link
@@ -4297,7 +4485,7 @@ function dispatchUrlView() {
     runSimilar(currentSimilar);
   } else if (activePattern) {
     applyPatternFilter(activePattern);
-  } else if (q || activeCollections.size || activePlatforms.size) {
+  } else if (q || hasContestScope() || activePlatforms.size) {
     runSearch(q, { append: false });
   } else {
     // Nothing selected and nothing typed. Back to a bare URL has to clear the

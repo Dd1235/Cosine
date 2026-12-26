@@ -1,0 +1,29 @@
+{
+  "id": "leetcode-maximum-score-with-switching-and-decay-penalties-i",
+  "title": "Maximum Score With Switching and Decay Penalties I",
+  "slug": "maximum-score-with-switching-and-decay-penalties-i",
+  "platform": "leetcode",
+  "source_url": "https://leetcode.com/problems/maximum-score-with-switching-and-decay-penalties-i/",
+  "source_topic": "LeetCode / Biweekly Contest 198",
+  "difficulty": "Medium",
+  "acceptance_rate": 49.7,
+  "source_tags": [],
+  "statement": "Given up to 1000 time steps and three states, the task is to occupy one state per step and maximize points earned minus penalties: a cost matrix entry for switching states, or a decay that grows linearly with consecutive steps in the same state. Since n is at most 1000, O(n^2) dynamic programming over step, state and current run length suffices, or a partition of the timeline into runs.",
+  "tags": [
+    "array",
+    "dynamic-programming"
+  ],
+  "patterns": [
+    "dynamic-programming",
+    "partition-dp"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "dynamic-programming": 0.98,
+      "partition-dp": 0.55
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "codechef-ic26cb",
+ "platform": "codechef",
+ "title": "Curio Packing",
+ "slug": "ic26cb",
+ "source_url": "https://www.codechef.com/problems/IC26CB",
+ "source_topic": "ICPC / 2026 Preliminary Online - Post-Contest",
+ "source_text": "There are $n$ curios arranged from left to right. Each curio is made of either glass or iron. A glass curio has weight $1$, and an iron curio has weight $2$. You would like to buy all $n$ curios, in order from left to right. You have two bags with you to hold the curios. Immediately after buying a curio, you place it in either bag, on top of all the curios already in that bag. A glass curio breaks if, at any moment, the total weight of the curios above it in the same bag becomes strictly greater than $k$. Iron curios never break. Determine whether it is possible to buy all the curios and place them in the bags without breaking any glass curio. Input The first line contains a single integer $t$ — the number of test cases. The description of the test cases follows. The first line of each test case contains two integers $n$ and $k$ — the number of curios and the maximum weight that can be placed above a glass curio without breaking it. The second line of each test case contains a string $s$ of length $n$, consisting only of the characters `G` and `I`. If $s_i=$ `G`, the $i$-th curio is made of glass; if $s_i=$ `I`, it is made of iron. Output For each test case, print `YES` if it is possible to buy all the curios without breaking any glass curio, and `NO` otherwise. You can print each letter in any case (uppercase or lowercase). For example, `YES`, `Yes`, `yes`, and `yEs` are all accepted. Constraints - $1 \\le t \\le 4 \\cdot 10^4$ - $1 \\le n \\le 2000$ - $1 \\le k \\le 2n$ - It is guaranteed that the sum of $n^2$ over all test cases does not exceed $2000^2$. Sample Input 6 1 1 G 3 1 GII 4 1 GGGI 4 1 GGIG 6 2 GGGGGI 6 3 GGGGGI Sample Output YES YES NO YES NO YES In the first test case, there is only one glass curio. No weight is placed above it, so the answer is `YES`. In the second test case, you can place the glass curio in one bag and both iron curios in the other bag.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "1-10-2026",
+ "problem_author": "nishank_adm",
+ "difficulty_rating": 1750,
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCOL26POST",
+  "position": 4,
+  "problem_code": "IC26CB",
+  "replay_solves": {
+   "successful": 307,
+   "total": 596,
+   "accuracy": 61.74,
+   "replay_only": true
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2302-a",
+  "title": "Ooowl",
+  "source_url": "https://codeforces.com/contest/2302/problem/A",
+  "solution": "Fix the position p of the w. The w costs one replacement if s[p] is not already w, and the l costs one if no l occurs after p; in that case any later letter is converted, so p cannot be the last position. Every remaining replacement can turn one non-o letter before p into o, so the number of o's is min(p-1, o_before(p) + k - cost), and it must be at least 1. The answer is the best such count plus 2 over all p, or 0 if no p works. A running count of o's and the last position of l make this a single O(n) scan, which is fine for a total n of 10^6. For a fixed cost the count never decreases as p moves right, so it is even enough to look at the rightmost p for each cost 0, 1 and 2, which is the purely greedy form. No binary search is needed, because the best count for each p is a direct formula.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 linear scan passes all 7 sample cases. Exhaustive check on every string over {o,w,l,x} of length 3 to 7 with every k from 0 to n, against the longest owl (found by trying all subsequences) over all strings within Hamming distance k: 167424 cases, 0 mismatches. The version that looks only at the rightmost position for each cost agrees on the same cases. n = 10^6 runs in under 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "prefix-sum"
+    ],
+    "tags": [
+      "string",
+      "greedy",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy",
+      "prefix-sum"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: the budget goes to a missing w and l first and everything left goes to o's before the w; for each cost the rightmost w position is optimal (checked exhaustively).\nprefix-sum: the scan over the position of w combines a prefix count of o with whether an l remains in the suffix; 0.5 because the count is a plain running counter.\nRejected binary-search and binary-search-answer (judge tag): the length is monotone in cost, but the best count for each w position is a direct formula, so a linear scan is what anyone would write.\nRejected dynamic-programming and subsequence-dp: a DP over used replacements is O(n*k), far too slow for n = 10^6, and not needed.\nRejected brute-force: trying each w position is one linear scan, not an exhaustive search.\nStatement contains nothing addressed to an AI.",
+    "skeptic": "No defects found. greedy is more than filler: for a fixed cost the rightmost w dominates, and everything left after paying for w and l goes to earlier letters. prefix-sum is borderline (a running count of o), but the prefix count is the core of the formula rather than a passing step, and the corpus labels similar split-point scans the same way (codeforces-2266-c, leetcode-number-of-ways-to-split-a-string), so it stays at 0.5. Considered and not added: binary-search and binary-search-answer (judge tag; the best count at each w position is a direct formula, so there is no feasibility test worth searching for), subsequence-dp (a DP over used replacements is O(n*k)), two-pointers (nothing moves in two directions)."
+  },
+  "skeptic_check": "Derived the same per-position formula from the statement first, then checked my own O(n) program against a definitional brute force (longest owl over all subsequence masks, maximised over every string within Hamming distance k) for all strings over {o,w,l,x} of length 3 to 7 and every k from 0 to n: 167,424 cases, 0 mismatches. All 7 sample answers match. The solver's program, rebuilt from source, agrees with mine on 10,000 random tests with n up to 90 and on n = 10^6, where it takes under 0.01 s. The side claim that the rightmost w position for each cost 0, 1, 2 is enough also holds on 400,000 random strings with n up to 62."
+}

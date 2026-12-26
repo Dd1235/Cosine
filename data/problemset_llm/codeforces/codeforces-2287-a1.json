@@ -1,0 +1,30 @@
+{
+  "id": "codeforces-2287-a1",
+  "title": "Yukari Yakumo and the Boundary Stones (Easy Version)",
+  "slug": "2287-a1-yukari-yakumo-and-the-boundary-stones-easy-version",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2287/problem/A1",
+  "source_topic": "Codeforces / Contest 2287",
+  "source_tags": [
+    "dp",
+    "greedy"
+  ],
+  "statement": "Given x stones of power 1, y stones of power 2 and a plus/minus spell, with x + y and the length at most 50, apply a prefix, picking a stone per character. Plus raises a 1 or copies a 2; minus lowers a 2 or deletes a 1. Maximize the stone count with a DP over counts of ones and twos, or greedily by keeping the last 2.",
+  "tags": [
+    "greedy",
+    "dynamic-programming"
+  ],
+  "patterns": [
+    "greedy",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "greedy": 0.9,
+      "dynamic-programming": 0.75
+    }
+  }
+}

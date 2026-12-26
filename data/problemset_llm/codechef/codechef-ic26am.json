@@ -1,0 +1,35 @@
+{
+ "id": "codechef-ic26am",
+ "title": "Random Merging",
+ "slug": "ic26am",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/IC26AM",
+ "source_topic": "ICPC / 2026 Preliminary Online - Post-Contest",
+ "source_tags": [],
+ "statement": "Given an array of n integers, n up to 2*10^5, repeatedly pick a uniformly random adjacent pair, add its sum to the cost and replace the pair by that sum until one element remains. The task is to find the expected value of the total cost modulo 998244353. By linearity of expectation, element i contributes a_i times its expected number of merges, a sum of two harmonic numbers.",
+ "tags": [
+  "math",
+  "probability",
+  "expected-value",
+  "combinatorics",
+  "array"
+ ],
+ "patterns": [
+  "contribution-technique",
+  "modular-inverse",
+  "number-theory"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "contribution-technique": 0.95,
+   "modular-inverse": 0.6,
+   "number-theory": 0.7
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

@@ -1,0 +1,36 @@
+{
+  "id": "codeforces-2290-e",
+  "title": "Avalanche",
+  "slug": "2290-e-avalanche",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2290/problem/E",
+  "source_topic": "Codeforces / Contest 2290",
+  "source_tags": [
+    "dp",
+    "games",
+    "math"
+  ],
+  "statement": "Two players take turns on a row of n piles (n up to 2*10^5): a move removes one stone from pile i and adds one stone to each of the k piles just left of it, and whoever cannot move loses. The task is to name the winner. The total number of moves is fixed, so only its parity matters: just piles with i mod (k+1) = 1 count.",
+  "tags": [
+    "game-theory",
+    "math",
+    "dynamic-programming"
+  ],
+  "patterns": [
+    "parity-argument",
+    "game-theory",
+    "dynamic-programming",
+    "grundy-numbers"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "parity-argument": 0.92,
+      "game-theory": 0.85,
+      "dynamic-programming": 0.55,
+      "grundy-numbers": 0.45
+    }
+  }
+}

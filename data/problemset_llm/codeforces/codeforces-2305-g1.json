@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-2305-g1",
+  "title": "Leaf Fall and a Bird (Easy Version)",
+  "slug": "2305-g1-leaf-fall-and-a-bird-easy-version",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2305/problem/G1",
+  "source_topic": "Codeforces / Contest 2305",
+  "source_tags": [
+    "dfs and similar",
+    "dp",
+    "greedy",
+    "trees"
+  ],
+  "statement": "Given a tree with up to 2*10^5 vertices and values, a leaf may be deleted if its only neighbor has a strictly larger value, except a protected vertex r. The task is to count the choices of r that minimize the number of remaining vertices. These are exactly the vertices surviving unrestricted leaf peeling, found in O(n) by a leaf queue or a tree DP rooted at the maximum.",
+  "tags": [
+    "tree",
+    "graph",
+    "greedy",
+    "dynamic-programming",
+    "dfs"
+  ],
+  "patterns": [
+    "tree-dp",
+    "greedy",
+    "topological-sort",
+    "rerooting-dp",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "tree-dp": 0.6,
+      "greedy": 0.55,
+      "topological-sort": 0.5,
+      "rerooting-dp": 0.4
+    }
+  }
+}

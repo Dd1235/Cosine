@@ -1,0 +1,40 @@
+{
+  "id": "leetcode-sort-array-using-prefix-reversals-ii",
+  "title": "Sort Array Using Prefix Reversals II",
+  "source_url": "https://leetcode.com/problems/sort-array-using-prefix-reversals-ii/",
+  "solution": "The current order of the array is the whole state, and with n <= 8 there are at most 8! = 40320 of them. Reversing an allowed prefix pre[i] moves from one permutation to another at price cost[i], so this is an implicit weighted graph with at most 8 edges per node, and the answer is the shortest path from nums to the sorted permutation. Costs are positive but unequal, so use Dijkstra: pop the cheapest unsettled permutation, try every allowed reversal, relax, and stop when the sorted permutation is popped. If it is never reached, the allowed prefixes cannot sort the array and the answer is -1. BFS by number of flips is wrong: in sample 3 the fewest flips is 3 at cost 19, while 4 flips cost 12. States can be tuples in a hash map or Lehmer-code ranks into a flat array. Each reversal undoes itself, so searching from the sorted array works equally well. At most 322560 relaxations are made, each O(n), plus heap operations, which is about 0.1 s in Python.",
+  "solution_check": {
+    "verified": true,
+    "how": "Python Dijkstra from nums, Python Dijkstra from the sorted array, and C++ Dijkstra on Lehmer-code ranks all give 9, -1 and 12 on the samples. Two brute forces: Bellman-Ford rounds over all n! listed permutations agrees on 12,000 random cases with n <= 5 (3,916 of them impossible) and on 60 cases with n = 6 or 7; literal enumeration of every operation sequence up to length 7 agrees on 400 cases with n <= 3 and on the samples. Python and C++ also agree on 25 random n = 8 cases with all 8 prefixes. Worst case, starting from the farthest of the 40320 states, takes 0.10 s in Python."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "dijkstra",
+      "shortest-path",
+      "graph-modeling"
+    ],
+    "tags": [
+      "array",
+      "graph",
+      "shortest-path"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "dijkstra",
+      "shortest-path",
+      "graph-modeling"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "dijkstra: the solution itself, a cheapest path with unequal positive costs. shortest-path: the problem reduces exactly to one weighted shortest path. graph-modeling: no graph is given; making each permutation a node and each allowed reversal an edge is the key step, made possible by n <= 8. Rejected bfs: costs differ, and on sample 3 fewest flips gives 19 instead of 12. Rejected state-compression, bitmask-dp and subset-dp: the state is a whole permutation, not a mask over items. Rejected bellman-ford: it was only my brute force and nothing here calls for it. Rejected brute-force: all n! states may be visited, but by a guided shortest-path search. Rejected heap and hash-map: parts of Dijkstra and the visited table. Rejected memoization and dynamic-programming: the state graph has cycles. Rejected sorting: it names the goal, no sorting algorithm is used. Nothing in the statement was addressed to an AI.",
+    "skeptic": "No defects found. dijkstra is the solution; shortest-path is the exact reduction; graph-modeling is earned because no graph is given and making permutations the nodes is the key step. Agree with leaving out bfs (gives wrong costs), state-compression and bitmask-dp (the state is a whole permutation, not a mask), and heap or hash-map (parts of Dijkstra). Summary is accurate and carries the deciding limit n <= 8."
+  },
+  "skeptic_check": "Derived independently first (Dijkstra over permutation states) and reached the same algorithm. My own Python passes the 3 samples and matches my own brute force (Bellman-Ford fixpoint over all n! permutations, no heap) on 1,401 exhaustive cases with n<=3, 4,000 random cases with n=3..5 (2,029 of them -1) and 12 cases with n=6, 0 mismatches. The proposer's Python equals mine on 1,500 random cases with n=1..8. Claims checked: at n=8 with all 8 prefixes there are 40320 states and exactly 322560 relaxations, 0.12-0.17 s in Python; on sample 3 the fewest flips cost 19 while the true minimum is 12; searching from the sorted array gives the same distance on 500 random cases. A search by number of flips (BFS) is wrong on 192 of the 4,000 random cases, so the weights matter."
+}

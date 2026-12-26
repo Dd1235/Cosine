@@ -1,0 +1,32 @@
+{
+  "id": "codeforces-106897-f",
+  "title": "Pairwise Differences",
+  "slug": "106897-f-pairwise-differences",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106897/problem/F",
+  "source_topic": "ICPC / Chennai Regional 2026",
+  "source_tags": [],
+  "statement": "An array of n integers is replaced k times by the array of all its pairwise absolute differences; find the final maximum, with n up to 2000 and k up to 10^9. For n >= 4 the maximum stops changing after three steps, so sorting all O(n^2) differences and taking the smallest gap is enough. For n = 3 this is the subtractive Euclidean algorithm, sped up by division.",
+  "tags": [
+    "math",
+    "number-theory",
+    "sorting",
+    "array"
+  ],
+  "patterns": [
+    "gcd",
+    "sorting",
+    "simulation",
+    "number-theory"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "gcd": 0.8,
+      "sorting": 0.6,
+      "simulation": 0.5
+    }
+  }
+}

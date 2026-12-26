@@ -1,0 +1,45 @@
+{
+  "id": "codeforces-2285-d",
+  "title": "Reverse Partition",
+  "source_url": "https://codeforces.com/contest/2285/problem/D",
+  "solution": "Let P be the prefix sums of a. A partition is a choice of m-1 cut positions in 1..n-1, and all segment sums agree on the array and its reverse exactly when the prefix sums agree at every cut. The reversed array has prefix sum P[n] - P[n-t], so a cut t is allowed iff g(t) = P[t] + P[n-t] - P[n] = 0, independently of the other cuts. With K allowed cuts the answer is C(K, m-1). An update a_i += v changes g only on a range centred in the array: by +v on [i, n-i] when 2i <= n, and by -v on [n-i+1, i-1] otherwise. So K = (zeros of g outside the range) + (positions in the range with g equal to minus the shift). Storing the positions of each value of g in sorted order answers both counts by binary search, giving O((n + q) log n) with precomputed factorials for n, q up to 2*10^5. Because the ranges are nested around the centre, sorting queries by range and growing a frequency hash map outwards also works offline in O(n + q).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution matches all 9 sample answers. Stress test against a brute force that enumerates every partition and compares both sum arrays literally: 6000 random arrays with n up to 9, 24000 queries (3724 with answer above 1), no mismatch. The offline hash-map variant was implemented separately and agrees on 72000 small queries and three inputs with n = q = 2*10^5. Worst case n = q = 2*10^5 takes 0.08 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "prefix-sum",
+      "combinatorics",
+      "binary-search",
+      "hash-map",
+      "offline-queries"
+    ],
+    "tags": [
+      "array",
+      "combinatorics",
+      "math",
+      "data-structure"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "prefix-sum",
+      "combinatorics",
+      "binary-search",
+      "hash-map",
+      "offline-queries"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "prefix-sum: the reduction to independent cuts, P[t] + P[n-t] = P[n], is the heart of the problem.\ncombinatorics: the answer is the binomial C(K, m-1) over the K allowed cuts.\nbinary-search: counting how often a value occurs in an index range via sorted position lists, for each query.\nhash-map: value to positions (or value to frequency in the offline sweep); it is what makes the per-query count possible, medium confidence.\noffline-queries: verified alternative, nested centred ranges processed from the centre outwards; low confidence because the online version is just as short.\nRejected binary-search-answer: nothing is searched over the answer.\nRejected segment-tree/fenwick-tree/difference-array: the updates are independent and never applied, the shift is handled by looking up a different value.\nRejected partition-dp: cuts are independent, no DP is needed.\nRejected modular-inverse: only used inside the binomial.\nNo embedded instructions in the text.",
+    "skeptic": "prefix-sum and combinatorics are the two real ideas and come first. The per-query step is a range frequency query (how often does the value -v occur among the cuts in a centred index range), so binary-search and hash-map over position lists are earned; the closest corpus problem, leetcode-range-frequency-queries, carries the same two labels. offline-queries is a real alternative that I re-ran (nested ranges grown from the centre), and atcoder-abc248-d, which asks the same range count, carries it too; low confidence is right. Agree with rejecting partition-dp (cuts are independent), segment-tree and fenwick-tree (updates are never applied) and binary-search-answer. The summary is accurate: partitions here are ordered, and the word cut makes that clear. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived the same reduction before reading the proposal: cut t is allowed iff P[t] + P[n-t] = P[n], cuts are independent, and an update shifts that expression by +v or -v on one centred range. My own C++ (value -> positions of the left half only, one binary search per count) and the proposer's program both match (a) literal enumeration of every partition on 20000 random queries (n <= 10) and on all 38265 queries with n <= 5, values -1..1, v in -2..2 and every m, and (b) a from-scratch recount with an exact binomial on 54000 queries with n <= 60; 21277 of those have an answer above 1. 0 mismatches. The proposer's offline sweep agrees with my program on 60000 small queries and on n = q = 2*10^5. Five inputs of maximum size, including all values 10^9 and alternating +-10^9, agree and take at most 0.11 s. 9/9 sample answers."
+}

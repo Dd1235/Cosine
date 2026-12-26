@@ -1,0 +1,29 @@
+{
+ "id": "codechef-ic26mp",
+ "title": "Furious Farming",
+ "slug": "ic26mp",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/IC26MP",
+ "source_topic": "ICPC / 2026 Preliminary Online - Post-Contest",
+ "source_tags": [],
+ "statement": "Given n fields in a row (n up to 2*10^5) and m clouds at distinct positions, each day all clouds move together one step left or right. The task is to find the minimum days until every field has been under a cloud. Reaching L left and R right costs L+R+min(L,R); L and R must cover the two end gaps, and L+R the maximum gap between neighboring clouds.",
+ "tags": [
+  "array",
+  "greedy",
+  "math"
+ ],
+ "patterns": [
+  "greedy"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "greedy": 0.65
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

@@ -1,0 +1,30 @@
+{
+  "id": "leetcode-earliest-signal-activation-times",
+  "title": "Earliest Signal Activation Times",
+  "slug": "earliest-signal-activation-times",
+  "platform": "leetcode",
+  "source_url": "https://leetcode.com/problems/earliest-signal-activation-times/",
+  "source_topic": "LeetCode / Weekly Contest 529",
+  "difficulty": "Medium",
+  "acceptance_rate": 46.3,
+  "source_tags": [],
+  "statement": "Given a directed graph with up to 10^5 nodes and edges and positive edge delays, node 0 is active at time 0. Any other node activates once signals from its required number k of distinct incoming neighbors arrive, then signals along its own edges. Find each node's earliest activation time, or -1. Event simulation with a min-heap of arrival times, a modified Dijkstra, settles a node at its k-th arrival.",
+  "tags": [
+    "graph",
+    "shortest-path",
+    "heap"
+  ],
+  "patterns": [
+    "dijkstra",
+    "heap"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "dijkstra": 0.96,
+      "heap": 0.65
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "codeforces-2295-g",
+  "title": "Shortest Statement Ever",
+  "source_url": "https://codeforces.com/contest/2295/problem/G",
+  "solution": "Use g = sum of phi(d) over d dividing g and swap the sums: the answer is the sum over d = 1..2n of phi(d) * C(d), where C(d) counts triples with d dividing x+y, y+z and x+z. Adding two of these conditions and subtracting the third gives 2x = 0 (mod d), and likewise for y and z. For odd d all three are 0 mod d. For even d each is 0 or d/2 mod d, and x+y = 0 (mod d) forces all three to be the same one. Hence C(d) = floor(n/d)^3, plus floor((n + d/2)/d)^3 when d is even, since that is how many integers in 1..n are d/2 mod d. The gcd is at most 2n, so run one linear sieve for phi up to 2 * max n = 10^7, then evaluate each test in O(n). Total O(max n + sum n) time and about 40 MB for phi. Alternative without totients: process d from 2n down to 1, exact(d) = C(d) - sum of exact(kd) for k >= 2, and add d * exact(d), which is O(n log n).",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++ programs (totient sieve; exact counts by subtracting multiples) both match the 11-case sample including n = 4999517. Both equal the literal triple sum for every n from 1 to 70 and for n = 97, 128, 211, 256, 300, 359, 420, 512, and equal each other on 150 random n up to 60000. The residue lemma was checked exhaustively for d <= 60. n = 5000000 ran in 0.06 s and 0.27 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "mobius-inversion",
+      "sieve",
+      "gcd",
+      "modular-arithmetic",
+      "inclusion-exclusion"
+    ],
+    "tags": [
+      "number-theory",
+      "math",
+      "combinatorics"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "mobius-inversion",
+      "sieve",
+      "gcd",
+      "modular-arithmetic",
+      "inclusion-exclusion"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "mobius-inversion: replacing gcd by the totient sum over divisors and swapping summation is the totient form of Mobius inversion; there is no canonical euler-totient label, so this is the closest name.\nsieve: phi for all values up to 10^7 comes from a linear sieve, and the limit n <= 5*10^6 is set for exactly that.\ngcd: the problem is a gcd sum.\nmodular-arithmetic: the counting step solves a small system of congruences (all residues 0, or all d/2), beyond printing the answer modulo a prime.\ninclusion-exclusion: a complete second solution that I ran at the limit (0.27 s) subtracts multiples to get the number of triples with each exact gcd.\nRejected number-theory as a pattern: only the family of the labels above, kept as a tag.\nRejected divisor-enumeration: the loop runs over all d, never over divisors of a number.\nRejected combinatorics as a pattern (judge tag): the count is a plain cube, and it is already the family of inclusion-exclusion.",
+    "skeptic": "Nothing wrong found. mobius-inversion fits both solutions: the totient sum inverts over divisors, and subtracting exact(kd) inverts over multiples. The taxonomy has no euler-totient label or alias, so this is the closest name. inclusion-exclusion is a full second solution that runs in time at the limit. Considered and not added: contribution-technique (the corpus uses it for per-element contributions over subarrays), divisor-enumeration (no number's divisors are listed), combinatorics (the family rule adds it through inclusion-exclusion). The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived independently. My own version (totients only up to n, odd and even divisors summed separately, a different sieve) agrees with both proposed programs and with a literal triple loop for every n from 1 to 250 and ten more values up to 600, and with both programs on 125 larger n up to 99,999. All 11 sample cases pass, including n = 4999517. I checked the residue lemma exhaustively for d < 90 and the count formula C(d) for all n <= 25. n = 5000000 takes 0.05 s with the totient version and 0.24 s with the subtraction version; 10^4 tests of n = 500 also agree."
+}

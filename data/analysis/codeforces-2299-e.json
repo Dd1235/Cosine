@@ -1,0 +1,36 @@
+{
+  "id": "codeforces-2299-e",
+  "title": "Good Order",
+  "source_url": "https://codeforces.com/contest/2299/problem/E",
+  "solution": "Take any three colours a, b, c and announce (a,b), (b,c), (c,a). If all three tries failed, the numbers would satisfy a > b, b > c and c > a, which is impossible, so at least one try succeeds for every hidden order. The three unordered pairs are different and n >= 3 guarantees three colours, so the answer is valid; the other cards are irrelevant. This is also the only kind of answer: view each pair as an arrow from its first to its second card. If the arrows contain no directed cycle, number the cards by a reversed topological order and every try fails, so a directed cycle is necessary, and three arrows on distinct unordered pairs can only form a triangle. O(n) to read the input, constant work.",
+  "solution_check": {
+    "verified": true,
+    "how": "A checker runs the program for n=3..8, 50 and 199 with random colour names (40 runs): output format, distinct unordered pairs, and at least one success under all n! orders (n<=8) or 3,000 random orders. The sample output is also accepted. Exhaustive check over all choices of three ordered pairs for n=3..6 confirms that the valid answers are exactly the directed triangles (2, 8, 20, 40 of them)."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "constructive-algorithm"
+    ],
+    "tags": [
+      "constructive-algorithm",
+      "implementation",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "constructive-algorithm"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "constructive-algorithm: print a fixed construction, a directed triangle on the first three colours, justified by a one-line contradiction. Rejected topological-sort and cycle-detection: they explain why only a cycle can work, but nothing is computed. Rejected interactive: the tries are announced in advance, there is no dialogue. Rejected probability and randomized labels: the 1/2 chance is story, the guarantee is deterministic. Rejected brute-force and permutation labels: used only by my checker.",
+    "skeptic": "No defects found. constructive-algorithm is the only label the solution earns: a fixed triple is printed and justified by the cyclic contradiction. Considered and not added: cycle-detection and topological-sort (used only in the necessity proof, nothing is computed), interactive (the pairs are announced in advance), probability-dp and randomized-algorithm (the 1/2 chance is story), brute-force (nothing is searched). The summary gives the full reduction and names the 3-cycle, which is what a searcher would type."
+  },
+  "skeptic_check": "Definition-level exhaustive check: for n = 3, 4, 5, 6, every choice of three ordered pairs on distinct unordered pairs was tested against all n! orders; the valid choices are exactly the directed triangles (2, 8, 20, 40), which confirms both that the construction works and the claim that nothing else does. The proposed program was run on 200 inputs with random colour names (n from 3 to 199) and judged by trying every relative order of the colours it names: 200 of 200 valid. The sample output is accepted by the same judge."
+}

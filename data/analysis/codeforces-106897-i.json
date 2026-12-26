@@ -1,0 +1,36 @@
+{
+  "id": "codeforces-106897-i",
+  "title": "Rainbow Paths",
+  "source_url": "https://codeforces.com/gym/106897/problem/I",
+  "solution": "Lower bound: the increasing path 1, 2, ..., n has n-1 edges and they must all differ, so at least n-1 colours are needed. Upper bound: give edge (i, j) with i < j the colour j-1. Along an increasing path x1 < x2 < ... < xk the edges have right endpoints x2 < x3 < ... < xk, which are pairwise distinct, so their colours are pairwise distinct too, and only the colours 1 to n-1 are used. Colouring by the left endpoint i works for the same reason. Hence m = n-1. Another way to see it: two edges (a, b) and (c, d) lie on a common increasing path exactly when b <= c, so every colour class must be a family of pairwise overlapping intervals, and the n-1 unit edges (i, i+1) are pairwise non-overlapping. For line i print the colours i, i+1, ..., n-1. The output has n(n-1)/2 numbers, about 500000 for n = 1000, so the total work is O(n^2).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution reproduces the sample output exactly. The minimum was confirmed as n-1 by an exact backtracking colouring search for every n from 2 to 8, with conflicts built by enumerating all increasing paths. A checker verified the output on every increasing path for n = 2..14, and with an equivalent interval criterion for 20 random n in 15..60 and for n = 1000; that criterion agrees with the literal definition on 20000 random colourings, valid and invalid. n = 1000 runs in 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "constructive-algorithm"
+    ],
+    "tags": [
+      "graph",
+      "constructive-algorithm",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "constructive-algorithm"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "constructive-algorithm: the task is to print an optimal edge colouring, and the solution is a direct formula matched by a one-line lower bound. Rejected greedy: no choice is made step by step, the colour is a function of the right endpoint. Rejected graph-modeling and dp-on-dag: the graph is given and no path is searched or optimised by the program. Rejected interval-scheduling: the interval view explains the bound, but no intervals are scheduled. Rejected bipartite-graph and bipartite-matching: this is not a proper edge colouring, edges sharing only an endpoint on the same side may repeat a colour. No instructions addressed to an AI were found in the statement.",
+    "skeptic": "Solution and label stand; only the summary changed. The proposed summary spells everything 'colour/colouring', the tokenizer does not fold that into 'color', and the corpus uses 'color' in 94 records against 6 that only use 'colour'. Measured BM25 rank, proposed -> revised: 'edge coloring complete graph' 9 -> 1, 'minimum number of colors edges' 48 -> 1, 'print edge coloring minimum colors' 16 -> 1, 'constructive edge coloring' 18 -> 3; the British query 'edge colouring complete graph' stays at 1 because one 'colouring' is kept. constructive-algorithm is earned: an explicit colouring must be printed and the construction plus the matching lower bound is the whole problem. Checked and agreed with the solver's rejections (greedy, graph-modeling, dp-on-dag, interval-scheduling, bipartite-graph)."
+  },
+  "skeptic_check": "Derived independently: the path 1..n needs n-1 colours, and colouring by right endpoint (or left endpoint) uses exactly n-1. My own exact backtracking search on the literal definition gives a minimum of n-1 for every n = 2..7. The proposer's sol.cpp, recompiled, reproduces the sample exactly; my checker accepts its output on all 16278 increasing paths for n = 2..13, on 20000 random increasing paths for n = 1000, and on the exact criterion (same-coloured edges must overlap as intervals) for n = 1000 with 999 colours used. n = 1000 takes 0.011 s. The summary change was measured with the repo's own BM25 ranker with the record added to the 4168-problem corpus."
+}

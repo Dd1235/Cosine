@@ -1,0 +1,28 @@
+{
+  "id": "leetcode-time-needed-to-receive-candy",
+  "title": "Time Needed to Receive Candy",
+  "slug": "time-needed-to-receive-candy",
+  "platform": "leetcode",
+  "source_url": "https://leetcode.com/problems/time-needed-to-receive-candy/",
+  "source_topic": "LeetCode / Biweekly Contest 197",
+  "difficulty": "Medium",
+  "acceptance_rate": 46.2,
+  "source_tags": [],
+  "statement": "Given numAdults adults and numChildren children in two queues (at most 100 each), with one extra target child last, a store opens a bag of 12 candies every 5 minutes from time 0: 8 for the children's queue, 4 for the adults' queue, with unused candies going to the other queue. Return the time the target child is served, by simulating bags with two counters or a ceiling division formula.",
+  "tags": [
+    "math",
+    "simulation",
+    "implementation"
+  ],
+  "patterns": [
+    "simulation"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "simulation": 0.95
+    }
+  }
+}

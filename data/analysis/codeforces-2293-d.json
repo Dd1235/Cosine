@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-2293-d",
+  "title": "Weight of All Permutations",
+  "source_url": "https://codeforces.com/contest/2293/problem/D",
+  "solution": "The number of maximal equal blocks in an arrangement is 1 plus the number of adjacent positions holding different values. Sum each part over all n! permutations. The constant 1 contributes n!. For the rest, fix one of the n-1 adjacent slots and an ordered pair of indices (x, y) with a_x != a_y: exactly (n-2)! permutations put x and y in that slot. The number of ordered index pairs with different values is n^2 - sum of c_v^2, where c_v is the number of times value v occurs. So the answer is n! + (n-1)*(n-2)!*(n^2 - sum c_v^2) = n! + (n-1)!*(n^2 - sum c_v^2) modulo 998244353. For n = 1 the second term is 0. For 1 2 1 this gives 6 + 2*(9-5) = 14. Factorials are precomputed up to 3*10^5 and frequencies come from one pass, so the whole input takes O(total n).",
+  "solution_check": {
+    "verified": true,
+    "how": "Python solution matches the sample (14, 24, 84). Compared with a brute force that builds all n! arrangements and counts their blocks: 513 arrays, made of all 363 arrays of length 1 to 5 over values 1..3 and 150 random arrays of length 6 to 8, 0 mismatches. n = 3*10^5 takes 0.06 s, and 10^4 tests of 30 elements take 0.04 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "contribution-technique",
+      "combinatorics",
+      "permutation-counting"
+    ],
+    "tags": [
+      "combinatorics",
+      "math",
+      "counting",
+      "array"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "contribution-technique",
+      "combinatorics",
+      "permutation-counting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "contribution-technique: the total is split into adjacent pairs, and each pair of unequal elements is counted by how many permutations place it side by side. combinatorics: the result is a closed form in factorials and frequencies. permutation-counting: the key step counts the (n-2)! permutations with two given elements in given neighbouring places; lower confidence because the goal is a sum, not a number of permutations. Rejected modular-arithmetic: the modulus only keeps the output small, and no inverse is needed. Rejected expected-value-dp: linearity of expectation gives the same formula, but there is no DP. Rejected hash-map and sorting: used only to get frequencies. The statement holds nothing addressed to an AI.",
+    "skeptic": "Solution, claims and summary (64 words) check out. contribution-technique and combinatorics are the core. permutation-counting is kept at its modest 0.6: the key step counts the (n-2)! permutations that place two given elements in a given adjacent slot, and the corpus already uses the label for sums over all arrangements (codeforces-2255-f). In an in-memory BM25 index of the current corpus, dropping it moves the problem from rank 4 to 19 for 'permutation counting' and from 8 to 13 for 'sum over all permutations'. Considered and not added: modular-arithmetic (the modulus only bounds the output), expected-value-dp (linearity of expectation gives the formula, but there is no DP), hash-map and sorting (frequencies only)."
+  },
+  "skeptic_check": "Own closed form against own brute forces over all n! arrangements: one adds 1 plus the unequal adjacent pairs, the other counts maximal equal subsegments [l, r] literally. Sample gives 14, 24, 84. All 2353 sorted arrays of length 1..7 with values in 1..n agree (literal version up to length 6), plus 20 random arrays of length 8. n = 3*10^5 takes 0.06 s in Python. The proposer's program agrees with the literal brute force on 1500 more random arrays."
+}

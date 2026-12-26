@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-2300-f",
+  "title": "Dead Explosion Permutation",
+  "slug": "2300-f-dead-explosion-permutation",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2300/problem/F",
+  "source_topic": "Codeforces / Contest 2300",
+  "source_tags": [
+    "constructive algorithms",
+    "greedy",
+    "sortings",
+    "two pointers"
+  ],
+  "statement": "Given permutations a and b of length n up to 2*10^5, one operation sorts a prefix ascending and the suffix descending (a mountain), or the reverse (a valley). Find the minimum operations turning a into b, or -1. Operations paint a prefix or suffix of a binary string over values; in reverse each frees one end run, so a sliding window finds the longest block of runs one split matches.",
+  "tags": [
+    "array",
+    "greedy",
+    "two-pointers",
+    "sliding-window",
+    "sorting"
+  ],
+  "patterns": [
+    "two-pointers",
+    "sliding-window",
+    "greedy",
+    "monotonic-queue"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "two-pointers": 0.82,
+      "sliding-window": 0.78,
+      "greedy": 0.6,
+      "monotonic-queue": 0.45
+    }
+  }
+}

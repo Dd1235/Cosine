@@ -1,0 +1,34 @@
+{
+  "id": "codeforces-106810-f",
+  "title": "Yet Another Stone Problem",
+  "slug": "106810-f-yet-another-stone-problem",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106810/problem/F",
+  "source_topic": "ICPC / Dhaka Online Round 2026",
+  "source_tags": [],
+  "statement": "Given N piles (total N up to 5*10^5), a limit K and a sum S up to 10^18, two players alternately remove stones from 1 to K piles. The task is to construct positive pile sizes summing to S so the named player wins. By Moore's Nim the mover loses exactly when every bit is set in a multiple of K+1 piles; bit counts are chosen greedily and dealt cyclically.",
+  "tags": [
+    "game-theory",
+    "constructive-algorithm",
+    "bit-manipulation",
+    "math",
+    "greedy"
+  ],
+  "patterns": [
+    "game-theory",
+    "constructive-algorithm",
+    "bit-manipulation",
+    "greedy"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798324315,
+    "pattern_confidence": {
+      "game-theory": 0.92,
+      "constructive-algorithm": 0.85,
+      "bit-manipulation": 0.75,
+      "greedy": 0.65
+    }
+  }
+}

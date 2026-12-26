@@ -1,0 +1,37 @@
+{
+ "id": "codechef-maxprs",
+ "title": "Path Pair Maximization",
+ "slug": "maxprs",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/MAXPRS",
+ "source_topic": "ICPC / Amritapuri Regional 2025",
+ "source_tags": [],
+ "statement": "Given a tree with n up to 2*10^5 vertices, color exactly two edges black to maximize the number of vertex pairs whose path contains a black edge. Cutting the two edges leaves three components of sizes a, b, c and scores ab + bc + ca, so for each edge the best second edge splits the rest most evenly: a nearest-value search over subtree sizes.",
+ "tags": [
+  "tree",
+  "graph",
+  "data-structure"
+ ],
+ "patterns": [
+  "binary-search",
+  "ordered-set",
+  "dfs",
+  "tree-centroid",
+  "dsu-on-tree"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "binary-search": 0.75,
+   "ordered-set": 0.7,
+   "dfs": 0.7,
+   "tree-centroid": 0.55,
+   "dsu-on-tree": 0.5
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

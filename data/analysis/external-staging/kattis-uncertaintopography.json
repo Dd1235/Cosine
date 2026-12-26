@@ -1,0 +1,24 @@
+{
+ "id": "kattis-uncertaintopography",
+ "platform": "kattis",
+ "title": "Uncertain Topography",
+ "slug": "uncertaintopography",
+ "source_url": "https://open.kattis.com/problems/uncertaintopography",
+ "source_topic": "ICPC / 2026 South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+ "source_text": "You went on an outdoor trek across a multi-peak mountain ridge. However, your topographic maps are a bit strange: they label contour lines with letters instead of elevations. A topographic map describes a mountain range by drawing contour lines over it. Each contour line has a specified elevation, and every point on that line is of that elevation. An example is below: In these maps, each letter represents a single, distinct elevation (divisible by 500' ) based on the legend attached to the map. Additionally, two adjacent contour lines with different elevations are always 500' apart, where adjacent means you can walk from one line to the other without crossing a different contour line. To understand your hike, you draw it on this contour map, and write down a contour line’s letter every time your route reaches that line, whether it crosses the line or turns back. Your route only meets contour lines at single points and never follows one for any distance. An example is below: For the example above, you would record GOBBOOOOOG . Finally, once you have this record, you want to know which letter is the highest contour line your route reaches. Using the map’s legend above, the answer is clearly B . Under a different valid legend, though, the answer could be different. For instance, if the legend mapped E to 3000' , B to 3500' , O to 4000' , G to 4500' , and N to 5000' , the highest contour line your route reaches would be G . Just after you recorded your route as described above, a strong gust of wind blew your map right out of your hands! Consequently, you could no longer use its legend to determine the highest contour line on your route. Given the record of your route, can you identify all letters that could have been the highest contour line your route reached, under some valid topographic map? Input The input consists of a single line containing the record of your route: a string of uppercase English letters ( A – Z ), one for each time your route reaches a contour line, in order. The string has between $1$ and $10^4$ letters, inclusive. It is guaranteed that some valid topographic map allows your route. Output Output a single string with some number of distinct uppercase English letters sorted in lexicographical order. These letters are the ones that could be the highest contour line your route reaches, under some valid topographic map. Sample Input 1 Sample Output 1 GOBBOOOOOG BG Sample Input 2 Sample Output 2 AAAAAAA A Sample Input 3 Sample Output 3 ABBC AC",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 2.5,
+  "label": "easy",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:19:03+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+  "position": 18,
+  "full_solves": 171
+ }
+}

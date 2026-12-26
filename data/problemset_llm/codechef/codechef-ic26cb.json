@@ -1,0 +1,33 @@
+{
+ "id": "codechef-ic26cb",
+ "title": "Curio Packing",
+ "slug": "ic26cb",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/IC26CB",
+ "source_topic": "ICPC / 2026 Preliminary Online - Post-Contest",
+ "source_tags": [],
+ "statement": "Given n items in order, glass (weight 1) or iron (weight 2), each stacked in one of two bags, glass breaks if weight above it exceeds k. The task is to decide if every glass can survive, with n up to 2000. Only weight after a bag's first glass counts, so use a knapsack dp (least load of one bag per load of the other) or a linear greedy.",
+ "tags": [
+  "dynamic-programming",
+  "greedy",
+  "string"
+ ],
+ "patterns": [
+  "dynamic-programming",
+  "greedy",
+  "knapsack"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "dynamic-programming": 0.75,
+   "greedy": 0.7,
+   "knapsack": 0.45
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

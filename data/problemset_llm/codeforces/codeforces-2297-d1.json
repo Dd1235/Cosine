@@ -1,0 +1,32 @@
+{
+  "id": "codeforces-2297-d1",
+  "title": "Add and Protect (easy version)",
+  "slug": "2297-d1-add-and-protect-easy-version",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2297/problem/D1",
+  "source_topic": "Codeforces / Contest 2297",
+  "source_tags": [
+    "math",
+    "number theory"
+  ],
+  "statement": "Given an array of n values modulo m, with n up to 2*10^5 and m up to 10^9, one operation picks an index and adds 1 modulo m to every other element. Find the maximum possible sum after any number of operations. The sum modulo gcd(n-1, m) is an invariant and every array with that residue is reachable, so the answer follows from a direct formula.",
+  "tags": [
+    "array",
+    "math",
+    "number-theory"
+  ],
+  "patterns": [
+    "gcd",
+    "modular-arithmetic",
+    "number-theory"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "gcd": 0.9,
+      "modular-arithmetic": 0.85
+    }
+  }
+}

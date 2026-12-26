@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-2304-a",
+  "title": "Tired Knights",
+  "source_url": "https://codeforces.com/contest/2304/problem/A",
+  "solution": "The n-1 duels form a binary tree over the row, and a merged value is max(x, y) - 1, so the final strength is the maximum over knights of a_i minus the number of duels knight i takes part in. The task is therefore to pick the winner and make it duel as few times as possible. All knights on one side of the winner can first be merged into a single knight among themselves, since they stay contiguous. A knight at either end of the row then needs one duel, and an inner knight has a non-empty group on each side, so it needs exactly two. The losers' values do not matter, because the result is a maximum and any other choice is also counted. The answer is max(a_1 - 1, a_n - 1, max over inner i of a_i - 2), computed in O(n) per test. With n <= 50 and t <= 100 the interval DP f[l][r] = max over the split k of max(f[l][k], f[k+1][r]) - 1 also passes, with about n^3/6 = 21,000 transitions per test and 2 million in total.",
+  "solution_check": {
+    "verified": true,
+    "how": "Both the closed form and the interval DP print the sample output (9 8 4 0 0 3). Compared with a brute force that tries every order of duels: all 5,456 arrays with n = 2..6 and values 1..4, plus 3,000 random arrays with n <= 8 and values up to 30, 0 mismatches for either solution. 60 random arrays with n = 40..50 and values up to 10^9: closed form equals interval DP. The interval DP on t = 100, n = 50 ran in 0.18 s in Python."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "interval-dp"
+    ],
+    "tags": [
+      "array",
+      "greedy",
+      "dynamic-programming",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy",
+      "interval-dp"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: the accepted solution is the observation that the winner minimises its own number of duels by letting each side collapse first, which gives a one-line formula.\ninterval-dp: merging adjacent items with n <= 50 is the textbook interval DP, it was implemented and matches the brute force, so someone searching for it should find this problem; it is the alternative, not the shortest solution.\nRejected simulation: the judge tag 'implementation' only reflects a short solution; no duel is ever simulated.\nRejected brute-force: trying each knight as the winner is just the maximum in the formula.\nRejected stack and heap: repeatedly merging small neighbours works by hand but no such structure is needed.",
+    "skeptic": "Nothing wrong. The result of any duel tree is the maximum of a_i minus the depth of knight i, and the smallest possible depth is 1 at the ends and 2 inside, which is the formula. greedy is a fair name for that argument: pick the survivor and let each side collapse first. interval-dp is earned by the limit, not only by the shape of the problem: merging adjacent items with n <= 50 takes about 2*10^4 transitions per test, and someone practising it would be glad to find this. Considered and not added: simulation and brute-force (no duel is simulated, and trying each survivor is just the maximum), stack, game-theory (one player chooses every duel). The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "All 6 samples. A literal search over every order of duels equals both the formula and my own interval DP on 41,333 arrays: every array with n = 2 to 5 and values 1 to 6, n = 6 with values up to 5, n = 7 with values up to 4. Formula and interval DP also agree on 20,000 random arrays with n <= 50 and values up to 10^9. The proposer's two programs match mine on a full-size input (t = 100, n up to 50) in 0.02 s and 0.07 s."
+}

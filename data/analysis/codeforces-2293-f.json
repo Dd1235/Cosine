@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-2293-f",
+  "title": "Minus 1 and Minus 2",
+  "source_url": "https://codeforces.com/contest/2293/problem/F",
+  "solution": "All operations on one adjacent pair remove amounts (u, v) with u+v divisible by 3, u <= 2v and v <= 2u, and any such pair is possible. Scan left to right. The part of c_i left for the pair (i, i+1) is fixed mod 3 by the prefix sum, and its possible values are every third number of an interval [lo, hi]. For the next element c: hi' = c - f(lo), where f(u) is u/2 for even u and (u+3)/2 for odd u, and the scan fails if hi' < 0; lo' = max(c - 2*hi, prefix sum mod 3). The subarray is beautiful when the scan never fails and the last lo is 0. For updates, track X = 2*f(lo) and W = -2*hi. Both steps become z -> max(z + a, b), valid only while z <= T. These maps are closed under composition, so a segment tree node stores (a, b, T) for each of 3 incoming residues and for a chain entering as lo or as hi, since the two swap at every element. Build is O(n) and each update or query is O(log n), for n and q up to 3*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 segment tree matches all 14 sample answers. Compared with a memoised search over every operation on 11191 small arrays (all arrays of length 1 to 6 with values up to 12, 14, 10, 6, 4 and 3 respectively), 0 mismatches; with an exact remainder-set DP on 58470 queries in 1500 random update/query sequences (11190 YES); and with a linear interval scan on 42118 queries over arrays with values up to 10^9 (8850 YES). n = q = 3*10^5 takes at most 0.2 s for all-update, all-query and mixed inputs, against a 5 s limit."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "segment-tree",
+      "dynamic-programming"
+    ],
+    "tags": [
+      "data-structure",
+      "array",
+      "segment-tree",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "segment-tree",
+      "dynamic-programming"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "segment-tree: point updates and range queries over a non-commutative composition of max-plus maps, the whole difficulty of the problem. dynamic-programming: the static check is a left-to-right DP whose state is the set of reachable remainders, kept as lo and hi, and the tree composes its transitions; medium confidence because an accepted solution can be described without the word DP. Rejected greedy: no choice is committed, the scan keeps the whole feasible interval. Rejected modular-arithmetic: the residue mod 3 is only an index into the stored maps. Rejected lazy-propagation: updates touch single positions. Rejected fenwick-tree: the composition has no inverse and is not a prefix sum. Rejected sqrt-decomposition: blocks could store the same maps, but the tree is simpler and faster. The judge tag (data structures) agrees. The statement holds nothing addressed to an AI.",
+    "skeptic": "Solution text checks out line by line, including the (u+3)/2 rounding for odd remainders and the 'last lo is 0' end test (length-1 subarrays included). segment-tree is the problem. dynamic-programming was the label I tried hardest to remove and kept at 0.5: the static check is a feasibility DP over (index, leftover amount) whose reachable set collapses to an interval, and the tree composes its transitions; the corpus labels the same construction segment-tree + dynamic-programming (codeforces-2257-f1, leetcode-maximum-sum-of-subsequence-with-non-adjacent-elements). In an in-memory BM25 index of the current corpus, dropping it moves the problem from rank 11 to 162 for 'segment tree dynamic programming', and keeping it does not crowd the plain 'dynamic programming' query (rank 1018). Considered and not added: greedy (no choice is committed, the whole feasible interval is kept), kadane (the conditions can be read as clamped alternating sums, but nobody would search for it that way), modular-arithmetic (the residue mod 3 only selects a stored map), hall-theorem, lazy-propagation, sqrt-decomposition. Summary (70 words) is accurate."
+  },
+  "skeptic_check": "Own C++17 segment tree, derived separately (clamped maps Z -> max(C, Z+K) valid for Z <= T, for 3 entry residues and 2 entry phases), checked against a table filled straight from the operation definition. Both programs match all 14 sample answers. Static: 307833 small arrays of length 1..8 (all arrays of length 1 to 6 up to 30, 40, 30, 14, 8, 5; 60000 sampled for lengths 7 and 8). Dynamic: 19642 queries in 600 random update/query sequences (3823 YES). Large values up to 10^9: 44245 queries against an independent linear interval scan (14456 YES). My tree and the proposer's program both match everywhere. n = q = 3*10^5 takes at most 0.28 s against a 5 s limit."
+}

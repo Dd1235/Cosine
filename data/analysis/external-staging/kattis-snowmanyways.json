@@ -1,0 +1,24 @@
+{
+ "id": "kattis-snowmanyways",
+ "platform": "kattis",
+ "title": "Snow Many Ways",
+ "slug": "snowmanyways",
+ "source_url": "https://open.kattis.com/problems/snowmanyways",
+ "source_topic": "ICPC / 2026 South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+ "source_text": "As a scientist studying how snowflakes form, you make a breakthrough in describing the nucleation process with just a few simple rules! Specifically, a snowflake can be modeled with two types of ice crystals: frozen and unfrozen crystals. When a snowflake is born, it begins as a single unfrozen ice crystal. Then, any number of times, the snowflake may “expand”. During an expansion, every unfrozen ice crystal freezes into a frozen ice crystal and splits into exactly $x$ new unfrozen ice crystals. Here $x$ can be any integer strictly larger than one. The value of $x$ is the same for every unfrozen crystal within one expansion, but it does not have to be the same for every expansion. The diagram below showcases an expansion of $x = 3$ , then an expansion of $x = 2$ for a snowflake. The purple squares are unfrozen ice crystals, and the light blue circles are frozen ice crystals. You’re curious to understand all of the snowflakes that have exactly $u$ unfrozen crystals. There are snow many ways to make a snowflake with $u$ unfrozen crystals, but among all of those ways, what is the maximum number of frozen crystals that can exist on one of these snowflakes? Input The input consists of a single line containing an integer $u$ ( $2 \\leq u \\leq 10^9$ ), the number of unfrozen crystals on the snowflake. Output Output a single integer, the maximum number of frozen crystals that can exist on a snowflake with exactly $u$ unfrozen crystals. Sample Input 1 Sample Output 1 6 4",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 3.2,
+  "label": "medium",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:19:03+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+  "position": 16,
+  "full_solves": 211
+ }
+}

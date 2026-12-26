@@ -1,0 +1,28 @@
+{
+  "id": "codeforces-106270-b",
+  "title": "Boulevard of Broken Cars",
+  "slug": "106270-b-boulevard-of-broken-cars",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106270/problem/B",
+  "source_topic": "ICPC / Dhaka Regional 2025",
+  "source_tags": [],
+  "statement": "Given up to 10^5 trucks on a number line with positions and speeds, process up to 3*10^5 operations that add a truck or ask for the minimum travel time |y - x_i| / v_i to a point y. Each truck splits into two half-lines starting at its position, so a query is the minimum of lines at a point: Li Chao tree with segment insertion or dynamic convex hull trick.",
+  "tags": [
+    "data-structure",
+    "segment-tree",
+    "geometry"
+  ],
+  "patterns": [
+    "li-chao-tree",
+    "convex-hull-trick"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798324315,
+    "pattern_confidence": {
+      "li-chao-tree": 0.93,
+      "convex-hull-trick": 0.8
+    }
+  }
+}

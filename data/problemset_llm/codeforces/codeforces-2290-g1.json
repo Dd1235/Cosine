@@ -1,0 +1,36 @@
+{
+  "id": "codeforces-2290-g1",
+  "title": "Lakeside Trail (Easy Version)",
+  "slug": "2290-g1-lakeside-trail-easy-version",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2290/problem/G1",
+  "source_topic": "Codeforces / Contest 2290",
+  "source_tags": [
+    "binary search",
+    "brute force",
+    "math"
+  ],
+  "statement": "Given a circular array of n heights (n up to 2000) and at most k increments of 1, the task is to minimize the maximum absolute difference between adjacent elements. Binary search on the answer d: every element must reach at least the maximum of h_j - d * distance over all j, and with this small n each feasibility check can try all pairs in O(n^2).",
+  "tags": [
+    "array",
+    "binary-search",
+    "greedy",
+    "math"
+  ],
+  "patterns": [
+    "binary-search-answer",
+    "brute-force",
+    "greedy",
+    "binary-search"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "binary-search-answer": 0.95,
+      "brute-force": 0.6,
+      "greedy": 0.5
+    }
+  }
+}

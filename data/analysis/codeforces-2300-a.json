@@ -1,0 +1,36 @@
+{
+  "id": "codeforces-2300-a",
+  "title": "Blue Candies Only",
+  "source_url": "https://codeforces.com/contest/2300/problem/A",
+  "solution": "Every final candy is the result of merging one contiguous segment of the original row, so the answer is the maximum number of contiguous segments that can each be reduced to a single blue. A segment that contains no original B must contain at least two adjacent R (a lone R stays red), so it uses up two R of one red run; every other segment uses up at least one original B. Hence the answer is at most count(B) plus the sum over maximal red runs of floor(len/2). A greedy reaches that bound: inside each red run merge RR pairs into blues, and if the run length is odd merge its last R into a blue neighbour (RB or BR becomes B), which costs nothing. Such a neighbour always exists because n >= 2: it is either an original B next to the run or a blue just made inside it. One left-to-right scan over run lengths gives the answer in O(n) time and O(1) memory, trivial for n <= 100 and t <= 100.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution reproduces the 8 sample cases. Compared with exhaustive exploration of every possible merge order on all 4,092 strings with 2 <= n <= 11 (0 mismatches), and with an independent interval-reachability plus partition DP on 600 random strings with n from 12 to 40 (0 mismatches). 100 tests with n = 100 finish in about 0.003 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy"
+    ],
+    "tags": [
+      "string",
+      "greedy",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: pair RR within each red run, let a blue absorb the odd R; the matching upper bound is a segment-by-segment argument.\nRejected brute-force (judge tag): nothing is enumerated, the answer is count(B) + sum floor(run/2) from one scan.\nRejected partition-dp: a DP over segments also gives the right answer at n <= 100 (used as a check), but nobody needs it here.\nRejected simulation and stack: merges never have to be carried out, only run lengths matter.\nRejected counting: tallying blues and run lengths is bookkeeping for the greedy.",
+    "skeptic": "Nothing wrong found. greedy is earned: pairing reds inside each run is the whole algorithm, and the matching upper bound (a segment with no original B needs two adjacent reds) is correct. Considered and not added: interval-dp and partition-dp (the DP I used as a check is fast enough at n = 100, so it is a valid solution, but nobody practising interval DP wants this problem), brute-force (a judge tag; nothing is enumerated), simulation and counting (only run lengths matter). The summary is accurate. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived n minus the sum of ceil(run/2) over red runs before reading the proposal; it is the same number. A DP over every string, with merges applied literally, gives the true maximum for all 2,097,148 strings with n = 2 to 20. My formula and the proposer's program, run through stdin, both match it with 0 mismatches. Both also match an interval-reachability plus partition DP on 3,000 strings with n = 21 to 100. 8/8 sample answers."
+}

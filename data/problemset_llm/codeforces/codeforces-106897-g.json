@@ -1,0 +1,30 @@
+{
+  "id": "codeforces-106897-g",
+  "title": "Palindromic Substrings",
+  "slug": "106897-g-palindromic-substrings",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106897/problem/G",
+  "source_topic": "ICPC / Chennai Regional 2026",
+  "source_tags": [],
+  "statement": "Among binary strings with exactly a zeros and b ones, a and b up to 10^9, find the maximum number of palindromic substrings and how many strings attain it. A palindrome has equal end letters, so counting equal-letter pairs bounds it by a(a+1)/2 + b(b+1)/2. Equality forces two blocks, a single letter on each side of one block, or an alternating string, giving an O(1) formula.",
+  "tags": [
+    "string",
+    "math",
+    "combinatorics"
+  ],
+  "patterns": [
+    "palindrome",
+    "combinatorics",
+    "counting"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "palindrome": 0.85,
+      "combinatorics": 0.65,
+      "counting": 0.45
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "kattis-trainwait",
+ "platform": "kattis",
+ "title": "Minimum Transfer Wait",
+ "slug": "trainwait",
+ "source_url": "https://open.kattis.com/problems/trainwait",
+ "source_topic": "ICPC / 2026 Mid-Central and Rocky Mountain Regional Contest",
+ "source_text": "There are $N$ stations and $T$ scheduled train segments. Each segment is described by four integers $u$ , $v$ , $\\mathit{dep}$ , and $\\mathit{arr}$ : a train departs station $u$ at time $\\mathit{dep}$ and arrives at station $v$ at time $\\mathit{arr}$ , with $\\mathit{dep} < \\mathit{arr}$ . You begin at station $1$ at time $0$ . After you ride a segment, you reach its destination station at that segment’s arrival time. You may then board any segment from that station whose departure time is no earlier than the time you arrived there. The waiting time before a segment is its departure time minus the time you most recently reached its departure station. For the first segment, use time $0$ as the time you reached station $1$ . Travel time aboard a segment does not count as waiting. You may wait at a station for any amount of time. In particular, a segment that departs at exactly your arrival time can be boarded and adds zero waiting time. Schedules may contain several arrivals and departures at the same time, and a route may visit the same station more than once. Once a segment arrives at station $N$ , the trip is complete. Find the minimum total waiting time to reach station $N$ , or report that it is impossible. Input The first line contains two integers $N$ and $T$ ( $2 \\leq N \\leq 100\\, 000$ , $1 \\leq T \\leq 200\\, 000$ ). Each of the next $T$ lines contains four integers $u$ , $v$ , $\\mathit{dep}$ , and $\\mathit{arr}$ ( $1 \\leq u, v \\leq N$ , $u \\neq v$ , $0 \\leq \\mathit{dep} < \\mathit{arr} \\leq 10^9$ ): a train from station $u$ to station $v$ departing at time $\\mathit{dep}$ and arriving at time $\\mathit{arr}$ . Output Output a single integer: the minimum sum of the waiting times before every boarded segment on a route from station $1$ to station $N$ , or $-1$ if station $N$ cannot be reached. Sample Input 1 Sample Output 1 3 3 1 2 1 4 2 3 5 7 1 3 2 9 2 Sample Input 2 Sample Output 2 4 2 1 2 0 5 3 4 0 5 -1",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 4.7,
+  "label": "medium",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:17:38+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC Mid-Central and Rocky Mountain Regional Contest",
+  "position": 7,
+  "full_solves": 110
+ }
+}

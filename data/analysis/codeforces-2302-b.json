@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-2302-b",
+  "title": "Monkey on Trees (Hard Version)",
+  "source_url": "https://codeforces.com/contest/2302/problem/B",
+  "solution": "Let s_i = x_i + h_i. The jump i -> j (i < j) is free when s_j <= s_i and needs one rest when s_j = s_i + 1, so s grows by at most 1 per rest. Let D = s_n - s_1. If D <= 1 the direct jump 1 -> n always works and the answer is max(0, D). Otherwise at least D rests are needed, and D suffice whenever n is reachable: keep only the trees where the running maximum of s first rises, up to level s_n - 1, then jump to n. So the monkey needs surviving trees of levels s_1+1, ..., s_n-1 in increasing position. The wind can prevent this iff the minimum vertex cut is at most k, and by Menger's theorem that cut equals the maximum number of vertex-disjoint chains. Scan left to right with cnt[v] = chains now ending at level v; a tree of level v extends a chain of level v-1 if one exists. Equivalently, f[v] = min(f[v]+1, f[v-1]) is the fewest removals that cut level v. Print D if the last level's count exceeds k, else -1. This is O(n) for n = 5*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++17 solutions (greedy chains and the cut DP) pass all 7 sample cases. Both match a literal brute force (every k-subset of fallen trees, fewest rests under the original jump rule) on 180000 random cases with n <= 11, 0 mismatches. Both also match a real max flow with unit vertex capacities on the jump graph on 10000 random cases with n from 20 to 70. n = 5*10^5 runs in about 0.05 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "min-cut",
+      "dynamic-programming"
+    ],
+    "tags": [
+      "greedy",
+      "graph",
+      "dynamic-programming"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "greedy",
+      "min-cut",
+      "dynamic-programming"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: one scan extends a chain of level v-1 to level v whenever possible, which maximizes the number of disjoint chains.\nmin-cut: the adversary's cheapest move is a minimum vertex cut between tree 1 and tree n, equal to the maximum number of vertex-disjoint paths (Menger); this is the central reduction, though no flow algorithm is run.\ndynamic-programming: f[v] = min(f[v]+1, f[v-1]) gives the fewest removals that break the sequence 1..v as a subsequence and solves the problem without the duality argument (implemented and tested).\nRejected max-flow (judge tag flows): the jump graph can have O(n^2) edges and n is 5*10^5, so a flow algorithm is only usable as a checker; min-cut already covers the idea.\nRejected shortest-path and bfs: the fewest rests is always s_n - s_1 when reachable, so no search is run.\nRejected layered-graph and graph-modeling: the levels are just values of x+h, there is no state-expanded graph.\nRejected binary-search-answer: 'smallest r' is misleading, r is either s_n - s_1 or impossible.\nStatement contains nothing addressed to an AI.",
+    "skeptic": "Solution, labels and tags stand; only the summary changed. The old one never said the goal is to get from the first tree to the last, and it let the adversary remove any trees although the two ends always stand. I also wrote points instead of trees, as the easy version (codeforces-2303-d1) does, because the title already carries that word and this is not a tree problem, used the search words vertex-disjoint paths, and stated what the answer is when the last tree stays reachable. min-cut is earned as an idea: the question for -1 is literally the minimum vertex cut, and Menger's theorem is what makes the greedy count the right number. dynamic-programming is earned too: f[v] = min(f[v]+1, f[v-1]) is a complete solution on its own. Considered and not added: max-flow (judge tag flows; no flow algorithm is run at these limits, and min-cut already answers flow queries through the flows group), subsequence-dp (the cut DP deletes the fewest trees so that levels 1..m do not occur as a subsequence, but the corpus labels its twin codeforces-1096-d plain dynamic-programming), shortest-path and zero-one-bfs (the rest count is fixed once the end is reachable), binary-search-answer (r is never searched for)."
+  },
+  "skeptic_check": "Derived the reduction first (level y = x+h, free if y does not grow, one rest if it grows by 1, so the answer is 0, y_n - y_1 or -1) and wrote two programs of my own: greedy chain counters and the dual DP over the earliest reachable tree of each level. Both match a literal brute force (every set of k fallen inner trees, fewest rests under the raw jump inequality) on 600,000 random cases with n <= 11, half of them not -1, 0 mismatches. The solver's greedy, cut DP and real max flow with unit vertex capacities, all rebuilt from source, agree with mine on 27,000 random cases with n <= 60 in three shapes. All 7 samples match. n = 5*10^5 (700 levels, 3 wide levels, one long climb) takes about 0.04 s."
+}

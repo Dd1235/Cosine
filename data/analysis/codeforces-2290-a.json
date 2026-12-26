@@ -1,0 +1,35 @@
+{
+  "id": "codeforces-2290-a",
+  "title": "Three Piles",
+  "source_url": "https://codeforces.com/contest/2290/problem/A",
+  "solution": "One move takes a stone from one pile and puts it on another, so exactly two piles change, each by one, and the third pile stays as it was. If all three are equal to m afterwards, the untouched pile was already m, the receiving pile was m - 1 and the giving pile was m + 1. So the sorted sizes must be m - 1, m, m + 1, which means the answer is YES exactly when b - a = 1 and c - b = 1. Conversely, for such sizes moving one stone from the largest to the smallest pile works. Three equal piles give NO because the move is mandatory. Without spotting this, one can simply try all six ordered (from, to) pairs and test whether the piles are equal. Both versions are O(1) per test, trivial for 1000 tests with sizes up to 10.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ closed form passes all 6 sample cases. Compared with a separate program that performs each of the six moves, over the entire input domain (all 220 triples 1 <= a <= b <= c <= 10): 0 mismatches, 8 YES and 212 NO."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "brute-force"
+    ],
+    "tags": [
+      "math",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "brute-force"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "brute-force: enumerating the six (from, to) moves and testing equality is a complete accepted solution; the closed form b-a = c-b = 1 is only its simplification. Rejected simulation: a single move is applied, there is no process to follow step by step. Rejected greedy: the move is forced or impossible, nothing is chosen by a local rule. Rejected sorting: the input is already given sorted. Rejected parity-argument and modular-arithmetic: divisibility of the sum by 3 is necessary but not sufficient, e.g. (1, 1, 4). The corpus already has a different problem with the same title (codeforces-2266-b, a game), so do not deduplicate by title. No embedded instructions in the statement.",
+    "skeptic": "Nothing wrong. brute-force is the right single label: trying the six moves is a complete accepted solution and the closed form only shortens it. Considered and not added: simulation (one move, no process), greedy (largest pile to smallest is the only candidate, nothing is chosen), parity-argument and modular-arithmetic (68 of the NO triples have a sum divisible by 3). The corpus has a different problem with the same title, codeforces-2266-b (a game), so do not deduplicate by title."
+  },
+  "skeptic_check": "6 samples. Whole input domain, all 220 triples 1 <= a <= b <= c <= 10, against an oracle that applies each of the six moves as a vector: 0 mismatches for the proposed program and for my own closed form, 8 YES and 212 NO."
+}

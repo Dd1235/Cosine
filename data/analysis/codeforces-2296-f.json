@@ -1,0 +1,42 @@
+{
+  "id": "codeforces-2296-f",
+  "title": "Final Answer",
+  "source_url": "https://codeforces.com/contest/2296/problem/F",
+  "solution": "Sort the weights in descending order a_1 >= a_2 >= ... and let S be their sum. Team B moves last and knows which options are wrong, so its best reply is to put all k players on the heaviest option A did not name. That contributes k * (heaviest uncovered weight) / S, or 0 if A covered everything. Suppose A covers j different options, 1 <= j <= min(n, k). Each needs one player, and the k - j spare players are worth most on the heaviest covered option. Taking the j heaviest options maximises the covered sum and the heaviest covered weight and minimises the heaviest uncovered weight at the same time, so it is optimal for that j. The value is (prefix(j) + (k - j) * a_1 - k * a_{j+1}) / S with a_{n+1} = 0. It can go down and then up again as j grows, so evaluate every j in one pass with a running sum and keep the maximum. Numerators stay near 10^18 and fit in 64 bits, so only the final division is inexact. Sorting dominates: O(n log n) for a total n of 2*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution matches all 4 sample cases. Stress against a brute force written from the game definition (every allocation of the k players of team A, and for each uncovered set every allocation of team B, in exact fractions): 3,000 random cases with n <= 5 and k <= 6, 0 mismatches, with optimal prefix lengths 1 to 5 all occurring. Inputs with n = 2*10^5 and k = 10^9, and 10,000 tests of n = 20, ran in at most 0.02 s; recomputed with exact integers the worst relative error was about 2*10^-16."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "game-theory",
+      "sorting"
+    ],
+    "tags": [
+      "math",
+      "greedy",
+      "game-theory",
+      "probability",
+      "sorting"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy",
+      "game-theory",
+      "sorting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: both decisions are greedy, B stacks on one option and A covers the heaviest options and stacks the spare players on the top one.\ngame-theory: two sides with opposite goals, solved by backward induction over one move each (best reply of B first, then A optimises against it).\nsorting: the algorithm is sort descending and evaluate every prefix, as in Summation Game, which carries the same three labels.\nRejected probability-dp and expected-value-dp: the expectation is linear in the allocation, there are no states.\nRejected prefix-sum: one running sum inside the scan.\nRejected ternary-search and binary-search: the value is not unimodal in j (weights 10 9 9 1 with k = 5 give 5, 4, 43, 39).\nRejected exchange-argument: each term is optimised separately by the top j options, no swapping proof is needed.",
+    "skeptic": "Nothing wrong found. Numerators stay below about 1.0002*10^18, so 64 bits are enough as claimed. sorting was the label to question, because a sort in front of a greedy is usually scaffolding; here 'sort descending and evaluate every prefix' is the algorithm itself, and codeforces-1920-b (Summation Game) carries the same three labels. Considered and not added: prefix-sum (one running sum), expected-value-dp and probability-dp (no states, the expectation is linear in the allocation), ternary-search (the value is not unimodal), brute-force (one linear scan over j)."
+  },
+  "skeptic_check": "Literal game in exact fractions: every way the k players of A can name options, and for each the best of every way the k players of B can (B may even name a known wrong option), on 4,000 random cases with n <= 6 and k <= 8. The proposer's program and my own formula agree on all of them; best prefix lengths 1 to 4 occur, and 264 cases have a valley in j, so scanning every j is needed. All 4 samples pass, and the quoted example (weights 10 9 9 1, k = 5) does give 5, 4, 43, 39. Six inputs with n up to 2*10^5 and k up to 10^9 (equal weights, one tiny weight, n = 1) and 10^4 tests of n = 20 stay far inside the allowed 10^-9 against exact fractions (worst relative error on the six 5*10^-15) and take at most 0.04 s."
+}

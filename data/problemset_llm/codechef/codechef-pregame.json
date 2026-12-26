@@ -1,0 +1,33 @@
+{
+ "id": "codechef-pregame",
+ "title": "Prefix Game",
+ "slug": "pregame",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/PREGAME",
+ "source_topic": "ICPC / Kanpur Regional 2025",
+ "source_tags": [],
+ "statement": "Given n piles of stones in non-increasing order (n up to 2*10^5, sizes up to 10^9), two players alternately take x stones from every pile of a chosen prefix, keeping the order non-increasing; whoever cannot move loses. The task is to decide who wins. Each prefix move lowers exactly one adjacent difference, so the difference array forms independent Nim heaps and their xor decides the winner.",
+ "tags": [
+  "game-theory",
+  "math",
+  "array"
+ ],
+ "patterns": [
+  "game-theory",
+  "grundy-numbers",
+  "difference-array"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "game-theory": 0.98,
+   "grundy-numbers": 0.88,
+   "difference-array": 0.9
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

@@ -1,0 +1,47 @@
+{
+  "id": "codeforces-106925-h",
+  "title": "Dimensional Leap",
+  "source_url": "https://codeforces.com/gym/106925/problem/H",
+  "solution": "Stepping +1 in every dimension returns to the start after lcm(A_l..A_r) moves, and the smaller maze has A_l*...*A_r cells, so it is explorable exactly when the lcm equals the product, i.e. the lengths are pairwise coprime. Let nxt[i] be the nearest index j > i whose value shares a prime with A_i (infinity if none). The range l..r is bad iff some pair i < j inside it shares a prime, so the largest valid r for a given l is min(nxt[i] for i >= l) - 1, capped at N, and a type 2 query asks whether that minimum exceeds r. Keep an ordered set of positions per prime, factor values with a smallest-prime-factor sieve up to 10^6, and hold nxt in a min segment tree. An update removes at most 7 primes and adds at most 7; each touches only position p and its predecessor in that prime's set, so an update makes O(7) set operations and O(7) segment tree point updates. Both query types are one suffix minimum. Total O((N + Q) * 7 * log N) plus the sieve.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution reproduces the sample. 1500 random cases (N <= 7, values <= 15, up to 25 events) match a Python brute force that literally walks the maze from the origin until it returns and counts visited cells: 5104 Yes, 1428 No and 6687 type 3 answers, 0 mismatches. N = Q = 2*10^5: updates between numbers with 7 distinct primes 0.87 s, mixed events 0.45 s, random values 0.28 s, long coprime runs 0.08 s (limit 3 s)."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "segment-tree",
+      "ordered-set",
+      "prime-factorization",
+      "sieve"
+    ],
+    "tags": [
+      "number-theory",
+      "data-structure",
+      "array",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "segment-tree",
+      "ordered-set",
+      "prime-factorization"
+    ],
+    "rejected_patterns": [
+      {
+        "pattern": "sieve",
+        "reason": "Scaffolding: it only speeds up factoring, and prime-factorization already carries that idea. I replaced only the sieve in the proposer's program by trial division over the 168 primes below 1000: identical output on five inputs with N = Q = 2*10^5 and about the same time (0.63 s against 0.60 s on the slowest, 0.15 s against 0.11 s when every value is a prime near 10^6), so nothing in the solution depends on a sieve. The proposer gave it 0.65."
+      }
+    ],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "segment-tree: point updates of nxt and suffix or range minimum answer both query types. ordered-set: predecessor and successor in each prime's position set is what makes updates local. prime-factorization: the state is organised by distinct primes of each value. sieve: smallest-prime-factor table for up to 4*10^5 factorizations of values up to 10^6. Rejected chinese-remainder-theorem: it explains why pairwise coprime is the condition, but no system of congruences is solved. Rejected gcd: a gcd or lcm segment tree does not test pairwise coprimality within limits; only shared primes matter. Rejected binary-search and binary-search-answer: r is monotone but one suffix minimum gives it directly. Rejected two-pointers: updates are online.",
+    "skeptic": "Solution text is correct in every step, including the 7 distinct primes bound (510510) and the suffix minimum answering both query types. Summary reworded for search, not because it was false: it said 'events' and never 'queries', gave no bound on N, and did not name the theorem behind the reduction. BM25 rank in the live corpus, proposal against final: 'range pairwise coprime queries with updates' 12 to about 4, 'coprime range queries' 54 to about 20, 'chinese remainder theorem pairwise coprime' 26 to 2, 'pairwise coprime segment tree' stays 1. Cost of dropping sieve: 'sieve segment tree' falls out of the first page, plain 'sieve' was only 28th with the label. Considered and not added: chinese-remainder-theorem as a label (a one-line existence argument, no congruences are combined; the words are in the summary instead), binary-search (a tree descent on previous pointers also answers type 3, but one suffix minimum is simpler), gcd (range gcd or lcm does not test pairwise coprimality), two-pointers (updates are online)."
+  },
+  "skeptic_check": "Derived the same reduction first, then wrote a different program: previous index sharing a prime, max segment tree, tree descent for type 3, trial division instead of a sieve. Own brute force walks the maze from a random start with a visited set and asserts that full coverage equals pairwise gcd 1 (5232 distinct mazes, no exception). 3000 random cases (N <= 6, up to 40 events, five value pools including 1s): 12754 Yes, 2375 No, 15150 type 3 answers, 0 mismatches for my program and the proposer's. 300 mid-size cases (N up to 1500, 1500 events, 300435 answers) agree between the two. The sample passes. N = Q = 2*10^5: five inputs agree, proposer's program at most 0.80 s, mine at most 1.57 s, limit 3 s."
+}

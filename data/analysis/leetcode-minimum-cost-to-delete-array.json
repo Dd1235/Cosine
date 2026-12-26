@@ -1,0 +1,41 @@
+{
+  "id": "leetcode-minimum-cost-to-delete-array",
+  "title": "Minimum Cost to Delete Array",
+  "source_url": "https://leetcode.com/problems/minimum-cost-to-delete-array/",
+  "solution": "Any sequence of deletions splits the positions into non-crossing blocks of size at least 2, and each block pays exactly its first and last element; its middle elements are free. So the paid positions form balanced brackets, and every unpaid position lies inside some pair. Indices 0 and n-1 cannot lie inside a pair, so both are always paid, and the number of paid positions is even. Conversely, any even-size set containing both ends works: let the first half open and the second half close, giving fully nested pairs that enclose everything, and delete from the inside out, each unpaid element going with its innermost enclosing pair. It remains to pick an even number of interior elements with minimum sum. Take all negatives; if their count is odd, repair the parity at the cost of the smallest absolute value in the interior (drop that negative or add that non-negative). Answer: nums[0] + nums[n-1] + sum of interior negatives + (min |x| if the count is odd). O(n) time, O(1) memory for n = 10^5. A two-state DP on the parity of the paid count gives the same result in O(n).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 greedy and a separate parity DP: 3/3 worked samples; both matched a memoised brute force that tries deleting every subarray of length >= 2 from every reachable array, on all 97650 arrays of length 2-7 with values -2..2 and on 6000 random arrays of length 2-11 with |x| up to 10^9, 0 mismatches. n = 10^5 ran in about 0.05 ms."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "parity-argument",
+      "dynamic-programming"
+    ],
+    "tags": [
+      "array",
+      "greedy",
+      "math",
+      "dynamic-programming"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy",
+      "parity-argument",
+      "dynamic-programming"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: after the reduction, take every negative interior value and make the cheapest single correction.\nparity-argument: each deletion pays exactly two elements, so an even paid count is the only constraint left, and the min |x| term is a parity repair.\ndynamic-programming: a two-state DP over the parity of the paid count is a complete alternative (verified separately); lower confidence because the closed form is simpler.\nRejected interval-dp: the natural model for deleting subarrays, but O(n^2) or worse is impossible at n = 10^5.\nRejected stack: bracket nesting appears only in the proof. Rejected constructive-algorithm: the nested pairing proves achievability but is never output.\nRejected sorting and heap: only the minimum absolute value is needed.",
+    "skeptic": "No defects found. greedy plus parity-argument is the solution itself and matches the corpus pairing on Wet Shark and Odd and Even, which has the same drop-the-cheapest-to-fix-parity idea. dynamic-programming is a complete alternative (minimum per parity of the paid count), so 0.5 is honest. Summary states the reduction in searchable words at the 70-word limit; unchanged."
+  },
+  "skeptic_check": "Derived independently first, same reduction. My closed form and a two-state parity DP pass 3/3 samples and match a literal brute force (delete any current subarray of length >= 2, concatenate, recurse) on 13,420 exhaustive small arrays and 2,500 random arrays with n <= 10. Both parity repairs matter: among the random cases, dropping a negative is optimal in 547 and adding the smallest non-negative is strictly better in 572. The proposer's greedy and DP match a second brute force on 8,000 more arrays with values up to 10^9: 0 mismatches. The structural claim was tested directly: for n = 2..9 the achievable sets of paid positions are exactly the even-size sets containing both ends. n = 10^5 is instant, and their exhaustive and random runs reproduce."
+}

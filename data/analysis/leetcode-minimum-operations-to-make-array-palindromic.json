@@ -1,0 +1,42 @@
+{
+  "id": "leetcode-minimum-operations-to-make-array-palindromic",
+  "title": "Minimum Operations to Make Array Palindromic",
+  "source_url": "https://leetcode.com/problems/minimum-operations-to-make-array-palindromic/",
+  "solution": "All operations together act as one map F from original values to final values, because equal values always move together. The result is a palindrome exactly when F(nums[i]) = F(nums[n-1-i]) for every i. Build a graph whose vertices are the D distinct values, with an edge for each mirrored pair. F must be constant on every connected component, so at most C distinct values remain, where C is the number of components. One operation merges one value into another and lowers the number of distinct values by at most 1, so at least D - C operations are needed. That is reachable: in each component keep one representative and replace every other value by it. The answer is D - C, the sum of (size - 1) over components, which equals the number of successful unions when a disjoint set processes the n/2 mirrored pairs. Values go up to 10^9, so parents live in a hash map or use compressed ids. Time is near-linear for n up to 10^5. Counting components with DFS or BFS on the same graph gives the same result in O(n).",
+  "solution_check": {
+    "verified": true,
+    "how": "Python union-find and an iterative-DFS component count both give 2, 2 and 0 on the samples. Brute force is BFS over whole arrays, where a move replaces all x by any y, including two fresh values not in the array. It agrees with both on 20,000 random arrays (n <= 8, up to 5 distinct values, answers 0..4) and on 400 more (n = 8..10, up to 7 distinct values, answers up to 5). The two solutions also agree with each other on 2,000 arrays with n up to 300. For n = 10^5 (random, long chain, all distinct) each takes about 0.02 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "union-find",
+      "connected-components",
+      "graph-modeling",
+      "dfs"
+    ],
+    "tags": [
+      "array",
+      "graph",
+      "union-find"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "union-find",
+      "connected-components",
+      "graph-modeling",
+      "dfs"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "union-find: merge the two values of each mirrored pair and count merges that join different sets. connected-components: the answer is distinct values minus components; the lower bound is a component argument. graph-modeling: no graph is given, and seeing values as nodes and mirrored pairs as edges is the key step. dfs: building the value graph and counting components by DFS is a complete alternative, implemented and verified; one traversal label is enough, so bfs is left out. Same task as AtCoder ABC206 D KAIBUNsyo already in the corpus (union-find, greedy, graph-modeling). Rejected greedy: merges in any order give the same count, so there is no greedy choice. Rejected palindrome: it only supplies the pairs (i, n-1-i), no palindrome algorithm is used; the word is in the title and summary. Rejected two-pointers: just two mirrored indices. Rejected hash-map and coordinate-compression: id lookup for values up to 10^9 is scaffolding. Rejected minimum-spanning-tree: edges have no weights. Nothing in the statement was addressed to an AI.",
+    "skeptic": "The lower bound (one operation removes at most one distinct value) and the claim that all operations act as one map on values both hold. The corpus twin named in the proposal is real: atcoder-abc206-d carries union-find and graph-modeling. dfs is an honest alternative (component counting solves the whole task) at 0.5. Considered and not added: palindrome (it only supplies the mirrored pairs; the word is already in title and summary), greedy (merge order is irrelevant), two-pointers, hash-map."
+  },
+  "skeptic_check": "Derived independently: distinct values minus connected components of the value graph. My union-find and my iterative DFS both pass 3/3 samples and equal the exact optimum on 94442 array states (every array with n = 1..8 over alphabets of 3-6 values), where the optimum comes from a multi-source BFS from all palindromes over reversed literal replace operations, targets absent from the array included. The proposer's two functions agree with mine on 60000 random arrays (n <= 14) and 20 arrays of n about 10^5. n = 10^5 random, chain and star inputs run in about 0.015 s in Python."
+}

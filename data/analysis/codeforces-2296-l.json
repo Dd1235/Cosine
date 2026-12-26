@@ -1,0 +1,48 @@
+{
+  "id": "codeforces-2296-l",
+  "title": "Library of Infinity",
+  "source_url": "https://codeforces.com/contest/2296/problem/L",
+  "solution": "Moving a book to the end rotates all its shelves left by one. Let v_x count the net moves of book x. For a shelf with order p_0..p_(L-1) the reachable states satisfy v(p_0) >= v(p_1) >= ... >= v(p_(L-1)) >= v(p_0) - 1, and a spell changes one v_x by 1 while keeping these difference constraints. The final shelf must be a rotation by some s, so v(p_i) is q+1 for i < s and q otherwise, with one unknown integer q per shelf. Shared books tie the q values together: a traversal (or weighted union-find) of each connected component fixes all v up to a common shift or finds a contradiction. Books on a directed cycle of the relation 'stands right before' (an SCC of size >= 2) have equal v in every state and can never move, so they need v = 0; this fixes the shift or gives -1. Otherwise the shift is free and the median minimizes the sum of |v_x|. That sum is a lower bound and is reachable: if every needed step were blocked, the blocking books would form such a cycle. O(S log S) for total length S up to 2*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "Three C++ versions (Tarjan SCC with BFS potentials; topological peeling from both sides; weighted union-find with Kosaraju) pass the sample. Compared with a literal BFS over shelf configurations on 172,000 small cases (up to 10 shelves and 9 books, distances 0 to 18, reachable, unreachable and non-rotation targets): 0 mismatches. Five inputs with total length 2*10^5, including answer 2500050000 and t = 2*10^5, take at most 0.12 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "strongly-connected-components",
+      "connected-components",
+      "graph-modeling",
+      "union-find"
+    ],
+    "tags": [
+      "graph",
+      "array",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "strongly-connected-components",
+      "cycle-detection",
+      "connected-components",
+      "graph-modeling",
+      "union-find"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [
+      {
+        "pattern": "cycle-detection",
+        "reason": "The rule that decides the hard cases is that a book on a directed cycle of the 'stands right before' relation can never move. Finding which books are on a cycle is all that is needed: all books on a cycle have equal potential, so one topological peel over edges between equal potentials replaces SCC completely. Verified on 176,903 cases against the literal brute force."
+      }
+    ],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "strongly-connected-components: finds the books that lie on a directed cycle of the before-relation and therefore can never move; without this test the answer is wrong (second sample).\nconnected-components: every component of the book-shelf graph has one free shift that is chosen on its own.\ngraph-modeling: turning spells into integer potentials with difference constraints is the main idea of the problem.\nunion-find: a weighted DSU is a full replacement for the traversal that assigns potentials; implemented and verified.\nRejected topological-sort and cycle-detection: peeling sources and sinks also finds the immovable books (verified), but SCC is the usual tool and names the idea better.\nRejected bellman-ford and shortest-path: the constraints look like a difference system, yet no shortest path is computed, the shifts are forced by equalities.\nRejected bfs over configurations: only used as brute force.\nRejected greedy, sorting: the median shift is one line at the end.\nNo judge tags were given. No instructions addressed to an AI in the statement.",
+    "skeptic": "Their solution and its proof are right; the solution text stands. Changed: one label added, and two phrases of the summary: it now says that a spell rotates the shelves and that books on a directed cycle can never move, where it only said 'SCCs show immovable books'. The four proposed labels are all earned: without the immovable-book test sample 2 comes out wrong, each component has one free shift of its own, and a weighted union-find replaces the traversal (my program uses it). Considered and not added: topological-sort (the peel is only one way to detect the cycles, no order is used), bellman-ford and shortest-path (the constraints are a difference system, but the potentials are forced by equalities and no shortest path is computed), order-statistics (the median is one line at the end), dfs and bfs (plain traversal), string-matching (books on a shelf are distinct, so checking the rotation is trivial)."
+  },
+  "skeptic_check": "Derived the same model from the statement first (net crossings per book, one unknown per shelf, median per component). My own program (weighted union-find plus Gabow SCC) and a second one that replaces SCC by a single topological peel over edges between books of equal potential both pass the sample. My literal brute force is a BFS over whole shelf configurations that applies the spells as worded. On 239,651 cases (up to 12 shelves and 12 books, 80,310 reachable, distance up to 11, also single-book shelves, shuffled targets, changed books and changed lengths) it agrees with mine and with all three of their programs; on 176,903 more (52,938 reachable) with both of mine. 0 mismatches. On 8 inputs of total length 2*10^5 (one shelf, chains, triples, a frozen pair in the middle, t = 200000, 2,000 mixed tests; largest answer 2500050000) all programs agree, at most 0.12 s against 3 s."
+}

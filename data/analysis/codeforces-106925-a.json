@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-106925-a",
+  "title": "Odd XOR Tree",
+  "source_url": "https://codeforces.com/gym/106925/problem/A",
+  "solution": "The parity of popcount(a xor b) equals parity(popcount(a)) xor parity(popcount(b)), because common bits cancel in pairs. So an edge is satisfied exactly when its endpoints carry numbers of opposite popcount parity, and only that parity matters. The labels therefore induce a proper 2-coloring of the tree. A connected tree has exactly one 2-coloring up to swapping the colors, so the bipartition sizes c0 and c1 are forced. Among 0..N-1 the numbers 2k and 2k+1 always differ in popcount parity, so for even N there are N/2 even-popcount (evil) and N/2 odd-popcount (odious) numbers, and for odd N the counts are (N-1)/2 and (N+1)/2 with N-1 falling in the larger class. A permutation exists iff {c0, c1} equals those two counts, i.e. |c0 - c1| <= 1. If so, match the color class to the parity class of the same size and hand out the numbers in any order; otherwise print -1. Coloring the tree by one traversal and splitting the numbers by popcount is O(N) per test, trivially inside 1 second for a total N of 2*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution with a validity checker. Sample: all 3 cases accepted (-1 where expected). Stress: every labelled tree with 2..6 vertices (1441 trees via Pruefer codes) plus 600 random trees with 7-8 vertices, existence compared with a brute force over all permutations and every printed permutation checked against the definition: 2041/2041 agree, 1372 solvable. Large: path, star, random and balanced random trees with N = 199999 / 200000 and 10^4 small tests, all outputs validated, worst run 0.035 s against a 1 s limit."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "parity-argument",
+      "bipartite-graph",
+      "constructive-algorithm",
+      "bit-manipulation"
+    ],
+    "tags": [
+      "tree",
+      "graph",
+      "bit-manipulation",
+      "constructive-algorithm"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "parity-argument",
+      "bipartite-graph",
+      "constructive-algorithm",
+      "bit-manipulation"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "parity-argument: the whole problem collapses to popcount parity being additive under xor. bipartite-graph: feasibility and the answer come from the unique 2-coloring of the tree and its class sizes. constructive-algorithm: any valid permutation must be output. bit-manipulation: the key fact is a popcount/xor identity and the numbers are split by popcount parity. Rejected dfs/bfs: only used to color the tree, any traversal works. Rejected bipartite-matching: numbers are handed out in any order within a class, nothing is matched. Rejected tree-dp: nothing is aggregated over subtrees. No text in the statement addressed to an AI.",
+    "skeptic": "Nothing to correct. All four labels are earned: parity of popcount is the reduction, the unique bipartition decides feasibility, a permutation must be printed, and the numbers are split by popcount. Considered and not added: dfs and bfs (the traversal only colors the tree). Re-running their stress reproduces the claimed 2041 agreeing trees, 1372 solvable."
+  },
+  "skeptic_check": "Derived the 2-coloring reduction from the statement before opening the proposal; same algorithm. Exhaustive check: all 18248 labelled trees with N=2..7 plus 460 random trees with N=8..9, existence decided by trying every permutation. My solver and theirs both match on all 18708 (16337 solvable, 2371 not) and every printed permutation passes the definition. Max-size paths, star, double star and random tree (N about 2*10^5) and 10^4 tests of 20: outputs valid, both agree, at most 0.03 s against 1 s. The counts of odd- and even-popcount numbers in 0..N-1 differ by at most 1 for every N up to 2^20, as the text claims."
+}

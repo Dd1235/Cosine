@@ -2,9 +2,11 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const difficulty = require('./difficulty');
+const contests = require('./contest-facets');
 const source = fs.readFileSync(`${__dirname}/app.js`, 'utf8');
 const similar = source.slice(source.indexOf('async function runSimilar('), source.indexOf('// "Was this useful?"'));
 const syncUrl = source.slice(source.indexOf('function syncUrl({'), source.indexOf('function updatePatternPill()'));
+const contestScope = source.slice(source.indexOf('function hasContestScope('), source.indexOf('function safeResourceUrl('));
 const collectionState = source.slice(source.indexOf('function addCollection('), source.indexOf('function renderCollectionPanel('));
 const token = source.slice(source.indexOf('function applyDifficultyToken('), source.indexOf('function levelForSelection('));
 
@@ -44,7 +46,8 @@ function harness({ empty = false } = {}) {
   const ctx = vm.createContext({
     currentSimilar: null, similarLibrary: null, currentUser: { id: 'u' },
     currentQuery: ':bookmarks', input: { value: ':bookmarks' },
-    activeCollections: new Set(['india-prelims']), activePlatforms: new Set(['codeforces']), activePattern: 'graph',
+    activeCollections: new Set(['india-prelims']), cosineContests: contests, contestFacets: contests.empty(), rerunAfterContestChange() {}, renderContestHint() {},
+    activePlatforms: new Set(['codeforces']), activePattern: 'graph',
     activeTiers: new Set(), activeRanges: new Map(), activeAcceptance: null,
     libRecall: 'again', libNotes: null, libAged: 30, libOldest: true,
     currentFilter: 'all', filterSelect: {}, rankerSelect: {}, currentOffset: 0, practiceMode: false,
@@ -82,7 +85,7 @@ function harness({ empty = false } = {}) {
             hits: [{ problem: { id: 'p1' } }, { problem: { id: 'p2' } }], ranker: 'dense' }) };
     },
   });
-  vm.runInContext(syncUrl + token + collectionState + similar, ctx);
+  vm.runInContext(syncUrl + token + contestScope + collectionState + similar, ctx);
   return { ctx, requests, rendered, addresses, ops, made: dom.made };
 }
 (async () => {
@@ -106,6 +109,14 @@ function harness({ empty = false } = {}) {
   assert.equal(requests.at(-1).searchParams.get('offset'), '20');
   assert.equal(rendered.at(-1).opts.append, true);
 
+  // The contest menus travel with everything else: to the server and the URL.
+  ctx.contestFacets = { ...contests.empty(), country: 'india', stage: 'prelims,online-round' };
+  await ctx.runSimilar(ctx.currentSimilar);
+  assert.equal(requests.at(-1).searchParams.get('country'), 'india');
+  assert.equal(requests.at(-1).searchParams.get('stage'), 'prelims,online-round');
+  assert.equal(requests.at(-1).searchParams.has('region'), false, 'an unset menu sends nothing');
+  assert.ok(addresses.at(-1).includes('country=india'));
+
   ctx.libNotes = 'yes';
   await ctx.runSimilar(ctx.currentSimilar);
   assert.equal(requests.at(-1).searchParams.get('k'), '200');
@@ -115,7 +126,7 @@ function harness({ empty = false } = {}) {
 
   await ctx.runSimilar(ctx.currentSimilar, { practice: true });
   const practice = requests.at(-1).searchParams;
-  for (const name of ['contest', 'library', 'recall', 'aged', 'order', 'notes']) assert.equal(practice.has(name), false, name);
+  for (const name of ['contest', 'country', 'stage', 'library', 'recall', 'aged', 'order', 'notes']) assert.equal(practice.has(name), false, name);
   assert.equal(practice.get('filter'), 'notdone');
   assert.equal(practice.get('pattern'), 'graph');
   assert.equal(practice.get('platform'), 'codeforces');
@@ -186,6 +197,7 @@ function harness({ empty = false } = {}) {
   const { ctx, made } = harness({ empty: true });
   ctx.sortDir = 'desc';
   ctx.activeCollections.add('india-prelims');
+  ctx.contestFacets = { ...contests.empty(), year: '2026' };
   ctx.activeTiers.add('lc-hard');
   await ctx.runSimilar({ id: 'source', title: 'Source' });
   const relax = made.find(n => n.textContent === 'clear filters and search again');
@@ -193,6 +205,7 @@ function harness({ empty = false } = {}) {
   relax.listeners.click[0]();
   assert.equal(ctx.sortDir, null, 'difficulty order is a filter and is cleared with them');
   assert.equal(ctx.activeCollections.size, 0);
+  assert.equal(contests.active(ctx.contestFacets), false, 'the contest menus are filters too');
   assert.equal(ctx.activeTiers.size, 0);
   assert.equal(ctx.activePattern, '');
   console.log('empty similarity reset tests passed');

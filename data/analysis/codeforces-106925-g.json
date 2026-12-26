@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-106925-g",
+  "title": "Arithmetic Series",
+  "source_url": "https://codeforces.com/gym/106925/problem/G",
+  "solution": "The sum of a, a+d, ..., a+(N-1)d is N*a + d*N(N-1)/2, so we need integers a and d with N*a + (N(N-1)/2)*d = K. This is a two-variable linear Diophantine equation, solvable exactly when g = gcd(N, N(N-1)/2) divides K (Bezout). For odd N, (N-1)/2 is an integer, so N divides the second coefficient and g = N. For even N, N(N-1)/2 = (N/2)(N-1) and N-1 is odd, so g = (N/2)*gcd(2, N-1) = N/2. The test is therefore K mod N = 0 for odd N and K mod (N/2) = 0 for even N; negative K needs nothing special because only the remainder being zero matters. This also avoids the product N(N-1)/2, which overflows 64 bits for N up to 10^18. Each test is O(1), so T = 10^5 tests are immediate. Equivalently, d only matters modulo 2, so trying d = 0 and d = 1 is enough.",
+  "solution_check": {
+    "verified": true,
+    "how": "Three implementations (C++ parity form, Python gcd form with big integers, Python trying d = 0 and 1) all reproduce the 8 sample answers. All three match a literal enumeration that adds up every sequence with |d| <= 6 and |a| <= 120, for every N from 2 to 14 and every K from -60 to 60: 1573 queries, 0 mismatches. They also agree with each other on 10^5 random queries with values up to 10^18 (45073 YES, 54927 NO). The C++ version takes 0.02 s on T = 10^5."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "number-theory",
+      "gcd",
+      "parity-argument"
+    ],
+    "tags": [
+      "math",
+      "number-theory"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "number-theory",
+      "gcd",
+      "parity-argument"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "number-theory: the whole problem is solvability of a linear Diophantine equation. gcd: Bezout's condition on gcd(N, N(N-1)/2) is the deciding step. parity-argument: the gcd collapses to N or N/2 purely by the parity of N, and that case split is what most contestants would submit. Rejected chinese-remainder-theorem and modular-inverse: there is one equation and nothing to combine or invert. Rejected modular-arithmetic: only a divisibility test, no computation under a modulus. Rejected brute-force: N and K reach 10^18. The canonical list has no Diophantine or Bezout label, so the phrase is kept in the summary.",
+    "skeptic": "Solution and every claim in it hold: gcd(N, N(N-1)/2) is N for odd N and N/2 for even N, only d mod 2 matters because changing d by 2 changes the sum by N(N-1), and N(N-1)/2 really overflows 64 bits, which the parity form avoids. parity-argument is earned rather than decorative: the odd N-1 is what makes first + last reach every integer, and the parity split is the whole submitted program. Considered and not added: modular-arithmetic (one divisibility test, nothing is computed under a modulus), brute-force (trying d = 0 and 1 is two cases, not a search), chinese-remainder-theorem and modular-inverse (single equation, only existence is asked). Summary is accurate, 64 words, 340 characters, unchanged."
+  },
+  "skeptic_check": "Derived independently (odd N: sum = N * middle term; even N: sum = N/2 * (first + last), and first + last = 2a + (N-1)d takes every integer because N-1 is odd). Own exhaustive check for every N from 2 to 40 and every K from -400 to 400: scan all d from -N to N, recover a, build the sequence and add it up; 31239 queries, 0 mismatches for my program and for the proposer's. On 10^5 random and edge queries up to 10^18 every YES has an explicit (a, d) witness whose sum was recomputed with big integers and every NO fails for d = 0 and d = 1 (51256 YES), 0 mismatches. The sample passes. 0.02 s for T = 10^5."
+}

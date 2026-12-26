@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-2295-b",
+  "title": "Banana Boxes",
+  "source_url": "https://codeforces.com/contest/2295/problem/B",
+  "solution": "The monkey always walks to the largest remaining box, and p is a permutation of 1..n, so the visiting order is fixed: the boxes holding n, n-1, ..., 1 bananas. Nothing is chosen, so the process only has to be replayed without searching for the maximum each time. Store the inverse permutation pos[v] = index of the box with v bananas (equivalently, sort the indices by p in decreasing order). Starting from cur = 1, go through v = n down to 1, add |pos[v] - cur| to the total and set cur = pos[v]. This is O(n) time and memory over a total n of 2*10^5, or O(n log n) with a comparison sort. Each step costs at most n-1, so the total can reach about n^2/2 = 2*10^10 and needs a 64-bit integer. Scanning for the maximum at every step would be O(n^2) and too slow.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution matches the sample (3 cases). Stress against a literal simulation (find the maximum box, walk to it, set it to zero) on all permutations of length 1 to 7 plus 2000 random permutations of length 8 to 40: 7913 cases, all match. Worst case n = 200000 with a zigzag order ran in 0.01 s and gave 20000099999, which confirms the 64-bit requirement."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "simulation",
+      "sorting"
+    ],
+    "tags": [
+      "array",
+      "permutation",
+      "sorting",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "simulation",
+      "sorting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "simulation: the solution replays the forced walk step by step, made O(1) per step by looking up positions in the inverse permutation.\nsorting: ordering the boxes by decreasing value is the whole reduction, and sorting indices by p is an equally valid O(n log n) solution; confidence is lower because a permutation needs no comparison sort.\nRejected greedy: the monkey's rule is forced by the statement, so there is no choice to justify.\nRejected heap: popping the maximum works but is heavier than indexing by value, and nothing is ever inserted.\nRejected counting: nothing is counted.\nJudge tag math only covers the absolute differences.",
+    "skeptic": "Nothing wrong found. sorting is earned: ordering the boxes by decreasing value is the reduction itself, and a version built only on that sort passes everything. simulation is fair because the forced walk is replayed in O(1) per step. Considered and not added: heap (works, but nothing is ever inserted), greedy (the monkey's rule is forced, so there is no choice to justify), counting. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived independently. My own C++ (comparison sort of box indices by banana count, no inverse permutation) and a literal simulation of the walk both agree with the proposed program on 49,233 cases: every permutation of length 1 to 8 plus 3,000 random ones up to n = 400. The 3 sample cases pass, and so do 10^4 tests of n = 20. On a zigzag input with n = 200000 both fast programs give 20000099999 in about 0.01 s, so the 64-bit claim holds."
+}

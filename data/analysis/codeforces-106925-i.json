@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-106925-i",
+  "title": "Case Closed",
+  "source_url": "https://codeforces.com/gym/106925/problem/I",
+  "solution": "Store each special word in a hash map keyed by its lowercase form, with the exact spelling as the value; the statement guarantees no two keys collide. Scan the paragraph once, keeping a flag that says whether the next word starts a sentence (true at the beginning and after every period). For each maximal run of letters, build the lowercase form and look it up. If it is present, write the stored spelling, even at the start of a sentence. Otherwise write the lowercase form, with the first letter raised to uppercase when the flag is set. Clear the flag after each word and copy spaces and periods unchanged. A replaced word always has the same length as the original, so the edit can be done in place. The total time is O(|P| + total length of the special words), at most about 10^6 characters. A linear scan over the at most 100 special words per token would also fit, so the hash map is a convenience as much as a need.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution reproduces both sample outputs. 4000 random paragraphs (400 files of 10 tests, alphabets of 1 to 3 letters so special words match often, K from 0 to 6) agree with an independent Python version that splits on '. ' and ' ' and scans the special words linearly: 0 mismatches. Two paragraphs of about 5*10^5 characters with K = 100 give identical output in both programs; the C++ version takes 0.05 s (limit 1 s)."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "simulation",
+      "hash-map"
+    ],
+    "tags": [
+      "string",
+      "implementation",
+      "hash-map"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "simulation",
+      "hash-map"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "simulation: the three rules are applied word by word exactly as written, with one sentence-start flag. hash-map: a case-insensitive dictionary lookup is the only data structure and the natural way to apply rule 1, although K <= 100 would allow a linear scan. Rejected string-matching and aho-corasick: whole words are compared for equality, there is no substring search. Rejected trie: it would work for lookups but adds nothing over a dictionary. Rejected expression-parsing: splitting on spaces and periods is tokenizing with no grammar or nesting. Rejected string-hashing: hashing here is only what the library map does.",
+    "skeptic": "Solution and its claims hold, including the same-length in-place edit and the remark that a linear scan over at most 100 special words also fits. hash-map is a borderline label because the constraint does not force it, but the case-insensitive dictionary lookup is rule 1 itself and there is no deeper idea it would be scaffolding for, so it stays second. Considered and not added: expression-parsing (the taxonomy maps 'string parsing' and 'parsing' to it, but there is no grammar or nesting and it would sit among calculators), string-matching (whole words are compared, nothing is searched inside the text), trie and string-hashing (possible lookups, no gain). Summary is accurate, 68 words, 396 characters, unchanged; it ranks 1 to 3 for 'fix capitalization of a paragraph', 'capitalize first letter of every sentence' and 'case insensitive dictionary lookup'."
+  },
+  "skeptic_check": "Own Python version (regular expression over letter runs; a word starts a sentence when it is at offset 0 or follows '. ') against the proposer's C++ on 5000 random paragraphs, special word lists of 0 to about 100, words of 1 to 6 letters over 1 to 4 letter alphabets: 0 mismatches, with 22714 special words (7616 of them at a sentence start), 9945 capitalized first words and 19965 lowercased words. A third program with no hash map that compares every token with all special words agrees too. Two paragraphs of 5*10^5 characters each, once as two-letter words with 100 special words and once as a single 499999-letter word: identical output, 0.06 s with the hash map, 0.13 s with the linear scan, limit 1 s. Both samples pass."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2206-c",
+  "title": "Upside Down Dijkstra",
+  "source_url": "https://codeforces.com/contest/2206/problem/C",
+  "solution": "Weights are positive, so when the max heap pops (d,u) every other tuple in the heap is smaller than (d,u), while each neighbour of u is pushed with distance above d. The next new vertex is therefore an unvisited neighbour of u if one exists, the one with the largest (w, id). When u has none left, the heap falls back to the entries of the deepest earlier vertex that still has an unvisited neighbour. The heap behaves like a stack, so S is always a DFS preorder from vertex 1. Conversely, an edge only matters at its earlier-visited endpoint, so give edge (u,v) the weight n+1-max(pos[u],pos[v]): every vertex then prefers its unvisited neighbour that comes first in S, and any valid DFS preorder is reproduced. To test validity, relabel vertices by position in S and run a DFS with neighbours sorted by position (bucket pass): from the deepest stack vertex with an unvisited neighbour, the smallest such neighbour must be exactly the next element of S, otherwise print impossible. Weights stay in 1..n-1. Time O(n+m) for n <= 10^5 and m <= 2*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution run on both samples: sample 1 gives different weights (3 1 1 2 4 2 2) that replay to S = 1 4 3 5 2 in a literal max-heap simulator, sample 2 prints impossible; the simulator also reproduces S from the statement's own weights. Exhaustive test: all 771 connected labelled graphs with n <= 5, every weight vector in 1..n-1 (9,688,080 simulated runs) gives the set of reachable S, compared with the solver on all 88,298 permutations: 0 mismatches. Random graphs with n <= 40: 3000 realisable S replayed exactly, 2544 impossible verdicts confirmed by an independent DFS-order characterisation, 0 bad. n = 100000, m = 200000 (random, path-like, star) ran in 0.09 s and replayed correctly."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "dfs",
+      "constructive-algorithm"
+    ],
+    "tags": [
+      "graph",
+      "dfs",
+      "constructive-algorithm"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "dfs",
+      "constructive-algorithm"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "dfs: the core insight is that the max-heap Dijkstra visits vertices in DFS order, and the feasibility test is checking that S is a DFS preorder.\nconstructive-algorithm: any valid weight assignment is accepted and the answer is an explicit formula, n+1-max(pos[u],pos[v]).\nRejected dijkstra and shortest-path: the word is in the title and story, but the solution never computes a shortest path and no Dijkstra has to be written.\nRejected heap: a heap is only needed to replay the sibling's code when testing.\nRejected stack: the explicit stack is just an iterative DFS.\nRejected topological-sort: the weight constraints are chains per vertex and are satisfied directly by positions, no ordering of constraints is needed.\nJudge tag 'dfs and similar' agrees with the solution.\nThe pseudocode is an image and is missing from the text; skipping already visited vertices on a pop was inferred from the heap contents in the sample explanation.",
+    "skeptic": "Nothing wrong found. The assumption the proposer had to infer (a later pop of a visited vertex is skipped) is the only possible reading: without it the heap never empties. Considered and not added: dijkstra and shortest-path (nothing is minimised; the title and summary already carry the word for a searcher), stack (only the iterative DFS that checks the order), simulation and heap (assigning the formula weights and replaying the buggy code is an equally valid way to test S in O(m log m), but the idea is still the DFS preorder), topological-sort (per-vertex weight orders are met directly by positions in S). Two labels are enough; the corpus labels the sibling problem codeforces-1611-d the same way, with constructive-algorithm for the weights."
+  },
+  "skeptic_check": "Derived independently (every push from the popped vertex is larger than everything left in the heap, so S is a DFS preorder; weight each edge by n+1 minus the later position). My literal max-heap simulator reproduces both samples. For 715 connected labelled graphs with n <= 5 (at most 7 edges) I enumerated all weight vectors in 1..4 (1..3 for the 7-edge graphs): the set of reachable S equals the set of DFS preorders on every graph, and my checker is right on all 81578 permutations (3493 possible). The proposer's binary: 4000 random graphs with n <= 7 against the enumerated DFS preorders (2724 possible) and 600 with n from 20 to 300 (295 impossible), 0 bad, with every returned weight vector replayed through my simulator. Wheel, square-of-path, two-hub and random graphs with n = 100000 and m = 200000 replay to S in at most 0.07 s."
+}

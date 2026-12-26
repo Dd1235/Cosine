@@ -1,0 +1,32 @@
+{
+  "id": "codeforces-2302-a",
+  "title": "Ooowl",
+  "slug": "2302-a-ooowl",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2302/problem/A",
+  "source_topic": "Codeforces / Contest 2302",
+  "source_tags": [
+    "binary search",
+    "greedy",
+    "strings"
+  ],
+  "statement": "Given a lowercase string of length n up to 10^6 and at most k character replacements, the task is to find the longest subsequence made of one or more letters o, then exactly one w, then exactly one l. Fix the position of w: pay for a missing w or l first, then greedily spend the remaining replacements turning earlier letters into o, using a prefix count.",
+  "tags": [
+    "string",
+    "greedy",
+    "implementation"
+  ],
+  "patterns": [
+    "greedy",
+    "prefix-sum"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798324315,
+    "pattern_confidence": {
+      "greedy": 0.75,
+      "prefix-sum": 0.5
+    }
+  }
+}

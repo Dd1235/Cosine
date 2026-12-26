@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-2206-i",
+  "title": "Growth Factor",
+  "source_url": "https://codeforces.com/contest/2206/problem/I",
+  "solution": "A divisor chain never decreases, so replace a by its suffix minima, which are non-decreasing. A value y is then allowed exactly from position t(y) on, the first i with a_i >= y. Let F_y(i) be the number of valid prefixes of length i with b_i = y. For i >= t(y), F_y(i) is the sum of F_x(i-1) over all divisors x of y, so F_y(i) = sum of G_y(j-1) for j from t(y) to i, where G_y adds F_x over the proper divisors x. By induction F_y is a polynomial in i whose degree is the number of prime factors of y with multiplicity, at most 17. Store it in the binomial basis C(i,k): the sum of C(j-1,k) equals C(i,k+1) - C(t(y)-1,k+1), so taking the prefix sum shifts the coefficients by one and only the constant term depends on t(y). Process y in increasing order and push F_y into its multiples 2y, 3y, ...; the harmonic sum gives about 2.4 million pushes of at most 18 coefficients for A = 200000. The answer is the sum of F_y(n) over y <= a_n. Time O(17(n + A log A)).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution passes both samples (6, 16555779). Equal to literal enumeration of all sequences on 934 exhaustive small arrays (n 1 to 4), to a layer-by-layer O(n A log A) DP on 1200 random arrays (n <= 40, values <= 300) and on 180 larger ones (n up to 600, values up to 20000), and to the closed form sum of the n-fold divisor function when all a_i are equal, including n = A = 200000: 0 mismatches. Maximum inputs (all 200000, a_i = i, sorted random) run in 0.03 s with 32 MB."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "dynamic-programming",
+      "combinatorics",
+      "divisor-enumeration"
+    ],
+    "tags": [
+      "dynamic-programming",
+      "number-theory",
+      "combinatorics",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "dynamic-programming",
+      "combinatorics",
+      "divisor-enumeration"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "dynamic-programming: the state is the last value of the chain and transitions go from divisors to multiples; no more specific canonical name fits. combinatorics: the time dimension is compressed by counting the positions where the value changes with binomial coefficients, which is what removes the factor n. divisor-enumeration: all divisor-multiple pairs up to 200000 are visited in harmonic time. Rejected dp-on-dag: divisibility is formally a DAG, but no graph is built or ordered. Rejected stars-and-bars: the closed form C(e+n-1,e) per prime only holds when all bounds are equal; different bounds break it. Rejected sieve and prime-factorization: the exponent count only bounds the polynomial degree. Rejected lagrange-interpolation: the polynomials are kept in the binomial basis, nothing is interpolated. Rejected prefix-sum: used only symbolically on polynomials. Suffix minima of a are scaffolding. No text addressed to an AI in the statement.",
+    "skeptic": "No defects found. The degree bound (2^17 = 131072 <= 200000 < 2^18), the 2.4 million multiple pushes and the coefficient shift C(i,k) -> C(i,k+1) all check out. One convention is left implicit in the solution text: the recursion for values allowed from position 1 needs F_1 to be 1 at position 0 as well (a virtual b_0 = 1), which their code does. Labels are consistent with the unbounded siblings in the corpus (codeforces-414-b Mashmokh and ACM, leetcode-count-the-number-of-ideal-arrays). Considered and not added: stars-and-bars, which solves the sibling because all bounds are equal there, but fails here once the bounds differ; dp-on-dag (carried by the sibling, but no graph or topological order is involved); lagrange-interpolation (the polynomials have degree at most 17 and could be sampled, but the binomial basis is what anyone would keep); sieve (a harmonic loop over multiples, no primes); number-theory comes in through the divisor family rule."
+  },
+  "skeptic_check": "Reached the same polynomial-in-position DP independently before reading the proposal and wrote my own C++ version (different handling of values allowed from position 1). Both samples pass (6, 16555779). It matched literal enumeration of all sequences plus a plain layer-by-layer divisor DP without the suffix-minimum step on 400 small arrays, and that DP on 550 more (n up to 1500, values up to 200000). On 8 maximum-size inputs (all 200000, a_i = i, sorted and unsorted random, late jump, 18 power-of-two steps, n = 1, all ones) my program and theirs agree, each in under 0.05 s."
+}

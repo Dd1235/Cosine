@@ -1,0 +1,29 @@
+{
+ "id": "codechef-sepv",
+ "platform": "codechef",
+ "title": "Vertex Separation",
+ "slug": "sepv",
+ "source_url": "https://www.codechef.com/problems/SEPV",
+ "source_topic": "ICPC / Chennai Regional 2025",
+ "source_text": "Consider an undirected graph. A pair of vertices $(u, v)$ are said to be *separated* if the following condition holds: - There exist two simple paths, both from $u$ to $v$, whose lengths differ by *at least* $2$. Note that a simple path is a path where all vertices are distinct. A vertex $u$ is said to be *separable* if there exists at least one other vertex $v$ such that the pair $(u, v)$ is separated. --- You are given three integers $n$, $m$, and $k$. Construct any **simple connected** undirected graph with $n$ vertices and $m$ edges, such that it has **exactly** $k$ separable vertices. If no such graph exists, print $-1$. Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists of a single line of input, containing three space-separated integers $n, m,$ and $k$ — the required graph parameters. Output For each test case: - If it is impossible to construct such a graph, output a single integer $-1$. - Otherwise, output $m$ lines. The $i$-th of these lines should contain two integers $u_i$ and $v_i$ ($1 \\le u_i, v_i \\le n$, $u_i \\ne v_i$) — the endpoints of the $i$-th edge. The graph must be **simple** (i.e. no self-loops and no repeated edges), **connected**, and have exactly $k$ separable vertices. If there are multiple valid graphs, any of them will be accepted. Constraints - $1 \\leq t \\leq 10^5$ - $2 \\leq n \\leq 2\\cdot 10^5$ - $n - 1 \\le m \\le \\min\\left(2 \\cdot 10^5, \\dfrac{n \\cdot (n - 1)}{2}\\right)$ - $0 \\le k \\le n$ - The sum of $n$ and the sum of $m$ over all test cases each won't exceed $2\\cdot 10^5$. Sample Input 3 2 1 1 3 2 0 4 5 4 Sample Output -1 1 2 2 3 1 2 2 3 3 4 1 4 1 3 **Test case $1$:** There's only one possible graph with $n = 2$ and $m = 1$ (which is just a single edge), and it has $0$ separable vertices. **Test case $2$:** We want $0$ separable vertices, which the given graph attains. **Test case $3$:** All vertices are separable. For instance, vertex $1$ is separable because of the pair $(1, 2)$, where the two paths $1 \\to 2$ and $1 \\to 4 \\to 3 \\to 2$ both exist and differ in length by $2$.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "29-12-2025",
+ "problem_author": "nishank_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCCHNRP25",
+  "position": 10,
+  "problem_code": "SEPV",
+  "replay_solves": {
+   "successful": 5,
+   "total": 59,
+   "accuracy": 8.47,
+   "replay_only": true
+  }
+ }
+}

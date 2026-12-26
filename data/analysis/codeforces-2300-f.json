@@ -1,0 +1,44 @@
+{
+  "id": "codeforces-2300-f",
+  "title": "Dead Explosion Permutation",
+  "source_url": "https://codeforces.com/contest/2300/problem/F",
+  "solution": "The result of an operation depends only on the set S of values in the chosen prefix. Write S as a binary string over values 1..n. The array left by one operation is sorted on both sides, so the prefix sets available next are exactly those obtained by painting a prefix or a suffix of that string with one symbol; the first operation may start from any prefix set of a. The last S is forced: b must be a mountain or a valley (else -1), and S is the part before its peak or bottom, with or without that element. Work backwards: each paint frees at most one whole run at either end, so greedily peel complete runs. The block of consecutive runs left in the middle must be matched by a single split of a, meaning the largest position in a of its ones is below the smallest position of its zeros. The answer is 0 if a = b, else 1 + runs - (longest valid block), minimised over the candidate sets. Shrinking a block keeps it valid, so two pointers over the runs, with monotonic deques for the max and min, find it in O(n).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution reproduces the 6 sample cases. Compared with a literal BFS over the sorting operation on every ordered pair (a,b) with n <= 7 (25,935,017 pairs) and, for n = 8, on all 40,320 starts against every mountain or valley target (10,241,280 pairs, answers 0 to 7): 0 mismatches. On 6,000 random cases with n <= 45 it matches a naive scan over all splits, and in the 5,610 with a positive answer a constructed operation sequence, replayed literally, reaches b in exactly that many steps. n = 2*10^5 with 2*10^5 runs takes 0.03 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "two-pointers",
+      "sliding-window",
+      "greedy",
+      "monotonic-queue"
+    ],
+    "tags": [
+      "array",
+      "greedy",
+      "two-pointers",
+      "sliding-window",
+      "sorting"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "two-pointers",
+      "sliding-window",
+      "greedy",
+      "monotonic-queue"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "two-pointers and sliding-window: the core computation is the longest window of runs whose ones all precede its zeros in a; validity is inherited by sub-windows, so both ends only move right.\ngreedy: going backwards, each operation should free one complete run from an end, which gives cost = runs outside the window.\nmonotonic-queue: the O(n) version keeps the window maximum and minimum in two monotonic deques; lower confidence because a multiset or sparse table works too.\nRejected constructive-algorithm (judge tag): only the count is printed, no sequence is built.\nRejected sorting as a pattern (judge tag): sorting is what the operation does, the solution never sorts; kept as a topic tag.\nRejected bfs and shortest-path: used only as the brute force; the state space is exponential.\nRejected interval-dp: n is 2*10^5 and peeling from the ends needs no table.",
+    "skeptic": "Solution and labels stand; only the summary changed. It said operations paint 'in reverse', but they paint going forward and in reverse each one frees a run. It also said the answer is -1 unless b is a mountain or valley, which is wrong when a = b (the answer is 0). Of 24 queries, 'minimum operations sort prefix and suffix' goes from rank 6 to 3 and 'bitonic permutation minimum operations' from 10 to 4; the costs are 'two pointers longest block of runs' (1 to 3) and 'split array prefix increasing rest decreasing minimum number of operations' (13 to 24). Ranks are from an offline copy of the search with this batch added, on queries I wrote: a sanity check, not a benchmark. monotonic-queue is the weakest label, since my solver does without it, but the deques are what make the window linear. greedy is earned by the argument that each operation should free one whole run. Considered and not added: constructive-algorithm (a judge tag; only a count is printed), sorting (a judge tag; the solution never sorts), sparse-table and binary-search (they only replace the deques). The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived the same reduction before reading the proposal and wrote a solver without deques (sparse tables plus binary search). A literal BFS over the sorting operation agrees with my solver and theirs on 6,326,263 (a, b) pairs, 0 mismatches: every a for n up to 7, and 5,480 random a for n = 8 to 13, with answers from -1 to 12. Up to n = 6 every b is tried; above that, every reachable b plus sampled unreachable ones. I also checked two claims in the text directly: the next prefix sets are exactly the prefix or suffix paints (all 1,022 sets with n up to 9), and the last set is the part before the turn, with or without the turn element (all 46,233 targets with n up to 8). The solvers agree on 2,400 cases with n up to 2000. 6/6 sample answers; n = 2*10^5 takes 0.02 s."
+}

@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-2287-b",
+  "title": "Satori Komeiji and the Metro",
+  "source_url": "https://codeforces.com/contest/2287/problem/B",
+  "solution": "If train A skips u and train B skips v, the pair (u, v) has no train, so one train stops everywhere. Let the other stop at a set S. Pairs inside S cost at most the total of S. A pair with an endpoint u outside S costs its full range sum, at worst the prefix up to u or the suffix from u. For a target X the stations that may be skipped have prefix <= X and suffix <= X, a contiguous block, and skipping all of it only lowers the total of S. So the array splits into sums L, M, R with M skipped, and the cost is max(L+R, L+M, M+R) = total - min(L, M, R). It remains to cut the array into three contiguous parts maximizing the minimum. Two pointers: start with L = R = 0 and repeatedly move the next middle element to the smaller side, tracking min(L, M, R); each side reaches any target using the fewest elements, so this is optimal in O(n). Alternatively, for each first cut, binary search the second cut on prefix sums, O(n log n). For n = 2 the answer is the total.",
+  "solution_check": {
+    "verified": true,
+    "how": "Implemented in C++17 three ways: two pointers from both ends, lower_bound on prefix sums for each first cut, and binary search on the value. All pass the 4 sample cases. Compared with a literal brute force over every pair of stop sets and every passenger: all arrays with values 1..4 and n = 2..5 plus 3000 random arrays with n <= 8, 4360 cases, 0 mismatches for each version. The three versions agree on 5000 random arrays with n <= 300 and values up to 10^9. n = 10^5 runs in about 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "two-pointers",
+      "binary-search",
+      "prefix-sum",
+      "greedy"
+    ],
+    "tags": [
+      "array",
+      "two-pointers",
+      "binary-search",
+      "greedy"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "two-pointers",
+      "binary-search",
+      "prefix-sum",
+      "greedy"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "two-pointers: closing in from both ends and always feeding the smaller side solves the three-way split in O(n). binary-search: for each first cut the best second cut is found by lower_bound on the prefix sums, an equally natural accepted solution. prefix-sum: part sums, and the sorted array that the search runs on. greedy: the reduction (one full train, one contiguous skipped block) and the extend-the-smaller-side rule. Rejected binary-search-answer: it works, but its check is a trivial scan and a direct linear solution exists. Rejected partition-dp: only three parts, no DP needed. Rejected interval-scheduling: the trains do not involve interval selection. No instructions addressed to an AI were found in the statement.",
+    "skeptic": "The reduction total - max over three-way splits of min(L, M, R) is right, including the n = 2 case and the argument that feeding the smaller side is optimal. two-pointers and binary-search are two complete solutions; prefix-sum is the array the second one searches, and the corpus labels the close relative Three Parts of the Array (CF 1006C) the same way. greedy is the weakest label but it is earned: skip every station that fits under the target, always extend the smaller side. I agree with rejecting binary-search-answer, since the check is a trivial scan and a direct O(n) solution exists. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived independently: skipping station u costs max(prefix(u), suffix(u)), so sort stations by that cost and skip a prefix of the order. My own C++ of that and all three of the proposer's versions (two pointers, lower_bound on prefix sums, search on the value) match my own literal brute force over every pair of stop sets and every passenger on 3,889 arrays (all values 1-3 with n = 2-6, plus 2,800 random up to n = 8, values to 10^9), 0 mismatches. The 4 sample cases pass. Mine, two pointers and lower_bound agree on five inputs of total length 10^5; two pointers take 0.01 s there."
+}

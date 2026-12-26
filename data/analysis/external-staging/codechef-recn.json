@@ -1,0 +1,29 @@
+{
+ "id": "codechef-recn",
+ "platform": "codechef",
+ "title": "Recursion",
+ "slug": "recn",
+ "source_url": "https://www.codechef.com/problems/RECN",
+ "source_topic": "ICPC / Kanpur Regional 2025",
+ "source_text": "Let $n$ be a non-negative integer power of $2$. We define a recurrence relation as follows: $$ f_n(x) = \\begin{cases} 1, & \\text{if } 1 \\le x \\le n, \\\\ \\bigl(f_n(x-1) + f_n(x-n)\\bigr) \\bmod 2, & \\text{if } x > n. \\end{cases} $$ Given $n$ and $m$, find $f_n(m)$. Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists of a single line of input, containing two space-separated integers $n$ and $m$. Output For each test case, output a single integer: the value of $f_n(m)$. Constraints - $1 \\leq t \\leq 10^4$ - $1 \\leq n, m \\leq 10^{18}$ - $n$ is a non-negative integral power of $2$. Sample Input 6 1 1 1 2 2 3 2 4 288230376151711744 685646715905549873 68719476736 803900416566661387 Sample Output 1 0 0 1 1 0",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "22-12-2025",
+ "problem_author": "nishank_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCKANRP25",
+  "position": 10,
+  "problem_code": "RECN",
+  "replay_solves": {
+   "successful": 6,
+   "total": 63,
+   "accuracy": 9.52,
+   "replay_only": true
+  }
+ }
+}

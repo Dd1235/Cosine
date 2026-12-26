@@ -1,0 +1,31 @@
+{
+  "id": "codeforces-2305-c",
+  "title": "Who Clapped?",
+  "slug": "2305-c-who-clapped",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2305/problem/C",
+  "source_topic": "Codeforces / Contest 2305",
+  "source_tags": [
+    "constructive algorithms",
+    "greedy",
+    "implementation",
+    "math"
+  ],
+  "statement": "Given the time a_i at which each of n people in a row first heard a clap, where a clap by person j at time s reaches person i at s + |i-j|, decide whether the reports are consistent and find the minimum number of clappers. With n up to 2*10^5, check that adjacent values differ by at most 1, then count positions with no strictly smaller neighbor (local minima).",
+  "tags": [
+    "array",
+    "greedy",
+    "implementation"
+  ],
+  "patterns": [
+    "greedy"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "greedy": 0.8
+    }
+  }
+}

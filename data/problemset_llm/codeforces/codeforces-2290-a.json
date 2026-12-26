@@ -1,0 +1,28 @@
+{
+  "id": "codeforces-2290-a",
+  "title": "Three Piles",
+  "slug": "2290-a-three-piles",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2290/problem/A",
+  "source_topic": "Codeforces / Contest 2290",
+  "source_tags": [
+    "implementation",
+    "math"
+  ],
+  "statement": "Given three pile sizes a <= b <= c, each at most 10, the task is to decide whether exactly one mandatory move, taking one stone from a pile and putting it on another pile, can make all three piles equal. Trying all six possible moves by brute force is enough; equivalently, the sizes must be three consecutive integers.",
+  "tags": [
+    "math",
+    "implementation"
+  ],
+  "patterns": [
+    "brute-force"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "brute-force": 0.7
+    }
+  }
+}

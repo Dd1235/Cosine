@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2302-h",
+  "title": "Scales Game",
+  "slug": "2302-h-scales-game",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2302/problem/H",
+  "source_topic": "Codeforces / Contest 2302",
+  "source_tags": [
+    "data structures",
+    "dp",
+    "games",
+    "greedy"
+  ],
+  "statement": "Given a row of n weights, n up to 5*10^5, the first player gives the opponent a prefix, then both alternately take a weight from either end. Each move must put the mover's total strictly above the opponent's, and whoever cannot move loses. Maximize that prefix sum while still winning. Each suffix has a threshold deficit, found by collapsing local maxima with a stack and taking a sorted alternating sum.",
+  "tags": [
+    "game-theory",
+    "greedy",
+    "data-structure",
+    "array"
+  ],
+  "patterns": [
+    "game-theory",
+    "monotonic-stack",
+    "greedy",
+    "segment-tree"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798324315,
+    "pattern_confidence": {
+      "game-theory": 0.95,
+      "monotonic-stack": 0.6,
+      "greedy": 0.6,
+      "segment-tree": 0.4
+    }
+  }
+}

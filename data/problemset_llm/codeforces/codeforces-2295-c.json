@@ -1,0 +1,30 @@
+{
+  "id": "codeforces-2295-c",
+  "title": "Tedious Problem",
+  "slug": "2295-c-tedious-problem",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2295/problem/C",
+  "source_topic": "Codeforces / Contest 2295",
+  "source_tags": [
+    "dp",
+    "greedy"
+  ],
+  "statement": "Given an array of n integers (n up to 2*10^5, values up to 10^9) and a number x, each element may independently be kept, increased by x, or multiplied by x. The task is to output one choice per element that makes the array sorted in non-decreasing order, or -1. Greedy from left to right: take the smallest of the three values that is not below the previous one.",
+  "tags": [
+    "array",
+    "greedy"
+  ],
+  "patterns": [
+    "greedy",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "greedy": 0.95,
+      "dynamic-programming": 0.4
+    }
+  }
+}

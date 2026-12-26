@@ -1,0 +1,45 @@
+{
+  "id": "codeforces-2296-h",
+  "title": "Hannibal's Hammocks",
+  "source_url": "https://codeforces.com/contest/2296/problem/H",
+  "solution": "Fix a pair (i, j) and split the other points by the line ij. If both sides have an even count, match each side inside its own half-plane (sort by x, pair neighbours), so the pair is valid. If both counts are odd, some segment must join the two sides and cross the line outside segment ij. Let K be the convex hull of the other points. If K reaches the line beyond i or j, use the hull edge pq crossing it there: pq misses ij, and all other points lie on one side of line pq, so the two even groups left can be matched without touching it. Otherwise every joining segment crosses ij and the pair is impossible. That happens exactly when i and j are both vertices of the full convex hull. So the answer is C(2n, 2) minus the hull vertex pairs with an odd number of points on each side. Seen from a hull vertex, all other points span less than 180 degrees, so after sorting them by cross product the rank of another hull vertex is the count on one side. This costs O(n^2 log n) for 2n = 3000 points.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution matches all 3 sample cases. Stress against a brute force that enumerates all non-crossing perfect matchings and collects the pairs used: 10,000 random general-position sets with 4 to 10 points (scattered, near a circle, three clusters, parabola with inner points) and 400 sets with 12 points, 0 mismatches; more than 80 percent of the sets had at least one impossible pair. On 12 sets of 40 to 120 points it agrees with a direct cubic count of the same criterion. 3,000 points in convex position with coordinates near 10^8 took 0.21 s and match the closed form 2,250,000; 1,500 hull plus 1,500 inner points took 0.20 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "convex-hull",
+      "geometry",
+      "parity-argument",
+      "sorting",
+      "orientation-test"
+    ],
+    "tags": [
+      "geometry",
+      "convex-hull",
+      "math",
+      "sorting"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "convex-hull",
+      "geometry",
+      "parity-argument",
+      "sorting",
+      "orientation-test"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "convex-hull: only pairs of hull vertices can fail, so the hull is computed and drives the count.\ngeometry: the whole reduction is about lines, half-planes and hull edges; no automatic family rule adds it for convex-hull.\nparity-argument: validity is decided by whether the number of points on each side is odd or even.\nsorting: the angular sort around each hull vertex is the step that counts the points on a side for all pairs at once.\norientation-test: hull, angular comparator and side counts are all cross product signs in 64-bit integers.\nRejected bipartite-matching: the non-crossing matching is only shown to exist, no matching algorithm runs.\nRejected segment-intersection: crossings appear in the proof, none are tested.\nRejected rotating-calipers and two-pointers: a sweep could save the log factor, but the angular sort is what one would write for 3000 points.\nRejected constructive-algorithm and counting: no matching is printed, and subtracting bad pairs from C(2n, 2) is one line.",
+    "skeptic": "Nothing wrong found; every step of the proof holds, and cross products stay below 8*10^16, so 64-bit is enough. sorting was the label to question: it stays because the angular sort is the step that counts one side for all hull pairs at once (counting per pair is cubic in convex position), and the summary says 'sort points by angle'. orientation-test and geometry match how the corpus labels its other hull problems (CSES Convex Hull carries convex-hull, orientation-test and sorting). Considered and not added: binary-search (my wedge search works, but only as a replacement for the sort), two-pointers and rotating-calipers (a rotating sweep only saves the log factor), bipartite-matching (the matching is shown to exist, never computed), segment-intersection (crossings appear only in the proof), counting (subtracting bad pairs from C(2n,2) is one line)."
+  },
+  "skeptic_check": "Derived the same criterion from the statement first: a segment joining the two odd sides exists exactly when the hull crosses line ij outside the segment, and then the hull edge crossing there completes the matching, so only hull vertex pairs with odd sides fail. My own program (gift wrapping, then each interior point placed in a wedge by binary search and side counts from prefix sums, no angular sort) and my own brute force (put the pair down first, then backtrack over the other points) both pass 3/3 samples. Mine, theirs and the brute force agree on 12,000 sets of 4 to 10 points and 450 sets of 12 or 14 points (scattered, circle, nested triangles, points hugging a diagonal, parabola). Mine and theirs also agree on 80 sets of 40 to 120 points and on 3,000 points near 10^8: convex position gives 2,250,000, the closed form, in 0.18 s; half hull and half interior takes 0.08 s, against 3 s."
+}

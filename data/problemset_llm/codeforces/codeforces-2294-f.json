@@ -1,0 +1,36 @@
+{
+  "id": "codeforces-2294-f",
+  "title": "Homecoming",
+  "slug": "2294-f-homecoming",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2294/problem/F",
+  "source_topic": "Codeforces / Contest 2294",
+  "source_tags": [
+    "dfs and similar",
+    "dp",
+    "implementation",
+    "trees"
+  ],
+  "statement": "Given a tree with a letter on each of n vertices, choose a root and use at most k operations (n*k <= 5*10^6), each cyclically shifting all letters of one subtree; maximize the size of a connected subgraph of equal letters. Matching a child to its parent costs (parent - child) mod 26: a tree knapsack over budget k with a flag for where the root lies, or rerooting DP.",
+  "tags": [
+    "tree",
+    "dynamic-programming",
+    "dfs"
+  ],
+  "patterns": [
+    "tree-dp",
+    "knapsack",
+    "rerooting-dp",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "tree-dp": 0.96,
+      "knapsack": 0.9,
+      "rerooting-dp": 0.55
+    }
+  }
+}

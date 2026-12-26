@@ -1,0 +1,24 @@
+{
+ "id": "kattis-rectpartition",
+ "platform": "kattis",
+ "title": "Rectangle Partition",
+ "slug": "rectpartition",
+ "source_url": "https://open.kattis.com/problems/rectpartition",
+ "source_topic": "ICPC / 2026 North America Mid-Central Regional",
+ "source_text": "Rina is designing a mosaic as a grid with $N$ rows and $M$ columns. Each tile is marked with a character, and all tiles bearing the same character are meant to form one rectangular panel. Each distinct character labels one proposed region consisting of every cell that bears that character. The input is not guaranteed to describe rectangular panels: cells bearing the same character may, for example, be disconnected. Determine whether Rina’s design can be built from axis-aligned rectangular panels. More precisely, for each character that appears, there must be some contiguous range of rows and some contiguous range of columns whose intersection is exactly the set of cells bearing that character. Uppercase and lowercase letters are different characters. Input The first line contains two integers $N$ and $M$ ( $1 \\leq N, M \\leq 1000$ and $N\\cdot M\\leq 200\\, 000$ ). The next $N$ lines contain $M$ space-separated characters each, representing the grid. Every character is an uppercase or lowercase English letter. Output If the grid is a rectangle partition, output YES . Otherwise, output NO . Sample Input 1 Sample Output 1 5 5 A A A B B A A A B B A A A B B C C C C C C C C C C YES Sample Input 2 Sample Output 2 5 5 A A B B B A A B B B A A A B B A A A C C C C C C C NO Sample Input 3 Sample Output 3 2 3 A B A C C C NO",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 2.8,
+  "label": "medium",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:18:05+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC North America Mid-Central Regional",
+  "position": 6,
+  "full_solves": 39
+ }
+}

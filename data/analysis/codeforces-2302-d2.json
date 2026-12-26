@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-2302-d2",
+  "title": "Second Derivative (Arbitrary Array)",
+  "source_url": "https://codeforces.com/contest/2302/problem/D2",
+  "solution": "Let S be the prefix sums of the prefix sums of b. Then p_i = p_1 + (i-1)*d + S_i, and p_1 follows from d by matching min(a), so only the first difference d is unknown. With values up to 10^9 the endpoint bound of version D1 can leave 10^9 candidates. Use the spread f(d) = max_i((i-1)d + S_i) - min_i((i-1)d + S_i) instead. It is a maximum of linear functions of slope i-j, so it is convex and has no flat piece at a positive height. Hence f(d) = R, with R = max(a) - min(a) > 0, has at most two solutions (if R = 0 then d = 0). Find the minimum of f by ternary search, or by binary search on the sign of f(d+1) - f(d), then binary search each side for R and check each hit by sorting. This takes about 130 linear passes for n = 2*10^5. A closed form also works: p and a have equal variance, which is a quadratic in d with at most two integer roots. If a prefix sum of b leaves [-2R, 2R] the answer is -1, which keeps all values in 64 bits.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two independent C++17 solutions (convex spread with binary search; variance quadratic in exact 128-bit arithmetic) pass all 9 sample cases. Both match brute force on 757729 cases, 0 mismatches: all multisets and all b in small ranges for n <= 6, random n <= 7 with values up to 10^9 against all permutations, random n <= 30 against every pair (p_1, p_2). A ternary-search version matches on 480000 more cases. 12 adversarial inputs with n = 2*10^5 take under 0.07 s each."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "binary-search",
+      "constructive-algorithm",
+      "ternary-search",
+      "prefix-sum"
+    ],
+    "tags": [
+      "array",
+      "math",
+      "binary-search",
+      "constructive-algorithm"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "binary-search",
+      "constructive-algorithm",
+      "ternary-search",
+      "prefix-sum"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "binary-search: the unknown first difference is found where a convex function of it reaches a known value, one binary search on each side of the minimum; the judge tag agrees.\nternary-search: the usual way to find the minimum of that convex spread; implemented and tested.\nconstructive-algorithm: the output is the rebuilt array, but once d is known it is direct, hence the moderate value.\nprefix-sum: b is integrated twice to express every element through p_1 and d; needed by every solution but not the hard part.\nThe variance quadratic is an equally valid full solution with no search; no canonical label covers it, so it is in the summary and the math tag.\nRejected binary-search-answer: the search solves f(d) = R, it does not optimize an answer with a feasibility test.\nRejected sorting (judge tag): only used to compare two multisets.\nRejected geometry, convex-hull and convex-hull-trick (judge tag geometry): f is the gap between the upper and lower envelope of n lines, but evaluating it in O(n) is enough and no hull is built.\nRejected dynamic-programming (judge tag dp): no DP appears in either solution.\nRejected difference-array: that label is for range updates; the words second difference are in the summary.\nStatement contains nothing addressed to an AI.",
+    "skeptic": "No defects found. The claim everything rests on is right: the spread is a maximum of lines of slope i-j, so wherever it is positive it is strictly monotone on each side of its minimum and meets max(a) - min(a) at most twice. binary-search and ternary-search are both earned here, unlike in D1, because values up to 10^9 can leave about 10^9 first differences inside the endpoint window. binary-search-answer would be wrong: an equation is solved, no answer is optimised. prefix-sum stays, as in the sibling versions, since the double integration is the reduction. Considered and not added: convex-hull, convex-hull-trick and geometry (judge tag geometry; the spread is the gap between two line envelopes, but one linear pass evaluates it), sorting (only compares multisets), dynamic-programming (judge tag; nothing in any of the solutions is a DP), difference-array (the second difference is the input, not a range-update tool)."
+  },
+  "skeptic_check": "Derived the convex spread solution myself before reading the proposal and tested it against the second differences of all permutations (identity arrays with n <= 8, arbitrary arrays with n <= 6 and values up to 10^9): 1,382,527 cases, 0 mismatches. The solver's spread and variance programs and a ternary-search version I wrote from scratch then match permutation tables on 540,000 cases with n <= 7 (repeated values, only two distinct values, arithmetic progressions, values up to 10^9) and my solver on 120,000 random cases with n <= 122, 7,544 of them with two candidate first differences. All 9 samples match. On 7 inputs with n = 2*10^5 (random, sorted, reversed, alternating 1 and 10^9, constant, arithmetic progression, one entry off) and 10^4 tests of n = 20, both solver programs, mine and an exact big-integer quadratic agree on feasibility with valid output, in at most 0.04 s."
+}

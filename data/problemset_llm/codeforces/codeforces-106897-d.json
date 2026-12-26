@@ -1,0 +1,29 @@
+{
+  "id": "codeforces-106897-d",
+  "title": "Intersection of Pairs",
+  "slug": "106897-d-intersection-of-pairs",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106897/problem/D",
+  "source_topic": "ICPC / Chennai Regional 2026",
+  "source_tags": [],
+  "statement": "Construct an array of length n = 10^5 over m = 10 colors so that at least 199250 integers can be written, for every color, as a sum i+j of two distinct indices of that color. Each color class must act as an additive basis: give each color 10 consecutive cells covering all residues mod 10, continue with the periodic pattern 1..10, and mirror the blocks at the end.",
+  "tags": [
+    "constructive-algorithm",
+    "math",
+    "array"
+  ],
+  "patterns": [
+    "constructive-algorithm",
+    "modular-arithmetic",
+    "number-theory"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "constructive-algorithm": 0.96,
+      "modular-arithmetic": 0.5
+    }
+  }
+}

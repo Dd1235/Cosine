@@ -1,0 +1,24 @@
+{
+ "id": "kattis-2satqueries",
+ "platform": "kattis",
+ "title": "2SAT Queries",
+ "slug": "2satqueries",
+ "source_url": "https://open.kattis.com/problems/2satqueries",
+ "source_topic": "ICPC / 2026 South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+ "source_text": "You are playing a 2SAT guessing game with the judge. In each game, the judge has $n$ hidden boolean variables. A 2SAT clause over two variables $x$ and $y$ is one of the following: $x \\lor y$ $\\lnot x \\lor y$ $x \\lor \\lnot y$ $\\lnot x \\lor \\lnot y$ The symbol $\\lnot $ indicates a negation. The negation $\\lnot x$ is true if $x$ is false, and false if $x$ is true. The symbol $\\lor $ indicates a logical OR. A clause is true if at least one of its two parts is true. In one query, you pick two different variables and form a 2SAT clause over them, and the judge replies with its value, true or false. You win the game by guessing every hidden value correctly. You will play at most $1\\, 000$ games with the judge and want to guess right in all the games using no more than $10^4 + 400$ queries. The total number of hidden variables over all games is at most $10^4$ . Interaction This is an interactive problem. At the start of the input, you will receive a single integer between $1$ and $1\\, 000$ , inclusive, the number of games. At the start of each game, you will receive a single integer $n$ ( $2 \\leq n \\leq 10^4$ ), the number of hidden variables. The variables are labeled with integers from $1$ to $n$ . The sum of $n$ over all games is at most $10^4$ . After reading $n$ , your program should begin making queries. In each query, output a single line with two integers $a$ and $b$ ( $1 \\leq |a|, |b| \\leq n$ , $|a| \\neq |b|$ ), the two literals of a clause. Let $x_i$ be the value of variable $i$ . A positive integer $i$ represents $x_i$ , and a negative integer $-i$ represents $\\lnot x_i$ . For example, the query -3 5 represents the clause $\\lnot x_3 \\lor x_5$ . You will then receive a single letter, which is T if the clause is true and F if it is false. Once you have determined the value of every variable, output a single line with a string of $n$ letters, whose $i$ -th letter is T if $x_i$ is true and F if $x_i$ is false. This answer does not count as a query. If every value is correct and there are more games, the judge sends $n$ for the next game, without a separate acknowledgement. If the answer is invalid or any value is wrong, the judge will not send any further input, and you will receive a Wrong Answer verdict. After answering the last game, your program should terminate. You may make at most $10^4 + 400$ queries in total over all games. If a query is invalid or exceeds the query limit, you will receive the letter X instead of T or F in reply to that query. Upon receiving X , your program should terminate immediately, and you will receive a Wrong Answer verdict. The judge will not send any further input, and reading more input may cause your program to hang and receive a Time Limit Exceeded verdict. The judge is non-adaptive: all hidden assignments are fixed before the interaction begins. Notes Do not forget to flush the output after printing each query and each answer. Do not output anything extra after the interaction ends. The sample interaction only shows the format and does not represent a solving strategy. A local testing tool, testing_tool.py , is provided in the attachments. See its header for usage instructions and the input file format. Read Sample Interaction 1 Write 2 3 1 3 T -1 2 F TFT 4 -4 2 T 1 4 F -3 -2 T FFTF",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 6.2,
+  "label": "hard",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:19:03+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+  "position": 1,
+  "full_solves": 135
+ }
+}

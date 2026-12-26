@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-2296-g",
+  "title": "Garland Giveaway",
+  "slug": "2296-g-garland-giveaway",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2296/problem/G",
+  "source_topic": "Codeforces / Contest 2296",
+  "source_tags": [
+    "data structures",
+    "dfs and similar",
+    "graphs",
+    "greedy",
+    "math",
+    "number theory",
+    "trees"
+  ],
+  "statement": "Given a tree with up to 3*10^5 vertices, choosing two vertices cuts every edge on their path, and the score is the gcd of the resulting component sizes. The task is to count unordered pairs with maximum score. The best value D is the largest gcd(subtree size, n) over edges, and optimal pairs share a connected component of edges whose subtree size is divisible by D, via dfs or union-find.",
+  "tags": [
+    "tree",
+    "graph",
+    "number-theory",
+    "dfs",
+    "union-find"
+  ],
+  "patterns": [
+    "gcd",
+    "dfs",
+    "connected-components",
+    "union-find",
+    "number-theory"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "gcd": 0.85,
+      "dfs": 0.7,
+      "connected-components": 0.65,
+      "union-find": 0.6
+    }
+  }
+}

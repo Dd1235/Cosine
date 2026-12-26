@@ -1,0 +1,33 @@
+{
+ "id": "codechef-premxq",
+ "title": "Prefix MEX Equation",
+ "slug": "premxq",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/PREMXQ",
+ "source_topic": "ICPC / Kanpur Regional 2025",
+ "source_tags": [],
+ "statement": "Given two arrays of length n up to 2*10^5, count subarrays [l, r] where swapping some a_i with b_i can make both prefix MEX arrays equal. A window stays good while its smallest value with fewer than two copies has none. Processing values in increasing order, a Fenwick or segment tree of prefix maxima keeps, for each left end, where smaller values all appear twice, giving the first bad r.",
+ "tags": [
+  "array",
+  "data-structure",
+  "counting"
+ ],
+ "patterns": [
+  "mex",
+  "segment-tree",
+  "fenwick-tree"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "mex": 0.97,
+   "segment-tree": 0.87,
+   "fenwick-tree": 0.75
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

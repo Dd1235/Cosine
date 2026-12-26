@@ -1,0 +1,34 @@
+{
+ "id": "codechef-treehailco",
+ "title": "Tree Hail Conjecture",
+ "slug": "treehailco",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/TREEHAILCO",
+ "source_topic": "ICPC / Kanpur Regional 2025",
+ "source_tags": [],
+ "statement": "Given a tree with n vertices (n up to 2*10^5), one operation chains three copies of it with two freely chosen edges and attaches one extra leaf. The task is the minimum number of operations until removing some edge splits the tree into two equal halves. Each operation lowers the best edge imbalance |n - 2*subtree size| by at most one, so a DFS computing subtree sizes gives the answer.",
+ "tags": [
+  "tree",
+  "dfs",
+  "graph",
+  "math"
+ ],
+ "patterns": [
+  "dfs",
+  "tree-dp",
+  "dynamic-programming"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "dfs": 0.9,
+   "tree-dp": 0.65,
+   "dynamic-programming": 0.7
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

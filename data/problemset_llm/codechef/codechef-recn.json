@@ -1,0 +1,36 @@
+{
+ "id": "codechef-recn",
+ "title": "Recursion",
+ "slug": "recn",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/RECN",
+ "source_topic": "ICPC / Kanpur Regional 2025",
+ "source_tags": [],
+ "statement": "Given n, a power of two, and m, both up to 10^18, the task is to evaluate the linear recurrence f(x) = f(x-1) + f(x-n) mod 2 at x = m, with the first n terms equal to 1. Over GF(2) this is a Pascal (Sierpinski) triangle with period n^2-1; Lucas theorem turns the needed binomial coefficient into a bitwise and of two base-n digits.",
+ "tags": [
+  "math",
+  "number-theory",
+  "combinatorics",
+  "bit-manipulation"
+ ],
+ "patterns": [
+  "lucas-theorem",
+  "linear-recurrence",
+  "bit-manipulation",
+  "combinatorics"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "lucas-theorem": 0.88,
+   "linear-recurrence": 0.85,
+   "bit-manipulation": 0.75,
+   "combinatorics": 0.6
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

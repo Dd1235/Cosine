@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-2299-h",
+  "title": "Harry Doing Pottery",
+  "source_url": "https://codeforces.com/contest/2299/problem/H",
+  "solution": "An operation walks from l through successive next smaller-or-equal elements. A step from i to i+1 changes nothing, and a longer step from i to j means a[i] < a[i+1], so it starts at an ascent. After the step the values on [i,j] follow a floored non-increasing line, so all ascents inside [i,j] are gone, and since a[i] and a[j] keep their values no new ascent appears anywhere. The total number of real steps over all operations is therefore at most the initial number of ascents, below n. To run one operation from i: jump to the first ascent k >= i (everything between is already non-increasing, so those steps are trivial); stop if k >= r; find the first j in (k,r] with a[j] <= a[k]; stop if there is none; otherwise assign the line through (k,a[k]) and (j,a[j]) to the range, delete the ascents in [k,j) and continue from j. A segment tree stores minima and lazily assigned line pieces: each piece is non-increasing, so the minimum of a covered node is the value at its right end. An ordered set (or union-find next pointers) holds the remaining ascents. Total O((n+q) log n).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution matches both sample tests exactly. Compared with a literal simulation of the statement on 84,000 random tests (n up to 1000, values from 0..2 up to 10^9, mixed short and long ranges): 0 mismatches, and the outputs also agree on four of the six n = q = 300,000 files (the other two were not given to the quadratic simulation). The six worst-case inputs with n = q = 300,000, including one with 299,998 real jumps, ran in at most 0.14 s. A second solution (ordered map of pieces plus a point-update minimum tree) passes 55,000 more random tests and gives identical output on the six large files."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "segment-tree",
+      "lazy-propagation",
+      "ordered-set"
+    ],
+    "tags": [
+      "array",
+      "data-structure",
+      "segment-tree"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "segment-tree",
+      "lazy-propagation",
+      "ordered-set"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "segment-tree: needed for the first index after k with value <= a[k] on an array that changes (descent on minima), and for writing the new pieces.\nlazy-propagation: every jump overwrites a whole range with a floored linear function, pushed down as a piece id; confidence below 0.9 because the second solution stores only piece endpoints and uses point updates instead.\nordered-set: a sorted set of the surviving ascents, or of the linear pieces, is what makes the skipping amortized; lower because union-find pointers can replace it in the lazy version.\nThe amortized argument (ascents only disappear) is the key idea but has no canonical label; it is stated in the summary.\nRejected union-find: it can hold the remaining ascents, but only as a 'next undeleted position' helper.\nRejected monotonic-stack: the walk follows next smaller elements, but the array changes between operations, so nothing can be precomputed with a stack.\nRejected sqrt-decomposition and offline-queries: operations are processed online in order, no blocks are needed.\nRejected convex-hull: straight lines are drawn between chosen points, but no hull is involved.",
+    "skeptic": "Solution and labels stand; only the summary changed. It described the rewrite as a floored line but never said linear interpolation, the usual name for it: 'smoothing operation on array linear interpolation next smaller element' goes from dense rank 13 to 3 and 'interpolate between next smaller elements' from 15 to 2, other queries barely move (ranks from an offline copy of the search with this batch added; I wrote the queries, so a sanity check only). It also said 'real jump' without defining it. segment-tree is needed in every version I found (first later index with value <= x on a changing array). lazy-propagation is one of two natural writes: my solution uses point updates only. ordered-set is the set of surviving ascents or of linear pieces, which is what the amortization walks over. Considered and not added: union-find (only a next-undeleted pointer), monotonic-stack (the array changes between operations), interval-union (pieces are overwritten, never merged into a union), binary-search (only finds a position inside one piece)."
+  },
+  "skeptic_check": "Wrote my own solution with a different data structure (pieces stored by right end, a point-update minimum tree over those ends, 64-ary bitsets for ends and ascents, no lazy tags) and a literal Python simulation of the four-step procedure. Both samples match. 45,000 random tests (n <= 80, values from 0..1 up to 10^9, long and short ranges): literal simulation, my solution and both proposed programs agree. Six n = q = 300,000 inputs (long rewrites on every operation, 299,208 real jumps, zigzag, random, 10^4 tests of size 30): all three programs give identical output in at most 0.3 s, and the 10^4-test file also matches the literal simulation. The number of real jumps never exceeded the initial number of ascents (checked on those files and 20,000 more random tests)."
+}

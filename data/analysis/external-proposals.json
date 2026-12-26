@@ -3168,6 +3168,1026 @@
       "source_text_sha256": "3bee47eb957cc7fd99f2f456ce44792beefed2965d1fe31bd17fb8b2b5d68034",
       "proposer": "opus-solver",
       "verify_script": "scripts/research/verify_mububa.py"
+    },
+    {
+      "id": "codechef-alldsub",
+      "batch": "india-2025-26",
+      "patterns": [
+        "hash-map",
+        "constructive-algorithm",
+        "sorting"
+      ],
+      "pattern_confidence": {
+        "hash-map": 0.75,
+        "constructive-algorithm": 0.5,
+        "sorting": 0.45
+      },
+      "tags": [
+        "array",
+        "hash-map",
+        "constructive-algorithm",
+        "math"
+      ],
+      "solution": "For a sequence b and an integer x, |b_i - x| = |b_j - x| happens only if b_i = b_j or b_i + b_j = 2x. If b contains two equal values they collide for every x, so b is never varied. If all values of b are distinct, take any x >= max(b): then |b_i - x| = x - b_i, all differences stay distinct, and b is varied. Hence a subsequence fails to be varied exactly when it contains a duplicate, and the smallest such subsequence is one pair of equal elements. Scan the array with a hash set; at the first value already seen print 2 and that value twice, and if no value repeats print -1. This is O(n) expected time per test. Sorting and comparing neighbours in O(n log n), or testing all pairs in O(n^2) since the total n is at most 2000, gives the same answer.",
+      "statement_summary": "Given an array of up to 2000 integers, call a sequence varied if some integer x has distinct absolute differences to all its elements. The task is to output any non-empty subsequence that is not varied, or -1 if none exists. Distinct values always work with a large enough x, so only repeated values fail: it reduces to finding a duplicate, two equal elements, with a hash set or sorting.",
+      "solution_check": "Python solution run on the sample: it prints a valid pair (8 8) for test 1 and -1 for test 2; the sample's own answer [8, 9, 8] is also confirmed non-varied by the checker. Stress with a definition-level checker (tries every integer x in [-40, 60] for every subsequence, and checks the printed answer is a real subsequence that is not varied): 2,800 random arrays with n <= 9 and values <= 14, 0 failures, 1,325 of them with answer -1. n = 2000 with all values distinct ran in 0.01 s.",
+      "source_text_sha256": "9ff3f78b1bebf7ded637fff05503325988ba5535f23ccf3ed27e82e2ba802297",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-arraybal",
+      "batch": "india-2025-26",
+      "patterns": [
+        "constructive-algorithm",
+        "greedy",
+        "parity-argument"
+      ],
+      "pattern_confidence": {
+        "constructive-algorithm": 0.97,
+        "greedy": 0.75,
+        "parity-argument": 0.75
+      },
+      "tags": [
+        "array",
+        "math",
+        "greedy",
+        "constructive-algorithm"
+      ],
+      "solution": "Let d_i = b_i - a_i. An operation changes every entry by +1 or -1 and keeps the total, so sum d must be 0 and every d_i must have the parity of the number of operations k. Index i then has to be chosen p_i = (k + d_i)/2 times. Take k = max|d_i| <= n: the parity is right, 0 <= p_i <= k, and sum p_i = k*n/2. A k by n 0/1 matrix with column sums p_i and all row sums n/2 always exists: deal the p_i marks of index 1, then index 2, and so on cyclically over the k rows. No index repeats in a row because p_i <= k, and each row ends with exactly n/2 marks. An equivalent greedy raises the n/2 indices with the largest remaining d_i at each step; because sum d = 0, at most n/2 entries equal +max and at most n/2 equal -max, so max|d| falls by one per step. Both are O(n^2) per test (the output size), with sum n^2 <= 10^6.",
+      "statement_summary": "Given integer arrays a and b of the same even length n (n up to 1000, values 0 to n), one operation picks exactly n/2 indices to increase by 1 while all other indices decrease by 1. The task is to print at most 2n operations that turn a into b, or -1. It is possible only when the differences sum to zero and share one parity.",
+      "solution_check": "C++17 cyclic fill and a separate C++17 greedy both match the 3 samples. A Python checker replays the printed operations (subset size, distinct indices, k <= 2n, final array equals b). Feasibility compared with BFS over all operation sequences for every pair with n=2 (81 cases) and every pair with a sorted for n=4 (43750 cases): no disagreement. 10097 random cases with n <= 10 also replayed correctly. n=1000 with max|d|=1000 and 10^4 tests of n=10 each run in under 0.03 s and replay correctly.",
+      "source_text_sha256": "4ff2fd1d411040ff963ac6086006524275631c1f42646f2d795cd8a792868c4e",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-bicycle",
+      "batch": "india-2025-26",
+      "patterns": [
+        "constructive-algorithm",
+        "bipartite-graph",
+        "dfs",
+        "bfs",
+        "greedy"
+      ],
+      "pattern_confidence": {
+        "constructive-algorithm": 0.92,
+        "bipartite-graph": 0.88,
+        "dfs": 0.6,
+        "bfs": 0.55,
+        "greedy": 0.5
+      },
+      "tags": [
+        "graph",
+        "constructive-algorithm",
+        "dfs",
+        "greedy"
+      ],
+      "solution": "If a BFS or DFS 2-colouring succeeds the answer is 2; otherwise at least 3 colours are needed. Only the hub can have degree above 3: rim vertices have degree 2 or 3 and inner spoke vertices degree 2. Repeatedly delete vertices of current degree <= 2. If some rim vertex has no spoke, or some spoke has length >= 2, deletion starts there, unravels that spoke, runs around the whole rim and finally takes the hub. The graph is then 2-degenerate, so greedy colouring in reverse deletion order meets at most two coloured neighbours and needs only 3 colours, without ever locating the hub. If nothing can be deleted the graph is a true wheel: the hub (maximum degree) gets colour 1 and the rim alternates 2 and 3. An odd rim forces one vertex to colour 4, because an odd cycle needs three colours and the hub sees all of them. An equivalent construction finds the hub from degrees, reuses its colour on a rim vertex not adjacent to it, alternates 2 and 3 on the rest of the rim, and fills the spokes. Total O(n + m) for m <= 2*10^5.",
+      "statement_summary": "Given a bicycle wheel graph with up to 2*10^5 edges (a simple cycle plus an unmarked central hub joined to some cycle vertices by disjoint spoke paths), the task is to print a proper vertex coloring with the minimum number of colors. This graph coloring needs 2 colors if bipartite, 4 only when the cycle is odd and every cycle vertex is adjacent to the hub, otherwise 3.",
+      "solution_check": "Two C++17 programs (degree-peeling greedy, and explicit hub identification with rim and spoke fill). Both give the sample colour counts 3, 2, 3, 3. On 4275 graphs (rim 3 to 7, all bounded spoke-length assignments, at most 13 vertices, shuffled labels) both equal a brute-force chromatic number and every printed colouring is proper. On 4000 random graphs with rim up to 25 the two agree and are proper. Full odd and even wheels, one long spoke, one missing spoke and 10^4 small tests, near the 2*10^5 edge limit, each run under 0.1 s.",
+      "source_text_sha256": "62b7f3916c8bea6d7f8bc8fdc0bb5f8eea2673f532edee101c500d720305da9b",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-conn3",
+      "batch": "india-2025-26",
+      "patterns": [
+        "dfs",
+        "fenwick-tree",
+        "tree-flattening",
+        "greedy"
+      ],
+      "pattern_confidence": {
+        "dfs": 0.82,
+        "fenwick-tree": 0.62,
+        "tree-flattening": 0.6,
+        "greedy": 0.5
+      },
+      "tags": [
+        "tree",
+        "graph",
+        "greedy",
+        "data-structure"
+      ],
+      "solution": "The final colouring cuts two edges, leaving outer pieces A (colour x) and B (colour y) and a middle piece (colour z) whose sizes must equal the colour counts. Let M[p][q] count vertices of colour p with target q. Fixing 2-cycles first and paying 2 swaps per leftover 3-cycle costs (D + |M[x][y] - M[y][x]|)/2, where D is the number of mismatched vertices. This equals (n - c_z + fA + fB + |B[x] - A[y]|)/2 with fA = A[z]-A[x] and fB = B[z]-B[y], all from subtree colour counts. An outer piece is a subtree of prescribed size or the complement of one. Subtrees of equal size are disjoint, so each subtree has at most one possible container and nested pairs are checked directly. For disjoint pairs, sweep in Euler order, insert A when its interval has closed, and query two prefix-minimum Fenwick trees keyed by A[y] that split the absolute value; then repeat reversed. Over the three middle colours this is O(n log n) for total n = 5*10^5. Prefix minima storing the best two entries with different ids make it O(n).",
+      "statement_summary": "Given a tree with up to 5*10^5 vertices, each colored 1, 2 or 3, find the minimum number of swaps of two vertex values so that every color forms a connected set, or -1 if impossible. The target cuts two edges into three components whose sizes equal the color counts, and the swap cost depends only on subtree color counts over disjoint or nested subtree pairs.",
+      "solution_check": "Two different C++ solutions (O(n) with top-2 prefix minima, O(n log n) with Euler order plus Fenwick) match all 4 samples. Stress: 4,000 trees with n <= 8 against a BFS over real arrangements with one swap per step; 9,000 trees with n <= 34 against a brute force over every edge pair and all 6 colourings; 900 trees with 200 <= n <= 1500 compared between the two solutions; 0 mismatches. n = 5*10^5 star, path, random and sqrt-arm trees each run in under 0.12 s.",
+      "source_text_sha256": "13ca967e2b81cfa435fec07292ea867220e84ce0bea0a0d7bd1cf15e3c28e5b5",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-distre",
+      "batch": "india-2025-26",
+      "patterns": [
+        "two-pointers",
+        "sliding-window"
+      ],
+      "pattern_confidence": {
+        "two-pointers": 0.93,
+        "sliding-window": 0.9
+      },
+      "tags": [
+        "array",
+        "two-pointers",
+        "counting"
+      ],
+      "solution": "If some window of length k is already all distinct, every pair works and the answer is n(n+1)/2. Otherwise let W be the window that becomes a permutation of 1..k. W cannot be disjoint from [l,r] or contain it, since its multiset would be unchanged and already good. So W sticks out past at most one end. If W starts at i <= l, the untouched part a[i..l-1] must be distinct and a[i..r] must contain all k values, and this is also sufficient. A smaller i is never worse, so take L(l), the start of the longest distinct run ending at l-1, and R(i), the smallest index with a[i..R(i)] covering 1..k: the test is r >= R(L(l)). The other side is symmetric: with J(r) the end of the distinct run starting at r+1 and F(j) the largest start whose range to j covers everything, the test is l <= F(J(r)). L and J come from last occurrences, R and F from a covering sliding window. For each l the valid r form a suffix and both bounds are monotone, so one more pointer pass sums n - minr(l) + 1. O(n) time for total n up to 5*10^5.",
+      "statement_summary": "Given an array of length n up to 5*10^5 that contains every value from 1 to k, count the segments [l, r] whose elements can be rearranged so that some window of k consecutive elements is all distinct. The key reduction joins the longest distinct run just outside the segment with the shortest range covering all k values, and both bounds move monotonically with two pointers.",
+      "solution_check": "C++ solution matches all 4 samples. Stress: 9,000 random arrays with n <= 7 against a brute force that tries every permutation of every segment, and 16,000 arrays with n <= 16 (about 5,000 of them not already good) against an independent checker that tests every (l,r) with every window; 0 mismatches. n = 5*10^5 runs in 0.03 s, 10^5 tests of n = 5 in 0.03 s.",
+      "source_text_sha256": "598560aab1f188bb32887e539c45666ee3bbb0dbe367aa45ec3f064b339167f8",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-edgelim",
+      "batch": "india-2025-26",
+      "patterns": [
+        "greedy"
+      ],
+      "pattern_confidence": {
+        "greedy": 0.65
+      },
+      "tags": [
+        "tree",
+        "graph",
+        "greedy"
+      ],
+      "solution": "The process ends with a single vertex v. Every edge incident to v lies in the kept component until it is chosen for deletion: discarding the other side of a cut never removes an edge touching v. So each incident edge of v has to be deleted explicitly and its weight paid, which gives the lower bound cost(v) >= sum of weights of edges at v. The bound is reached by deleting exactly those edges one after another and always keeping the side that contains v; every other edge disappears for free with a discarded component. Hence the answer is the minimum over all vertices of the weighted degree. It is not always a leaf: on the path with weights 5, 1, 1, 5 the middle vertex costs 2. Read the edges, add w to both endpoints, output the minimum; n = 1 gives 0. This is O(n) time and memory with 64-bit sums (up to about 2*10^14), and no traversal of the tree is needed.",
+      "statement_summary": "Given a weighted tree with n up to 2*10^5 vertices, repeatedly delete an edge, add its weight to the score and keep only one of the two resulting components, until no edges remain. The task is to find the minimum total score. The last surviving vertex must have all its incident edges deleted, so the answer is the minimum weighted degree over all vertices.",
+      "solution_check": "C++17 solution matches both samples. Compared with a memoised full search over kept components (every edge, both sides) on 2371 trees: all labelled trees with n <= 5 under several weightings, n = 1, and 1500 random trees with 6 to 9 vertices; 0 mismatches, and in 87 of them the optimum is strictly at a non-leaf vertex. Star and path with n = 2*10^5 and weights 10^9 finish in about 0.05 s.",
+      "source_text_sha256": "fb00d8fc528902f98856ea775e7252d120c66abe86bab925f8335936145e6b2f",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-emptyint",
+      "batch": "india-2025-26",
+      "patterns": [
+        "constructive-algorithm"
+      ],
+      "pattern_confidence": {
+        "constructive-algorithm": 0.65
+      },
+      "tags": [
+        "array",
+        "constructive-algorithm",
+        "math",
+        "implementation"
+      ],
+      "solution": "The value 1 is invariant: the operation only accepts e >= 2, so a 1 that is present can never be removed. If both a and b contain a 1, that value stays in both arrays forever and the answer is NO. In every other case at least one array, say a, contains no 1. Leave a untouched and keep splitting the elements of b until each has been broken into 1s, which is always possible because any e >= 2 can be split as 1 and e - 1. Then b holds only the value 1 and a does not contain it, so the intersection is empty and the answer is YES. If neither array contains a 1, either one can play the role of a. The program therefore only checks whether 1 occurs in a and whether 1 occurs in b, and prints NO exactly when both are true. That is O(n + m) per test with constant extra memory, well inside the 2*10^5 limits; the values up to 10^9 do not matter.",
+      "statement_summary": "Given two integer arrays a and b with lengths up to 2*10^5 and values up to 10^9, one operation splits an element e >= 2 into two positive integers with sum e inside the same array. The task is to decide whether the arrays can end with no common value. A 1 can never be split, so it fails only when both contain 1; otherwise split one array into ones.",
+      "solution_check": "C++17 solution matches the 3 sample answers. Compared with a brute force that applies the operation literally (search over all reachable multisets of each array, then looks for a disjoint pair) on 6025 pairs: all pairs of multisets with up to 3 values in 1..5, plus 3000 random pairs with values up to 7; 0 mismatches, 5528 YES and 497 NO. n = m = 2*10^5 runs in about 0.03 s.",
+      "source_text_sha256": "f490c080e3e8885aea05dc4f4859ad27b2b90c3c7dad0ebbbb574b70337bc9bf",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-eqoppx",
+      "batch": "india-2025-26",
+      "patterns": [
+        "divisor-enumeration",
+        "sieve"
+      ],
+      "pattern_confidence": {
+        "divisor-enumeration": 0.93,
+        "sieve": 0.5
+      },
+      "tags": [
+        "math",
+        "number-theory"
+      ],
+      "solution": "For odd n the middle index is its own mirror, so its difference is 0 and no positive x works: the answer is 0. For even n, positions i and n+1-i form n/2 disjoint pairs, so x is good exactly when {1..n} can be split into pairs {a, a+x}. The smallest unused value must be the lower half of its pair, so 1..x are forced to pair with x+1..2x; after removing that block the same argument repeats on 2x+1, 2x+2, and so on. The split therefore exists if and only if n is a multiple of 2x, that is, x divides n/2, and the blocks themselves give the construction. The answer for even n is d(n/2), the number of divisors of n/2. With 10^5 queries and no bound on the sum of n, precompute d(v) for all v up to 10^5 with a harmonic sieve (add 1 to every multiple of each x) in O(N log N), then answer each query in O(1). Trial division in O(sqrt n) per query, about 3*10^7 steps in total, is also fast enough.",
+      "statement_summary": "Given n, count the positive integers x for which some permutation p of 1..n has |p_i - p_(n+1-i)| = x for every i, over up to 10^5 queries with n up to 2*10^5. The numbers must split into pairs differing by exactly x, which forces blocks of length 2x, so the answer is the number of divisors of n/2 for even n and 0 for odd n.",
+      "solution_check": "C++ solution matches the 3 sample answers (1, 0, 2). It also matches three independent brutes: literal enumeration of all permutations for n=1..10, enumeration of every perfect matching for n=1..14, and an unforced pair-removal bitmask search for n=1..24. A residue-class parity check agrees for every n=1..600. Worst case t=10^5 with random n up to 2*10^5 ran in 0.01 s.",
+      "source_text_sha256": "f76071a34534f0d249d44fb3934d73ad4d38629b9960830a70eb458d4ae43fe7",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-ic26am",
+      "batch": "india-2025-26",
+      "patterns": [
+        "contribution-technique",
+        "modular-inverse"
+      ],
+      "pattern_confidence": {
+        "contribution-technique": 0.95,
+        "modular-inverse": 0.6
+      },
+      "tags": [
+        "math",
+        "probability",
+        "expected-value",
+        "combinatorics",
+        "array"
+      ],
+      "solution": "Picking a uniformly random adjacent pair at each step removes the n-1 gaps between original elements in a uniformly random order. The total cost equals the sum over elements of a_i times the number of merges whose block contains element i, so by linearity of expectation only that expected count is needed. The gap at distance k to the right of element i is a merge involving element i exactly when the k-1 gaps between them were already removed, that is, when it is the last of those k gaps in the random order; by symmetry this has probability 1/k. Summing over the n-i gaps on the right and the i-1 gaps on the left gives H(n-i) + H(i-1), where H(m) = 1 + 1/2 + ... + 1/m. The answer is the sum of a_i * (H(i-1) + H(n-i)) modulo 998244353. Compute the inverses of 1..2*10^5 with the linear recurrence and their running sums once; each test is then O(n), so the total is O(max n + sum of n).",
+      "statement_summary": "Given an array of n integers, n up to 2*10^5, repeatedly pick a uniformly random adjacent pair, add its sum to the cost and replace the pair by that sum until one element remains. The task is to find the expected value of the total cost modulo 998244353. By linearity of expectation, element i contributes a_i times its expected number of merges, a sum of two harmonic numbers.",
+      "solution_check": "C++ solution passes all 5 samples; matches the exact expectation of the literal process (every array state, Python Fractions) and an O(n^3) interval recurrence on 1,200 random cases with n <= 8, and the recurrence alone on 120 cases with n <= 60; n = 2*10^5 runs in 0.01 s.",
+      "source_text_sha256": "f1cb3ad33c987c3018de4c7ff224075e29cee663a47f3780c3f652d7fb67264c",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-ic26bm",
+      "batch": "india-2025-26",
+      "patterns": [
+        "constructive-algorithm",
+        "greedy",
+        "lexicographic-order"
+      ],
+      "pattern_confidence": {
+        "constructive-algorithm": 0.85,
+        "greedy": 0.85,
+        "lexicographic-order": 0.85
+      },
+      "tags": [
+        "string",
+        "greedy",
+        "constructive-algorithm"
+      ],
+      "solution": "See the merges as an ordered rooted tree on the n strings: a node with k children yields its own string followed by its children's results, minus the first k characters. A node with k >= 3 can hand its second child to its first child without changing the result, so k is 0, 1 or 2. Thus x strings vanish, x+1 stay whole, the rest keep only their second character, and the pieces go in any order as long as a whole one is last. Let a, b, c, d count 00, 01, 10, 11. If a > b+d, the answer is n+1 zeros. Otherwise maximize leading zeros, then repeat 01, then print ones. For b >= 1 and a = b+d: n zeros, then 1. For b >= 1 otherwise, let m = b+d-a-1, K = 1+floor(m/2) and print 2a+c zeros, then (01)^K for even m or (01)^(K-1) 1 01 for odd m; if K > b, instead (01)^b and m+2-2b ones. For b = 0: 2a+c zeros and d-a+1 ones if d > a, else 2a+c-1 zeros and 10 (11 if c = 0). O(n).",
+      "statement_summary": "Given counts of the binary strings 00, 01, 10 and 11, at most 3*10^5 strings in total, repeatedly replace an ordered pair A, B by A+B without its first character until one string is left. The task is to output the lexicographically smallest final string. Every merge order deletes x strings, keeps x+1 whole and cuts the rest to their second character, so blocks are arranged greedily.",
+      "solution_check": "C++ solution passes all 4 samples; matches a literal search over every merge sequence for all 209 count vectors with n <= 6, and the minimum of the full reachable set for all 4,844 count vectors with n <= 16 (every branch of the closed form is hit); the whole/half/deleted reduction was checked as equality of full reachable sets for n <= 6; n = 3*10^5 runs in under 0.01 s.",
+      "source_text_sha256": "a5582061b011398a5782027906fd9208811d94110048428b6b7c5d4a9d1b58b7",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-ic26cb",
+      "batch": "india-2025-26",
+      "patterns": [
+        "dynamic-programming",
+        "greedy",
+        "knapsack"
+      ],
+      "pattern_confidence": {
+        "dynamic-programming": 0.75,
+        "greedy": 0.7,
+        "knapsack": 0.45
+      },
+      "tags": [
+        "dynamic-programming",
+        "greedy",
+        "string"
+      ],
+      "solution": "In a bag the lowest glass carries the most, so a bag is safe iff the weight placed after its first glass is <= k; iron placed before that glass is free. DP: give a bag load -1 while it has no glass; glass adds 1 (so -1 becomes 0) and iron adds 2 only when the load is >= 0. A smaller load is never worse, so f[a] = least load of bag 2 when bag 1 has load a <= min(k, 2n) is a sufficient state: O(n*k) = O(n^2), matching sum n^2 <= 2000^2. Greedy: with both bags holding glass, the total load is (glass - 2) + 2*(iron after bag 2's first glass), so delay that glass as long as possible. The first k+1 glass go to bag 1 (load exactly k), iron so far goes under bag 2's first glass for free, and from the (k+2)-th glass on everything goes to bag 2. Answer YES iff there are at most k+1 glass or the weight after the (k+2)-th glass is <= k. O(n).",
+      "statement_summary": "Given n items in order, glass (weight 1) or iron (weight 2), each stacked in one of two bags, glass breaks if weight above it exceeds k. The task is to decide if every glass can survive, with n up to 2000. Only weight after a bag's first glass counts, so use a knapsack dp (least load of one bag per load of the other) or a linear greedy.",
+      "solution_check": "Greedy, O(n*k) dp, and trying every position for bag 2's first glass, against a brute force that simulates all 2^n assignments. All pass the 6-case sample and agree on every string with n <= 11 and every k in 1..2n (81,924 queries, 7,316 of them NO) and on 43,412 queries over random strings with n 12..17. At n up to 2000 the three fast versions agree on 200 random cases and 300 queries placed around the YES/NO threshold. dp at n = 2000, k = 4000: 0.005 s.",
+      "source_text_sha256": "edf467d917515d13ebb94b2f2f5f730e474648243a29b04485beb17afebe0f20",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-ic26cs",
+      "batch": "india-2025-26",
+      "patterns": [
+        "greedy"
+      ],
+      "pattern_confidence": {
+        "greedy": 0.65
+      },
+      "tags": [
+        "array",
+        "greedy"
+      ],
+      "solution": "Put the array on a circle. It has n adjacent differences |a_i - a_(i+1)|, including the wrap-around |a_n - a_1|. The rotation starting at k keeps all of them except the pair (a_(k-1), a_k), whose members become the two ends. So f of a rotation is the maximum of the n circular differences with one removed, and each of the n can be the removed one. Removing anything other than a largest difference leaves the maximum unchanged, so cut a largest one: the answer is the second largest circular difference, counted with multiplicity. For n = 2 both differences are equal, so the rule still holds. One pass that keeps the top two values gives O(n) time and O(1) extra memory for sum n <= 2*10^5. Equivalent O(n) route without the insight: for every start take the maximum of a prefix maximum, a suffix maximum and the wrap-around difference, then minimise.",
+      "statement_summary": "Given an array of n integers, n up to 2*10^5, the task is to pick a cyclic shift (rotation) that minimizes the maximum absolute difference between adjacent elements. On a circle the array has n adjacent differences and each rotation cuts exactly one of them, so cut the largest: the answer is the second largest circular difference. Checking every cut with prefix and suffix maximums is also linear.",
+      "solution_check": "Three programs: one-pass second maximum, prefix/suffix maximum over every cut, and a brute force that builds every rotation. All pass the 4-case sample and agree on 80,000 random cases (n 2..9, values up to 10^6) and on all 5,456 arrays of length 2..6 over values 1..4. n = 2*10^5 runs in 0.01 s, 10^5 tests of n = 2 in 0.02 s.",
+      "source_text_sha256": "61999ad5d6bf64bfa478c8211ff888666f09bfa5ec57cb4d0d5c401bc37ad6a3",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-ic26lr",
+      "batch": "india-2025-26",
+      "patterns": [
+        "geometry",
+        "sorting"
+      ],
+      "pattern_confidence": {
+        "geometry": 0.85,
+        "sorting": 0.7
+      },
+      "tags": [
+        "geometry",
+        "sorting",
+        "permutation"
+      ],
+      "solution": "Take points i, j with x_i < x_j. If y_i > y_j, equal choices always cross and different choices never do, so the two must differ. If y_i < y_j, the only crossing case is i = right/up with j = left/down. So a choice is valid exactly when both classes are chains increasing in x and y, and no right/up point lies to the lower-left of a left/down point. If neither a horizontal nor a vertical line separated the two classes (left/down below or left of the line), then comparing one misplaced pair for each direction yields a right/up point lower-left of a left/down point, a contradiction. Conversely any such line with an increasing chain on each side gives a valid choice. Hence sort by x and count adjacent descents of y, then sort by y and count adjacent descents of x; the answer is YES exactly when one of the counts is at most 1. Sorting dominates: O(n log n) time and O(n) memory for total n = 2*10^5.",
+      "statement_summary": "Given n points in the plane with pairwise distinct x and pairwise distinct y, n up to 2*10^5, every point must shoot either a right and an up ray or a left and a down ray. The task is to decide whether rays of different points can avoid crossing. Equivalently, one vertical or horizontal line must split the points into two increasing chains, checked by sorting and counting descents.",
+      "solution_check": "C++ solution passes all 5 samples; matches a literal ray-geometry brute force over all 2^n choices and an explicit pairwise 2-SAT on every permutation with n <= 8 (46,233 cases) and on 100,000 random cases with n <= 12 and raw coordinates (about 60% YES); matches the 2-SAT on 15,000 cases with n <= 60; n = 2*10^5 runs in 0.04 s.",
+      "source_text_sha256": "2f0922d8a48f8eba5d8917c55e55ded7c448c24ce610b63a11d14b83b669f471",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-ic26mm",
+      "batch": "india-2025-26",
+      "patterns": [
+        "dynamic-programming",
+        "permutation-counting",
+        "interval-dp"
+      ],
+      "pattern_confidence": {
+        "dynamic-programming": 0.95,
+        "permutation-counting": 0.8,
+        "interval-dp": 0.5
+      },
+      "tags": [
+        "dynamic-programming",
+        "combinatorics",
+        "permutation",
+        "counting"
+      ],
+      "solution": "Place values 1..n in increasing order; each goes to the leftmost or rightmost free position, so a mountain permutation is a lattice path over (l, r) = how many values are on the left and on the right. Let L_t and R_t be the value of the t-th left and right placement. Then med(p_1..p_i) = min(L_ceil(i/2), n - floor(i/2)), and a suffix of length j has median min(R_ceil(j/2), n - floor(j/2)). For index i the relevant t = ceil(i/2) and u = ceil((n+1-i)/2) have a fixed sum D+1 with D about n/2. After D placements l + r = D, so exactly one of L_t and R_u is at most D. Hence a_i <= D can be matched only by that one and a_i > D only by the other, and the OR becomes an O(1) test on each single placement. The whole-array median (i = 1 or i = n) is always floor((n+1)/2) and is handled separately. Count paths with f[l][r] = f[l-1][r] + f[l][r-1] over allowed placements, and at the end test the placements that never happened. O(n^2) time, O(n) memory.",
+      "statement_summary": "Given an array a of length n, count mountain-shaped permutations of 1..n (increasing, then decreasing) where every a_i equals the median of the prefix ending at i or of the suffix starting at i, modulo 998244353, with the sum of n^2 at most 5000^2. Placing values 1 to n at the left or right end gives an O(n^2) lattice path DP where each median restricts a single step.",
+      "solution_check": "C++ solution passes all 5 samples; matches a brute force (filter every permutation, sort for each median) on all 873,612 arrays with n <= 7, and a brute force over all 2^(n-1) mountain permutations on 12,600 planted arrays with n from 8 to 16 (about 91% have a nonzero answer); n = 5000 runs in 0.02 s, including an input that leaves the second half of the lattice unconstrained.",
+      "source_text_sha256": "041f0e85139c8ca9bb37363dd68bf860f247e98bcc4106075489c7f0347be8ab",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-ic26mp",
+      "batch": "india-2025-26",
+      "patterns": [
+        "greedy"
+      ],
+      "pattern_confidence": {
+        "greedy": 0.65
+      },
+      "tags": [
+        "array",
+        "greedy",
+        "math"
+      ],
+      "solution": "All clouds share one offset that changes by 1 per day, so the offsets visited form an interval [-L, R] containing 0. Reaching both ends takes L + R + min(L, R) days: go to the nearer end first, turn once, go to the other. A cloud at x then waters [x-L, x+R]. Field 1 forces L >= A = min(x) - 1, field n forces R >= B = n - max(x), and a run of g empty fields between neighbouring clouds is covered iff L + R >= g, so L + R >= G, the longest such run. Hence L + R >= max(A+B, G) and min(L, R) >= min(A, B). Both bounds are met together: give the side with the smaller end gap exactly that gap and put the rest of the sum on the other side. Answer: max(A+B, G) + min(A, B). A presence array finds A, B and G in O(n) for sum n <= 2*10^5. Enumerating L from A to n with R = max(B, G-L) gives the same value, also in O(n).",
+      "statement_summary": "Given n fields in a row (n up to 2*10^5) and m clouds at distinct positions, each day all clouds move together one step left or right. The task is to find the minimum days until every field has been under a cloud. Reaching L left and R right costs L+R+min(L,R); L and R must cover the two end gaps, and L+R the maximum gap between neighboring clouds.",
+      "solution_check": "Closed form, O(n) enumeration of L, and a literal BFS over (offset, bitmask of fields already rained on). All pass the 5-case sample and agree on every non-empty cloud set for every n <= 13 (16,369 cases) and on 6,000 random cases with n 10..18. n = 2*10^5 runs in under 0.01 s.",
+      "source_text_sha256": "ec7201e303fef7918f094ecc29d55a404f44a0cf41e8ec56a797fc3ee09bcb05",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-ic26sh",
+      "batch": "india-2025-26",
+      "patterns": [
+        "cycle-detection",
+        "greedy",
+        "functional-graph"
+      ],
+      "pattern_confidence": {
+        "cycle-detection": 0.8,
+        "greedy": 0.75,
+        "functional-graph": 0.5
+      },
+      "tags": [
+        "array",
+        "graph",
+        "greedy",
+        "math"
+      ],
+      "solution": "Follow i -> p_i: the permutation splits into cycles. A swap either splits one cycle into two or merges two. Settling a whole cycle of length L turns 1 cycle into L, so it needs L-1 swaps. Settling s < L of its people leaves at least one more cycle, so it needs at least s swaps, and s are enough: move each chosen person's token into place one at a time. Merging cycles only wastes swaps, so cycles are independent. The best profit of a cycle is max(sum(a) - (L-1)*c, sum of max(0, a_i - c)): pay for L-1 swaps and collect every reward, or settle only the people whose reward exceeds one swap. If the second option picks everyone, the first is better by c, so the maximum stays valid. A fixed point contributes a_i. Walk each cycle once with a visited array and add up the maxima: O(n) for sum n <= 5*10^5, with 64-bit sums because values reach about 5*10^14.",
+      "statement_summary": "Given a permutation p of n tokens (n up to 5*10^5), any two people may swap tokens for cost c, and person i pays a_i if they end with token i. The task is to maximize reward minus swap cost. Split into permutation cycles: fix a whole cycle of length L with L-1 swaps, or only the people with a_i > c at one swap each, whichever pays more.",
+      "solution_check": "Cycle walk and a union-find variant against a literal BFS over all n! arrangements by single swaps. All pass the 4-case sample and agree on all 26,256 inputs with n <= 4 and a_i, c <= 4, on 18,000 cases covering all 120 permutations of n = 5, and on 9,720 random cases with n <= 7. A single cycle of n = 5*10^5 and 10^5 tests of n = 5 both run in under 0.1 s.",
+      "source_text_sha256": "641de668c6b82ffb00e1d399f371116f18db6e5e9b7f4d2d72c02d681c2b855d",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-ic26tm",
+      "batch": "india-2025-26",
+      "patterns": [
+        "greedy",
+        "binary-search",
+        "ternary-search",
+        "two-pointers",
+        "prefix-sum",
+        "exchange-argument"
+      ],
+      "pattern_confidence": {
+        "greedy": 0.9,
+        "binary-search": 0.75,
+        "ternary-search": 0.75,
+        "two-pointers": 0.7,
+        "prefix-sum": 0.65,
+        "exchange-argument": 0.5
+      },
+      "tags": [
+        "array",
+        "greedy",
+        "sorting",
+        "prefix-sum",
+        "binary-search"
+      ],
+      "solution": "The sum is maximized, so each max can be replaced by a free choice of formula per team. With A teams using 6x, B using 4x+4y and C = n-A-B using 3x+3y+3z, exactly A ratings get coefficient 6, 2B get 4, 3C get 3 and the rest 0, and any such assignment can be grouped into real teams. By an exchange argument larger ratings take larger coefficients, so on the descending array with prefix sums P the total is f(A,B) = 2P[A] + P[A+2B] + 3P[3n-2A-B]. For fixed A the gain of going from B to B+1 is a[A+2B+1] + a[A+2B+2] - 3a[3n-2A-B], which never increases with B. So f is concave in B, and the best B is found by binary search on the sign of the gain or by ternary search. The gain also never increases with A, so the best B only moves down as A grows and two pointers work too. Trying every A costs O(n log n) including the sort. Totals stay at most 1.8*10^15, so 64-bit integers suffice.",
+      "statement_summary": "Given 3n student ratings with n up to 2*10^5, split them into n teams of three, where a team with ratings x >= y >= z has strength max(6x, 4x+4y, 3x+3y+3z). The task is to maximize the total strength. After sorting, the largest ratings take coefficient 6, the next 4, then 3, and prefix sums make the total concave in one team count when another is fixed.",
+      "solution_check": "Three C++ versions (per-A binary search, two pointers, per-A ternary search) pass all 5 samples and agree with: a brute force over every partition into triples on 12,000 random cases with n <= 4, a mask DP over partitions on 1,200 cases with n <= 6, and all O(n^2) pairs (A,B) on 8,000 cases with n <= 70. n = 2*10^5 runs in at most 0.06 s. A nested ternary search over A as well was also tried and is WRONG on small cases.",
+      "source_text_sha256": "0e8925cc36efca8ac47300b63998bf4bef54d9779daaa5fa03cf81c03f3c2478",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-inceq",
+      "batch": "india-2025-26",
+      "patterns": [
+        "kadane",
+        "greedy"
+      ],
+      "pattern_confidence": {
+        "kadane": 0.8,
+        "greedy": 0.5
+      },
+      "tags": [
+        "array",
+        "sorting",
+        "greedy"
+      ],
+      "solution": "Sort the array as b_1 <= ... <= b_n; moves never change the weak order. Suppose the smallest and largest kept elements are b_i and b_j. Removing x changes their gap only when x is above the current minimum and not above the current maximum, and then it closes the gap by exactly 1. So at least b_j - b_i elements inside the window must go, and at most (j-i+1) - (b_j - b_i) survive. The best window reaches this bound: with w_m = m - b_m and i fixed, take the first j that maximizes w_j. Then w_m < w_j for every i <= m < j, i.e. j - m > b_j - b_m, so repeatedly removing a copy of the current top value lifts the lower values into it and always leaves a copy behind. The answer is n - 1 - max over i <= j of (w_j - w_i), found with a running minimum of w. Equivalently it is Kadane's maximum (possibly empty) subarray sum over the terms 1 - (b_m - b_(m-1)). Complexity: O(n log n) for the sort plus an O(n) scan, for total n up to 2*10^5.",
+      "statement_summary": "Given an array of n integers (n up to 2*10^5, values up to 10^9), one move removes a copy of a chosen value x and adds 1 to every remaining smaller element. Find the fewest moves that make all remaining elements equal. After sorting, keeping window i..j costs b_j - b_i removals inside it, so the answer comes from a maximum subarray sum over 1 minus adjacent gaps.",
+      "solution_check": "C++ solution (running minimum) and a second Kadane version both match all 5 sample answers. Both match a literal BFS over multisets that simulates the moves on every multiset with n<=7 and values 1..8 (6434 cases, 1384 of them better than just keeping the most frequent value); the running-minimum version also matches it on 6000 random arrays with n<=11 and values<=14. Worst cases (n=2*10^5, and 10^5 tests of size 2) ran in about 0.02 s.",
+      "source_text_sha256": "21edfba7385a51f555a02cb82cbdbce874140352756c16e2d315d495a60522fe",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-makexy",
+      "batch": "india-2025-26",
+      "patterns": [
+        "bit-manipulation",
+        "parity-argument"
+      ],
+      "pattern_confidence": {
+        "bit-manipulation": 0.9,
+        "parity-argument": 0.5
+      },
+      "tags": [
+        "bit-manipulation",
+        "math",
+        "ad-hoc"
+      ],
+      "solution": "A shuffle keeps the popcount, so only +1 changes it: a number with t trailing ones changes by 1-t, so a set bit is gained only from an even number. Let px and py be the popcounts of x and y. If x = y the answer is 0; if px = py or y = x+1 it is 1. If px < py, let k = py-px. At least k increments must start from an even number, and each ends on an odd one, so another operation is needed between consecutive gains, one before the first if x is odd and one after the last if y is even. The bound 2k-1+[x odd]+[y even] is reached by alternating shuffles and +1, choosing y or y-1 in the last shuffle. The one exception is a bound of 1 with y != x+1, where the answer is 2. If px > py, one carry through px-py+1 trailing ones removes all surplus bits, so shuffle, +1, shuffle always works: the answer is 2 if y = x+2, popcount(x+1) = py or popcount(y-1) = px, otherwise 3. Each test is O(1) popcounts, for 10^5 tests and values up to 10^18.",
+      "statement_summary": "Given x and y up to 10^18 on a machine with practically unlimited bits, each turn either adds 1 to x or rearranges its bits in any order. Find the minimum turns to make x equal y. Shuffling preserves the popcount (number of set bits), so it is case analysis on popcounts and parity: gaining each bit costs about two turns, while one carry clears any surplus.",
+      "solution_check": "C++ formula matches all 4 sample cases. Compared with an exact BFS over every state of a W-bit machine (x -> x+1 mod 2^W, or any number with the same popcount): all pairs below 2^8 with W=12 and W=14, all pairs below 2^11 with W=16, and 60 random sources against every y below 2^16 with W=20; 8,252,359 pairs in total, 0 mismatches, with answers from 0 to 25 all covered. 10^5 random tests up to 10^18 ran in 0.02 s.",
+      "source_text_sha256": "1cff6cfd25822b216788cfe0d808dfb6e855a07bb9668ec7a1576b6d8112d2c7",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-maxprs",
+      "batch": "india-2025-26",
+      "patterns": [
+        "binary-search",
+        "ordered-set",
+        "dfs",
+        "tree-centroid",
+        "two-pointers"
+      ],
+      "pattern_confidence": {
+        "binary-search": 0.75,
+        "ordered-set": 0.7,
+        "dfs": 0.7,
+        "tree-centroid": 0.55,
+        "two-pointers": 0.4
+      },
+      "tags": [
+        "tree",
+        "graph",
+        "data-structure"
+      ],
+      "solution": "Colouring two edges black is the same as cutting them: the tree splits into components of sizes a, b, c and the counted pairs are those in different components, ab + bc + ca. Root the tree and compute subtree sizes. Fix an edge whose subtree has size s. A disjoint subtree of size x gives parts (s, x, n-s-x), best when x is closest to (n-s)/2. An enclosing subtree of size x gives (s, x-s, n-x), best when x is closest to (n+s)/2. In one DFS keep two ordered multisets: sizes on the current root path and sizes of finished subtrees. Every pair of edges is seen when the later one is entered, so two nearest-value lookups per vertex cover all pairs: O(n log n) for n = 2*10^5. An O(n) alternative roots at the centroid. For a fixed edge the best partner touches the centroid of the remaining component, and this exchange leaves only the heavy chains of the two largest branches, scanned with two pointers or binary search. The answer reaches about n^2/3, so use 64-bit integers.",
+      "statement_summary": "Given a tree with n up to 2*10^5 vertices, color exactly two edges black to maximize the number of vertex pairs whose path contains a black edge. Cutting the two edges leaves three components of sizes a, b, c and scores ab + bc + ca, so for each edge the task is to find a second edge whose subtree size is closest to half of the rest.",
+      "solution_check": "Two independent C++17 solutions (DFS with two multisets, and the centroid heavy-chain scan) both pass the 2-case worked sample. Both match a literal brute force that walks every u-v path for every pair of edges on all 18247 labelled trees with n = 3..7 plus 4000 random trees with n = 8..13: 0 mismatches. Both match an O(n^2) checker that really deletes each edge on 30000 lopsided trees with n up to 160 (spiders with stars, brooms, caterpillars, random): 0 mismatches. A binary-search variant of the centroid scan matches on 12000 more. Path, star, random, caterpillar and binary trees with n = 2*10^5 take at most 0.05 s.",
+      "source_text_sha256": "a7c0027b030b4e9c6468053a5c4aa8463124f22017f3b5eb838bcaeeb09e9f6c",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-mexmaxct",
+      "batch": "india-2025-26",
+      "patterns": [
+        "mex",
+        "counting"
+      ],
+      "pattern_confidence": {
+        "mex": 0.88,
+        "counting": 0.75
+      },
+      "tags": [
+        "array",
+        "math",
+        "combinatorics",
+        "counting"
+      ],
+      "solution": "Sort S as s_1 < ... < s_n. By induction every reachable set has one of two forms: (1) the j smallest originals plus the i smallest missing values, with maximum s_j still above the mex, or (2) a full interval {0..p-1}. In form (1) the n - j larger originals must be deleted and the i values inserted, and doing exactly that works, so the minimum cost is (n - j) + i. Distinct (i, j) give distinct sets, since the maximum fixes j and the mex fixes i. There are miss_j = s_j - (j - 1) missing values below s_j, so i runs over 0..miss_j - 1 and j contributes max(0, min(miss_j, k - (n - j) + 1)). In form (2), with j originals below p, the cost is (n - j) + (p - j), so p lies in (s_j, min(s_{j+1}, k - n + 2j)] with s_0 = -1 and s_{n+1} infinite. The forms never coincide. Summing both counts over j costs O(n log n) for the sort and does not depend on k up to 10^9; the total fits in 64 bits before the modulo.",
+      "statement_summary": "Given a set of up to 2*10^5 distinct non-negative integers, one move inserts the mex or deletes the maximum. Count the distinct sets reachable in at most k moves, k up to 10^9, modulo 998244353. Every reachable set is an interval 0..p-1 or the smallest elements with their lowest gaps filled, its cheapest cost is insertions plus deletions, and each remaining maximum gives a closed-form count.",
+      "solution_check": "C++ solution matches all 4 samples. Stress: 15,000 random cases (n <= 7, values <= 25, k <= 40) and an exhaustive run over every non-empty subset of {0..7} with k = 1..14 (3,570 cases) against a breadth-first search over actual sets; 0 mismatches. n = 2*10^5, k = 10^9 runs in 0.02 s.",
+      "source_text_sha256": "23305b774ff678711d9cdb677db330fbe4926db1159816f3c85e152837a6b285",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-mindivmax",
+      "batch": "india-2025-26",
+      "patterns": [
+        "constructive-algorithm",
+        "parity-argument"
+      ],
+      "pattern_confidence": {
+        "constructive-algorithm": 0.88,
+        "parity-argument": 0.72
+      },
+      "tags": [
+        "math",
+        "permutation",
+        "constructive-algorithm",
+        "number-theory"
+      ],
+      "solution": "For n = 1 the answer is 1 and for n = 2 it is 2. Let n >= 3. The first prefix always counts because p_1 divides itself, and the full prefix always counts because its minimum is 1, so at least 2 is needed. If n is odd, the order n, 2, everything else, 1 keeps every prefix from the second to the (n-1)-th at minimum 2 and maximum n; 2 does not divide n, so 2 is reached. If n is even, 3 is necessary: every prefix from the position of 1 onward counts, so if 1 is not last there are at least two of those plus the first prefix (or all n if 1 comes first), and if 1 is last the prefix of length n - 1 is {2..n}, whose minimum 2 divides n. And 3 is enough: the order n - 1, 2, 3..n-2, n, 1 keeps minimum 2 and odd maximum n - 1 until n is placed. So the answer is 1 for n = 1, 2 for n = 2 and odd n >= 3, and 3 for even n >= 4, in O(1) per test.",
+      "statement_summary": "Given n up to 5000, find a permutation of 1 to n that minimizes the number of prefixes whose maximum is divisible by their minimum, and print that number. The first and full prefixes always count. Placing n (or n-1) first, then 2, and 1 last keeps the minimum at 2, so parity of n decides: 2 for odd n >= 3, 3 for even n >= 4.",
+      "solution_check": "C++ closed form matches all 3 sample answers. Checked against every permutation for n = 1..10, against an exact DP over (prefix minimum, prefix maximum, number placed) for every n <= 70, and by building the explicit permutation and counting its prefixes for every n = 1..5000; 0 mismatches.",
+      "source_text_sha256": "c03f4e5736798caad3bb94e99cdb6e22007e892dcbd15b206b7c7eac6ac80100",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-mingcdel",
+      "batch": "india-2025-26",
+      "patterns": [
+        "gcd",
+        "modular-arithmetic"
+      ],
+      "pattern_confidence": {
+        "gcd": 0.96,
+        "modular-arithmetic": 0.82
+      },
+      "tags": [
+        "array",
+        "math",
+        "number-theory"
+      ],
+      "solution": "Every pairwise difference is a sum of adjacent differences, so the gcd of adjacent differences equals the gcd of all pairwise differences and rearranging changes nothing. A kept set of at least two elements needs that gcd to be exactly k, so its elements are all congruent modulo k: split the array by a_i mod k. Within one class every difference is a multiple of k, and the gcd g of the whole class divides the gcd of every subset. If g = k, keep the entire class. If g is a larger multiple of k, or 0 because all values are equal, every subset has gcd divisible by g or equal to 0, so only a single element can be kept. The answer is n minus the size of the largest class whose gcd equals k, or n - 1 if no class qualifies. Compute g from differences to the first element of the class. Sorting by remainder plus one gcd pass is at most O(n log n + n log 10^18) for total n = 2*10^5, and all values fit in 64 bits.",
+      "statement_summary": "Given an array of up to 2*10^5 values as large as 10^18 and a target k, delete the fewest elements so the rest can be rearranged to make the gcd of adjacent absolute differences exactly k; a single element always qualifies. Order does not change this gcd, so kept elements share one remainder modulo k, and a residue class works only if the gcd of its differences equals k.",
+      "solution_check": "C++ solution matches all 3 samples. Stress: 10,000 random arrays with n <= 6 against a brute force that applies the definition literally (every subset, every rearrangement, gcd of adjacent absolute differences); 0 mismatches, with answers 0 to 5 all well represented. n = 2*10^5 with values near 10^18 runs in 0.03 s.",
+      "source_text_sha256": "2b773505a70719896b7b476375d2487849c76f58e205ecc4308722ebd8f4453c",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-minmin",
+      "batch": "india-2025-26",
+      "patterns": [
+        "ordered-set",
+        "sliding-window"
+      ],
+      "pattern_confidence": {
+        "ordered-set": 0.92,
+        "sliding-window": 0.88
+      },
+      "tags": [
+        "array",
+        "data-structure",
+        "sliding-window",
+        "ordered-set"
+      ],
+      "solution": "Only one aligned pair matters, so ask which positions i < j can be the t-th elements of the two subsequences. Put i in s1 and j in s2. Before i there are t-1 elements of s1 and i-t of s2, so exactly x = 2t-1-i elements strictly between i and j must go to s2, with 0 <= x <= j-i-1. Up to j, s1 then holds j-t elements, which may not exceed n/2. So t must lie in [max(ceil((i+1)/2), j-n/2), min(i, floor(j/2))]. Comparing the bounds, this range is non-empty exactly when j-i <= n/2 and the pair is not adjacent with i even. The answer is the minimum |a_i - a_j| over those pairs. Scan j from left to right, keep the values at positions j-n/2 to j-2 in an ordered multiset, and look up the nearest value below and above a_j; the adjacent pair (j-1, j) is compared directly when j is even. Every element is inserted and erased once, so the cost is O(n log n) for n up to 2*10^5.",
+      "statement_summary": "Given an array of even length n up to 2*10^5, split it into two subsequences of length n/2 to minimize the smallest |s1[i] - s2[i]|. Two positions can be aligned exactly when they are at most n/2 apart and not adjacent starting at an even index, so the task becomes finding the closest pair of values within a sliding window, using an ordered multiset with predecessor and successor lookup.",
+      "solution_check": "C++17 multiset solution matches the 3 samples (4, 0, 1). The set of alignable index pairs was enumerated over all partitions for every even n <= 16 and equals the formula. Full answers compared with brute force over all partitions on 8150 arrays (all arrays over 1..5 for n = 2 and 4, 6000 random with n <= 12, 1500 where the globally closest pair is adjacent at an even index or at maximum distance): 0 mismatches. n = 2*10^5 random, increasing and constant arrays run in under 0.1 s.",
+      "source_text_sha256": "38ceaab53ea98a9ce85c7d92bfb92fbaa22f192a23ac7e30b2c2e9b9be101538",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-mirswap",
+      "batch": "india-2025-26",
+      "patterns": [
+        "gcd",
+        "modular-arithmetic",
+        "parity-argument"
+      ],
+      "pattern_confidence": {
+        "gcd": 0.95,
+        "modular-arithmetic": 0.7,
+        "parity-argument": 0.65
+      },
+      "tags": [
+        "math",
+        "number-theory",
+        "array"
+      ],
+      "solution": "Let g be the gcd of all differences a_i - a_1. Mirroring i across j only negates a_i - a_j, so g is invariant. The move changes a_i by 2(a_j - a_i), a multiple of 2g, so each point keeps its residue mod 2g; swaps just permute points. So a and b must have the same g and the same multiset of residues mod 2g. This is sufficient: while a point lies strictly between the minimum and maximum, reflect every copy of the nearer extreme over it, which shrinks the spread. It stops with all points on two positions p and p+g, with group sizes fixed by the residues. Mirroring the group at p over p+g slides the pair by g, and each mirror undoes itself, so configurations with equal invariants are connected. If g = 0 (n = 1 or all points equal) nothing moves and a must equal b. Residues take only two values, r and r+g, so counting them is enough: O(n + log C) per test, with 64-bit arithmetic since 2g can be 4*10^9.",
+      "statement_summary": "Given n points on a number line with n up to 2*10^5 and coordinates up to 10^9 in absolute value, one may swap two points or mirror one point across another. Decide whether every point can reach its target position. The gcd g of all coordinate differences and the residues mod 2g (parity in units of g) are invariant, and matching both is sufficient.",
+      "solution_check": "C++17 solution passes the 6-case worked sample, parsed directly from the statement. Compared with exact reachability (connected components of the graph of all configurations in a bounded window under the literal mirror and swap operations) for every (a, b) pair with small coordinates: n = 1..6, 1269765 pairs, 220387 of them reachable, 0 mismatches. Extreme coordinates with 2g = 4*10^9 and the all-equal case give the right answers, and n = 2*10^5 runs in 0.02 s for a constructed YES case and a NO case.",
+      "source_text_sha256": "2d08cb7e8aea06240221c6d5a186e20a7e5dec1eaf9dfc16e4500c0f0fe1f5eb",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-mxmrg",
+      "batch": "india-2025-26",
+      "patterns": [
+        "partition-dp",
+        "parity-argument",
+        "counting",
+        "subsequence-dp"
+      ],
+      "pattern_confidence": {
+        "partition-dp": 0.85,
+        "parity-argument": 0.6,
+        "counting": 0.6,
+        "subsequence-dp": 0.5
+      },
+      "tags": [
+        "array",
+        "dynamic-programming",
+        "combinatorics"
+      ],
+      "solution": "Each operation merges three neighbours into their maximum, so a reachable array is exactly the list of maxima of a partition of p into odd-length segments (any odd segment can be merged down). Values are distinct, so a result is identified by its kept positions i_1 < ... < i_k, and each such set must be counted once even if several partitions give it. Let L and R be the previous and next greater positions. The cut e_j between kept positions i_j and i_(j+1) must lie in [max(i_j, L[i_(j+1)]), min(i_(j+1), R[i_j]) - 1], and because all segments are odd, e_j has the parity of j. These conditions are independent for different j, so a set is valid iff every neighbouring pair admits a cut, L[i_1] = 0, R[i_k] = n+1 and k has the parity of n. Let dp[i][q] be the number of valid sets ending at position i with size of parity q. A transition only asks whether the interval contains an integer of parity q: always if it has two or more integers, else check its single value. This is O(n^2) time with O(1) transitions, fine for sum n^2 <= 5000^2.",
+      "statement_summary": "Given a permutation of 1..n with n up to 5000, one operation replaces three adjacent elements by their maximum. The task is to count the distinct reachable arrays modulo 998244353. Reachable arrays are the segment maxima of partitions into odd-length segments, and an O(n^2) dp over the last kept element and the parity of the count, using previous and next greater positions, counts each one once.",
+      "solution_check": "C++17 DP matches all 5 samples (1, 2, 5, 55, 365). Compared with a search that applies the operation literally and counts distinct arrays: all 5913 permutations with n <= 7 and 1500 random or structured permutations with n from 8 to 14, 0 mismatches. n = 5000 (increasing, random, mountain, valley) takes about 0.01 s and 10^5 tests of n = 15 take about 0.4 s.",
+      "source_text_sha256": "ea32714b9e33ba9596b4231a3e1491641c205e5bdcd08a0c0f136e191bbd7ed2",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-pairkdis",
+      "batch": "india-2025-26",
+      "patterns": [
+        "parity-argument",
+        "constructive-algorithm"
+      ],
+      "pattern_confidence": {
+        "parity-argument": 0.97,
+        "constructive-algorithm": 0.8
+      },
+      "tags": [
+        "tree",
+        "constructive-algorithm",
+        "math",
+        "graph"
+      ],
+      "solution": "Since dist(x, y) = depth(x) + depth(y) - 2*depth(lca), dist(x, y) has the parity of depth(x) + depth(y). Summed over any perfect pairing, the total has the parity of P, the sum of all depths, whichever pairs Bob picks. If k and P differ in parity, Bob can never reach k, so delete any edge and add it back. Otherwise flip P: take a leaf l with neighbor p, delete (l, p) and add (l, r) for another neighbor r of p. There are 2n >= 4 nodes, so p is not a leaf and r exists. The graph stays a tree, and only l changes depth parity, because r is one step from p. The new common parity differs from that of k, so no pairing totals k. The range of attainable sums is never needed. One traversal computes P, so each test takes O(n) for n up to 2*10^5.",
+      "statement_summary": "Given a tree on 2n nodes (n up to 2*10^5) and an integer k, delete one edge and add one, keeping a tree, so that no pairing of all nodes into n pairs has total distance exactly k. Every perfect pairing has the same parity, the sum of depths mod 2, so if k matches it, reattach a leaf one step away to flip that parity.",
+      "solution_check": "C++17 solution run on the 2-case sample and accepted by a checker that rebuilds the tree, confirms the edge swap leaves a tree, and enumerates every perfect matching with BFS distances to confirm no total equals k. Accepted on all 24768 tests from every labelled tree with 4 and 6 nodes and every k from 1 past the maximum total, plus 45000 random tests with 8 to 12 nodes: 0 failures. The checker was itself tested with a solver that never moves an edge and rejected exactly the 4054 attainable cases. 4*10^5 nodes take at most 0.05 s.",
+      "source_text_sha256": "8621d8afef75c6ce7d7564248b1e43f20038097389f104c630d0b6b7dfc30c55",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-palperm",
+      "batch": "india-2025-26",
+      "patterns": [
+        "graph-modeling",
+        "connected-components",
+        "combinatorics",
+        "dynamic-programming",
+        "union-find"
+      ],
+      "pattern_confidence": {
+        "graph-modeling": 0.85,
+        "connected-components": 0.82,
+        "combinatorics": 0.85,
+        "dynamic-programming": 0.6,
+        "union-find": 0.6
+      },
+      "tags": [
+        "combinatorics",
+        "graph",
+        "dynamic-programming",
+        "array"
+      ],
+      "solution": "Values of p are distinct, so two written values never match each other: a mismatched mirror pair (x, y) can only be fixed by a step with p_i = x or p_i = y, one pair per step. A useless step can be dumped on the half of an unfixed pair that will be overwritten later. Take values as vertices and mismatched pairs as edges: f(a, p) is the first s for which every edge can own a distinct endpoint in S = {p_1..p_s}. A component with V vertices and E edges makes this impossible if E > V, needs all V values if E = V, and allows at most one missing value if E = V-1 (root the tree there; each edge owns its child). So G_s, the number of sufficient sets of size s, is the coefficient of x^s in the product of x^V over unicyclic components and x^(V-1)(V + x) over trees. Summing the permutations unfinished after s steps gives (n+1)! - sum_s G_s s!(n-s)!, or (n+1)! if some E > V. Components come from DSU; the product is an O(n^2) DP, which fits sum of n^2 <= 5000^2.",
+      "statement_summary": "Given an array of length n (n up to 5000), step i must overwrite one chosen index with p_i. Sum over all permutations p the minimum number of steps until the array is a palindrome (n+1 if impossible). Mismatched mirror pairs become graph edges between values and each edge needs a distinct endpoint in the prefix, so count sufficient subsets by connected component with an O(n^2) polynomial DP.",
+      "solution_check": "C++ solution matches all 4 samples. It matches a literal simulation (set of all arrays reachable after each forced write, over every permutation prefix) on all 3413 arrays with n<=5 and on every array up to relabelling of values for n=6 (203) and n=7 (877). It matches a subset plus bipartite-matching brute on 400 random arrays with n=7..11 covering tree, unicyclic, impossible and palindrome cases, and an independent Python implementation on 400 arrays with n<=400, 100000 arrays with n=15 and four with n=5000. Worst runs took under 0.1 s.",
+      "source_text_sha256": "808bf53962b51ed4b9ea6d9ec7bd4f93137e1d072366610ec5b2095004821ccf",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-penpin",
+      "batch": "india-2025-26",
+      "patterns": [
+        "heap",
+        "monotonic-stack"
+      ],
+      "pattern_confidence": {
+        "heap": 0.82,
+        "monotonic-stack": 0.65
+      },
+      "tags": [
+        "array",
+        "string",
+        "data-structure"
+      ],
+      "solution": "After p steps the survivors are the suffix a[p+2..n] and one front element a_j, where j-1 is the position of the last 0 in the flipped string (j = 1 if there is none). Making a_j the front costs the zeros in s[j..p], plus 1 if s_(j-1) = 1. Let Z be prefix counts of zeros, S_p the minimum of a[p+2..n] (infinite if empty), w_j = Z_(j-1) - [s_(j-1) = 1]. The answer for p is max over j <= p+1 of min(a_j, S_p) + w_j, minus Z_p. S_p never decreases with p, so once a_j < S_p the term stays a_j + w_j forever. Keep candidates in a max-heap by w: while the top has a_j < S_p, pop it into a running best; then the top gives S_p + w, which dominates every other candidate still in the heap. Each index is pushed and popped once, O(n log n). Keeping the current zero-cost front apart, w is monotone for the rest, so a stack with decreasing a replaces the heap in O(n). Total n is 2*10^5.",
+      "statement_summary": "Given an array and a binary string (n up to 2*10^5) where 0 deletes the first remaining element, 1 deletes the second, and each bit flip costs 1, the task is to maximize the minimum remaining element minus flips for every string prefix. One front element a_j and a fixed suffix survive, so min(a_j, suffix minimum) minus a zero count is maximized with a lazy-deletion heap or monotonic stack.",
+      "solution_check": "Two C++17 versions (lazy-deletion heap, monotonic stack) match all 4 sample cases. Brute force that tries every flip subset and really deletes elements: all 18720 cases with n <= 5 and values 1..4 (72224 answers) plus 6000 random cases with n <= 11 (33253 answers), 0 mismatches for both versions. 300 cases with n up to 599 against the quadratic formula (116793 answers), 0 mismatches. Six inputs with n = 200000 (random, sorted up and down, all zeros, all ones): both versions agree, each 0.02 to 0.04 s.",
+      "source_text_sha256": "d0f961badf82f56ca2a3eb7d01073a1095434ce35b2da0eb86bee2e0d7d3a1d6",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-phnchrg",
+      "batch": "india-2025-26",
+      "patterns": [
+        "simulation"
+      ],
+      "pattern_confidence": {
+        "simulation": 0.6
+      },
+      "tags": [
+        "math",
+        "implementation"
+      ],
+      "solution": "The price of each remaining one-percent step depends only on the level at which the step starts: a if the level is below 80, b otherwise. So either loop level = x..99 and add a or b, or group equal steps: max(0, 80-x) steps cost a and min(20, 100-x) steps cost b, giving max(0, 80-x)*a + min(20, 100-x)*b. The boundary matters: 79 -> 80 still costs a because the level is 79 when it starts, while 80 -> 81 already costs b. At x = 100 both counts are zero. The loop is at most 100 steps for each of t <= 100 tests, about 10^4 operations in total; the formula is O(1) per test. The largest answer is 80*99 + 20*100 = 9920, so 32-bit integers are enough.",
+      "statement_summary": "Given a phone battery level x from 0 to 100 percent, raising it by 1 percent takes a seconds while the level is below 80 and b seconds once it is at least 80. The task is to find the total time to reach 100 percent. With at most 100 steps per test, simulate one percent at a time, or use the formula max(0, 80-x)*a + min(20, 100-x)*b.",
+      "solution_check": "Two C++ programs, the formula and a literal one-percent-at-a-time loop. Both pass the 5-case sample and they agree on the entire input space: all 499,950 triples with 0 <= x <= 100 and 1 <= a < b <= 100 (0.04 s).",
+      "source_text_sha256": "7476f2b99f415bccf7dac553112e731f3ed8ae54647078605cfe97098af98478",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-pregame",
+      "batch": "india-2025-26",
+      "patterns": [
+        "game-theory",
+        "grundy-numbers",
+        "difference-array"
+      ],
+      "pattern_confidence": {
+        "game-theory": 0.98,
+        "grundy-numbers": 0.88,
+        "difference-array": 0.9
+      },
+      "tags": [
+        "game-theory",
+        "math",
+        "array"
+      ],
+      "solution": "Define the difference array d_i = a_i - a_(i+1) for i < n and d_n = a_n. Taking x stones from each of a_1..a_i lowers both a_j and a_(j+1) for every j < i, so those differences do not move; a_i drops while a_(i+1) stays, so d_i falls by exactly x, and all later differences are untouched. The order condition (and non-negative piles) holds after the move exactly when x <= d_i. So one move picks a single index i and removes any 1 <= x <= d_i from d_i alone. That is ordinary Nim on n independent heaps d_1, ..., d_n, and the player who cannot move loses. By the Sprague-Grundy theorem the Grundy value of the position is d_1 xor d_2 xor ... xor d_n, and Alice wins iff it is nonzero. One pass computes it in O(n) per test, with values up to 10^9 and a total n of 2*10^5.",
+      "statement_summary": "Given n piles of stones in non-increasing order (n up to 2*10^5, sizes up to 10^9), two players alternately take x stones from every pile of a chosen prefix, keeping the order non-increasing; whoever cannot move loses. The task is to decide who wins. Each prefix move lowers exactly one adjacent difference, so the difference array forms independent Nim heaps and their xor decides the winner.",
+      "solution_check": "C++17 solution matches both sample cases (Bob, Alice). Exhaustive check on 8813 non-increasing arrays (n=1..7, largest pile 40 for n=1 down to 6 for n=7) against a memoised search that plays the literal game (subtract x from the real prefix, test the order): 0 winner mismatches, and the brute-force Grundy number equals the xor of adjacent differences in all 8813 states. Largest input n=200000 runs in 0.01 s.",
+      "source_text_sha256": "e998c23929a4e5a24c8b729e648bf6745b2f0da3d93f8d41bfb988e1edab058c",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-premxq",
+      "batch": "india-2025-26",
+      "patterns": [
+        "mex",
+        "segment-tree",
+        "lazy-propagation"
+      ],
+      "pattern_confidence": {
+        "mex": 0.97,
+        "segment-tree": 0.87,
+        "lazy-propagation": 0.5
+      },
+      "tags": [
+        "array",
+        "data-structure",
+        "counting"
+      ],
+      "solution": "The prefix MEX arrays agree iff at every r each value below the common MEX is in both arrays and the MEX itself is in neither. Take the first two copies of each value and view pairs (a_i, b_i) as edges: they form paths and cycles, and orienting them consistently puts one copy on each side, so swaps never conflict. So a window is good iff at every r from l on, the smallest value with under two copies (a_i = b_i is two) has none. For fixed l the good r end before a first bad R(l), not monotone in l. Process values v = 0, 1, ... keeping T(l), the first r where all smaller values have two copies from l on; T is non-decreasing in l. Occurrences of v cut the left ends into ranges sharing first and second copy (n+1 if missing), O(n) in total. In a range, each T(l) below the second copy is raised to it by one range assignment; if the copies differ in position, those l stop with R(l) = max(T(l), first copy). Otherwise R(l) = n+1. A segment tree gives O(n log n); sum R(l) - l.",
+      "statement_summary": "Given two arrays of length n up to 2*10^5, count subarrays [l, r] where swapping a_i with b_i at chosen positions can make both prefix MEX arrays equal. A window stays good while its smallest value with fewer than two copies has none. Processing values in increasing order, a segment tree with range assignment keeps, for each left end, where smaller values all appear twice, giving the first bad r.",
+      "solution_check": "C++17 solution matches all 3 sample cases. Literal brute force (all 2^m swap subsets for every window) on 69717 exhaustive cases (n <= 3 with values 0..n, n = 4 with values 0..3) and 100000 random cases with n = 5..11: every R(l) and every total match, 0 mismatches for the lazy segment tree, for a step-function map version, and for an alternative right-to-left sweep with a segment tree over values. 6000 cases with n up to 619 against the quadratic check, 0 mismatches. 44 inputs with n = 200000 in 8 shapes: all three agree, each under 0.05 s.",
+      "source_text_sha256": "c2533a7f99969817f87f9bb0a04c3d3ccb939a4a85d24a8bc945628052a73f25",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-recn",
+      "batch": "india-2025-26",
+      "patterns": [
+        "lucas-theorem",
+        "linear-recurrence",
+        "bit-manipulation",
+        "combinatorics"
+      ],
+      "pattern_confidence": {
+        "lucas-theorem": 0.88,
+        "linear-recurrence": 0.85,
+        "bit-manipulation": 0.75,
+        "combinatorics": 0.6
+      },
+      "tags": [
+        "math",
+        "number-theory",
+        "combinatorics",
+        "bit-manipulation"
+      ],
+      "solution": "Work over GF(2) with y the inverse shift, so y*f(x) = f(x-1). The recurrence says 1 = y + y^n, that is y^n = y + 1. Since n is a power of two, raising to the n-th power is linear (Frobenius), so y^(n^2) = (y+1)^n = y^n + 1 = y. Hence y^(n^2-1) = 1 and f has period n^2-1. Extending f backwards gives f(0) = ... = f(-(n-2)) = 0 and f(-(n-1)) = 1, so f(m) is the coefficient of y^(n-1) in y^(-m) = y^M, where r = m mod (n^2-1) and M = n^2-1-r. With M = A*n + B we get y^M = (y+1)^A * y^B; reducing its terms of degree n or more never reaches y^(n-1), so the coefficient is the binomial C(A, n-1-B) mod 2. For r = a*n + b the digits A, B are the bit complements of a, b, and Lucas theorem gives f(m) = 1 iff (a AND b) = 0. If r = 0 the value is 0; for n = 1 only f(1) = 1. n^2 needs 128-bit arithmetic. O(1) per test.",
+      "statement_summary": "Given n, a power of two, and m, both up to 10^18, the task is to evaluate the linear recurrence f(x) = f(x-1) + f(x-n) mod 2 at x = m, with the first n terms equal to 1. Over GF(2) this is a Pascal (Sierpinski) triangle with period n^2-1; Lucas theorem turns the needed binomial coefficient into a bitwise and of two base-n digits.",
+      "solution_check": "C++17 solution matches all 6 sample cases. Compared with (A) the direct recurrence for every n = 2^0..2^11 over at least three full periods, 16803420 values; (B) the enumerated sum of C(m-1-jn+j, j) mod 2 on 400 random pairs with n up to 2^59 and m up to 10^18; (C) square-and-multiply of x^(m-1) modulo the characteristic polynomial over GF(2) on 2180 random pairs with n <= 256 and m up to 10^18. 0 mismatches in each. 10^4 queries run in under 0.01 s.",
+      "source_text_sha256": "8e8e0ec75fc5e377a4e92202362ff1a254fd406ad228296d6ae39e6d73625e6f",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-remnsm",
+      "batch": "india-2025-26",
+      "patterns": [
+        "greedy",
+        "counting"
+      ],
+      "pattern_confidence": {
+        "greedy": 0.85,
+        "counting": 0.65
+      },
+      "tags": [
+        "string",
+        "greedy",
+        "math"
+      ],
+      "solution": "A move deletes a length-3 subsequence holding both characters, so it removes either one 0 and two 1s, or two 0s and one 1. A subsequence may use any positions, so order never matters and only the counts c0 and c1 do. Upper bound: every move uses at least one 0, at least one 1 and exactly three characters, so moves <= min(c0, c1, floor(n/3)). A greedy reaches it: always take two characters from the currently larger group and one from the smaller. If the larger count is at least twice the smaller, this consumes every minority character, giving min(c0, c1) moves. Otherwise it keeps the counts balanced until fewer than three characters remain, giving floor(n/3) moves. The answer is n - 3*min(c0, c1, floor(n/3)). Counting is O(n) per test with O(1) memory, far inside the limit of 2*10^5 total characters.",
+      "statement_summary": "Given a binary string of length n (total n up to 2*10^5), one operation deletes any subsequence of length 3 that contains both 0 and 1. Find the minimum possible final length. Order is irrelevant, so only the counts of zeros and ones matter: greedily remove two of the majority character and one of the minority, which gives min(c0, c1, n/3) removals of triples.",
+      "solution_check": "C++17 solution passes the 4-case worked sample. Compared with a brute force that recurses over the actual strings (every valid index triple, memoised on the string) for all 8190 binary strings of length 1 to 12: 0 mismatches. An exact DP over count pairs (c0, c1) up to 150 each (22801 pairs) and a simulation of the greedy for counts up to 300 each (90601 pairs) both agree with the formula. n = 2*10^5 and t = 10^5 inputs run in about 0.01 s.",
+      "source_text_sha256": "57b05e732c09f179497aae9f57c285d98fae8042e175121e1b0dbe91bd4c103e",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-repdif3",
+      "batch": "india-2025-26",
+      "patterns": [
+        "game-theory",
+        "gcd",
+        "parity-argument",
+        "simulation"
+      ],
+      "pattern_confidence": {
+        "game-theory": 0.95,
+        "gcd": 0.78,
+        "parity-argument": 0.55,
+        "simulation": 0.45
+      },
+      "tags": [
+        "game-theory",
+        "math",
+        "number-theory"
+      ],
+      "solution": "Choosing two equal entries leaves at most one positive number, so the opponent cannot move and wins; a player does that only when forced. Alice's first move gives (d, d, c) with d = |a_i - a_j|. From (x, x, y) the only move that does not lose at once pairs x with y and gives (|x-y|, |x-y|, x), so play is forced until all three numbers are equal, and whoever faces that position loses. So the player to move at (x, x, y) loses exactly when the number T(x, y) of forced moves is even, and Alice wins if one of her three choices has d > 0 and T(d, c) even. The chain can exceed 10^9 moves, but while y > 2x three moves turn (x, y) into (x, y - 2x). Remove all multiples of 2x with one division and flip the parity by the quotient. As in the Euclidean algorithm, x at least halves every two rounds, so each choice costs O(log 10^9), well within limits for 10^5 tests.",
+      "statement_summary": "Given three positive integers up to 10^9, two players alternately pick two positive entries and set both to their absolute difference; the player who cannot move wins. Decide if the first player wins, for up to 10^5 tests. After the first move play is forced, (x, x, y) becomes (|x-y|, |x-y|, x), so the parity of a Euclidean algorithm style chain decides, skipping steps by division.",
+      "solution_check": "C++ solution matches all 6 samples. Compared with a full memoised game search on the raw rules for every one of the 216,000 triples with values up to 60, plus 9,000 random triples up to 20,000; and with the unaccelerated forced chain on 20,000 triples up to 10^9 (longest chain 46 million moves); 0 mismatches. 10^5 tests near 10^9, including Fibonacci-like and Pell-like inputs, take at most 44 rounds per choice and 0.04 s.",
+      "source_text_sha256": "3dfc14091a4ec818188f2ef78f2504c975985ea19e3a5e438193991746fdb736",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-rgg",
+      "batch": "india-2025-26",
+      "patterns": [
+        "game-theory",
+        "parity-argument"
+      ],
+      "pattern_confidence": {
+        "game-theory": 0.97,
+        "parity-argument": 0.9
+      },
+      "tags": [
+        "game-theory",
+        "math"
+      ],
+      "solution": "Each green ball flips exactly one color, so the number of players ending green has the parity of y, and odd y always scores 1. For even y the score is 0 or 2, and it is 2 exactly when each player took an odd number of greens. Copying the opponent's color forces an even split of y/2 greens each. If y mod 4 = 0, the second player copies every move: greens are taken in pairs, and if x is odd the unpaired last red is followed only by greens, which still split evenly. Each player takes an even number, so the score is 0. If y mod 4 = 2, the first player opens with red when x is odd and with green when x is even, then copies. Each takes y/2 greens, an odd number, so the score is 2. The answer is 0, 1, 2, 1 for y mod 4 = 0, 1, 2, 3 and x never matters. This is O(1) per test, which is needed since x and y reach 10^9 with 10^5 tests.",
+      "statement_summary": "Two players alternately remove one ball from x red and y green balls (x, y up to 10^9), and taking a green ball flips that player's own color between red and green. The first player maximizes and the second minimizes how many players end green. A mirror strategy of copying the opponent splits the greens evenly, so the score depends only on y mod 4.",
+      "solution_check": "C++17 solution passes the 4-case worked sample. Compared with a literal minimax over (red, green, both colors, turn) for all 5040 boards with x, y <= 70: 0 mismatches. The strategies in the proof were also played against every possible reply: copying holds the score to 0 on all 1277 boards with y mod 4 = 0, and the opening move plus copying forces 2 on all 1278 boards with y mod 4 = 2. 10^5 queries run in 0.01 s.",
+      "source_text_sha256": "36fd11de05e312d22b282f4bdc40d9fb98cbb44a69b92b147bf11b34e9714207",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-scqr",
+      "batch": "india-2025-26",
+      "patterns": [
+        "segment-tree",
+        "greedy",
+        "coordinate-compression",
+        "lazy-propagation"
+      ],
+      "pattern_confidence": {
+        "segment-tree": 0.97,
+        "greedy": 0.7,
+        "coordinate-compression": 0.6,
+        "lazy-propagation": 0.55
+      },
+      "tags": [
+        "array",
+        "data-structure",
+        "greedy"
+      ],
+      "solution": "Lower bound: for a present value v, each of the cnt(>=v) elements that are at least v must step from v to v-1 in its own operation, since equal values cannot be chosen together, and the last one still needs v-1 more operations. So score >= v - 1 + cnt(>=v). A greedy reaches it: in every operation decrement one copy of each distinct positive value. In descending order the bound is the maximum of a_(i) + i - 1, and decrementing the last copy of each group keeps the order and lowers that maximum by 1. So score = max over present v of v - 1 + cnt(>=v). An update removes one value and inserts another. Compress the at most 4*10^5 values that ever appear and keep a segment tree over them. Either each node stores a count and best = max(right.best, left.best + right.count), or inserting x adds 1 to all slots <= x with lazy propagation, absent slots are held at minus infinity, and the root is the answer. Both take O((n+q) log(n+q)).",
+      "statement_summary": "Given an array with q point updates (n, q up to 2*10^5, values up to 10^9), report after each update the minimum number of operations to make every element 0, where one operation subtracts 1 from elements with pairwise distinct values. The answer is the maximum over present values v of v - 1 plus the count of elements >= v, kept in a segment tree over compressed values.",
+      "solution_check": "Two C++17 segment trees (mergeable count/best nodes, and lazy range add with global max) both pass the worked sample. Both match a breadth-first search over all legal operations, which uses neither the formula nor the greedy, on 13998 answers including every multiset of size <= 5 with values <= 5: 0 mismatches. A direct simulation of the greedy equals the formula on 3000 random arrays up to size 40. Both trees match a sort-based recomputation on 45826 answers with n up to 200 and values up to 10^9. n = q = 2*10^5 with 4*10^5 distinct values takes 0.08 s and 0.20 s.",
+      "source_text_sha256": "266b940566db30ded58f5755bd2d80fab372d0bdde9d30a3a62801524aa5ed88",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-segelim",
+      "batch": "india-2025-26",
+      "patterns": [
+        "line-sweep",
+        "counting",
+        "difference-array",
+        "interval-scheduling"
+      ],
+      "pattern_confidence": {
+        "line-sweep": 0.8,
+        "counting": 0.7,
+        "difference-array": 0.75,
+        "interval-scheduling": 0.5
+      },
+      "tags": [
+        "intervals",
+        "array",
+        "combinatorics",
+        "counting"
+      ],
+      "solution": "A set of segments can be cleared in k operations exactly when no point is covered by more than k of them: interval graphs are perfect, so the minimum number of pairwise-disjoint groups equals the maximum overlap depth. Let D be the maximum depth, found with a difference array over coordinates up to 2n. Removing at most two segments lowers any depth by at most 2, so the minimum m is D-2, D-1 or D. Case D-2: both removed segments must cover every depth-D point, and their union must cover every depth-(D-1) point. They share a point, so the union is one interval; classify candidates by whether they reach the leftmost and the rightmost depth-(D-1) point and count compatible class pairs. Case D-1: the removed set must cover all depth-D (critical) points. Count single segments covering all of them, pairs containing such a segment, and pairs of a proper prefix plus a proper suffix of the critical points that leave none uncovered, using cumulative counts. Case D: all 1 + n + n(n-1)/2 subsets work. Total O(n) per test, for n up to 2*10^5.",
+      "statement_summary": "Given n intervals on a line (n up to 2*10^5, coordinates up to 2n), one operation deletes any set of pairwise disjoint intervals. The task is to find the minimum operations that leave at most 2 intervals, and count the leftover subsets of size 0 to 2 achieving it. Operations needed equal the maximum overlap depth, so sweep for the deepest points and count the intervals or pairs covering them.",
+      "solution_check": "C++ solution matches all 6 sample cases. Stress against an independent Python brute force (enumerates every subset of size 0-2 and computes the operations for the rest by an exact minimum partition into disjoint sets with a bitmask DP, not by the depth formula): 9,400 random tests with n <= 10, 0 mismatches, with the D-2, D-1 and D branches all hit (5712, 3437 and 251 times). Worst cases with n = 2*10^5 (random, all identical, all disjoint points, prefix/suffix mix) and t = 10^5 with n = 2 each ran in about 0.01 s or less.",
+      "source_text_sha256": "0bf55298f55a0b4a485da0af97e29079faae566df9870105fd01a0f58f74a6e4",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-sepv",
+      "batch": "india-2025-26",
+      "patterns": [
+        "constructive-algorithm"
+      ],
+      "pattern_confidence": {
+        "constructive-algorithm": 0.95
+      },
+      "tags": [
+        "graph",
+        "constructive-algorithm"
+      ],
+      "solution": "Let T = m - (n-1). If the graph has a cycle of length at least 4, every vertex is separable: walk to the cycle, entering at c; the neighbour of c on the cycle is reachable by one edge or the long way round. Otherwise every block is an edge or a triangle, there are exactly T triangles, and each triangle crossed offers 1 or 2 edges, so a vertex is separable iff some vertex lies at least two triangles away. For T <= 1 that gives k = 0. For T >= 2, contract the bridge edges: at most one component touches all T triangles, exactly its vertices are non-separable, and at least 2T vertices lie outside it. So k is n or any value in [2T, n-1]. Construction: for k = n (needs n >= 4, T >= 1) take a 4-cycle, hang the rest on it, add arbitrary extra edges. For k = 0 use a star, plus one closing edge if T = 1. Otherwise put T triangles through vertex 1, k-2T leaves on vertex 2 and n-1-k leaves on vertex 1. Everything else is -1. Complexity O(n + m).",
+      "statement_summary": "Given n, m and k (sums of n and m up to 2*10^5), build a simple connected graph with n vertices, m edges and exactly k separable vertices, or print -1. A vertex is separable if two simple paths to some other vertex differ in length by at least 2. Any cycle of length >= 4 makes every vertex separable; otherwise the graph is a cactus of triangles and bridges.",
+      "solution_check": "C++ solution. Both the -1 decision and every printed graph were checked against the literal two-simple-paths definition over all connected labelled graphs with n<=7, plus n=8 with m<=11 (36.9 million graphs, 323 (n,m,k) queries, 0 mismatches); this covers the 3 samples. Beyond that size the -1 answers rest on the proof, but every printed graph was still validated: 172 graphs with n=9..14 recounted from the literal definition, and 3000 random queries with n<=60 plus 12 large inputs (n, m or total n up to 2*10^5) through a biconnected-component checker. Each large run took about 0.01 s.",
+      "source_text_sha256": "5d4ee884461a4af8d2f44597614e0ab8c67b4749d54837948e452651840ebed4",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-seqdom",
+      "batch": "india-2025-26",
+      "patterns": [
+        "dynamic-programming",
+        "counting"
+      ],
+      "pattern_confidence": {
+        "dynamic-programming": 0.95,
+        "counting": 0.55
+      },
+      "tags": [
+        "dynamic-programming",
+        "combinatorics",
+        "math",
+        "counting"
+      ],
+      "solution": "Let d_i = a_i - b_i; the condition is sum d_i*v_i >= 0 for every super decreasing v. Write v_i = s_i + (sum of all later v) with free slacks s_i >= 0: every such v is a non-negative combination of n generator vectors, where generator k has v_k = 1, v_(k-1) = 1, v_(k-2) = 2, v_(k-3) = 4, ... and zeros after k. So it is enough to check these n generators. With T_1 = 0 and T_(k+1) = 2*T_k + d_k, constraint k reads T_k + d_k >= 0, and T_(k+1) = T_k + (T_k + d_k) >= T_k, so T never decreases. Since |d_k| <= m-1, once T >= m-1 every later choice is valid, so T is capped at m-1. DP over positions with state T in 0..m-1: from T try each d from -T to m-1, which arises from m-|d| pairs (a_k, b_k), and move to min(m-1, 2T+d); the capped state multiplies by m^2. The answer is the sum of all states after n steps, modulo 998244353. Cost O(n*m^2) per test, about 1.5*10^6 steps in total since the sum of n is at most 100.",
+      "statement_summary": "Given n and m (both up to 100), count pairs of sequences a and b with values 1 to m such that the weighted sum of a is at least that of b for every super decreasing weight sequence (each weight at least the sum of all later ones). Checking only the generating power of two weights gives n prefix constraints, counted by dynamic programming over a capped running difference.",
+      "solution_check": "C++ DP matches all 4 sample cases, including n=34 m=43 -> 711021868. Compared with an independent brute force that uses only the definition (lists every super decreasing integer v with entries up to a bound V, enumerates all m^(2n) pairs (a,b) and tests each inequality) on 33 (n,m) cases: n=1 and n=2 for m<=8, n=3 for m<=7, n=4 for m<=5, n=5 for m<=3, n=6 for m<=2; 0 mismatches. The maximum inputs (n=m=100, and 100 tests of n=1 m=100) ran in about 0.01 s or less.",
+      "source_text_sha256": "0e0a0e9803cd09c97f4681f9a80d34636319160ad02f718b3968e6ab8eeb9f00",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-stmrg",
+      "batch": "india-2025-26",
+      "patterns": [
+        "constructive-algorithm",
+        "divide-and-conquer"
+      ],
+      "pattern_confidence": {
+        "constructive-algorithm": 0.93,
+        "divide-and-conquer": 0.75
+      },
+      "tags": [
+        "constructive-algorithm",
+        "divide-and-conquer",
+        "math"
+      ],
+      "solution": "View the merges as a binary tree over n leaves in which a node with child sizes a <= b costs a. The minimum total is n-1 (grow one set by singletons). The maximum is f(n) = floor(n/2) + f(floor(n/2)) + f(ceil(n/2)), about (n log2 n)/2. Every value between them is reachable: by induction, a smaller side of size a yields the interval [n-2+a, a+f(a)+f(n-a)], and the intervals for a and a+1 overlap or touch. So print -1 when k is outside [n-1, f(n)]. Construction for s elements and budget k: if k <= s-2+floor(s/2), split into a = k-(s-2) and s-a elements, build each side as a minimum-cost chain and join them, for a total of exactly k. Otherwise split in half, subtract floor(s/2), give the left half as much of the remaining budget as it can hold while leaving the right half its minimum, and recurse. Emitting merges in post-order keeps the new indices consistent. With f precomputed, each test takes O(n) time and O(log n) recursion depth.",
+      "statement_summary": "Given n singleton sets (sum of n up to 2*10^5) where merging two sets costs the size of the smaller one, print n-1 merges whose total cost is exactly k, or -1. The reachable costs form the whole range from n-1 (adding one element at a time) to the maximum given by balanced halving, about (n log n)/2, so a merge tree is built by recursive splitting.",
+      "solution_check": "C++ solution with a checker that simulates the merges (indices alive and distinct, cost exactly k). Samples pass. The -1 decision matches a literal BFS over multisets of set sizes for every k and every n<=36 (1584 queries); a DP over all splits confirms the reachable costs are the full interval for n<=130, and that halving is optimal for n<=3000. Every k in range for all n<=200 was built and checked, as were 531 mixed random tests and limit cases with n=2*10^5 (k at minimum, maximum and between) in about 0.01 s each.",
+      "source_text_sha256": "9cc087e53b3f6fc9e3d8d1740895f0574c7c48c81b292e70edae53b25143b25f",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-treehailco",
+      "batch": "india-2025-26",
+      "patterns": [
+        "dfs",
+        "tree-dp"
+      ],
+      "pattern_confidence": {
+        "dfs": 0.9,
+        "tree-dp": 0.65
+      },
+      "tags": [
+        "tree",
+        "dfs",
+        "graph",
+        "math"
+      ],
+      "solution": "For an edge that splits the tree into s and n-s vertices, call |n - 2s| its imbalance; the tree is good iff some edge has imbalance 0. After one operation there are 3n+1 vertices. An edge inside an end copy, or inside the middle copy with both other copies hanging on one side, cuts off at most n vertices, so its imbalance is at least n+1. The connecting edges have n-1 or n+1, the new leaf edge 3n-1. An edge of the middle copy with one copy attached on each side splits into n+s and 2n-s, plus the new leaf on a side we choose, so its signed imbalance changes by exactly +1 or -1. For n >= 2 the old minimum D is at most n-2 (any leaf edge), so the new minimum is D-1 when D >= 1. The answer is therefore D = min over edges of |n - 2s|. For n = 1 there is no edge and one operation gives a path on 4 vertices, so the answer is 1. Root the tree, compute subtree sizes in one traversal, take the minimum: O(n) per test, total n up to 2*10^5.",
+      "statement_summary": "Given a tree with n vertices (n up to 2*10^5), one operation chains three copies of it with two freely chosen edges and attaches one extra leaf. The task is the minimum number of operations until removing some edge splits the tree into two equal halves. Each operation lowers the best edge imbalance |n - 2*subtree size| by at most one, so a DFS computing subtree sizes gives the answer.",
+      "solution_check": "C++17 solution matches all 3 sample cases. Literal simulation of the operation over every choice of (u1,v1,u2,v2,v3): a full search for the minimum number of operations agrees on all 5 unlabelled trees with n <= 4 (answers 0, 1 and 2; 1117683 choices); for all 47 unlabelled trees with n = 2..8 and 72 random trees with n = 9..14 (56200449 choices) the best reachable imbalance is exactly D-1 (or 1 when D = 0), 0 violations. Path, star and random trees with n = 200000, and 10^5 tiny tests, each run in about 0.02 s.",
+      "source_text_sha256": "df5911c97e5939ada05b3791a9c13f93121d499281730f943e852dd182b9b37b",
+      "proposer": "opus-solver"
+    },
+    {
+      "id": "codechef-xorprodmst",
+      "batch": "india-2025-26",
+      "patterns": [
+        "minimum-spanning-tree",
+        "prefix-xor",
+        "bit-manipulation"
+      ],
+      "pattern_confidence": {
+        "minimum-spanning-tree": 0.9,
+        "prefix-xor": 0.8,
+        "bit-manipulation": 0.55
+      },
+      "tags": [
+        "graph",
+        "minimum-spanning-tree",
+        "bit-manipulation",
+        "math"
+      ],
+      "solution": "Let P(k) = 1 xor ... xor k, which equals k, 1, k+1, 0 for k mod 4 = 0, 1, 2, 3. Edge (x,y) weighs x*y*(P(y) xor P(x-1)), so it is free exactly when P(y) = P(x-1). Free edges join 1 and every multiple of 4 to each later y with y mod 4 = 3, and every x with x mod 4 = 2 to each later y with y mod 4 = 1. At most four components remain: A (containing 1), B (containing 2), the last multiple of 4, p, if p+3 > n, and the last q >= 6 with q mod 4 = 2, if q+3 > n. By the cut property each takes its cheapest outgoing edge. A and B are joined by (1,5) of weight 5, the smallest nonzero edge (6 when n is 2 to 4). Vertex p joins 1 at cost p^2 and q joins 1 at cost q*(q+1); bounding the other edges by residue mod 4 shows none is cheaper. The answer is the sum of the terms that apply, modulo 998244353, in O(1) per query, so 10^5 queries with n up to 10^6 are instant.",
+      "statement_summary": "For up to 10^5 queries with n up to 10^6, find the minimum spanning tree weight of the complete graph on vertices 1 to n where edge (x, y) costs x*y times the xor of all integers from x to y. The prefix xor of 1 to k depends only on k mod 4, so zero weight edges leave at most four components and a formula adds the cheapest edges.",
+      "solution_check": "C++ closed form matches all 4 sample cases, including n=34343 -> 181162958. Compared with an O(n^2) Prim on the complete graph with weights computed by literally xoring x..y: every n from 1 to 700 plus selected n up to 4100, 777 values, 0 mismatches. For 52 larger n (999996 to 10^6, powers of two +- small offsets, 40 random n between 5000 and 10^6) a DSU over the raw zero-edge rule confirmed at most 4 components and an exhaustive O(n) scan confirmed the cheapest edge of each isolated vertex; 0 mismatches. 10^5 queries ran in 0.01 s.",
+      "source_text_sha256": "dd1b624f2d45144404547af9cd9b0e2d6ad8bf71be0615648fe5cf93cad9f743",
+      "proposer": "opus-solver"
     }
   ]
 }

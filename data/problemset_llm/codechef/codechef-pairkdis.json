@@ -1,0 +1,32 @@
+{
+ "id": "codechef-pairkdis",
+ "title": "Preventative Measures",
+ "slug": "pairkdis",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/PAIRKDIS",
+ "source_topic": "ICPC / Amritapuri Regional 2025",
+ "source_tags": [],
+ "statement": "Given a tree on 2n nodes (n up to 2*10^5) and an integer k, delete one edge and add one, keeping a tree, so that no pairing of all nodes into n pairs has total distance exactly k. Every perfect pairing has the same parity, the sum of depths mod 2, so if k matches it, reattach a leaf one step away to flip that parity.",
+ "tags": [
+  "tree",
+  "constructive-algorithm",
+  "math",
+  "graph"
+ ],
+ "patterns": [
+  "parity-argument",
+  "constructive-algorithm"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "parity-argument": 0.97,
+   "constructive-algorithm": 0.8
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

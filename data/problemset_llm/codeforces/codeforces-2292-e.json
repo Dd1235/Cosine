@@ -1,0 +1,36 @@
+{
+  "id": "codeforces-2292-e",
+  "title": "Blush",
+  "slug": "2292-e-blush",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2292/problem/E",
+  "source_topic": "Codeforces / Contest 2292",
+  "source_tags": [
+    "binary search",
+    "bitmasks",
+    "greedy",
+    "math"
+  ],
+  "statement": "Given a leader starting at a who moves x per round and a chaser starting at 0 whose speed doubles every round, at most k resets (k up to 10^8) drop the chaser back to speed 1. The task is to maximize the leader's position while still strictly ahead. For n rounds the best strategy splits them into k+1 balanced doubling segments, giving a feasibility check to binary search.",
+  "tags": [
+    "greedy",
+    "math",
+    "binary-search"
+  ],
+  "patterns": [
+    "greedy",
+    "binary-search-answer",
+    "exchange-argument",
+    "binary-search"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "greedy": 0.9,
+      "binary-search-answer": 0.74,
+      "exchange-argument": 0.5
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "codeforces-2293-c",
+  "title": "Suitable Pairs",
+  "slug": "2293-c-suitable-pairs",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2293/problem/C",
+  "source_topic": "Codeforces / Contest 2293",
+  "source_tags": [
+    "binary search",
+    "data structures",
+    "implementation",
+    "math",
+    "two pointers"
+  ],
+  "statement": "Given an array of n integers (n up to 2*10^5), count index pairs i < j with equal values such that all elements strictly between them are pairwise distinct. A sliding window tracks the longest block of distinct elements ending just before j; an equal element inside that window or directly to its left makes a valid pair, so two pointers and the last two occurrences of each value suffice.",
+  "tags": [
+    "array",
+    "two-pointers",
+    "sliding-window",
+    "counting"
+  ],
+  "patterns": [
+    "sliding-window",
+    "two-pointers"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "sliding-window": 0.92,
+      "two-pointers": 0.88
+    }
+  }
+}

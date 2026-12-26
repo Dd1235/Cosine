@@ -1,0 +1,30 @@
+{
+  "id": "leetcode-minimum-range-after-sum-operations",
+  "title": "Minimum Range After Sum Operations",
+  "slug": "minimum-range-after-sum-operations",
+  "platform": "leetcode",
+  "source_url": "https://leetcode.com/problems/minimum-range-after-sum-operations/",
+  "source_topic": "LeetCode / Biweekly Contest 196",
+  "difficulty": "Medium",
+  "acceptance_rate": 80.4,
+  "source_tags": [],
+  "statement": "Given three integers a, b, c between 1 and 100, an operation replaces any one of them with the sum of the other two and may be repeated; find the minimum possible range (maximum minus minimum). After an operation that keeps x and y the range is max(x, y), and later operations only increase it, so at most one operation helps: compare the original range with the middle value.",
+  "tags": [
+    "math",
+    "greedy",
+    "implementation"
+  ],
+  "patterns": [
+    "greedy",
+    "brute-force"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "greedy": 0.75,
+      "brute-force": 0.45
+    }
+  }
+}

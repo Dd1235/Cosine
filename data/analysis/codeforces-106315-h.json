@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-106315-h",
+  "title": "Chemical Reaction",
+  "source_url": "https://codeforces.com/gym/106315/problem/H",
+  "solution": "Reactants are never consumed, so the set of present chemicals only grows and the answer is the size of its closure under the rules. Every second before it stabilises adds at least one new product, so it is stable after at most m seconds and 10^100 seconds just means 'until nothing changes'. Compress the ids. Each rule keeps a counter of missing reactants, 2 at the start because x != y. Put the initial chemicals in a queue. When a chemical is popped, decrement the counter of every rule that uses it; when a counter reaches 0, mark the product and push it if it is new. Each chemical is queued once and each rule is touched at most twice, so a test costs O((n + m) log(n + m)) including compression, which is small even for 500 tests of maximum size. A simpler variant also fits: scan all rules repeatedly until a full pass adds nothing. A chain listed in reverse forces m passes, so it is O(m^2) per test, about 5*10^8 array checks in total.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++17 programs (queue with counters, and repeated passes on compressed ids) reproduce the sample 5 and 4. Both agree with a literal second-by-second simulation on Python sets for 6000 random tests with up to 14 rules over at most 14 chemicals, 1819 of which produce something new, including rule cycles and several rules with the same product. 500 tests of n = m = 1000 with a chain listed in reverse order took 0.12 s for the queue and 0.37 s for the repeated passes."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "bfs",
+      "reachability",
+      "simulation"
+    ],
+    "tags": [
+      "graph",
+      "simulation",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "bfs",
+      "reachability",
+      "simulation"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "bfs: a queue of newly available chemicals, each processed once, is the linear solution. reachability: the output is the number of items reachable from the start set, with rules acting as two-input edges. simulation: repeating passes until nothing changes is a full solution within the limits (timed on the worst order). Rejected graph-modeling: the rule list already is the graph, so no modelling step is needed. Rejected topological-sort: the counters look like Kahn's in-degrees, but rules may form cycles and share products and no order is produced. Rejected hash-map and coordinate-compression (only map ids up to 10^9 to indices). Rejected union-find (a rule needs both reactants, so merging groups would be wrong). Rejected brute-force.",
+    "skeptic": "Nothing to correct; the claims in the text hold (at most m seconds that add something, each rule touched at most twice, about 5*10^8 checks for the pass variant). simulation was the label to question at 0.5: it stays because repeating passes until nothing changes does fit the limits, but only with compressed ids. The same loop on raw ids in an unordered_set took 1.7 to 2.9 s here on reversed chains, over the 2 s limit. reachability fits a closure under two-input rules, and in an offline copy of the search 'reachability' and 'closure under rules' find the problem at ranks 3 and 1. topological-sort was worth a second look because the counters resemble Kahn's in-degrees and recipe problems often carry it. It stays out: a product needs only one of its rules, and plain Kahn on chemicals is wrong on 673 of 3,000 random tests; it was right on all 3,000 where each product has a single rule, cycles included, so shared products are the real obstacle, not cycles. Considered and not added: graph-modeling (the rules are the graph), queue (bfs covers it), hash-map and coordinate-compression (id lookup only), union-find (a rule needs both reactants)."
+  },
+  "skeptic_check": "Derived the closure with a missing-reactant counter per rule first; same algorithm. My program uses a stack instead of a queue and hash maps instead of compressed ids. 2,500 small tests against the definition of the closure as the intersection of all closed supersets, enumerated exhaustively (813 of them gain chemicals), and 6,000 tests with up to 60 chemicals and 150 rules against a literal second-by-second simulation (1,872 gain chemicals, the longest runs for 20 seconds): my program, both of theirs and a naive repeated-pass program agree everywhere. The sample 5 4 passes. On 500 tests of n = m = 1000 (chain in both orders, star, chain from two starting chemicals) their queue needs at most 0.16 s and their compressed passes at most 0.38 s against 2 s."
+}

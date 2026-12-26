@@ -1,0 +1,42 @@
+{
+  "id": "codeforces-2293-e",
+  "title": "Subsegment Inversion",
+  "source_url": "https://codeforces.com/contest/2293/problem/E",
+  "solution": "Pad each string with a 0 on both ends and let d be the m+1 xors of neighbouring bits. Inverting the segment [l,r] flips exactly two entries of d, at l and r+1, and every pair of distinct entries comes from one segment. So count pairs of d-vectors at Hamming distance exactly 2. Trying both ends per string costs O(m^2), so meet in the middle: flip one entry on each side. For every string produce the m+1 hashes of d with one entry flipped. Two strings share 2 of these when their distance is 2, all m+1 when they are equal, and none otherwise. So the answer is (pairs of equal hashes - (m+1) * pairs of equal strings) / 2. Give each position a random 64-bit value and hash d as the xor of the values at its ones; flipping an entry is one xor. That is n(m+1), at most 5.5*10^6 hashes, sorted in O(nm log(nm)). In the original strings the same idea reads: inverting [l,r] is inverting suffix l and then suffix r+1, so a polynomial hash of 'prefix kept, suffix inverted' works too.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++17 versions, random xor hashing of the difference vector and a random-base polynomial hash mod 2^61-1 of suffix-inverted strings, both match the 3 samples (8, 15, 0). Compared with an O(n^2 m) brute force from the definition on 4000 random tests (m up to 90, n up to 40, 3822 with a nonzero answer), 0 mismatches. Large inputs with n*m about 5*10^6, from 5*10^5 strings of length 10 to 10 strings of length 5*10^5, match an exact frequency-table count or the brute force; the one shape with neither (n = 50000, m = 100) was only checked by the two versions agreeing. The slowest run took 0.2 s against a 2.5 s limit."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "string-hashing",
+      "randomized-algorithm",
+      "meet-in-the-middle",
+      "difference-array"
+    ],
+    "tags": [
+      "string",
+      "bit-manipulation",
+      "counting"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "string-hashing",
+      "randomized-algorithm",
+      "meet-in-the-middle",
+      "difference-array"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "string-hashing: the solution hashes every string in all its one-change variants and compares only hashes; a polynomial version was run as well. randomized-algorithm: random 64-bit xor hashing per position, correct with high probability. meet-in-the-middle: a segment has two ends, and each string of a pair supplies one, which replaces m^2 segments by m+1 half-moves. difference-array: xors of neighbours turn a range inversion into two point flips; lower confidence because the suffix view avoids it. Rejected rolling-hash: no sliding window of a text is hashed, and string-hashing covers the polynomial version. Rejected hash-map and sorting: they only group equal hashes. Rejected bitmask-dp (judge tag 'bitmasks'): m reaches 5*10^5 and there is no DP. Rejected divide-and-conquer, trie and shortest-path (judge tags 'divide and conquer', 'trees', 'shortest paths'): nothing in the solution uses them. The statement holds nothing addressed to an AI.",
+    "skeptic": "Solution text checks out: distance-2 pairs share exactly 2 one-flip hashes, equal strings share all m+1, everything else shares none, and n(m+1) <= 5.5*10^6. string-hashing holds for both routes (xor hash and the polynomial 'prefix kept, suffix inverted' hash); randomized-algorithm is the right home for the xor version. meet-in-the-middle is earned: each string of a pair supplies one end of the segment, which turns m^2 segments per string into m+1 half-moves. difference-array is earned: a segment flip is two point flips in the xor-of-neighbours array, the usual range-to-endpoints idea. Considered and not added: rolling-hash (the brief's trap; no window slides), hash-map and sorting (only group equal hashes), bit-manipulation (kept as a tag; it would only repeat the xor content of difference-array and the xor hash), divide-and-conquer, trie and shortest-path (judge tags only). Summary (66 words): 'exactly two positions' is true for the array padded with a 0 on both ends, as the solution text says."
+  },
+  "skeptic_check": "Own C++17 solution (difference bits, random xor hash, radix sort of all n(m+1) one-flip hashes) and two hash-free checks: a brute force that inverts every segment of every string, and a bitset popcount over all pairs. All five programs give 8, 15, 0 on the samples. On 1200 random tests (m up to 9, n up to 14, 1116 with a nonzero answer, many equal strings) my solution, the popcount version and both of the proposer's programs match the brute force. On 8 large inputs with n*m near 5*10^6 all four agree, including n = 50000, m = 100 (answer 225759958), the one shape the proposer had not checked against an exact method. Slowest hash run 0.15 s against a 2.5 s limit."
+}

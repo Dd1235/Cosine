@@ -1,0 +1,24 @@
+{
+ "id": "kattis-lakeviewing",
+ "platform": "kattis",
+ "title": "Lake Viewing",
+ "slug": "lakeviewing",
+ "source_url": "https://open.kattis.com/problems/lakeviewing",
+ "source_topic": "ICPC / 2026 Pacific Northwest Regional",
+ "source_text": "Reggie likes walking around lakes. For the purposes of this problem, we will view a lake as a “circle” with some waypoints and bidirectional paths coming off those waypoints and connecting it to other lakes. Reggie wants to take a walk which walks around all of the lakes in their area exactly once, starting at the first waypoint of the first lake. In particular, each arc of a lake should be walked exactly once (in either direction), and not necessarily consecutively. A path can be walked multiple times in either direction, and can also remain unvisited. Reggie can end at any waypoint of any lake. Help Reggie figure out if they can walk around all the lakes! Input The first line of input contains a single integer $T$ $(1 \\le T \\le 10^4)$ , representing the number of test cases. The descriptions of $T$ test cases follow. Each test case starts with a line containing two integers $n$ and $m$ $(2 \\le n \\le 2 \\cdot 10^5, 0 \\le m \\le 2 \\cdot 10^5)$ , the number of lakes and the number of paths, respectively. The next line contains $n$ integers $a_1, a_2, \\ldots , a_n$ $(1 \\le a_i \\le 10^9)$ , where $a_i$ is the number of waypoints around the $i^{\\text{th}}$ lake. Waypoints are numbered in counterclockwise order. The next $m$ lines each describe one path. Each line contains four integers, $\\ell _1$ , $i_1$ , $\\ell _2$ , and $i_2$ $(1 \\le \\ell _1 < \\ell _2 \\le n, 1 \\le i_1 \\le a_{\\ell _1}, 1 \\le i_2 \\le a_{\\ell _2})$ , indicating that there is a path from waypoint $i_1$ on lake $\\ell _1$ to waypoint $i_2$ on lake $\\ell _2$ . No two paths in the same test case connect the same pair of waypoints. The sum of $n$ over all test cases will not exceed $2 \\cdot 10^5$ , and the sum of $m$ over all test cases will not exceed $2 \\cdot 10^5$ . Output For each test case, output YES if Reggie can walk around all of the lakes exactly once starting from waypoint 1 on lake 1, and NO otherwise. Sample Input 1 Sample Output 1 2 2 1 2 2 1 1 2 2 2 0 67 67 YES NO",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 4.6,
+  "label": "medium",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:18:26+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC Pacific Northwest Regional",
+  "position": 11,
+  "full_solves": 12
+ }
+}

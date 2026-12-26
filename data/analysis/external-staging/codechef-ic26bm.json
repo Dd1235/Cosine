@@ -1,0 +1,30 @@
+{
+ "id": "codechef-ic26bm",
+ "platform": "codechef",
+ "title": "Off With Their Heads",
+ "slug": "ic26bm",
+ "source_url": "https://www.codechef.com/problems/IC26BM",
+ "source_topic": "ICPC / 2026 Preliminary Online - Post-Contest",
+ "source_text": "You are given a multiset of binary strings, each of length $2$. It contains $c_{00}$ copies of `00`, $c_{01}$ copies of `01`, $c_{10}$ copies of `10`, and $c_{11}$ copies of `11`. Let $n=c_{00}+c_{01}+c_{10}+c_{11}$. While the multiset contains more than one string, you must perform the following operation: 1. Choose two distinct occurrences of strings $A$ and $B$ in the multiset, in this order. Their contents may be identical. 2. Concatenate $A$ and $B$, and delete the first character of the resulting string. 3. Remove the chosen occurrences of $A$ and $B$ from the multiset and insert the resulting string. After exactly $n-1$ operations, one string remains. Find the lexicographically smallest possible final string. --- A binary string $p$ is said to be lexicographically smaller than another binary string $q$ if one of the two following conditions holds: - $p$ is a prefix of $q$ that is not $q$ itself; or - There exists an index $i$ such that $p_j = q_j$ for $1 \\le j \\lt i$, and also $p_i = 0$ and $q_i = 1$. Input The first line contains a single integer $t$ — the number of test cases. The description of the test cases follows. Each test case consists of a single line containing four integers $c_{00}, c_{01}, c_{10}, c_{11}$ — the numbers of copies of `00`, `01`, `10`, and `11`, respectively. Output For each test case, print a single string — the lexicographically smallest possible final string. Constraints - $1 \\le t \\le 2 \\cdot 10^4$ - $0 \\le c_{00}, c_{01}, c_{10}, c_{11} \\le 3 \\cdot 10^5$ - In each test case, $c_{00}+c_{01}+c_{10}+c_{11} \\ge 1$ - The sum of $c_{00}+c_{01}+c_{10}+c_{11}$ over all test cases does not exceed $3 \\cdot 10^5$. Sample Input 4 1 0 0 0 0 0 1 1 1 1 1 1 0 3 0 2 Sample Output 00 011 00001 010101 In the first test case of the example, the multiset contains only `00`, so no operation is performed. In the second test case, choosing $A=\\texttt{10}$ and $B=\\texttt{11}$ produces `011`, which is the lexicographically smallest possible final string.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "1-10-2026",
+ "problem_author": "nishank_adm",
+ "difficulty_rating": 2580,
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCOL26POST",
+  "position": 10,
+  "problem_code": "IC26BM",
+  "replay_solves": {
+   "successful": 27,
+   "total": 112,
+   "accuracy": 28.57,
+   "replay_only": true
+  }
+ }
+}

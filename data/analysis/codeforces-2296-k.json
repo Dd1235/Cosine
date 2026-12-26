@@ -1,0 +1,44 @@
+{
+  "id": "codeforces-2296-k",
+  "title": "Kirino's Patrol",
+  "source_url": "https://codeforces.com/contest/2296/problem/K",
+  "solution": "A route is valid iff no chord between consecutive posts touches the fortress. The cap cut off by chord (i,j) grows with j and shrinks with i, so post i has a farthest allowed post reach(i), monotone in i. A chord is allowed iff its arc is below 180 degrees and the largest dot product P*u over the vertices P is less than r*cos(half arc), where u points to the middle of the arc. The extreme vertex only moves forward, so two pointers find all reach(i) in O(n+m). Post 1 is mandatory, so cut the circle there: dp[j] = min over i < j <= reach(i) of dp[i] + 2r*sin((a_j - a_i)/2), and the answer is dp at 360 degrees. Arcs below 180 degrees force at least three posts. For i < k the difference of the two candidate curves is monotone in a_j, so they cross at most once and a Li Chao tree applies. Candidate i is valid only on the segment (i, reach(i)], so it goes into O(log m) segment tree nodes with a Li Chao descent in each. Precomputed sines make each evaluation O(1). Total O(n + m log^2 m).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution passes the sample. 12,000 random cases with up to 11 posts against enumeration of all post subsets with a literal containment test: 0 mismatches. 3,400 cases with r up to 10^8 and up to 45 posts against an O(m^2) DP with 50-digit decimal chord tests: 0 mismatches, relative error below 10^-15. 2,450 cases with up to 1,300 posts against the plain O(m^2) DP: 0 mismatches. 24 inputs with m = 2*10^5 (up to 191,264 vertices) take at most 0.11 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "li-chao-tree",
+      "dp-optimization",
+      "geometry",
+      "two-pointers",
+      "segment-tree"
+    ],
+    "tags": [
+      "geometry",
+      "dynamic-programming",
+      "data-structure"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "li-chao-tree",
+      "dp-optimization",
+      "geometry",
+      "two-pointers",
+      "segment-tree"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "li-chao-tree: the candidate curves are shifted sines that cross pairwise at most once, which is all a Li Chao tree needs.\ndp-optimization: the plain DP over posts is O(m^2); the single-crossing (concave cost) property is what makes it fast.\ngeometry: the chord versus convex polygon test through the extreme vertex in the chord's normal direction.\ntwo-pointers: farthest reachable post and extreme vertex both only move forward.\nsegment-tree: every candidate is valid on a window of posts, so it is inserted on a segment of the tree (segment-add Li Chao).\nRejected convex-hull-trick: candidates are sine curves, not lines, so there is no hull of slopes.\nRejected greedy: always taking the farthest reachable post was suboptimal in 458 of 1,110 feasible random cases, and the shortest route with the fewest posts in 38 of them.\nRejected monotonic-queue-optimization: older candidates improve with distance but expire first, so a plain deque does not work.\nRejected binary-search: reach(i) could be binary searched, but two pointers are enough.\nNo instructions addressed to an AI in the statement.",
+    "skeptic": "Nothing wrong found. dp-optimization is the only label here that also brings in dynamic-programming through the family map, so it has to stay next to li-chao-tree. segment-tree is earned, not a synonym: the window (i, reach(i)] is what forces insertion on tree segments, and my solution without a Li Chao tree needed the same split. two-pointers is a required step, since both the farthest post and the extreme vertex only move forward. Considered and not added: divide-and-conquer-dp (my alternative uses a monotone argmin, but only inside that segment tree split, so it is not the usual form of the technique), monotonic-queue-optimization (I agree with the proposer: the older candidate improves later but expires first), convex-hull-trick (the candidates are sines, there is no hull of lines), rotating-calipers (the extreme vertex pointer is the two-pointer step again), binary-search (only a slower way to get reach)."
+  },
+  "skeptic_check": "Derived independently: allowed chords from post i end at a farthest post that is monotone in i, and because the chord 2r*sin(d/2) is concave in the arc, an older candidate only gains on a newer one, so two candidates cross at most once. My own solver has no Li Chao tree: reach by binary search in long double, candidates stored on the segment tree nodes covering their window, each node answered by divide and conquer on the monotone argmin. A literal brute force (every subset of posts, containment tested in 40-digit decimals, only inputs that meet the 10^-4 guarantee) agrees with mine and theirs on 4,200 cases with up to 9 posts (1,045 feasible). Mine and theirs also agree on 1,200 cases with about 300 posts, 80 with about 4,000, and 21 full-size inputs (m = 2*10^5, up to 71,555 vertices, r near 10^8) with relative difference below 10^-12, including which are -1. Their program needs at most 0.06 s against 4 s. Samples 4/4."
+}

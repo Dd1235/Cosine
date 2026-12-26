@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-2305-f",
+  "title": "Tour Guides",
+  "source_url": "https://codeforces.com/contest/2305/problem/F",
+  "solution": "Valid groups are intervals and we want the most disjoint ones, so by the usual exchange argument it is optimal to always take the valid group with the smallest right end that starts after the last taken group. Let that group end at L. A person i > L with value a_i can be inside a group of length a_i starting after L; the earliest end of such a group is max(i, L + a_i), because it must reach i and must start at L+1 or later. So the next end is min over i > L of max(i, L + a_i). Equivalently, it is the first position r with r - L >= min(a_(L+1), ..., a_r): the block after the last cut has become at least as long as its smallest value. The algorithm scans once, keeping the block length and the running minimum, and cuts whenever length >= minimum. O(n) time. Independent alternative: dp[r] = max(dp[r-1], 1 + dp[r-m]), where m is the smallest a_i among people with max(i, a_i) <= r <= i + a_i - 1, kept in a min-heap with lazy deletion, O(n log n); the smallest m is best because dp never decreases.",
+  "solution_check": {
+    "verified": true,
+    "how": "The O(n) greedy and the DP with a heap (both C++) match the sample. Both match a definition-level brute force on all 126,125 arrays with n = 1..6 and values 1..n+1 and on 40,000 random arrays with n <= 14; that brute force itself agrees with explicit enumeration of all disjoint segment sets on 4,528 small cases. Greedy equals DP + heap on 600 arrays with n = 50..600. At n = 2*10^5 (four shapes) the greedy took 0.01 s and the DP 0.05 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "interval-scheduling",
+      "dynamic-programming"
+    ],
+    "tags": [
+      "array",
+      "greedy",
+      "dynamic-programming"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "greedy",
+      "interval-scheduling",
+      "dynamic-programming"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: the shortest accepted solution is one pass that cuts as soon as block length >= running minimum.\ninterval-scheduling: valid groups are intervals and the proof is exactly 'maximum number of disjoint intervals, take the earliest end first'; the intervals are implicit (up to O(n^2) of them), hence not higher.\ndynamic-programming: the prefix DP dp[r] was implemented and verified as a full second solution, and it matches the judge tag.\nRejected two-pointers (judge tag): the last cut and the scan position are just a restart, there is no window that shrinks from the left.\nRejected heap and segment-tree (judge tag 'data structures'): a min-heap with lazy deletion makes the prefix DP O(n log n) and was verified, but the one-pass greedy needs no structure at all, so neither label describes what solves the problem.\nRejected binary-search-answer: the answer is never guessed and tested.",
+    "skeptic": "Solution and labels stand; only the summary changed. It spoke of a row of people and never said array, subarray or non-overlapping, so it missed the plain wording of the task. Checked with the repo's own BM25 over the 4168 corpus problems plus this one: 'maximum number of disjoint subarrays whose length equals an element' moves from rank 36 to 7, 'non overlapping subarrays length equals value in subarray' from 501 to 13, 'max disjoint segments containing element equal to segment length' from 117 to 1. 'queue of people guide tour group size' and 'interval scheduling greedy earliest right end' stay at 1; two queries slip a little ('groups of consecutive people group size' 6 to 8, 'greedy partition array when length reaches minimum' 21 to 28). dynamic-programming is kept as an alternative: dp[r] = max(dp[r-1], 1 + dp[r-m]) with m the smallest usable a_i is a full solution, checked with my own code. Considered and not added: heap (only finds m inside that second solution), two-pointers (judge tag; the left end jumps to the new cut, no window shrinks), exchange-argument (one standard step of the earliest-end proof)."
+  },
+  "skeptic_check": "Own C++ greedy, own prefix DP with a lazy-deletion heap, and a definition-level brute force (list every valid segment, exhaustive recursion over disjoint choices) all pass the 10 sample cases. All three agree on all 335068 arrays with n = 1..7 and values 1..min(n+1, 6), and on 60000 random arrays with n <= 16 including values of 10^9: 0 mismatches, and answers 0 to 7 all occur in the exhaustive set. Greedy and DP also agree on three n = 2*10^5 inputs (random, values 400 to 900, decreasing), at most 0.01 s each."
+}

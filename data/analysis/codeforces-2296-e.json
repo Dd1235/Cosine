@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-2296-e",
+  "title": "Enchanted Typewriter",
+  "source_url": "https://codeforces.com/contest/2296/problem/E",
+  "solution": "After the last vowel press the line starts with that vowel, and later consonants are only appended, so a string s that contains a vowel must start with one; otherwise the answer is -1. This is also sufficient. Undo the typing on a window [l, r] of s with a direction flag instead of reversing anything. Call the end where keys land the typing end. If the letter there is a consonant, remove it. If it is a vowel, the last press must have been a vowel, and after its reversal that vowel sits at the opposite end, so remove the opposite letter and flip the direction. Invariant: while the window contains vowels, the end opposite the typing end is a vowel. Consonants are always stripped until the typing end is a vowel before a flip, so after the flip that vowel is the opposite end and the invariant holds. When a single vowel is left, stripping consonants leaves only it. The removed letters in reverse order are the key presses. Every letter is removed once, so the cost is O(|s|) for a total length of 10^6.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution on the sample, with a checker that types the answer forward because many answers are valid: all 4 cases correct. Exhaustive test on 158,146 distinct strings (alphabet AEBC up to length 8, AIOBCD up to length 6, AB up to length 13) against the exact set of strings obtained by typing every key sequence: 0 mismatches, 77,410 of them impossible. 2,000 random strings up to length 200 over the full alphabet: 0 failures. Two inputs of length 10^6 ran in under 0.01 s and their outputs were confirmed by forward simulation. A second version with a deque and a flip flag had 0 mismatches on 103,762 strings."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "constructive-algorithm",
+      "two-pointers",
+      "simulation",
+      "deque"
+    ],
+    "tags": [
+      "string",
+      "constructive-algorithm",
+      "two-pointers",
+      "simulation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "constructive-algorithm",
+      "two-pointers",
+      "simulation",
+      "deque"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "constructive-algorithm: any valid key sequence is accepted, and the proof that a leading vowel is enough is the construction itself.\ntwo-pointers: the remaining window [l, r] closes in from both ends, and each step decides which end to move by looking at the end letters.\nsimulation: the typing process is run backwards, with a direction flag replacing the O(n) reversal.\ndeque: the same undo written with a deque and a flip flag also solves it (I ran it); lower confidence because two indices are enough. The corpus problem String Formation uses the same trick and carries this label.\nRejected greedy: stripping consonants first is a tie-break justified by an invariant, there is no optimisation.\nRejected palindrome and string-matching: the reversal is only an operation, nothing is compared or matched.\nThe statement comes from a PDF, so 104 and 106 are 10^4 and 10^6.",
+    "skeptic": "Nothing wrong found. The rule 'no vowel, or a leading vowel' is both necessary and sufficient, and the invariant holds: stripping consonants before each flip leaves a vowel at the end that becomes the front. When a leading vowel and a trailing consonant are both removable there is a real choice, and stripping the consonant first is always safe; that is why greedy was considered, but nothing is optimised, so it stays out. deque at 0.4 is right: the same undo with a deque and a flag is what many would write, and the corpus's String Formation (atcoder-abc158-d) carries simulation, two-pointers and deque. Considered and not added: palindrome, string-matching (nothing is compared)."
+  },
+  "skeptic_check": "Exact backward search that tries both possible last presses, compared with the proposer's program and my own recursion (s = v R C with C the consonant suffix, T(s) = T(reverse R) + v + C) on all 63,686 strings over AB up to length 14, AEBC up to 7 and UIOXYZ up to 5: same feasibility (31,219 impossible), and every printed answer types back to s under a literal forward simulation. Same on 4,500 random strings up to length 301 over the full alphabet (3,064 possible). Sample passes (AB, -1, RHYTHM, OCIN are valid). Inputs of length 10^6 (all vowels, alternating, all consonants, random) take under 0.02 s and were checked forward."
+}

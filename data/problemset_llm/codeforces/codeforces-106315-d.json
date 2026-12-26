@@ -1,0 +1,34 @@
+{
+  "id": "codeforces-106315-d",
+  "title": "Magical Flower Garden",
+  "slug": "106315-d-magical-flower-garden",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106315/problem/D",
+  "source_topic": "ICPC / Dhaka Online Round 2025",
+  "source_tags": [],
+  "statement": "Given an array of up to 10^5 integers below 2^30 and up to 10^5 operations, either OR a value into the leftmost element whose popcount is exactly p, or print the sum over all subarrays of length times maximum popcount. Popcounts only grow, up to 30, so on each threshold level the runs of smaller elements only split, kept by ordered sets or a segment tree.",
+  "tags": [
+    "array",
+    "data-structure",
+    "bit-manipulation"
+  ],
+  "patterns": [
+    "ordered-set",
+    "segment-tree",
+    "contribution-technique",
+    "bit-manipulation",
+    "offline-queries"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798324315,
+    "pattern_confidence": {
+      "ordered-set": 0.8,
+      "segment-tree": 0.75,
+      "contribution-technique": 0.7,
+      "bit-manipulation": 0.55,
+      "offline-queries": 0.45
+    }
+  }
+}

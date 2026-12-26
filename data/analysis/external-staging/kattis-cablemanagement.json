@@ -1,0 +1,24 @@
+{
+ "id": "kattis-cablemanagement",
+ "platform": "kattis",
+ "title": "Cable Management",
+ "slug": "cablemanagement",
+ "source_url": "https://open.kattis.com/problems/cablemanagement",
+ "source_topic": "ICPC / 2026 Pacific Northwest Regional",
+ "source_text": "There are $n$ data centers in the plane that you would like to connect up so that each pair can talk to each other. To do so, you are allowed to lay down infinite-length axis-aligned lines (cables). A data center is attached to a cable if it lies on that cable. Two data centers are connected if one can follow some sequence of cables to go between the two (if two cables intersect, then they form a connection at their intersection point). What is the minimum number of cables you need to connect all pairs of data centers? Input The first line of input contains a single integer $T$ $(1 \\le T \\le 100)$ , representing the number of test cases. The descriptions of $T$ test cases follow. Each test case starts with a line containing a single integer $n$ $(2 \\le n \\le 10^5)$ , the number of data centers. The next $n$ lines each describe one data center. Each line contains two integers, $x$ and $y$ $(-10^9 \\le x, y \\le 10^9)$ , indicating that the data center is located at $(x, y)$ . No two data centers in the same test case are at the same location. The sum of $n$ over all test cases will not exceed $10^5$ . Output For each test case, output the minimum number of cables you need to connect all pairs of data centers. Sample Input 1 Sample Output 1 3 4 1 1 1 2 2 1 2 2 3 1 1 1 2 2 2 4 6 1 6 2 1 7 2 7 3 2 2",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 6.0,
+  "label": "hard",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:18:26+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC Pacific Northwest Regional",
+  "position": 4,
+  "full_solves": 6
+ }
+}

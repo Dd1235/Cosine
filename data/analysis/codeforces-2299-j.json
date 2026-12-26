@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2299-j",
+  "title": "Ranking LLMs",
+  "source_url": "https://codeforces.com/contest/2299/problem/J",
+  "solution": "Write model i as the interval [l_i, h_i] with l_i = r_i - e_i and h_i = r_i + e_i. Scores are chosen independently, so each extreme is reached by one obvious choice. The best rank of i comes from giving i its highest score and every other model its lowest: min rank = 1 + #{j : l_j > h_i}. The worst rank comes from giving i its lowest score and every other model its highest: max rank = 1 + #{j != i : h_j > l_i}. Both counts are strict because a tie does not push a model down. Sort all l values and all h values once and answer both counts with one upper_bound (binary search) per model. In the second count model i counts itself exactly when h_i > l_i, that is when e_i > 0, so subtract one in that case. In the first count i never counts itself because l_i <= h_i. Finally sort the models by name, comparing ASCII codes, and print. The cost is O(n log n) for sorting and searching plus string comparisons on names of at most 50 characters, for a total n of 3*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution reproduces the worked sample exactly. Stress: 3600 random tests (n <= 5, scores up to 9, error up to 2, names over the alphabet AZaz09_-.) against an independent Python brute force that enumerates every combination of scores and records the smallest and largest rank of each model: 0 mismatches, including output order. Worst case: n = 3*10^5 with 50-character names sharing a 44-character prefix runs in 0.12 s, and 3*10^5 tests of size 1 run in 0.01 s, against a 5 s limit."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "sorting",
+      "binary-search"
+    ],
+    "tags": [
+      "array",
+      "sorting",
+      "string"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "sorting",
+      "binary-search"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "sorting: the interval endpoints are sorted into two arrays that answer both counts, and the output itself has to be sorted by name.\nbinary-search: each rank bound is one upper_bound count on a sorted endpoint array.\nRejected two-pointers and line-sweep: a merged sweep over the endpoints would also give the counts, but it needs an extra sort of the queries and is not what anyone would write.\nRejected binary-search-answer: nothing is searched over the answer.\nRejected interval-scheduling and interval-union: the intervals are score ranges that are only counted, never selected or merged.\nRejected greedy: choosing the extreme scores is a one-line observation, not a greedy algorithm. The judge tag brute force does not fit, since n is 3*10^5.\nNo text in the statement addressed to an AI.",
+    "skeptic": "No defects found. Both labels are the actual algorithm: sort all low ends and all high ends, then one upper_bound per model for each bound. The subtraction of one when e > 0 (the model counting itself) is right, and so is the strict comparison for ties. Considered and not added: two-pointers (sorting the models by high end and by low end and moving one pointer through the opposite list gives the same counts, and my check does it that way, but it costs two more sorts by index and is not what the problem teaches), line-sweep (the same sweep under another name), lexicographic-order (only the output order, a plain sort of names). The judge tag brute force does not fit n = 3*10^5. Summary queries such as 'minimum and maximum possible rank with score intervals' put it at rank 1 in an offline copy of the search."
+  },
+  "skeptic_check": "Two programs of my own: a definition check that tries every combination of integer scores and records the smallest and largest rank of each model, and a merged sweep over endpoints sorted by low and by high end (no binary search). Sample output matches. 12,000 random tests (n <= 6, scores up to 8, errors up to 2, names over upper case, lower case, digits, '-', '_', '.') agree between the definition, my sweep and the proposed program, including line order. The sweep and the proposed program also agree on six random inputs with n = 300,000 and 50-character names and scores up to 10^9, and on six with n = 1000."
+}

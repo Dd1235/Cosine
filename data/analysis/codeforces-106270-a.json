@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-106270-a",
+  "title": "Mission Hexa",
+  "source_url": "https://codeforces.com/gym/106270/problem/A",
+  "solution": "In axial coordinates, one of the six 60-degree sectors holds the cells (a, b) of layer x with a >= 1, b >= 0, a + b = x. A ray hits exactly the positive multiples of one primitive vector, so the minimum number of shots is the number of cells with gcd(a, b) = gcd(a, x) = 1. Each sector has phi(x) of them in layer x, so the first answer is 6 * (phi(1) + ... + phi(n)): a linear sieve up to 10^6 plus running totals answers each test in O(1). For the second answer, the layer x of cell k is the smallest x with 3x(x+1) >= k. Its offset from the topmost cell is p = k - 3x(x-1) - 1. The topmost cell is a corner and corners repeat every x cells, so r = p mod x is the distance from a corner; the numbering direction only mirrors r to x - r. A shortest path uses x moves in two neighbouring directions, r of one kind, so there are C(x, r) paths, read from factorial tables. Total: O(N) precomputation for N = 10^6 and O(log n) per test for 10^5 tests.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution passes the sample (3 of 3 lines). Compared with an independent brute force that builds the hive from hexagon coordinates, numbers cells by angle from the topmost cell (alternating direction), groups cells on the same ray by exact cross and dot products, and counts shortest paths by BFS: all 3,354 pairs (n, k) with n = 2..14 and all 9,846 pairs with n = 25, 31, 40 agree. A second Python derivation (different phi sieve, isqrt layer lookup, modular power for the inverse) agrees on two files of 100,000 large tests (n up to 10^6, including layer ends and corners). Worst case t = 10^5, n = 10^6 runs in 0.06 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "number-theory",
+      "combinatorics",
+      "sieve"
+    ],
+    "tags": [
+      "math",
+      "number-theory",
+      "combinatorics"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "number-theory",
+      "combinatorics",
+      "sieve"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "number-theory: half of the answer is counting visible lattice points (coprime pairs) with Euler's totient function; there is no canonical totient label, so the summary names it.\ncombinatorics: the other half is a direct count of lattice paths on a hex grid, one binomial coefficient C(layer, offset).\nsieve: phi must be computed for every value up to 10^6, which is what makes 10^5 tests possible.\nRejected prefix-sum: one running total over phi, scaffolding.\nRejected modular-inverse: only the usual inverse factorial table for the binomial.\nRejected binary-search: it only locates the layer of cell k, and an integer square root does the same.\nRejected bfs / shortest-path / grid-dp: up to 3*10^12 cells, so no traversal is possible; the path count is a closed form.\nRejected geometry: no computational geometry is left once directions become coprime pairs.\nNo text addressed to an AI in the statement.",
+    "skeptic": "Solution and labels stand; only the summary changed. The old one asked for rays that 'hit every cell', but a shot counts only if it passes exactly through a cell's center, and that condition is what turns the problem into coprime directions. It also left out the usual name of that reduction, visible lattice points, and the word phi. In an offline copy of the search 'visible lattice points' goes from rank 27 to 8, 'number of shortest paths in a hexagonal grid' from 2 to 1 and 'prefix sum of phi' from outside the top 100 to 34; 'number theory combinatorics hexagon' drops from 2 to 5. I wrote the queries, so read them as a sanity check, not a benchmark. Considered, not added: mobius-inversion (I ran it: same count, but 0.78 s for 10^5 tests with n = 10^6 against a 1 s limit, a detour next to O(1) lookups in a totient table), prefix-sum (one running total over phi), modular-inverse (only inside the binomial), geometry (nothing geometric is computed once rays are coprime pairs). No text addressed to an AI in the statement."
+  },
+  "skeptic_check": "My own brute force builds the hive from the recursive layer definition, walks every ring from its topmost cell in the stated direction, counts shortest paths layer by layer and counts exact ray directions. The proposed program and my own (phi from smallest prime factors, layer by square root, inverse table) match it on all 12,138 pairs (n, k) with n = 2 to 22 and all 22,326 pairs with n = 60 and 61. The sample passes. Both programs agree on 5 files of 100,000 tests with n up to 10^6, ring ends and corners included, and the shot count for n = 10^6 (1823781314352 before the modulus) also comes out of a Mobius count of coprime pairs. Worst case t = 10^5, n = 10^6: 0.04 s against a 1 s limit."
+}

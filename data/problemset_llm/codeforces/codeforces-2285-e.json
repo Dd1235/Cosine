@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2285-e",
+  "title": "Arithmetic Subarray",
+  "slug": "2285-e-arithmetic-subarray",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2285/problem/E",
+  "source_topic": "Codeforces / Contest 2285",
+  "source_tags": [
+    "data structures",
+    "greedy",
+    "implementation",
+    "sortings",
+    "two pointers"
+  ],
+  "statement": "Given an array and k up to 1500, with n*k at most 10^7, change at most k elements to any integers to maximize the length of a subarray with constant consecutive difference (an arithmetic progression). Consecutive unchanged elements are at most k+1 apart, so enumerate those pairs, group them by line (slope and intercept), and slide two pointers along each line to keep the most points with <= k gaps.",
+  "tags": [
+    "array",
+    "two-pointers",
+    "data-structure",
+    "math"
+  ],
+  "patterns": [
+    "two-pointers",
+    "sliding-window",
+    "hash-map"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "two-pointers": 0.85,
+      "sliding-window": 0.7,
+      "hash-map": 0.5
+    }
+  },
+  "difficulty": 2500
+}

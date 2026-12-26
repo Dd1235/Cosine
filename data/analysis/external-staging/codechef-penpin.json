@@ -1,0 +1,29 @@
+{
+ "id": "codechef-penpin",
+ "platform": "codechef",
+ "title": "Penny Pinching",
+ "slug": "penpin",
+ "source_url": "https://www.codechef.com/problems/PENPIN",
+ "source_topic": "ICPC / Kanpur Regional 2025",
+ "source_text": "For an array $b = [b_1, b_2, \\ldots, b_{m}]$ of length $m$ and a binary string $t$ of length $p$ such that $p < m$, we define $\\text{score}(b, t)$ as follows. Iterate $i = 1, 2, \\ldots, p$ in order. - If $t_i = 0$, delete $b_1$ from $b$. - Otherwise, delete $b_2$ from $b$. - The remaining elements are then re-indexed to start from $1$. After all elements of $t$ have been processed, $b$ will have exactly $(m - p)$ elements remaining. $\\text{score}(b, t)$ is defined to be the minimum among these remaining elements. You would like to have a higher score. To achieve that, you can perform the following operation: - Choose an index $i$ and flip $t_i$ (i.e. change $0$ to $1$ and vice versa). This operation can be done however many times you like (including $0$). After performing all the flip operations you would like, you will receive coins equal to $(\\text{score}(b, t) - k)$, where $k$ denotes the number of flip operations performed. Essentially, each flip operation costs one coin. Note that $\\text{score}(b, t)$ here is computed based on the string $t$ after *all* the flips have been applied to it. We then define $f(b, t)$ to be the maximum number of coins you can receive as a result of performing the above operation optimally, given that you can freely choose the number of flips to perform and the indices to perform them on. --- You're given an array $a$ of length $n$ and a binary string $s$ of length $n-1$. For each $i \\in [1, n-1]$, compute the value of $f(a, s[1, i])$, where $s[1, i] = s_1s_2\\ldots s_i$ denotes the prefix of $s$ of length $i$. Each $f(a, s[1, i])$ value is to be computed independently - that is, for each $i$, assume that you start with the initial array $a$ and a fresh copy of the string $s[1, i]$. Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists of three lines of input. - The first line of each test case contains a single integer $n$ — the length of the array $a$. - The second line contains $n$ space-separated integers $a_1, \\ldots, a_n$. - The third line contains a binary string $s$ of length $n-1$. Output For each test case, output $n-1$ space-separated integers — the values of $f(a, s[1, 1])$, $f(a, s[1, 2])$, $\\ldots$, $f(a, s[1, n-1])$ in order. Constraints - $1 \\leq t \\leq 2\\cdot 10^4$ - $2 \\leq n \\leq 2\\cdot 10^5$ - $1 \\le a_i \\le 10^9$ - $s$ is a binary string of length $n-1$ - The sum of $n$ over all test cases won't exceed $2\\cdot 10^5$. Sample Input 4 2 5 8 0 3 9 3 1 01 4 1 4 2 4 010 8 1 5 3 10 6 4 14 9 1100101 Sample Output 8 1 8 2 4 4 2 3 4 4 8 9 14 **Test case $1$:** We have only $a = [5, 8]$ and $s = \\texttt{0}$. Since $s_1 = 0$, the first element of $a$ must be deleted, leaving us with $a = [8]$. It's optimal to leave it at this and not do anything. **Test case $2$:** We have $a = [9, 3, 1]$ and $s = \\texttt{01}$. - For $i = 1$, we consider the string $\\texttt{0}$. - If no flips are performed, the resulting array is $[3, 1]$, and we receive $1-0=1$ coin. - If we flip the only character and the string $\\texttt{1}$, the resulting array is $[9, 1]$ instead, and we receive $1-1 = 0$ coins. - Performing more than one flip is clearly suboptimal. So, the answer for $i = 1$ is $\\max(1, 0) = 1$. - For $i = 2$, we consider the string $\\texttt{01}$. - Here, it is optimal to spend one operation and turn the string into $\\texttt{11}$. This turns the resulting array into $[9]$, giving us $9-1 = 8$ coins which is the largest we can obtain.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "22-12-2025",
+ "problem_author": "nishank_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCKANRP25",
+  "position": 7,
+  "problem_code": "PENPIN",
+  "replay_solves": {
+   "successful": 23,
+   "total": 78,
+   "accuracy": 29.49,
+   "replay_only": true
+  }
+ }
+}

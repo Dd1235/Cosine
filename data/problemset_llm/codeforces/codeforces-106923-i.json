@@ -1,0 +1,34 @@
+{
+  "id": "codeforces-106923-i",
+  "title": "Prime Pairs",
+  "slug": "106923-i-prime-pairs",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106923/problem/I",
+  "source_topic": "ICPC / Kanpur Regional 2026",
+  "source_tags": [],
+  "statement": "The task is to construct n distinct integers in [1, 10^6] with at least x pairs whose sum is prime; the only tests are n=3, x=2 and n=5000, x=2200000, about 17.6 percent of pairs. One solution sieves primes and greedily keeps numbers with enough prime sums to those chosen; another picks odd and even numbers from residue classes mod 3 and 5 whose sums avoid small prime divisors.",
+  "tags": [
+    "number-theory",
+    "constructive-algorithm",
+    "greedy",
+    "math"
+  ],
+  "patterns": [
+    "constructive-algorithm",
+    "greedy",
+    "sieve",
+    "modular-arithmetic",
+    "number-theory"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "constructive-algorithm": 0.92,
+      "greedy": 0.75,
+      "sieve": 0.65,
+      "modular-arithmetic": 0.65
+    }
+  }
+}

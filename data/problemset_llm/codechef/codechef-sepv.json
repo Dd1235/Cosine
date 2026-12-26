@@ -1,0 +1,28 @@
+{
+ "id": "codechef-sepv",
+ "title": "Vertex Separation",
+ "slug": "sepv",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/SEPV",
+ "source_topic": "ICPC / Chennai Regional 2025",
+ "source_tags": [],
+ "statement": "Given n, m and k (sums of n and m up to 2*10^5), build a simple connected graph with n vertices, m edges and exactly k separable vertices, or print -1. A vertex is separable if two simple paths to some other vertex differ in length by at least 2. Any cycle of length >= 4 makes every vertex separable; otherwise the graph is a cactus of triangles and bridges.",
+ "tags": [
+  "graph",
+  "constructive-algorithm"
+ ],
+ "patterns": [
+  "constructive-algorithm"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "constructive-algorithm": 0.95
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

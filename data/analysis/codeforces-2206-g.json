@@ -1,0 +1,35 @@
+{
+  "id": "codeforces-2206-g",
+  "title": "Extra Transition",
+  "source_url": "https://codeforces.com/contest/2206/problem/G",
+  "solution": "Add a reference edge between 1 and n. The first condition says the result is biconnected; the second (no two inner levels met in both orders) then says it has no K4 minor, so the network is two-terminal series-parallel between 1 and n. Test this by reduction: repeatedly splice out an inner vertex of degree 2, joining its neighbours, and merge parallel edges; the network is well-designed iff only the edge 1-n remains. An absent edge (i,j) can be added iff i and j lie on a common series cycle, an S node of the SPQR tree. So each virtual edge that is a series chain stores the sum and the sum of squares of its inner weights; splicing adds them. When a chain with ends u,v is closed by a parallel edge, its cycle is final and contributes all pairs, (sum^2 - squares)/2 over inner vertices plus u and v, minus the pair (u,v), which the surrounding cycle counts once. The last edge 1-n is handled the same way but keeps its pair. Finally subtract w_a*w_b for every existing edge. A hash map finds parallel edges: expected O(n + m) time for n, m up to 200000.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 reduction passes the sample (4, bad, 23336). Brute force from the raw definition (enumerate every simple path from 1 to n, record both orders of each pair, repeat after adding each absent edge): identical output on all 1893730 connected labelled graphs with 3 to 7 vertices with random weights (122486 of them well-designed), and on 18000 random, partly perturbed series-parallel graphs with n 8 to 12 (14452 well-designed): 0 mismatches. Worst cases (one 200000-vertex cycle, K(2,n), random nested networks, 50000 tiny tests, fan) run in at most 0.11 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "counting"
+    ],
+    "tags": [
+      "graph",
+      "combinatorics"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "counting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "The central technique, series-parallel (treewidth 2, SPQR) reduction by contracting degree-2 vertices, has no name in the canonical list, so it is spelled out in the summary instead of being forced into a wrong label. counting: the second task is a weighted pair count per series cycle from the sum and sum of squares, with duplicates and existing edges removed. Rejected articulation-points (also the alias target of biconnected components): biconnectivity is only the first condition, the reduction covers it, and no low-link pass is run; it does not solve the problem. Rejected graph-modeling: the input already is the graph. Rejected hash-map and stack: lookup of parallel edges and a worklist, scaffolding. Rejected tree-dp: values are folded along the decomposition while reducing, but no tree is given or built. Rejected topological-sort: degree-2 peeling only resembles it. Rejected union-find: chains carry sums on the edge, no set merging. No text addressed to an AI in the statement.",
+    "skeptic": "Solution and label stand; only the summary changed. It said the two conditions mean the graph is series-parallel, which leaves out half of the test: with edge (1,n) added the graph must also be biconnected. That is the first thing people would search for here, and with one generic label the summary has to carry the findability, so both words are now in it next to SPQR tree. No canonical label names series-parallel reduction, so counting (weighted pair counting per series cycle) is all the list offers honestly. Considered and not added: articulation-points, the alias target of biconnected components (no low-link pass is needed and running one settles only the first condition), tree-dp (sums are folded along the decomposition, but no tree is given or built), topological-sort, queue and hash-map (worklist and parallel-edge lookup), graph-modeling (the input already is the graph), contribution-technique (the pairs are counted per cycle by one formula)."
+  },
+  "skeptic_check": "Wrote a brute force from the raw definition (all simple paths from 1 to n, both orders recorded, repeated for every absent edge) and a naive checker that reruns the reduction after each added edge. The proposer's program matches the sample (4, bad, 23336), the raw definition on all 27474 connected labelled graphs with 3 to 6 vertices (4324 good) and on 20000 random, partly perturbed series-parallel networks with n from 5 to 10 (16731 good), and the naive checker on 3000 with n from 11 to 40: 0 mismatches. Both claims behind it were tested separately on the same 27474 graphs: well-designed equals biconnected plus treewidth at most 2 once edge (1,n) is added, and the addable pairs are exactly the pairs sharing a series polygon; 0 violations. My own full solver, which counts non-adjacent polygon pairs instead, agrees on 20000 more small networks, on 6 large shapes (n or m near 200000, also with all weights 5000) and on 50000 tiny tests; the proposer's program needs at most 0.13 s."
+}

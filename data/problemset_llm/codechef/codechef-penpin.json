@@ -1,0 +1,31 @@
+{
+ "id": "codechef-penpin",
+ "title": "Penny Pinching",
+ "slug": "penpin",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/PENPIN",
+ "source_topic": "ICPC / Kanpur Regional 2025",
+ "source_tags": [],
+ "statement": "Given an array and a binary string (n up to 2*10^5) where 0 deletes the first remaining element, 1 deletes the second, and each bit flip costs 1, the task is to maximize the minimum remaining element minus flips for every string prefix. One front element a_j and a fixed suffix survive, so min(a_j, suffix minimum) minus its flip cost is maximized with a lazy-deletion heap or monotonic stack.",
+ "tags": [
+  "array",
+  "string",
+  "data-structure"
+ ],
+ "patterns": [
+  "heap",
+  "monotonic-stack"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "heap": 0.82,
+   "monotonic-stack": 0.65
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

@@ -1,0 +1,38 @@
+{
+  "id": "leetcode-earliest-signal-activation-times",
+  "title": "Earliest Signal Activation Times",
+  "source_url": "https://leetcode.com/problems/earliest-signal-activation-times/",
+  "solution": "Treat each signal as an event (arrival time, node). There is at most one edge per ordered pair and each node fires once, so every arrival at v comes from a different incoming neighbor, and v activates exactly at its requiredSignals[v]-th arrival. Run Dijkstra's algorithm on these events: fire node 0 at time 0, keep a min-heap of arrivals and repeatedly pop the earliest one. If the node is already active, ignore it; otherwise increment its counter, and when the counter reaches requiredSignals[v] set ans[v] to the popped time and push time + delay for each outgoing edge. Delays are positive, so signals created later always arrive after the current time; events are processed in true chronological order and each activation time is final. Nodes that never collect enough arrivals, including nodes waiting on each other in a cycle, stay -1. With every requirement equal to 1 this is ordinary Dijkstra. Each edge is pushed at most once: O((n + m) log m) time and O(n + m) memory for n, m = 10^5, with times up to about 10^14.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution: 4/4 worked samples; 8000 random directed graphs (n 2-8, cycles allowed, delays 1-9) matched a literal unit-step clock simulation that tracks the set of senders heard by each node, 0 mismatches; 1993 cases activate a node whose requirement is at least 2 and 5565 contain a node that never activates. Chain, star and dense bipartite graphs with n = 10^5 and about 10^5 edges ran in about 0.03 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "dijkstra",
+      "heap"
+    ],
+    "tags": [
+      "graph",
+      "shortest-path",
+      "heap"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "dijkstra",
+      "heap"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "dijkstra: nodes are settled in increasing time order and edges are relaxed on settling; the only change is settling on the k-th pop instead of the first.\nheap: the solution can equally be read as an event simulation driven by a priority queue of arrival times, so someone practising heaps should find it.\nshortest-path kept as a topic tag only: it is the broad family of dijkstra, and for a requirement k > 1 the activation time is a k-th arrival, not the length of a shortest path.\nRejected topological-sort: counting arrivals looks like Kahn's algorithm, but the graph may contain cycles and order is decided by time.\nRejected bfs: delays are weighted up to 10^9. Rejected order-statistics: the k-th arrival falls out of the pop order, nothing is selected.",
+    "skeptic": "Solution, labels and tags stand; only the summary changed. The old text said 'k-th arrival' without ever defining k, and it left out the event-simulation reading that the proposal itself gives as the reason for the heap label. In the repo's BM25 index (corpus plus staged proposals) 'event simulation priority queue' moves from 121st to 10th and 'event simulation graph' from 618th to 13th. Of 12 probe queries 4 improved, 8 were unchanged and none got worse. shortest-path is rightly a tag only: for k > 1 the activation time is not a shortest-path length. Agree with rejecting topological-sort, since cycles are allowed and time decides the order. Nothing in the statement is addressed to an AI."
+  },
+  "skeptic_check": "Derived independently before reading the proposal. The reference uses no event order: activation times are the unique solution of t[v] = k-th smallest of t[u]+d over incoming edges (unique because delays are positive), iterated from infinity. My own k-th-pop Dijkstra matches it on 20,000 random graphs (n<=10, cycles, delays to 10^9) and 60 graphs with n=200 and about 3,800 edges; the 4 samples pass. The proposer's binary matches it on 5,000 more graphs. Claims checked: on 1,794 graphs with every requirement 1 the result equals Bellman-Ford distances; each edge is pushed at most once; times reach 99999000000000. Plain Dijkstra that ignores k is wrong on 13,957 of the 20,000. n and m near 10^5 run in under 10 ms."
+}

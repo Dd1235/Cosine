@@ -1,0 +1,35 @@
+{
+  "id": "leetcode-minimum-steps-to-target-cell",
+  "title": "Minimum Steps to Target Cell",
+  "slug": "minimum-steps-to-target-cell",
+  "platform": "leetcode",
+  "source_url": "https://leetcode.com/problems/minimum-steps-to-target-cell/",
+  "source_topic": "LeetCode / Weekly Contest 531",
+  "difficulty": "Medium",
+  "acceptance_rate": 54.9,
+  "source_tags": [],
+  "statement": "Given an m x n grid with m*n up to 10^5, each cell holding a 4-bit mask of open sides (up, right, down, left), find the fewest steps from outside to a target cell, or -1. Entry is only through a boundary cell whose outward side is open, and entering or moving costs 1. Run multi-source BFS from all entrances, or BFS from the target to the nearest opening.",
+  "tags": [
+    "graph",
+    "matrix",
+    "bfs",
+    "shortest-path"
+  ],
+  "patterns": [
+    "multi-source-bfs",
+    "bfs",
+    "grid-traversal",
+    "shortest-path"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "multi-source-bfs": 0.88,
+      "bfs": 0.97,
+      "grid-traversal": 0.7,
+      "shortest-path": 0.65
+    }
+  }
+}

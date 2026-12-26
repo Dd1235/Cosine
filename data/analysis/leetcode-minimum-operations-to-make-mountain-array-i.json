@@ -1,0 +1,40 @@
+{
+  "id": "leetcode-minimum-operations-to-make-mountain-array-i",
+  "title": "Minimum Operations to Make Mountain Array I",
+  "source_url": "https://leetcode.com/problems/minimum-operations-to-make-mountain-array-i/",
+  "solution": "For n < 3 the answer is -1; otherwise a mountain is always reachable. Let L[i][v] be the minimum cost to make nums[0..i] strictly increasing with last value v >= 1: L[i][v] = |nums[i] - v| + min over u < v of L[i-1][u]. A running prefix minimum makes each transition O(1). Some optimal array never exceeds max(nums) + n, so v goes up to 2000. The same DP on the reversed array gives R[i][v] for the decreasing suffix. Joining at an interior peak p of height v counts nums[p] twice, so the answer is the minimum of L[p][v] + R[p][v] - |nums[p] - v|. That is O(n * (max + n)), about 4 * 10^6 states. A faster alternative is slope trick: as a function of an upper bound on the last value the prefix cost is convex piecewise linear, and a max-heap of breakpoints nums[i] - i maintains it with at most one pop per element (extra breakpoints at 1 enforce positivity). The best peak height is max(nums[p], second largest breakpoint of both sides), so the total is O(n log n).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17: all 4 samples pass with both the value-indexed DP and the heap slope trick. Both match a brute force over every mountain array on 13,900 random arrays (n = 3..7) and on all 3,905 arrays with n <= 5 and values 1..5. DP and slope trick also agree on 400 random arrays with n <= 62 and 5 arrays with n = 1000. Worst time at n = 1000, values up to 1000: DP 0.006 s, slope trick 0.0001 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "dynamic-programming",
+      "slope-trick",
+      "heap"
+    ],
+    "tags": [
+      "array",
+      "dynamic-programming",
+      "heap"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "dynamic-programming",
+      "slope-trick",
+      "heap"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "dynamic-programming: dp over (index, last value) from both ends, joined at the peak; the bounds of 1000 on n and on values are set for it and no narrower canonical dp name fits. slope-trick: L1 cost to a strictly monotone sequence is the textbook case; I implemented the full O(n log n) version including the peak join and it matches the brute force. heap: it stores the breakpoints in that alternative (push, pop the top if larger, push again), so it is listed last with low confidence. Rejected greedy: the only greedy-looking method I have is the heap one, and that is slope trick. Rejected longest-increasing-subsequence: values may change, elements are not removed. Rejected dp-optimization and prefix-sum: a running prefix minimum is a one-line helper. Rejected ternary-search: cost is convex in the peak height, but the minimum is read off directly.",
+    "skeptic": "The positivity rule and the strict peak are the two places this could break; both are handled. slope-trick is earned: it solves the whole problem including the peak join, not just one side. heap is the engine of that method and the corpus already pairs the two labels (codeforces-2258-f); low confidence 0.4 is right. Considered and not added: greedy, ternary-search (cost is convex in the peak height but the optimum is read off directly), prefix-sum (running minimum only), longest-increasing-subsequence."
+  },
+  "skeptic_check": "Derived independently in two ways: DP over (index, final value) with prefix minima from both ends, and an O(n log n) max-heap slope trick with targets clamped at 1, where peak p costs left + right + max(0, 1 + larger heap top - nums[p]). Both pass 4/4 samples and equal a full enumeration of all mountain arrays on 11216 inputs (every array for n=3 values 1-8, n=4 values 1-6, n=5 values 1-5, n=6 values 1-4, n=7 values 1-3). The proposer's DP and slope trick agree with my two on 20000 random arrays (n <= 40) and 60 arrays with n about 1000. The slope trick has no height cap and still matches the DP capped at max + n, which supports that bound. Worst DP time at n = 1000 is about 6 ms."
+}

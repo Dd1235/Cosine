@@ -34,6 +34,7 @@ const TYPES = new Set([
   // of these, so a fortnight in nobody could say whether they were used.
   "collection_added",
   "collection_removed",
+  "contest_facet",
   "similar_opened",
   "cses_level_set",
   "help_opened",
@@ -99,6 +100,9 @@ function cleanProps(type, raw = {}) {
     if (Number.isInteger(n) && n >= 0 && n <= 100000) p.of = n;
   } else if (type === "collection_added" || type === "collection_removed") {
     p.collection = clip(raw.collection, 120);
+  } else if (type === "contest_facet") {
+    p.facet = clip(raw.facet, 20);
+    p.value = clip(raw.value, 60);
   } else if (type === "contest_viewed") {
     p.collection = clip(raw.collection, 120);
     // Only the true case is worth a row: it separates "opened the page" from

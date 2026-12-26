@@ -1,0 +1,30 @@
+{
+ "id": "codechef-rgg",
+ "title": "Red Green Game",
+ "slug": "rgg",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/RGG",
+ "source_topic": "ICPC / Amritapuri Regional 2025",
+ "source_tags": [],
+ "statement": "Two players alternately remove one ball from x red and y green balls (x, y up to 10^9), and taking a green ball flips that player's own color between red and green. The first player maximizes and the second minimizes how many players end green. A mirror strategy of copying the opponent splits the greens evenly, so the score depends only on y mod 4.",
+ "tags": [
+  "game-theory",
+  "math"
+ ],
+ "patterns": [
+  "game-theory",
+  "parity-argument"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "game-theory": 0.97,
+   "parity-argument": 0.9
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

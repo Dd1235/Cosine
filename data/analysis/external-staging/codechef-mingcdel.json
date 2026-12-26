@@ -1,0 +1,29 @@
+{
+ "id": "codechef-mingcdel",
+ "platform": "codechef",
+ "title": "Deletion Minimization",
+ "slug": "mingcdel",
+ "source_url": "https://www.codechef.com/problems/MINGCDEL",
+ "source_topic": "ICPC / Chennai Regional 2025",
+ "source_text": "An array $c$ of length $m$ is said to be $k$-*good* if it can be rearranged to get an array $b$ such that $$ \\gcd(|b_1 - b_2|, |b_2 - b_3|, \\ldots, |b_{m-1} - b_{m}|) = k $$ That is, the greatest common divisors of all adjacent differences of $b$ must equal $k$. Here, $|x|$ denotes the absolute value of $x$. For example, $|1| = 1, |-2| = 2, |0| = 0$. Further, all arrays of length $1$ are considered to be $k$-*good* for every $k$. --- You are given an array $a$ of length $n$. You are also given an integer $k$. You would like the array $a$ to become $k$-*good*. Find the minimum number of elements that must be deleted from $a$ for it to become $k$-*good*. Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists of two lines of input. - The first line of each test case contains two space-separated integers $n$ and $k$ — the length of the array $a$ and the target GCD. - The second line contains $n$ space-separated integers $a_1, \\ldots, a_n$. Output For each test case, output a single integer — the minimum number of elements you should delete from $a$ so that the remaining array is $k$-*good*. Constraints - $1 \\leq t \\leq 10^4$ - $2 \\leq n \\leq 2\\cdot 10^5$ - $1 \\le k \\le 10^{18}$ - $1 \\le a_i \\le 10^{18}$ - The sum of $n$ over all test cases won't exceed $2\\cdot 10^5$. Sample Input 3 4 1 1 2 3 4 3 10 100 10 1 2 5 100 100 Sample Output 0 2 1 **Test case $1$:** The given array is already $1$-good, because without rearranging we obtain $\\gcd(|1-2|, |2-3|, |3-4|) = 1$. So, no deletions are needed. **Test case $2$:** The only way to make the array $10$-good is to delete two elements to end up with a length-$1$ array (which is by definition $10$-good).",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "29-12-2025",
+ "problem_author": "nishank_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCCHNRP25",
+  "position": 3,
+  "problem_code": "MINGCDEL",
+  "replay_solves": {
+   "successful": 54,
+   "total": 105,
+   "accuracy": 55.24,
+   "replay_only": true
+  }
+ }
+}

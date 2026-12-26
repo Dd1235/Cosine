@@ -1,0 +1,33 @@
+{
+  "id": "codeforces-2295-b",
+  "title": "Banana Boxes",
+  "slug": "2295-b-banana-boxes",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2295/problem/B",
+  "source_topic": "Codeforces / Contest 2295",
+  "source_tags": [
+    "implementation",
+    "math",
+    "sortings"
+  ],
+  "statement": "Given a permutation p of size n (n up to 2*10^5), where box i holds p_i bananas, a monkey starting at box 1 repeatedly walks to the box with the most remaining bananas and empties it. The task is to find the total distance walked. The visiting order is simply decreasing value, so store the position of each value (inverse permutation) and sum absolute differences of consecutive positions.",
+  "tags": [
+    "array",
+    "permutation",
+    "sorting",
+    "implementation"
+  ],
+  "patterns": [
+    "simulation",
+    "sorting"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "simulation": 0.8,
+      "sorting": 0.5
+    }
+  }
+}

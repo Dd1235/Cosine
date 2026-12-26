@@ -1,0 +1,38 @@
+{
+  "id": "leetcode-sum-of-subarray-extremum-ratios-iii",
+  "title": "Sum of Subarray Extremum Ratios III",
+  "source_url": "https://leetcode.com/problems/sum-of-subarray-extremum-ratios-iii/",
+  "solution": "For any subarray 0 < min <= max, so min/max lies in (0, 1] and its floor is 1 exactly when min == max, that is when every element of the subarray is equal; otherwise it is 0. The sum therefore just counts constant subarrays, and no min/max bookkeeping is needed. A constant subarray never crosses a change of value, so split the array into maximal runs of equal elements with two pointers (i at the start of the run, j advancing while nums[j] == nums[i]). A run of length L contains L(L+1)/2 subarrays; add that over all runs. Equivalently, scan once keeping the current run length and add it at every right end, since that is the number of constant subarrays ending there. The value bound of 10^9 does not matter because only equality is tested. With n = 10^5 equal values the total is 5000050000, so use a 64-bit integer. Time O(n), extra space O(1).",
+  "solution_check": {
+    "verified": true,
+    "how": "Python: all 3 samples pass; the running-count version and the two-pointer run-grouping version both match an O(n^3) min//max brute force on 20000 random arrays (n <= 12, values up to 1, 2, 3, 5, 10 or 10^9). n = 10^5 worst cases (all equal, random runs, all distinct) take about 2 ms."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "counting",
+      "two-pointers"
+    ],
+    "tags": [
+      "array",
+      "math",
+      "counting"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "counting",
+      "two-pointers"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "counting: the whole problem reduces to counting constant subarrays, L(L+1)/2 per group of equal neighbours. two-pointers: splitting into maximal runs is the usual i/j group loop; both pointers only move forward. Rejected monotonic-stack and contribution-technique: they belong to II and IV; here the ratio is only ever 0 or 1, so no min or max range is needed. Rejected sliding-window: borderline, since the window [run start, r] is the longest all-equal window ending at r, but it resets on a change of value instead of shrinking; note the corpus gives it to Count Subarrays With Loose Bounds, which has the same run-length scan. Rejected combinatorics and number-theory: L(L+1)/2 and the floor observation are one-liners, covered by the math tag.",
+    "skeptic": "No defects found. Judged from its own limits: the floor of min/max can only be 0 or 1, so nothing from II or IV (monotonic-stack, sparse-table, divide-and-conquer) belongs here and none was given. counting is the solution. two-pointers is the weaker label: a single running count is enough, but the maximal-run loop with both ends moving forward is a common way to write it, so 0.55 is honest. sliding-window is rightly left out: the window resets, it never shrinks. Summary states the reduction to constant subarrays and L(L+1)/2 correctly."
+  },
+  "skeptic_check": "Derived independently first: floor(min/max) is 1 only when min equals max, so count constant subarrays by run length. My run-grouping and running-count versions pass the 3 samples and match my own min//max brute force on 4,280 exhaustive arrays (n<=7) and 20,000 random arrays (n<=25, long equal runs, values up to 10^9 and one apart), 0 mismatches. The proposer's two functions match mine on 3,000 arrays of about 300 elements with long runs. n = 10^5 equal values gives 5000050000 (over 2^31, so 64-bit is needed as claimed) in about 5 ms in Python."
+}

@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-2285-c",
+  "title": "Max Substitution",
+  "source_url": "https://codeforces.com/contest/2285/problem/C",
+  "solution": "Sort the values as b_1 >= b_2 >= ... >= b_n. An element can be changed for the first time only while it is the unique maximum, so every element with an equal or larger original value must already have been lowered: the changed elements are always exactly the j largest, and this needs b_j > b_{j+1}, hence b_1 > b_2 > ... > b_{j+1}. Values only decrease, and when the j-th largest is first changed everything else is below b_j, so all j final values are at most b_j - 1. Conversely any choice of j values in 1..b_j - 1 is reachable by lowering the 1st, 2nd, ..., j-th largest directly to their targets, since each is the unique maximum on its turn. So exactly (b_j - 1)^j arrays have the j largest changed, and the sets for different j are disjoint. The answer is 1 + sum of (b_j - 1)^j over j = 1, 2, ..., stopping at the first j with b_j = b_{j+1}. Sorting plus one modular power per element is O(n log n) for n up to 2*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "All 5 sample cases match (1, 1000000000, 32, 9, 1). Compared with a BFS over reachable arrays that applies the operation literally: every array with (n, max value) in (1,9), (2,9), (3,7), (4,6), 1729 cases, plus 400 random arrays with n = 3..5 and values up to 9, no mismatch. n = 2*10^5 distinct values runs in 0.15 s in Python."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "combinatorics",
+      "sorting",
+      "modular-exponentiation"
+    ],
+    "tags": [
+      "array",
+      "combinatorics",
+      "math",
+      "sorting"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "combinatorics",
+      "sorting",
+      "modular-exponentiation"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "combinatorics: the problem is characterising the reachable arrays and counting them with the product rule, (b_j - 1)^j for each prefix.\nsorting: kept because the structure is stated in sorted order (the changed set is a prefix of it and the exponent is the rank), so it is more than setup; medium confidence.\nmodular-exponentiation: every term is a power modulo 10^9+7 with exponent up to 2*10^5.\nRejected two-pointers (judge tag): one forward scan with an early stop, no second pointer.\nRejected heap and other data structures (judge tag 'data structures'): popping maxima from a heap works but only replaces the sort.\nRejected simulation: values go up to 10^9, the operations are never simulated.\nNo embedded instructions in the text.",
+    "skeptic": "combinatorics is the core (characterise the reachable arrays, then the product rule). sorting is earned and not just setup: the changed set is a prefix of the sorted order, the rank is the exponent, and the first equal pair ends the sum. modular-exponentiation fits because every term of the answer is a modular power; the corpus uses it the same way on other counting problems. Agree with rejecting the judge tags two-pointers and data structures: there is one forward scan and no structure is needed. Considered and not added: heap (popping maxima only replaces the sort), counting (combinatorics says it better), greedy (nothing is chosen). The summary is accurate. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived 1 + sum of (b_j - 1)^j over the strictly decreasing prefix before reading the proposal. My own search over reachable arrays (operation applied literally) covers 3588 arrays: every array with (n, max value) = (1,12), (2,12), (3,8), (4,6), (5,4), plus 600 random ones with n = 3..6; up to 899 reachable arrays each. My formula and the proposer's program, run through stdin, both match it with 0 mismatches. The same run asserts each step of the argument: the changed set is always the j largest, their final values never exceed b_j - 1, and exactly (b_j - 1)^j arrays occur for each j. 5/5 sample answers. n = 2*10^5 (distinct, permutation, random values) takes under 0.2 s in Python."
+}

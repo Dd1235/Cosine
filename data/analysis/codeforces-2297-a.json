@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2297-a",
+  "title": "Insert a Number",
+  "source_url": "https://codeforces.com/contest/2297/problem/A",
+  "solution": "Let M_j be the maximum of the first j elements. If x is inserted after position p of the prefix of length i, the cost is sum_{j<=p} M_j + max(M_p, x) + sum_{j>p} max(M_j, x). If M_p <= x, then moving x to the front is never worse, because every term M_j with j <= p becomes max(M_j, x) and the inserted cell still counts x. If M_p > x, then x changes no other term, the cost is sum M_j + M_p, and this is largest for p = i, the end (or anywhere after the maximum). So only two positions matter: c_i = max( x + sum_{j<=i} max(M_j, x), sum_{j<=i} M_j + max(M_i, x) ). Both sums are running sums updated while scanning, so all n answers take O(n) time and O(1) memory. With n <= 100 and t <= 100, trying every insertion position for every prefix and recomputing the prefix maximums is O(n^3) per test, about 3.5*10^7 steps in total, and also passes.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ O(n) front-or-end formula and a literal C++ enumeration of every insertion position both match all 4 sample tests. Stress: 40,000 random tests (n <= 9, values up to 2, 3, 5, 10 or 10^6), 199,691 prefix answers, no mismatch between the two. Max input (t = 100, n = 100): identical output, 0.02 s for the O(n^3) enumeration and 0.003 s for the linear one, limit 1 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "brute-force"
+    ],
+    "tags": [
+      "array",
+      "greedy",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy",
+      "brute-force"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: the solution is a local argument that x belongs at the front or after the maximum.\nbrute-force: n <= 100 is set so that testing every insertion position passes, and it was timed at 0.02 s on the maximum input.\nRejected prefix-sum: only running totals are kept, no range is ever queried.\nRejected simulation: nothing is evolved step by step.\nRejected monotonic-stack and dynamic-programming: the prefix maximum is a single running variable.\nThe statement text contained nothing addressed to an AI.",
+    "skeptic": "Nothing wrong found. greedy is earned: on the exhaustive set the front is the only optimal end 3,003 times and the back 3,087 times, and one of the two is always optimal, so the two-candidate argument is the whole solution. brute-force is earned: n <= 100 lets every slot of every prefix be tried. Considered and left out: prefix-sum (only running totals), exchange-argument (a one-line proof already covered by greedy)."
+  },
+  "skeptic_check": "4 samples. My O(n^2) slot evaluation, my O(n) front-or-end program and both proposed programs match a literal Python brute force (build each list, sum the maximum of every prefix) on all 6,820 inputs with n <= 5, values 1 to 4 and x 1 to 5, plus 3,000 random arrays up to n = 25: 70,933 prefix answers in total. Maximum input (100 tests of n = 100) is 34.9 million inner steps for the O(n^3) enumeration and takes 0.02 s."
+}

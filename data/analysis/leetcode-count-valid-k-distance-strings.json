@@ -1,0 +1,38 @@
+{
+  "id": "leetcode-count-valid-k-distance-strings",
+  "title": "Count Valid K-Distance Strings",
+  "source_url": "https://leetcode.com/problems/count-valid-k-distance-strings/",
+  "solution": "The constraint s[i] != s[i+k] only links index i with i+k, so the indices split into k independent chains, one per residue class mod k. Build the string left to right. Positions 0..k-1 are chain heads with no earlier partner, so each has 26 choices. Every position j >= k has exactly one earlier partner, j-k, whose letter is already fixed, so exactly one letter is forbidden and 25 remain, whatever was chosen before. The number of options at each step never depends on earlier choices, so the product rule is exact and the answer is 26^k * 25^(n-k) mod 10^9+7. Since k < n, both exponents are positive. With modular fast exponentiation this costs O(log n) time and O(1) space. For n up to 10^5 an O(n) loop multiplying by 26 or 25 also passes, so the counting argument is the whole problem and the fast power is the clean way to evaluate it.",
+  "solution_check": {
+    "verified": true,
+    "how": "Python closed form pow(26,k)*pow(25,n-k). Both samples match (16250, 16900). A C++ brute force that enumerates every string and tests the condition literally agrees on all k for n=2..5 with the real 26-letter alphabet (10 cases, up to 26^5 strings) and on the generalised formula A^k*(A-1)^(n-k) for alphabets A=1..5, n=2..9, all k (180 cases). It also equals an O(n) per-index product on 300 random (n,k) with n up to 10^5. The largest input takes microseconds."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "combinatorics",
+      "modular-exponentiation"
+    ],
+    "tags": [
+      "math",
+      "combinatorics",
+      "string"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "combinatorics",
+      "modular-exponentiation"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "combinatorics: the solution is the product rule over independent chains (indices mod k); this is the only idea needed. modular-exponentiation: the closed form is two modular powers and pow(26,k)*pow(25,n-k) is what anyone would write; below 0.9 because n <= 10^5 also lets a plain O(n) product loop pass. Rejected dynamic-programming: dp[i] = dp[i-1]*(26 or 25) has no real state, the factor never depends on earlier choices. Rejected counting: in this corpus it means frequency counting, and 'return the number of' is only the statement's wording. Rejected modular-arithmetic: 'modulo 10^9+7' is an output format, and the real modular step is already named by modular-exponentiation. Rejected string-matching and other string labels: no string algorithm is used, so string stays a tag only. Rejected inclusion-exclusion: no overlapping constraints to correct for. Nothing in the statement was addressed to an AI.",
+    "skeptic": "No defects found. combinatorics is the whole idea, and modular-exponentiation is how the closed form is evaluated; 0.75 is a fair confidence because an O(n) loop also passes. Agree with rejecting dynamic-programming: the factor at each index does not depend on earlier choices. Nothing in the statement is addressed to an AI."
+  },
+  "skeptic_check": "Derived independently before reading the proposal (product rule, 26^k * 25^(n-k)). Checked against two models that never use the closed form: explicit enumeration for alphabets of 1-4 letters, n<=7 and every k (84 cases), and an exact transfer DP along each residue class mod k with all 26 letters for every n<=60 and k<n (1,770 cases). 0 mismatches, both samples pass. The formula also equals a per-index product on 20 random (n, k) with n up to 10^5, and evaluates in about 1 microsecond."
+}

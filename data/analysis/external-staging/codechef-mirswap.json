@@ -1,0 +1,29 @@
+{
+ "id": "codechef-mirswap",
+ "platform": "codechef",
+ "title": "Point Mirror",
+ "slug": "mirswap",
+ "source_url": "https://www.codechef.com/problems/MIRSWAP",
+ "source_topic": "ICPC / Amritapuri Regional 2025",
+ "source_text": "*Under the Make in India initiative, a team of engineers is calibrating an automated assembly line. The system consists of $n$ high-precision robotic grippers positioned along a linear track. Initially, each gripper is located at a specific coordinate​. To fine-tune the assembly process, the control software can execute two types of maneuvers: it can swap the positions of any two grippers to reorganize the sequence, or it can mirror one gripper across another to reach new calibration points. The engineering team has a target configuration where each gripper has a designated final position​. Your task is to determine if the robotic system can reach this exact target state using any number of these two fundamental maneuvers.* --- There are $n$ points on a number line. Initially, the $i$-th point is at coordinate $a_i$. You can perform the following operations any number of times, in any order: - **Operation $1$**: Choose two distinct points $i$, $j$ and swap them. - **Operation $2$**: Choose two distinct points $i$, $j$ and mirror point $i$ across point $j$. Formally, set $a_i := 2a_j - a_i$ Is it possible to have the $i$-th point be at $b_i$ after all operations for all $i$ $(1 \\le i \\le n)$? Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists of multiple lines of input. - The first line of each test case contains a single integer $n$ — the number of points. - The next $n$ lines describe the points. The $i$-th of these $n$ lines contains two space-separated integers $a_i$ and $b_i$, denoting the initial coordinate and desired final coordinate of point $i$. Output For each test case, output the answer — $\\tt{YES}$ if it is possible to reach the desired final state after all operations, and $\\tt{NO}$ otherwise. You can output the answer in any case (upper or lower). For example, the strings $\\texttt{Yes}$, $\\texttt{yes}$, $\\texttt{yEs}$, and $\\texttt{YES}$ will all be recognized as valid responses for cases where reaching the final configuration is possible. Constraints - $1 \\leq t \\leq 10^4$ - $1 \\leq n \\leq 2\\cdot 10^5$ - $-10^9 \\leq a_i, b_i \\leq 10^9$ - The sum of $n$ over all test cases won't exceed $2\\cdot 10^5$. Sample Input 6 1 1 1 1 0 2 2 0 3 1 2 2 1 5 2 7 3 -3 5 9 13 7 5 3 -3 11 9 25 7 9 Sample Output YES NO YES NO NO YES **Test case $1$:** The only point is already at the desired coordinate. **Test case $3$:** The following sequence of operations achieves the desired coordinates. 1. The initial coordinates are $[0, 1]$. 2. Mirror point $1$ across point $2$. The coordinates are now $[2, 1]$. 3. Swap point $1$ with point $2$. The coordinates are now $[1, 2]$. 4. Mirror point $1$ across point $2$. The coordinates are now $[3, 2]$. These are the desired coordinates. **Test case $6$:** The following sequence of operations achieves the desired coordinates. 1. The initial coordinates are $[-3, 9, 7]$. 2. Swap point $2$ with point $3$. The coordinates are now $[-3, 7, 9]$. 3. Mirror point $2$ across point $3$. The coordinates are now $[-3, 11, 9]$. 4. Mirror point $1$ across point $2$. The coordinates are now $[25, 11, 9]$. 5. Swap point $1$ with point $2$. The coordinates are now $[11, 25, 9]$. These are the desired coordinates. For test cases $2, 4, 5$ it can be proven that it is impossible to have the points at the desired coordinates.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "2-01-2026",
+ "problem_author": "nishank_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCAMRRP25",
+  "position": 3,
+  "problem_code": "MIRSWAP",
+  "replay_solves": {
+   "successful": 10,
+   "total": 49,
+   "accuracy": 20.41,
+   "replay_only": true
+  }
+ }
+}

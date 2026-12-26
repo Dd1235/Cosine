@@ -1,0 +1,35 @@
+{
+  "id": "codeforces-106897-b",
+  "title": "Candlelight",
+  "slug": "106897-b-candlelight",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106897/problem/B",
+  "source_topic": "ICPC / Chennai Regional 2026",
+  "source_tags": [],
+  "statement": "Given a tree of up to 5000 vertices, each burning out at an independent uniform random time in [0,1], find the expected total time during which the burning vertices form a non-empty connected subgraph, modulo 998244353. By linearity of expectation, a connected set of size k contributes k!(n-k)!/(n+1)!, so the task reduces to counting connected subtrees of every size with an O(n^2) tree knapsack DP.",
+  "tags": [
+    "tree",
+    "dynamic-programming",
+    "probability",
+    "combinatorics",
+    "math"
+  ],
+  "patterns": [
+    "tree-dp",
+    "knapsack",
+    "contribution-technique",
+    "combinatorics",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "tree-dp": 0.97,
+      "knapsack": 0.75,
+      "contribution-technique": 0.6,
+      "combinatorics": 0.6
+    }
+  }
+}

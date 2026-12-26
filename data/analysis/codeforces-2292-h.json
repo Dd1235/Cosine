@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-2292-h",
+  "title": "Missed Call",
+  "source_url": "https://codeforces.com/contest/2292/problem/H",
+  "solution": "S counts pairs (s, u) such that the calls contain an increasing-time sequence along the tree path from s to u. Fix call i on edge e = (a, b), with previous call p and next call q on e. A pair crossing e from a to b is lost iff i is the only usable call on e: the news reaches a after p (and before i), and b can still pass it to u after i but not after q. The two conditions are independent, so loss(i) = Xa*Yb + Xb*Ya. To get X, keep know[v] and same[e], the size of the common set just after the last call on e. Right after a call both ends hold the same set, and until the next call on e each end only learns news from its own side, so Xa = know[a] - same[e]. The call then sets know[a] = know[b] = same[e] = know[a] + know[b] - same[e]. Y comes from the same recurrence run over the calls in reverse order, where know[b] counts the friends reachable from b by later calls. Total time O(n + m); answers need 64 bits.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution compared with a brute force that replays all calls with explicit knowledge sets, once in full and once per missed call. All 4 sample cases pass. Exhaustive: every call sequence on all tree shapes for n=2 (m<=6), n=3 (m<=8), n=4 (m<=7) and n=5 (m<=6), 41442 cases. Random: 39500 cases with n up to 64 and m up to 300, on random, path, star and caterpillar trees. 0 mismatches. n=m=400000 (random, path, star, two joined stars) runs in 0.07 s; t=10000 in 0.05 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "dynamic-programming",
+      "contribution-technique",
+      "reachability"
+    ],
+    "tags": [
+      "tree",
+      "graph",
+      "dynamic-programming",
+      "counting"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "dynamic-programming",
+      "contribution-technique",
+      "reachability"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "dynamic-programming: the solution is an O(1) recurrence per call on know[v] and same[e], run forwards and backwards in time; no more specific canonical name fits. contribution-technique: each call's answer is the number of (source, receiver) pairs that depend on it, a product of the counts on the two sides of its edge. reachability: S counts pairs joined by a time-increasing path and each answer counts pairs that become unreachable; lower because no graph search is run. Rejected tree-dp, subtree-dp and rerooting-dp (judge tags dp, trees): the tree is never rooted and nothing is merged from children, the order is time. Rejected inclusion-exclusion: only the two-set identity |A|+|B|-|A and B| for one update. Rejected simulation: explicit sets are far too large at 4*10^5. Rejected bridges and articulation-points: every tree edge is a bridge, no search for them. Rejected offline-queries: no query reordering. No text addressed to an AI in the statement.",
+    "skeptic": "dynamic-programming is right as the general name: an O(1) recurrence per call, run forwards and backwards in time, with no more specific canonical label. contribution-technique is earned, since each answer counts the pairs that depend on one call as a product of two side counts. reachability is the weakest at 0.5 but stands: S is the number of pairs joined by a time-increasing path, and the corpus uses the label for counting reachable pairs or nodes (Reachable Nodes, Detonate the Maximum Bombs). Considered and not added: tree-dp and rerooting-dp (judge tags dp and trees; the tree is never rooted, it only guarantees that the two sides of an edge are disjoint), inclusion-exclusion (just |A| + |B| - |A and B| in one update), offline-queries (the calls are not queries to reorder), simulation (explicit sets are too large). Summary is accurate at 70 words, though its last clause is terse: the loss is the sum of two products. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived the product formula before reading the proposal, keeping per edge and direction how many news items have crossed instead of the size of the common set. My program and the proposer's both match my literal replay (explicit sets, once in full and once per missed call) on 28635 cases with 431689 calls: every labelled tree with n <= 4 and every call sequence up to length 5-7, 20000 random cases with n <= 10, 2000 with n 10-60, and 60 with n up to 150 and m up to 600. 0 mismatches, 4/4 samples. The key claim was also checked on the sets themselves: for 12456 calls the lost (source, receiver) pairs are exactly Xa x Yb together with Xb x Ya, and Xa, Xb, Ya, Yb each stay on their own side of the edge. Harness check: ignoring the previous call on the edge, or counting one direction only, fails on 1203 and 1075 of 1500 cases. With n = m = 4*10^5 (random tree, path, two joined stars) both programs agree and take at most 0.23 s; the largest answer is 40000000001, so 64 bits are needed."
+}

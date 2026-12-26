@@ -1,0 +1,30 @@
+{
+ "id": "codechef-emptyint",
+ "title": "Empty Intersection",
+ "slug": "emptyint",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/EMPTYINT",
+ "source_topic": "ICPC / Kanpur Regional 2025",
+ "source_tags": [],
+ "statement": "Given integer arrays a and b with lengths up to 2*10^5 and values up to 10^9, one operation splits an element e >= 2 into two positive integers with sum e in the same array. Decide whether the arrays can become disjoint (no common value). A 1 cannot be split, so it fails only when both contain 1; otherwise keep an array without 1 and split the other into ones.",
+ "tags": [
+  "array",
+  "constructive-algorithm",
+  "math",
+  "implementation"
+ ],
+ "patterns": [
+  "constructive-algorithm"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "constructive-algorithm": 0.65
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

@@ -1,0 +1,28 @@
+{
+  "id": "codeforces-106923-l",
+  "title": "Traffic Jam",
+  "slug": "106923-l-traffic-jam",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106923/problem/L",
+  "source_topic": "ICPC / Kanpur Regional 2026",
+  "source_tags": [],
+  "statement": "Given n cars in distinct cells of a one-lane road, every second each car moves one cell forward if the next cell was empty at the start of that second, otherwise it waits. The task is to answer q queries for the cell of car k after s seconds, with n, q up to 2*10^5 and s up to 10^9. Reduces to a range minimum of p_i - 2i.",
+  "tags": [
+    "array",
+    "math",
+    "data-structure"
+  ],
+  "patterns": [
+    "sparse-table",
+    "segment-tree"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "sparse-table": 0.92,
+      "segment-tree": 0.72
+    }
+  }
+}

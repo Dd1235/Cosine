@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2292-c",
+  "title": "Finding Shapes in the Clouds",
+  "source_url": "https://codeforces.com/contest/2292/problem/C",
+  "solution": "Let t_i = s_i xor (i mod 2). A move on i < j deletes both characters; one strictly between is flipped but also shifts left by one, and one after j shifts by two, so every surviving t value is unchanged. In t a move is therefore a plain deletion of a pair, legal exactly when t_i = t_j with j - i even, or t_i != t_j with j - i odd. Necessity: a move removes two characters, so n must be even. If t is constant (s alternating) it stays constant, and the last two characters are equal in t but adjacent, so they cannot be removed. Sufficiency: let n be even with both values in t. For n = 2 the pair is legal. For n >= 4, if both values occur at least twice, delete an adjacent unequal pair; otherwise one value occurs at least 3 times, two of its positions share a parity, and that pair can go. Both values survive, so induction finishes. The answer is YES iff n is even and some s_i = s_(i+1), checked in O(n).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution passes all 7 sample cases. Exhaustive search with the literal move on every binary string of length 1-20 (2097150 strings, 1398080 of them YES): 0 mismatches. The xor lemma holds on all 229374 legal moves for lengths 2-12. The removal sequence from the proof, replayed with the literal move, empties 2990 random YES strings with n up to 240, many with only one equal neighbouring pair. n = 2*10^5 runs in 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "parity-argument",
+      "constructive-algorithm"
+    ],
+    "tags": [
+      "string",
+      "math",
+      "constructive-algorithm"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "parity-argument",
+      "constructive-algorithm"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "parity-argument: the whole solution is a parity invariant, xor with the index parity makes the flip disappear, and the legality of a pair depends only on whether j - i is even; length parity gives the other condition.\nconstructive-algorithm: the YES direction is proved by an explicit removal sequence and the judge tags it so, but only YES/NO is printed and the final code builds nothing, hence the low confidence.\nRejected greedy (a judge tag): the accepted code is one linear check, there is no sequence of best choices to make.\nRejected bit-manipulation: the xor with index parity is a relabelling inside the proof.\nRejected stack and simulation: no moves are simulated in the solution.\nRejected string-matching: nothing is matched, the string is only tested for an equal neighbouring pair.\nNo text addressed to an AI in the statement.",
+    "skeptic": "parity-argument is the core: xor with the index parity removes the flip, and pair legality depends only on the parity of j - i. constructive-algorithm is the weaker label, but it stands: the YES direction is an explicit removal sequence, the judge tag agrees, and the corpus uses it the same way on other decision problems that are settled by a construction. Considered and not added: greedy (judge tag; no choice is optimized, the program is one linear check), bit-manipulation (the xor is a relabelling in the proof), stack and simulation (no move is ever played). Summary is accurate at 70 words and states the reduction and the final test. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived the index-parity xor and the rule 'n even and some two neighbours equal' before reading the proposal. My own search builds every emptiable string backwards from the empty one by undoing the literal move: all 1398100 strings of even length 2-20, 0 mismatches with the rule. A second memo search with literal string moves agrees with the proposer's program (run through stdin) on all 8190 strings of length 1-12, odd lengths included; 7/7 samples. The deletion lemma and the legality condition hold on 20000 random pairs (9977 legal moves) with n up to 200, and replaying the induction from the solution text with literal moves empties 2998 YES strings with n up to 300. Harness check: dropping either half of the rule fails (12 and 2718 mismatches). n = 2*10^5 takes 0.01 s."
+}

@@ -1,0 +1,44 @@
+{
+  "id": "codeforces-106923-f",
+  "title": "Moving Walkways",
+  "source_url": "https://codeforces.com/gym/106923/problem/F",
+  "solution": "By symmetry replace x and y by their absolute values. If the start is already on an axis, ride it: the cost is |x| + |y|. Otherwise look at the first moment the path touches an axis. If it first touches the X-axis at (a, 0), every step so far cost 2 seconds, so at least 2*(|y| + |x - a|) was spent, and at least |a| more seconds are needed because no move gets closer to the origin by more than 1 unit per second. The total is at least 2|y| + |x|, reached by walking straight down to the axis and riding it. The Y-axis case is symmetric and gives 2|x| + |y|. The answer is min(2|x| + |y|, |x| + 2|y|) = |x| + |y| + min(|x|, |y|): the Manhattan distance plus the shorter coordinate, that is, walk to the nearer axis and ride the longer coordinate. O(1) time per test, at most 3*10^8, so 32-bit integers are enough; coordinates up to 10^8 rule out BFS or Dijkstra on the grid.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ closed form: the sample passes (4, 3, 12). Compared with an independent Dijkstra over the literal weighted grid graph (axis edges cost 1, all others 2; box |x|,|y| <= 90) for all 14640 non-origin points with |x|,|y| <= 60: 0 mismatches. 10^4 tests with coordinates up to 10^8 run in under 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "manhattan-distance",
+      "greedy"
+    ],
+    "tags": [
+      "math",
+      "greedy",
+      "geometry"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "manhattan-distance"
+    ],
+    "rejected_patterns": [
+      {
+        "pattern": "greedy",
+        "reason": "Filler: the solution is a closed form, the minimum of two fixed candidate routes proved by a lower bound. There is no sequence of locally best choices."
+      }
+    ],
+    "added_patterns": [],
+    "rejected_tags": [
+      "greedy"
+    ]
+  },
+  "notes": {
+    "solver": "manhattan-distance: four-direction grid moves, and the answer is the Manhattan distance plus the shorter coordinate.\ngreedy: the whole decision is to walk straight to the nearer axis and ride the longer coordinate; kept at moderate confidence because the final code is just a formula.\nRejected shortest-path, dijkstra, bfs: the statement reads like a weighted shortest path, but coordinates up to 10^8 rule out any graph search and the solution is O(1) (Dijkstra was used only as the brute force).\nRejected geometry as a pattern (no geometric technique); it is kept only as a broad topic tag.\nNo AI-directed text in the statement.",
+    "skeptic": "Solution and lower bound are correct. manhattan-distance is the one canonical label that describes the answer. Removed greedy from patterns and tags and added the topic tag grid, which the corpus uses for the same kind of closed-form grid walk. shortest-path, dijkstra and bfs stay out: coordinates up to 10^8 make this O(1) arithmetic, not a graph search."
+  },
+  "skeptic_check": "Own BFS on the street grid with every 2-second step split by a midpoint node, on a box three times the tested radius: all 8280 start points with |x|, |y| <= 45, 0 mismatches against the proposer's program and the closed form |x| + |y| + min(|x|, |y|). 3 sample cases pass. 10^4 tests with coordinates up to 10^8 run in 0.01 s."
+}

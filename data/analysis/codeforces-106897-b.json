@@ -1,0 +1,44 @@
+{
+  "id": "codeforces-106897-b",
+  "title": "Candlelight",
+  "source_url": "https://codeforces.com/gym/106897/problem/B",
+  "solution": "At time t each vertex still burns independently with probability 1-t, so a fixed vertex set S of size k is exactly the burning set with probability (1-t)^k t^(n-k). By linearity of expectation the answer is the sum over non-empty connected sets S of the integral of that over [0,1], which is the Beta value k!(n-k)!/(n+1)!. (Equivalently: the n burn-out times split [0,1] into n+1 gaps of mean 1/(n+1), and the last k vertices to burn out are a uniformly random k-set.) Only the size matters, so the answer is sum over k of c_k * k!(n-k)!/(n+1)!, where c_k is the number of connected vertex sets of size k. Compute c_k with a tree knapsack: root the tree, let f[v][k] be the number of connected sets of size k whose top vertex is v; start with f[v] = x and multiply by (1 + f[child](x)) for each child; c_k is the sum of f[v][k] over v. Bounding the loops by current subtree sizes makes all merges cost O(n^2) in total, about 1.25*10^7 products for n = 5000. Factorials and one modular inverse finish it. O(n^2) time, O(n) live memory.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution reproduces the 3 sample values (2/3, 13/20, 3/5). 480 random trees with n<=9 match an exact-fraction brute force that enumerates all vertex subsets and integrates the polynomials; for the 377 trees with n<=7 the brute force also equals the average over all n! burn-out orders. For n=5000, path and star match the closed forms c_k=n-k+1 and c_k=C(n-1,k-1). Path, star, caterpillar, broom, binary and random trees with n=5000 each take at most 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "tree-dp",
+      "knapsack",
+      "contribution-technique",
+      "combinatorics"
+    ],
+    "tags": [
+      "tree",
+      "dynamic-programming",
+      "probability",
+      "combinatorics",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "tree-dp",
+      "knapsack",
+      "contribution-technique",
+      "combinatorics"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "tree-dp: f[v][k] counts connected sets by top vertex and size, this is the algorithm. knapsack: children are merged by a size-indexed convolution with the subtree-size bound (tree knapsack), which is what gives O(n^2) for n=5000. contribution-technique: swap expectation and sum, each connected set adds its own Beta integral, grouped by size. combinatorics: counting connected subtrees per size and the weight 1/((n+1)*C(n,k)). Rejected expected-value-dp and probability-dp: the DP holds counts, not expectations or probabilities; the probability part is a closed-form weight, so it is kept as the tag probability and the word expected in the summary. Rejected subtree-dp as a duplicate of tree-dp. Rejected rerooting-dp: one root suffices because each set is counted at its top vertex. Rejected fft: plain merges fit. Rejected modular-inverse and modular-arithmetic: only used to print the fraction.",
+    "skeptic": "No defects found. Text claims checked: merge cost is bounded by n(n-1)/2 = 1.25*10^7 pairs because each vertex pair meets once at its LCA; live DP arrays cover disjoint vertex sets, so O(n) live memory holds; the path sample equals 72/120 = 3/5 as stated. knapsack is earned because the size-indexed child merge (tree knapsack) is what makes n=5000 quadratic."
+  },
+  "skeptic_check": "Derived independently before reading the proposal and reached the same reduction (integral of p^k (1-p)^(n-k) = k!(n-k)!/(n+1)!, then count connected k-sets by tree knapsack). My iterative C++ matches the 3 sample outputs. Checked against an order-statistics brute force that never uses the Beta integral (all n! burn orders, exact fractions, each gap worth 1/(n+1)): 333 trees, namely every labelled tree with n<=5 plus 188 random ones with n=6..8, 0 mismatches. The proposer's sol.cpp equals mine on 3,885 further random trees and on n=5000 path, star, random, caterpillar, binary and broom shapes (including different root positions), each about 0.02 s or less against the 2 s limit."
+}

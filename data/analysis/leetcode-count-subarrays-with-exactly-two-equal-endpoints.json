@@ -1,0 +1,38 @@
+{
+  "id": "leetcode-count-subarrays-with-exactly-two-equal-endpoints",
+  "title": "Count Subarrays With Exactly Two Equal Endpoints",
+  "source_url": "https://leetcode.com/problems/count-subarrays-with-exactly-two-equal-endpoints/",
+  "solution": "In a valid subarray [l, r] the value x = nums[l] = nums[r] occurs only at l and r, so l and r are consecutive occurrences of x. Conversely, every pair of consecutive occurrences of a value is a valid subarray, whatever lies between them. An index r therefore closes exactly one valid subarray if nums[r] was seen before (paired with its latest previous occurrence) and none otherwise. A value appearing c times gives c - 1 subarrays, and summing over all values gives n minus the number of distinct values. Scan once with a hash set: if nums[i] is already present add 1, else insert it. Length-1 subarrays never count because their value occurs once. Values up to 10^9 rule out a direct-address array, hence hashing; sorting to count distinct values also works in O(n log n). Time O(n), space O(n).",
+  "solution_check": {
+    "verified": true,
+    "how": "Python: all 3 samples pass; the seen-set scan, the n - distinct formula and the sum of (frequency - 1) all match an O(n^3) brute force that checks the definition directly on 20000 random arrays (n <= 14, values up to 1, 2, 3, 5, 10 or 10^9). n = 10^5 inputs run in about 4 ms."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "hash-map",
+      "counting"
+    ],
+    "tags": [
+      "array",
+      "hash-map",
+      "counting"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "hash-map",
+      "counting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "hash-map: the set of seen values (or a last-index or frequency map) is the entire algorithm, not a helper inside a larger idea. counting: the answer is c - 1 per value, a frequency count. Rejected sliding-window and two-pointers: 'exactly two occurrences' sounds like a window, but each right end has at most one valid left end, so no window moves. Rejected sorting: it can replace the set for counting distinct values, but nobody needs it here. Rejected prefix-sum and contribution-technique: nothing is summed over ranges; the count per value is immediate.",
+    "skeptic": "No defects found. hash-map plus counting matches how recently reviewed corpus records label the same kind of problem (Count Values With Equally Spaced Occurrences II, Maximum Equal Adjacent Pairs After At Most One Replacement). Agree with rejecting sliding-window and two-pointers: each right end has at most one valid left end, so nothing slides. Nothing in the statement is addressed to an AI."
+  },
+  "skeptic_check": "Derived independently before reading the proposal (valid subarrays are pairs of consecutive occurrences, so the answer is n minus the number of distinct values). My own last-index scan, the n - distinct formula and a sort-based count all match a brute force written from the definition on all 21,844 arrays over 4 values with n<=7 and 6,000 random arrays (n<=25, values to 10^9): 0 mismatches, 3 samples pass. n=10^5 takes 3 ms in Python."
+}

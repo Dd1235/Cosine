@@ -1,0 +1,35 @@
+{
+  "id": "codeforces-2300-c",
+  "title": "Between Neighbors",
+  "slug": "2300-c-between-neighbors",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2300/problem/C",
+  "source_topic": "Codeforces / Contest 2300",
+  "source_tags": [
+    "binary search",
+    "data structures",
+    "implementation"
+  ],
+  "statement": "Given an array with point updates (n and q up to 2*10^5), each query asks for an index i such that x lies between adjacent elements a_i and a_{i+1}, or -1. If x is between the global minimum and maximum, some neighboring pair must cross it (discrete intermediate value theorem), so binary search between the positions of those extremes finds one. An ordered set or segment tree maintains them.",
+  "tags": [
+    "array",
+    "binary-search",
+    "data-structure",
+    "segment-tree"
+  ],
+  "patterns": [
+    "binary-search",
+    "segment-tree",
+    "ordered-set"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "binary-search": 0.92,
+      "segment-tree": 0.75,
+      "ordered-set": 0.65
+    }
+  }
+}

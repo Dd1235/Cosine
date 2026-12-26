@@ -1,0 +1,28 @@
+{
+  "id": "codeforces-2290-b",
+  "title": "Stubborn Pen",
+  "slug": "2290-b-stubborn-pen",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2290/problem/B",
+  "source_topic": "Codeforces / Contest 2290",
+  "source_tags": [
+    "implementation",
+    "strings"
+  ],
+  "statement": "Given a string of letters R and B with length n up to 100, a pen starts in red and flips its color automatically after every written letter. The task is to find the minimum number of manual color switches needed to write the string. A left to right simulation is enough because each switch is forced: count adjacent equal letters, plus one if the first letter is B.",
+  "tags": [
+    "string",
+    "implementation"
+  ],
+  "patterns": [
+    "simulation"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "simulation": 0.9
+    }
+  }
+}

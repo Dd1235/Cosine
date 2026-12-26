@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-106897-c",
+  "title": "Distinct Counts",
+  "source_url": "https://codeforces.com/gym/106897/problem/C",
+  "solution": "Upper bound: every count lies in 1..2n. The count 2n needs all 2n cells distinct, and then a one-row subgrid shows at most n values while a two-row subgrid of k columns shows exactly 2k, an even number, so the odd count 2n-1 > n is missing. Hence at most 2n-1 different counts are ever possible. Construction reaching it: put the same number in both cells of column 1 and make every other cell a new number, for example row one 1,2,...,n and row two 1,n+1,...,2n-1. A two-row window of k columns that contains column 1 has exactly one repeated pair, so it shows 2k-1 values, giving every odd number 1,3,...,2n-1. A window of k <= n-1 columns that avoids column 1 is all distinct and shows 2k values, giving 2,4,...,2n-2. Together all of 1..2n-1 appear. The single duplicated column is what fixes parity: windows can include it or avoid it. Output is O(n) per test.",
+  "solution_check": {
+    "verified": true,
+    "how": "Exhaustive search over all fillings of the 2 x n grid up to renaming (15, 203, 4140, 115975 and 4213597 set partitions for n=2..6) gives optimum 3, 5, 7, 9, 11 = 2n-1. The sample answers for n=2 and n=3 also score 3 and 5; mine are different valid grids. A checker over every subgrid confirms that the printed grid shows exactly the counts 1..2n-1 and uses values in 1..2n for all n=2..100."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "constructive-algorithm",
+      "parity-argument"
+    ],
+    "tags": [
+      "constructive-algorithm",
+      "grid",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "constructive-algorithm",
+      "parity-argument"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "constructive-algorithm: any optimal grid is accepted and the task is to exhibit one. parity-argument: both halves rest on parity, the bound (an all-distinct grid only gives even two-row counts, so 2n-1 and 2n cannot both occur) and the fix (one duplicated pair flips windows containing it to odd); lower confidence because it is a short observation. Rejected brute-force: exhaustion works only for tiny n and was used just as a check. Rejected counting, sliding-window and two-pointers: windows appear in the argument, nothing is scanned. Rejected greedy: there is no choice rule, the grid is a formula.",
+    "skeptic": "No defects found. The upper-bound argument is sound: a count of 2n forces all cells distinct, then two-row windows give only even counts and one-row windows at most n, so 2n-1 > n is missed (true for all n>=2). parity-argument is earned because parity drives both the bound and the fix (one duplicated column flips windows that contain it). Searched for a missing technique and found none; an all-distinct grid scores only n+ceil(n/2), already short of optimal at n=4."
+  },
+  "skeptic_check": "Derived independently first and reached the same bound and the same grid. My own exhaustive search over every 2 x n filling up to renaming (15, 203, 4,140, 115,975 and 4,213,597 classes for n=2..6) gives optimum 3, 5, 7, 9, 11 = 2n-1, so the bound is tight and never exceeded. The proposer's program, run through my separate checker, produces values within 1..2n and distinct-counts exactly {1..2n-1} for every n=2..100. The sample grids score 3 and 5, equal to 2n-1. Output is O(n) per test, trivial for t=100, n=100."
+}

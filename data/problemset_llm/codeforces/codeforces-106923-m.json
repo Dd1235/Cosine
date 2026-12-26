@@ -1,0 +1,31 @@
+{
+  "id": "codeforces-106923-m",
+  "title": "Visible Groups",
+  "slug": "106923-m-visible-groups",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106923/problem/M",
+  "source_topic": "ICPC / Kanpur Regional 2026",
+  "source_tags": [],
+  "statement": "Given a permutation of n heights (n up to 2*10^5), two people see each other if everyone between them is shorter than both. The task is to split the row into groups of mutually visible people, maximizing the number of same-group pairs. Cliques have at most 3 people: a person plus the previous greater and next greater element, which gives a DP on the Cartesian tree.",
+  "tags": [
+    "array",
+    "dynamic-programming",
+    "tree"
+  ],
+  "patterns": [
+    "cartesian-tree",
+    "tree-dp",
+    "monotonic-stack",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "cartesian-tree": 0.94,
+      "tree-dp": 0.92,
+      "monotonic-stack": 0.72
+    }
+  }
+}

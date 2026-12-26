@@ -1,0 +1,42 @@
+{
+  "id": "codeforces-2305-h",
+  "title": "Tool Rental",
+  "source_url": "https://codeforces.com/contest/2305/problem/H",
+  "solution": "Let M_d be the set of tools still needed after day d. These sets shrink as d grows, the job of day d+1 must fit inside M_d, and the cost is the sum of |M_d| over d = 0..n-1, since a tool is counted once per day up to its last use. Refine the M_d to a chain S_0 = {}, S_1, ..., S_k = all tools that adds one tool at a time, and let the level of a job be the smallest j such that a_i or b_i lies inside S_j. Every schedule following the chain costs at least the sum of levels, and doing the jobs by decreasing level reaches it. If c(S) is the number of jobs doable inside S, the sum of levels is k*n - (c(S_0) + ... + c(S_(k-1))). So maximize c along the chain with dp[S] = c(S) + max over tools j in S of dp[S without j]. By inclusion-exclusion c(S) = #(a_i in S) + #(b_i in S) - #(a_i|b_i in S), obtained for all S by one SOS (subset sum) transform. Total O(n + k*2^k), about 2*10^7 steps for k = 20.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution matches the sample. Compared with a literal brute force (all job orders, all 2^n choices, each tool paying its last day of use): all 4,516 inputs with (n,k) in (1,1..3), (2,1..2), (3,1..2) and 4,500 random inputs with n, k <= 5, 0 mismatches. Also equal to trying all k! tool orders with directly computed levels on 900 inputs with n <= 60, k <= 6. n = 2*10^5, k = 20 ran in 0.03 s using about 11 MB."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "bitmask-dp",
+      "sos-dp",
+      "inclusion-exclusion",
+      "subset-dp"
+    ],
+    "tags": [
+      "dynamic-programming",
+      "bit-manipulation",
+      "combinatorics"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "bitmask-dp",
+      "sos-dp",
+      "inclusion-exclusion",
+      "subset-dp"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "bitmask-dp: the state is a real mask of at most 20 tools, and one tool is added per transition.\nsos-dp: the count of jobs doable inside every tool set needs a sum over subsets for all 2^20 masks; nothing slower fits.\ninclusion-exclusion: 'a_i inside S or b_i inside S' is counted as A + B - (A and B), with A and B equal to a_i|b_i inside S; one step, but essential to make the count subset-summable.\nsubset-dp: the same DP under its other name (DP over subsets of tools), kept so that wording finds it.\nRejected submask-enumeration: 3^20 is far too slow and the transform avoids it.\nRejected greedy (judge tag): ordering jobs by level and taking the cheaper way is a short argument for a fixed chain, not the method that finds the chain.\nRejected state-compression: nothing beyond the plain subset mask is compressed.\nRejected hamiltonian-dp: the order of tools is a permutation, but the cost depends only on the set built so far.",
+    "skeptic": "No defects found. The reduction holds: days d..n need at least n-d+1 jobs doable inside the set still rented on day d, so the cost over a one-tool-at-a-time chain is the sum over j < k of (n - c(S_j)). The labels fit k <= 20 and O(k*2^k). subset-dp overlaps bitmask-dp but is kept: the alias dp-on-subsets resolves to it, and in the repo's own BM25 it lifts the query 'dp on subsets' from rank 30 to 20. inclusion-exclusion is a single step, yet without it 'a_i or b_i inside S' cannot be summed over subsets. 'SOS DP (subset sums)' in the summary means sum over subsets, not knapsack; the ranker reduces both wordings to the same tokens, so no rewrite. Considered and not added: greedy (judge tag; doing jobs by decreasing level only realises a chain already chosen), state-compression (a plain subset mask), submask-enumeration (3^20 is too slow)."
+  },
+  "skeptic_check": "Own C++ chain DP against a definition-level brute force (every job order, every choice of way, each tool pays its last day of use). Both pass the 5 sample cases. They agree on all 9124 inputs with (n,k) in (1,1..4), (2,1..3), (3,1..2), (4,1) and on 12000 random inputs with n <= 6, k <= 5: 0 mismatches. The DP also equals a second method on 360 inputs with n <= 200, k <= 7: try all k! orders in which tools enter the chain and add up job levels directly, with no subset sums and no inclusion-exclusion. The proposer's program gives the same output as mine on the exhaustive set, on n = 2*10^5, k = 20 inputs of three kinds and on 10000 tests with k = 6. Worst time 0.05 s."
+}

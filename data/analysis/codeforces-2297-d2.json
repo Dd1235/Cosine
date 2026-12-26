@@ -1,0 +1,45 @@
+{
+  "id": "codeforces-2297-d2",
+  "title": "Add and Protect (hard version)",
+  "source_url": "https://codeforces.com/contest/2297/problem/D2",
+  "solution": "Let c_i be how often index i is chosen and T = sum c_i. Then b_i = a_i + T - c_i (mod m) and sum b = sum a + (n-1)T (mod m). With g = gcd(n-1, m), the reachable arrays are exactly those with sum b = sum a (mod g). The best target sets every element to m-1 and lowers the first by d = (n(m-1) - sum a) mod g, giving the sum B = n(m-1) - d. To restore the operations, let D = (B - sum a) mod m, which g divides, and solve the linear congruence (n-1)T = D (mod m): T = (D/g) * inverse((n-1)/g) modulo m/g, with the inverse from extended Euclid. Then c_i = a_i + T - b_i (mod m) lies in [0, m-1], and the c_i add up to T modulo m, so they produce b. For n = 1 any T works. Two alternatives also pass: scan k in 0..n-2 until n-1 divides D + km, or treat S = (n-1)T as a two-congruence CRT system, S = 0 (mod n-1) and S = D (mod m). Time is O(n + log m) per test.",
+  "solution_check": {
+    "verified": true,
+    "how": "Three C++ versions (modular inverse, O(n) scan for T, generalized CRT) pass all 6 sample tests under a checker. Optimum compared with a BFS over all reachable arrays, and the counts replayed one operation at a time: all 1,274 arrays with n <= 4 and m <= 5, plus 1,500 random arrays (n up to 9, m up to 60), no failure. Maximum inputs (n = 2*10^5, m near 10^9, gcd up to 180180, and 10^4 tests of n = 20) pass the checker in at most 0.03 s, limit 2 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "modular-arithmetic",
+      "gcd",
+      "modular-inverse",
+      "constructive-algorithm",
+      "chinese-remainder-theorem"
+    ],
+    "tags": [
+      "array",
+      "math",
+      "number-theory",
+      "constructive-algorithm"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "modular-arithmetic",
+      "gcd",
+      "modular-inverse",
+      "constructive-algorithm",
+      "chinese-remainder-theorem"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "Limits are identical to D1. This version must also print the counts, which is what adds the last three labels.\nmodular-arithmetic: counts and targets are linked by congruences modulo m.\ngcd: reachable sums are one residue class modulo gcd(n-1, m), and extended Euclid solves for T.\nmodular-inverse: T = (D/g) * inverse((n-1)/g) modulo m/g is the direct way to restore the operations.\nconstructive-algorithm: explicit counts are built from T and the target array.\nchinese-remainder-theorem: judge tag, kept at low confidence. A CRT version (S = 0 mod n-1, S = D mod m, non-coprime moduli) was implemented and passes, but one linear congruence is the natural form, so drop this one first if labels must be strict.\nRejected brute-force: the O(n) scan for T is only a shortcut around the inverse.\nThe statement text contained nothing addressed to an AI.",
+    "skeptic": "Solution and labels stand; only the summary changed, because it used a symbol D that it never defined. The new wording names the required increase and the invariant, and none of 17 test queries ranks lower with it ('add one to all but one element restore operations' goes from 49 to 16). Ranks come from an offline copy of the search (BM25 plus dense, fused) over the corpus and this batch; I wrote the queries, so treat them as a sanity check, not a benchmark. chinese-remainder-theorem is the weakest label, and I tried to remove it but could not justify that. Every operation adds n-1 to the raw sum X, so X = sum a (mod n-1) and X = target (mod m); those two congruences are compatible exactly when the target is reachable, and merging them gives T. That is a complete solution on its own and also a judge tag, so I kept it and raised it from 0.4 to 0.5. It is still not the shortest route, so drop it first if labels must be strict. I left 'CRT' out of the summary on purpose: no taxonomy alias covers 'crt', and the word would put this problem first for that query, ahead of better examples. Considered and left out: brute-force for the O(n) scan that replaces the inverse."
+  },
+  "skeptic_check": "6 samples under my own checker. My solution (extended Euclid on n-1 and m directly) and all three proposed programs reach the BFS optimum on 3,104 exhaustive arrays (n <= 4 with m <= 6, n = 5 with m <= 3) and 3,000 random ones (n <= 10, m <= 40), with every count list replayed one operation at a time in random order. A fourth route, a CRT solution I wrote from the raw sum, passes the samples, 4,604 small arrays and three maximum inputs. Seven maximum inputs (m = 10^9, m prime, m = 2^29, n-1 dividing m, 10^4 tests of n = 20 and of n = 1) pass in at most 0.02 s for the four C++ programs."
+}

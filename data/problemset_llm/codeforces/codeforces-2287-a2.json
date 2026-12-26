@@ -1,0 +1,31 @@
+{
+  "id": "codeforces-2287-a2",
+  "title": "Yukari Yakumo and the Boundary Stones (Hard Version)",
+  "slug": "2287-a2-yukari-yakumo-and-the-boundary-stones-hard-version",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2287/problem/A2",
+  "source_topic": "Codeforces / Contest 2287",
+  "source_tags": [
+    "constructive algorithms",
+    "interactive"
+  ],
+  "statement": "Interactive problem: n <= 100 stones have hidden powers 1 or 2; find their sum with a single query, a plus/minus string of length at most 999. The judge applies the prefix maximizing the stone count (plus raises a 1 or copies a 2, minus lowers a 2 or deletes a 1) and returns the shortest such length. Construct a string, +-- repeated, whose reply gives the number of 2s.",
+  "tags": [
+    "interactive",
+    "constructive-algorithm",
+    "string"
+  ],
+  "patterns": [
+    "constructive-algorithm",
+    "interactive"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "constructive-algorithm": 0.95,
+      "interactive": 0.9
+    }
+  }
+}

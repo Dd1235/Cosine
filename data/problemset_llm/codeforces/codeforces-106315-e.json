@@ -1,0 +1,32 @@
+{
+  "id": "codeforces-106315-e",
+  "title": "The Perfect View",
+  "slug": "106315-e-the-perfect-view",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106315/problem/E",
+  "source_topic": "ICPC / Dhaka Online Round 2025",
+  "source_tags": [],
+  "statement": "Given N centers and M points in the plane (each up to 400 per test, 20000 in total), find the maximum number of triangles strictly containing a common point P, where every triangle joins one chosen center to two of the points. Sliding P toward the center loses none, so only its direction matters: sort points by polar angle with cross products and run an angular sweep with two pointers.",
+  "tags": [
+    "geometry",
+    "sorting",
+    "math"
+  ],
+  "patterns": [
+    "geometry",
+    "line-sweep",
+    "two-pointers",
+    "orientation-test"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798324315,
+    "pattern_confidence": {
+      "geometry": 0.96,
+      "line-sweep": 0.75,
+      "two-pointers": 0.7,
+      "orientation-test": 0.5
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "kattis-splitthebill",
+ "platform": "kattis",
+ "title": "Split the Bill",
+ "slug": "splitthebill",
+ "source_url": "https://open.kattis.com/problems/splitthebill",
+ "source_topic": "ICPC / 2026 South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+ "source_text": "There are $n$ friends who always eat out together and split the bill of every meal as evenly as they can. The friends only ever pay in whole dollars, so when a bill cannot be divided evenly, some of them pay more than the others. For each meal, the amounts any two friends pay differ by at most one dollar . For example, when $5$ friends split a bill of $17$ dollars, two of them pay $4$ dollars and the other three pay $3$ dollars. For every meal, the friends are free to decide which of them pay the extra dollars. The friends have eaten $m$ meals together. Given the bill of each meal, is it possible that all $n$ friends paid the same amount in total? Input The first line of input contains two integers $n$ and $m$ ( $2 \\leq n \\leq 1\\, 000$ , $1 \\leq m \\leq 1\\, 000$ ), the number of friends and the number of meals. Each of the next $m$ lines contains an integer between $1$ and $2 \\cdot 10^6$ , inclusive, the bill of one of their meals in dollars. Output Output $1$ if the friends can split the $m$ bills so that each of them pays the same amount in total, and $0$ otherwise. Sample Input 1 Sample Output 1 5 3 17 3 15 1 Sample Input 2 Sample Output 2 4 2 10 7 0",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 1.1,
+  "label": "easy",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:19:03+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+  "position": 17,
+  "full_solves": 425
+ }
+}

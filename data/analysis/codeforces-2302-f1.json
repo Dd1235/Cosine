@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-2302-f1",
+  "title": "Unique Bid Auction (Easy Version)",
+  "source_url": "https://codeforces.com/contest/2302/problem/F1",
+  "solution": "Sort intervals by right end and take the usual greedy set I of pairwise disjoint intervals (pick u if l_u exceeds the last picked right end). Two members of I can never choose the same number, so each of them must share its number with a different interval outside I. Hence a matching that saturates I, where u may take any intersecting interval outside I, is necessary. It is also sufficient: every interval outside I contains the right end of some pick, its home. Go through the picks from right to left. If an unmatched interval waits at u, that group chooses r_u, and the partner of u joins if it contains r_u, otherwise it is released to its own home further left. If nobody waits, u and its partner use min(r_u, r_partner). With n <= 100 the matching is found by augmenting paths (Kuhn) in O(n^3) per test, at most about 10^8 steps for 100 tests. Alternative: a perfect matching in the bipartite double cover gives cycles; split even cycles into pairs and cut one triple from each odd cycle at its smallest right end.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++17 solutions for the easy limits (Kuhn on the greedy disjoint set, and perfect matching in the bipartite double cover with cycle splitting) plus the F2 greedy. All give the sample verdicts with valid assignments. Stress: 15,000 random cases with n <= 8 against a subset DP that partitions players into groups of size >= 2 with a common number (6,284 YES, 8,716 NO), 0 mismatches for all three, and every YES output passed a checker (value in range, each used value used at least twice). 12,000 more cases with n from 9 to 100: all three agree and outputs are valid. A full-size input (t = 100, n = 100) runs in under 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "bipartite-matching",
+      "constructive-algorithm",
+      "interval-scheduling",
+      "greedy"
+    ],
+    "tags": [
+      "graph",
+      "greedy",
+      "constructive-algorithm",
+      "sorting"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "bipartite-matching",
+      "constructive-algorithm",
+      "interval-scheduling",
+      "greedy"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "bipartite-matching: with n <= 100 the feasibility question is a matching that saturates the disjoint set; both verified easy-version solutions run Kuhn, and the judge tag graph matchings agrees.\nconstructive-algorithm: any valid assignment is accepted and turning the matching into groups (release of partners to earlier groups, or cycle splitting) is a real step.\ninterval-scheduling: the set to saturate is exactly the classic maximum set of disjoint intervals by earliest right end.\ngreedy: that set is greedy, and the full greedy of the hard version also solves this one.\nRejected heap: only the hard limits need it.\nRejected hall-theorem: the condition can be phrased that way, but the solution builds a matching and never counts neighbourhoods.\nRejected max-flow: it is a plain unit matching, no flow modelling is needed.\nRejected coordinate-compression: r up to 10^9 is harmless because only right ends are ever chosen.\nThe answer does not depend on the auction wording about the minimum unique number: no winner means no unique number at all.",
+    "skeptic": "No defects found. The key claim is true and short to prove: two disjoint intervals can never share a number, so a partner outside the set for each pick is necessary, and the right-to-left regrouping shows it is sufficient. bipartite-matching is right for these limits (n <= 100) and is the intended easy-version idea; both the disjoint-set route and the double-cover route are matchings. greedy and interval-scheduling are earned because the set to saturate is the earliest-right-end selection, and the full greedy of the hard version solves this one too. Considered and not added: graph-modeling (the graph is just interval intersection), hall-theorem (the condition can be restated that way, but nothing is counted), heap (only the hard limits need it), sorting (only prepares the greedy)."
+  },
+  "skeptic_check": "Derived independently first, by two routes: (a) perfect matching in the bipartite double cover, splitting odd cycles into one triple plus pairs, and (b) saturating the greedy disjoint set with partners outside it. A definitional brute force that tries every x in the product of the ranges was the reference: my programs (18,000 cases for route a, 12,000 for route b) and both of the solver's F1 programs (18,000 cases, n <= 8, about 46% YES) had 0 mismatches, with every printed assignment checked for range and for each value used at least twice. 6,000 cases with n up to 100, half of them long chains that force partners to be released leftwards, agree across five programs. The six sample verdicts match. t = 100 with n = 100 takes under 0.01 s."
+}

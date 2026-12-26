@@ -1,0 +1,30 @@
+{
+ "id": "codechef-ic26cs",
+ "platform": "codechef",
+ "title": "Cyclic Shift",
+ "slug": "ic26cs",
+ "source_url": "https://www.codechef.com/problems/IC26CS",
+ "source_topic": "ICPC / 2026 Preliminary Online - Post-Contest",
+ "source_text": "You are given an array $a = [a_1, a_2, \\ldots, a_n]$ of $n$ integers. For any array $b = [b_1, b_2, \\ldots, b_n]$ of length $n$, define $$f(b)=\\max_{1 \\le i < n}|b_i-b_{i+1}|.$$ A **cyclic shift** of $a$ is an array of the form $$[a_k, a_{k+1}, \\ldots, a_n, a_1, a_2, \\ldots, a_{k-1}]$$ for some $1 \\le k \\le n$. In particular, choosing $k=1$ leaves the array unchanged. Find the minimum possible value of $f(b)$ over all cyclic shifts $b$ of $a$. Input The first line contains a single integer $t$ — the number of test cases. The description of the test cases follows. The first line of each test case contains a single integer $n$ — the length of the array. The second line of each test case contains $n$ integers $a_1, a_2, \\ldots, a_n$ — the elements of the array. Output For each test case, print a single integer — the minimum possible value of $f(b)$ over all cyclic shifts $b$ of $a$. Constraints - $1 \\le t \\le 10^5$ - $2 \\le n \\le 2 \\cdot 10^5$ - $1 \\le a_i \\le 10^6$ - It is guaranteed that the sum of $n$ over all test cases does not exceed $2 \\cdot 10^5$. Sample Input 4 2 1 10 4 1 4 2 3 3 7 7 7 6 1 100 1 100 1 100 Sample Output 9 2 0 99 **Test Case 1**: The given array is $[1, 10]$. Its two cyclic shifts are the arrays: 1. $b = [1, 10]$ - $f([1, 10]) = \\max_{1 \\le i < 2}|b_i-b_{i+1}| = \\max \\lbrace |b_1 - b_2| \\rbrace = \\max \\lbrace |1 - 10| \\rbrace = 9$ 2. $b = [10, 1]$ - $f([10, 1]) = \\max_{1 \\le i < 2}|b_i-b_{i+1}| = \\max \\lbrace |b_1 - b_2| \\rbrace = \\max \\lbrace |10 - 1| \\rbrace = 9$ Both cyclic shifts have their $f$-value $9$. So the minimum $f$-value over all the cyclic shifts is $9$. So the answer is $9$. **Test Case 2**: The given array is $[1, 4, 2, 3]$. Its four cyclic shifts are the arrays: 1. $b = [1, 4, 2, 3]$ - $f([1, 4, 2, 3]) = \\max_{1 \\le i < 4}|b_i-b_{i+1}| = \\max \\lbrace |1 - 4|, |4 - 2|, |2 - 3| \\rbrace = \\max \\lbrace 3, 2, 1 \\rbrace = 3$ 2. $b = [4, 2, 3, 1]$ - $f([4, 2, 3, 1]) = \\max_{1 \\le i < 4}|b_i-b_{i+1}| = \\max \\lbrace |4 - 2|, |2 - 3|, |3 - 1| \\rbrace = \\max \\lbrace 2, 1, 2 \\rbrace = 2$ 3. $b = [2, 3, 1, 4]$ - $f([2, 3, 1, 4]) = \\max_{1 \\le i < 4}|b_i-b_{i+1}| = \\max \\lbrace |2 - 3|, |3 - 1|, |1 - 4| \\rbrace = \\max \\lbrace 1, 2, 3 \\rbrace = 3$ 4. $b = [3, 1, 4, 2]$ - $f([3, 1, 4, 2]) = \\max_{1 \\le i < 4}|b_i-b_{i+1}| = \\max \\lbrace |3 - 1|, |1 - 4|, |4 - 2| \\rbrace = \\max \\lbrace 2, 3, 2 \\rbrace = 3$ The $f$-values of the cyclic shifts are $3, 2, 3, 3$. So the minimum $f$-value over all the cyclic shifts is $2$, attained by $[4, 2, 3, 1]$. So the answer is $2$. **Test Case 3**: The given array is $[7, 7, 7]$. Its three cyclic shifts are the arrays: 1. $b = [7, 7, 7]$ - $f([7, 7, 7]) = \\max_{1 \\le i < 3}|b_i-b_{i+1}| = \\max \\lbrace |7 - 7|, |7 - 7| \\rbrace = \\max \\lbrace 0, 0 \\rbrace = 0$ 2. $b = [7, 7, 7]$ - $f([7, 7, 7]) = \\max_{1 \\le i < 3}|b_i-b_{i+1}| = \\max \\lbrace |7 - 7|, |7 - 7| \\rbrace = \\max \\lbrace 0, 0 \\rbrace = 0$ 3. $b = [7, 7, 7]$ - $f([7, 7, 7]) = \\max_{1 \\le i < 3}|b_i-b_{i+1}| = \\max \\lbrace |7 - 7|, |7 - 7| \\rbrace = \\max \\lbrace 0, 0 \\rbrace = 0$ Since all elements are equal, every cyclic shift is the same array, and every adjacent difference is $0$. So the minimum $f$-value over all the cyclic shifts is $0$. So the answer is $0$.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "1-10-2026",
+ "problem_author": "nishank_adm",
+ "difficulty_rating": 1150,
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCOL26POST",
+  "position": 2,
+  "problem_code": "IC26CS",
+  "replay_solves": {
+   "successful": 419,
+   "total": 876,
+   "accuracy": 52.85,
+   "replay_only": true
+  }
+ }
+}

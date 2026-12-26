@@ -154,8 +154,11 @@ def check(record: dict[str, Any], review: dict[str, Any], staged: dict[str, Any]
 
 
 def build_record(problem_id: str, staged: dict[str, Any], summary: str,
-                 patterns: list[str]) -> dict[str, Any]:
+                 patterns: list[str], review: dict[str, Any]) -> dict[str, Any]:
     reviewed = set(patterns)
+    # A review may restate the topic tags and how sure it is of each label. The
+    # proposal's own tags are not published: nobody checked them.
+    confidence = review.get("pattern_confidence") or {}
     labels = with_families(patterns, MAX_LABELS)
     record: dict[str, Any] = {
         "id": problem_id,
@@ -166,14 +169,14 @@ def build_record(problem_id: str, staged: dict[str, Any], summary: str,
         "source_topic": staged.get("source_topic") or "",
         "source_tags": staged.get("source_tags") or [],
         "statement": summary,
-        "tags": [],
+        "tags": review.get("tags") or [],
         "patterns": labels,
         "annotation": {
             "version": ANNOTATION_VERSION,
             "model": ANNOTATION_MODEL,
             "generated_at_unix": int(time.time()),
             "pattern_confidence": {
-                label: (REVIEWED_CONFIDENCE if label in reviewed else FAMILY_CONFIDENCE)
+                label: confidence.get(label, REVIEWED_CONFIDENCE if label in reviewed else FAMILY_CONFIDENCE)
                 for label in labels
             },
             "reviewed_by": REVIEWED_BY,
@@ -223,7 +226,7 @@ def publish(batch: str, write: bool, root: Path = ROOT) -> dict[str, int]:
 
         platform = staged.get("platform") or platform_of(problem_id)
         out = corpus / platform / f"{problem_id}.json"
-        built = build_record(problem_id, staged, record["statement_summary"].strip(), patterns)
+        built = build_record(problem_id, staged, record["statement_summary"].strip(), patterns, review)
         # Tier two upgrading a tier-one record in place (scripts/publish_pending.py):
         # keep the provenance the pending record already carried, replace only
         # what the review earned — statement and patterns — and drop the

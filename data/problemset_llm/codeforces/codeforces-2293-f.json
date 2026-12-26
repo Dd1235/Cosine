@@ -1,0 +1,31 @@
+{
+  "id": "codeforces-2293-f",
+  "title": "Minus 1 and Minus 2",
+  "slug": "2293-f-minus-1-and-minus-2",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2293/problem/F",
+  "source_topic": "Codeforces / Contest 2293",
+  "source_tags": [
+    "data structures"
+  ],
+  "statement": "Given an array with n, q up to 3*10^5, support point assignments and queries asking whether a subarray can be reduced to all zeros by repeatedly subtracting 2 from one of two adjacent elements and 1 from the other. Scanning left to right, the possible remainders form an interval [lo, hi] in one residue class mod 3; each element is a clamped shift, and a segment tree composes these functions.",
+  "tags": [
+    "data-structure",
+    "array",
+    "segment-tree",
+    "math"
+  ],
+  "patterns": [
+    "segment-tree",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "segment-tree": 0.97,
+      "dynamic-programming": 0.5
+    }
+  }
+}

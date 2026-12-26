@@ -1,0 +1,33 @@
+{
+  "id": "codeforces-106270-i",
+  "title": "Two Strings Attached",
+  "slug": "106270-i-two-strings-attached",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106270/problem/I",
+  "source_topic": "ICPC / Dhaka Regional 2025",
+  "source_tags": [],
+  "statement": "Given strings A and B of length n (up to 3*10^5, total 3*10^6), count pairs (i, j) where the concatenation of prefix A[1..i] and suffix B[j..n] equals suffix A[j..n] plus prefix B[1..i]. Up to reversal, the equation splits into a prefix match of A at j, a border of B of length i and a longest common suffix bound, all from the Z-function; a Fenwick tree counts valid j offline.",
+  "tags": [
+    "string",
+    "data-structure",
+    "counting"
+  ],
+  "patterns": [
+    "z-function",
+    "fenwick-tree",
+    "offline-queries",
+    "rolling-hash",
+    "segment-tree"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798324315,
+    "pattern_confidence": {
+      "z-function": 0.92,
+      "fenwick-tree": 0.75,
+      "offline-queries": 0.6,
+      "rolling-hash": 0.45
+    }
+  }
+}

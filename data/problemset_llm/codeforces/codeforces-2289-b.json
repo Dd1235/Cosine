@@ -1,0 +1,28 @@
+{
+  "id": "codeforces-2289-b",
+  "title": "Problem from Chebarkul",
+  "slug": "2289-b-problem-from-chebarkul",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2289/problem/B",
+  "source_topic": "Codeforces / Contest 2289",
+  "source_tags": [
+    "data structures",
+    "implementation"
+  ],
+  "statement": "Given an array of n integers and a number k, with n up to 2*10^5, the task is to count positions i at which every subsequence of length k has the same value. Position i can hold exactly the elements a_i to a_(i+n-k), so this reduces to counting fixed-length windows of size n-k+1 whose elements are all equal, done in one linear scan over runs of equal values.",
+  "tags": [
+    "array",
+    "implementation"
+  ],
+  "patterns": [
+    "sliding-window"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "sliding-window": 0.9
+    }
+  }
+}

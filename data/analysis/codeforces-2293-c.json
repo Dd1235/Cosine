@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-2293-c",
+  "title": "Suitable Pairs",
+  "source_url": "https://codeforces.com/contest/2293/problem/C",
+  "solution": "Fix the right end j. Let L be the smallest index such that a[L..j-1] is pairwise distinct. The elements strictly between i and j are distinct exactly when i+1 >= L, so i must lie in [L-1, j-1] and hold the value a[j]. L never moves left as j grows, so this is a sliding window: when a[j] joins, L becomes max(L, last[a[j]] + 1). The value a[j] can occur at most once inside the distinct window, plus possibly at position L-1, so only the last two occurrences of a[j] can qualify. In 1 1 1 the pair (1,3) counts because the block between is a single 1. For each j, look up those two positions and add 1 for each that is at least L-1. An equivalent version keeps a frequency map of [L-1, j-1] with two pointers and adds freq[a[j]]. Both take O(n) expected time for a total n of 2*10^5, and the count is at most 2n.",
+  "solution_check": {
+    "verified": true,
+    "how": "Python solution matches the sample (2, 1, 1). Two versions, last-two-occurrences and a two-pointer frequency window, were compared with an O(n^3) brute force that tests every pair with a set: all 21840 arrays of length 2 to 7 over values 1..4 and 20000 random arrays with n up to 25, 0 mismatches. n = 2*10^5 takes at most 0.05 s on random, few-valued, all-equal and all-distinct arrays."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "sliding-window",
+      "two-pointers"
+    ],
+    "tags": [
+      "array",
+      "two-pointers",
+      "sliding-window",
+      "counting"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "sliding-window",
+      "two-pointers"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "sliding-window: the core is the longest pairwise-distinct window ending before j, with the pair count read off that window. two-pointers: the left border only moves right, and the two-pointer version was implemented and checked. Rejected hash-map: last positions or frequencies are lookups inside the window. Rejected binary-search (judge tag): the left border is found directly, so a search over it only adds a log factor. Rejected contribution-technique: each right end adds at most 2, a plain running count. Rejected segment-tree and sparse-table (judge tag 'data structures'): the running maximum of previous occurrences needs no range structure. The statement holds nothing addressed to an AI.",
+    "skeptic": "Solution, claims and summary (70 words) check out, including the 1 1 1 case where (1,3) counts. sliding-window and two-pointers are both the real idea. Considered and not added: binary-search (judge tag; a lower_bound in the position list works, but the left border still comes from two pointers and only the last two occurrences can qualify, so the search is a lookup that adds a log factor), counting (kept as a tag; only 22 of 83 corpus statements about counting pairs carry it as a pattern), hash-map (last positions or frequencies are lookups, although the corpus does put hash-map on close relatives such as cses-3420)."
+  },
+  "skeptic_check": "Own three versions (last two occurrences; two-pointer window with binary search in position lists; plain frequency window over [L-1, j-1]) against an O(n^3) brute force that applies the definition. Sample gives 2, 1, 1. All 21844 arrays of length 1..7 over 4 values and 20000 random arrays up to length 16 agree. n = 2*10^5 takes at most 0.09 s in Python on all-equal, few-valued, random and doubled arrays. The proposer's program agrees with the brute force on 8000 more random arrays."
+}

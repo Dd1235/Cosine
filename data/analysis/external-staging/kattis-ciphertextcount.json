@@ -1,0 +1,24 @@
+{
+ "id": "kattis-ciphertextcount",
+ "platform": "kattis",
+ "title": "Ciphertext Count",
+ "slug": "ciphertextcount",
+ "source_url": "https://open.kattis.com/problems/ciphertextcount",
+ "source_topic": "ICPC / 2026 South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+ "source_text": "Agent Twilight became a spy because he wanted to make the world a better place. Besides, someone has to prove that human agents are better than AI ones. However, he didn’t expect the amount of paperwork that would come with it. He has to send an encrypted report to his agency every day. To minimize the work he has to do, he wrote one report and decided to keep sending encrypted excerpts of it (each one is called a ciphertext ). His agency will catch on if they receive the same ciphertext twice. A monoalphabetic substitution assigns each of the $26$ lowercase English letters a replacement letter, and no two letters get the same replacement. A letter may be its own replacement. It encrypts a string by replacing every letter in the string with that letter’s replacement. For example, a substitution that replaces p with t , a with i , e with l and r with e turns paper into title . Each day, Twilight chooses a non-empty substring of the report, that is, one or more consecutive letters, and encrypts it with a monoalphabetic substitution of his choice. He then sends the encrypted substring as the ciphertext for that day. On different days, he may reuse both substrings and substitutions, but he may not repeat a ciphertext. How many days can Twilight keep sending encrypted excerpts of his report before he has to write a second report? Input The input consists of a single line containing the report, a string of lowercase English letters ( a – z ). The length of the string is between $1$ and $3 \\cdot 10^5$ , inclusive. Output Output a single integer, the maximum number of days for which Twilight can send a new ciphertext each day. Since the answer can be large, output it modulo $998\\, 244\\, 353$ . Explanation of Sample Case 1 The string aba has five distinct non-empty substrings: a , b , ab , ba and aba . Encrypting a or b can produce any single letter, so these two substrings give $26$ ciphertexts together. Encrypting ab or ba can produce any two different letters, so these two give $26 \\cdot 25 = 650$ ciphertexts together. Encrypting aba can produce any three letters whose first and last are the same and differ from the middle one, which gives another $650$ . In total, there are $26 + 650 + 650 = 1\\, 326$ distinct ciphertexts. Sample Input 1 Sample Output 1 aba 1326 Sample Input 2 Sample Output 2 decipher 834038017",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 6.9,
+  "label": "hard",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:19:03+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+  "position": 3,
+  "full_solves": 15
+ }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "codeforces-106897-h",
+  "title": "Push Apart",
+  "source_url": "https://codeforces.com/gym/106897/problem/H",
+  "solution": "Look at what one operation does to the range max - min. Equal elements always move together, elements on the same side of the chosen value move by the same amount, and elements on opposite sides drift apart, so the order is preserved, no gap shrinks, and the number of distinct values never changes. Choosing a value strictly between the minimum and the maximum lowers the minimum by 1 and raises the maximum by 1, so the range grows by 2, which is the most any single operation can do. Choosing the minimum or the maximum moves only the opposite end, so the range grows by 1. If all elements are equal nothing moves. Greedy: when an interior value exists, pick it every time; it does not move and stays strictly inside, so all k operations gain 2. The answer is range + 2k with at least three distinct values, range + k with exactly two, and 0 with one. One linear scan for the minimum, the maximum and an interior value gives O(n) per test. The answer reaches 2999999999, so 64-bit integers are needed.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution passes all 4 sample cases. Matches an exhaustive search over every sequence of chosen indices on 20000 random arrays with n 2..6 and k up to 6 (5410 with one distinct value, 7534 with two, 7056 with three or more), 0 mismatches. n = 2*10^5 with k = 10^9 runs in 0.013 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy"
+    ],
+    "tags": [
+      "greedy",
+      "math",
+      "array"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: the best single move (an interior element, +2) stays available after every move, so repeating it is optimal; this is the whole solution. Rejected simulation: k is up to 10^9 and the gain per operation is constant, so the answer is a formula. Rejected sorting: one scan for min, max and an interior value is enough. Rejected constructive-algorithm: no sequence of operations has to be printed. Rejected binary-search-answer: the answer is a direct formula. No instructions addressed to an AI were found in the statement.",
+    "skeptic": "greedy is earned, not filler: the only decision is which pivot to pick, the best single move (an interior value, +2) is an upper bound per operation and stays available after every move. Checked and left out: sorting (one scan for min, max and an interior value suffices), simulation (k up to 10^9, answer is a closed form), counting and brute-force (nothing of the kind is used). Every claim in the solution text is true, including the maximum answer 2999999999 and the need for 64-bit integers. Summary is accurate, 70 words, 365 characters."
+  },
+  "skeptic_check": "Derived independently: gaps next to the pivot value grow by 1, all other gaps are unchanged, so gain per operation = min(2, distinct-1). My formula matches a full state-space search over every choice of index: exhaustive over all arrays with values 1..4, n 2..5 and k up to 4 (up to 3 for n = 5), 4416 cases, plus 3000 random cases, 0 mismatches. The proposer's sol.cpp, recompiled, passes all 4 samples, matches the same kind of brute force on 10000 fresh random cases (n 2..8, k up to 7; 4699 with 3+ distinct values, 3151 with two, 2150 with one), agrees on 6 extreme cases (up to 2999999999) and takes 0.017 s for n = 2*10^5."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "leetcode-maximum-score-with-switching-and-decay-penalties-i",
+  "title": "Maximum Score With Switching and Decay Penalties I",
+  "source_url": "https://leetcode.com/problems/maximum-score-with-switching-and-decay-penalties-i/",
+  "solution": "The penalty for staying depends only on how long the current run already is, so use the state (step, s, run length). Let dp[s][len] be the best score so far when the last len steps are all in state s. Staying moves dp[s][len] to dp[s][len+1] and gains events[i][s] - decay[s]*len. Switching into s starts a run of length 1 from the maximum of dp[p][len] - transitionCost[p][s] over p != s and all lengths, so one best value per state is enough. Step 0 starts every state at events[0][s] with no penalty. Each entry is updated in O(1), about 3n^2/2 = 1.5 million updates for n = 1000. The same answer comes from a segment view: a run of s covering steps j..i earns its event sum minus decay[s]*m(m+1)/2 with m = i-j, so split the timeline into runs and maximise over the start j of the last run. Penalties exceed 32 bits, so use 64-bit integers. Time O(n^2), memory O(n) for the first form.",
+  "solution_check": {
+    "verified": true,
+    "how": "Python: all 4 samples pass; the run-length DP and the run-partition DP both match a 3^n brute force that scores every state sequence straight from the statement on 4000 random cases (n <= 7, asymmetric costs, limits up to the real maxima, negative events), and match each other on 60 cases with n = 20-120. n = 1000 takes 0.07 s and 0.10 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "dynamic-programming",
+      "partition-dp"
+    ],
+    "tags": [
+      "array",
+      "dynamic-programming"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "dynamic-programming",
+      "partition-dp"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "dynamic-programming: a state machine DP over (step, state, run length); there is no canonical state-machine label. partition-dp: the second verified solution splits the timeline into contiguous runs, each with cost decay*m(m+1)/2, and maximises over the start of the last run; 0.55 because many will write the run-length state instead. Rejected convex-hull-trick and dp-optimization: the run cost is quadratic in length, so the split could be sped up to O(n log n), but n <= 1000 makes O(n^2) the solution anyone writes. Rejected prefix-sum: used once for a segment sum in one of the two forms. Rejected greedy: the best state now can be worse later because of asymmetric switch costs. Rejected layered-graph and state-compression: a small DP state, with no shortest path search or mask.",
+    "skeptic": "No defects found. partition-dp is earned because splitting the timeline into maximal runs, each with a quadratic cost, is a complete O(n^2) solution on its own; 0.55 is fair since the run-length state is the more common form. There is no canonical state-machine label. Summary has the n <= 1000 bound and names both formulations; unchanged."
+  },
+  "skeptic_check": "Derived independently first, two ways: DP over (state, current run length) and DP over the start of the last run. Both pass 4/4 samples and match a 3^n brute force scored literally from the statement on 2,500 random cases with n <= 8. The proposer's two forms match my brute force on 3,000 more cases, including costs up to 10^9 and decay up to 10^5: 0 mismatches. n = 1000 takes about 0.1 s in Python. The 64-bit claim holds: with every score -10^5, switch cost 10^9 and decay 10^5 the optimum is -13,192,900,000. Run length is needed in the state: keeping only the best score per state is wrong on 126 of 3,000 cases."
+}

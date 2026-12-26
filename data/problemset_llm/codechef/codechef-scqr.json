@@ -1,0 +1,35 @@
+{
+ "id": "codechef-scqr",
+ "title": "Score Queries",
+ "slug": "scqr",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/SCQR",
+ "source_topic": "ICPC / Amritapuri Regional 2025",
+ "source_tags": [],
+ "statement": "Given an array with q point updates (n, q up to 2*10^5, values up to 10^9), report after each update the minimum number of operations to make every element 0, where one operation subtracts 1 from elements with pairwise distinct values. The answer is the maximum over present values v of v - 1 plus the count of elements >= v, kept in a segment tree over compressed values.",
+ "tags": [
+  "array",
+  "data-structure",
+  "greedy"
+ ],
+ "patterns": [
+  "segment-tree",
+  "greedy",
+  "coordinate-compression",
+  "lazy-propagation"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "segment-tree": 0.97,
+   "greedy": 0.7,
+   "coordinate-compression": 0.6,
+   "lazy-propagation": 0.55
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

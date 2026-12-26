@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-2296-j",
+  "title": "Janus's Lock",
+  "source_url": "https://codeforces.com/contest/2296/problem/J",
+  "solution": "Reversing a[i..j] by adjacent swaps in bubble-sort order also sorts b[i..j], so only length-2 operations matter: swap a_p, a_(p+1) and compare-exchange b_p, b_(p+1). A sequence of them applies a permutation g to a and a sorting network to b. The network is described by one permutation h (its 0-Hecke product). Doing a step twice cancels its swap but not its effect on b, so g can be any permutation below h in Bruhat order. So we need h that turns b into c with g <= h, where g takes a to c. Let T_i be the set of positions h(1..i). Both conditions split by level i: (1) every suffix of positions holds at least as many elements of T_i as of the positions of c_1..c_i in a; (2) scanning b from the left and taking, at each position of T_i, the smallest value seen and not yet taken, collects exactly {c_1..c_i}. The sets T_i form a chain that grows by one position, so a bitmask DP over subsets of positions decides whether good sets lead from the empty set to the full one. O(2^n * n), about 2*10^7 steps for n = 20.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution passes the 4 samples. Compared with a literal search of the whole state graph (pairs (a,b), every segment operation, backward reachability from (c,c)): all inputs with n <= 6 (374,990,049 triples a,b,c, about 5.45 million of them YES) and 3 random targets with n = 7 (76,204,800 inputs), 0 mismatches. 3,000 instances with n = 7..16 built by random operation walks were all answered YES. n = 20 runs in under 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "bitmask-dp",
+      "subset-dp"
+    ],
+    "tags": [
+      "dynamic-programming",
+      "bit-manipulation",
+      "permutation",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "bitmask-dp",
+      "subset-dp"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "bitmask-dp: the state is a real mask of at most 20 positions and each transition adds one position; the limit n <= 20 is there for it.\nsubset-dp: the same DP under its other name (reachability in the subset lattice), kept so that wording finds it.\nRejected sorting (judge tag sortings): sorting is the operation in the statement; the solution uses the theory of adjacent compare-exchanges, not a sorting technique.\nRejected greedy: taking the smallest free value is only the O(n) test of one subset.\nRejected state-compression: nothing beyond the plain position mask is compressed.\nRejected bfs, brute-force: searching the (a,b) states works only up to about n = 7 and was used as the reference.\nRejected inversion-count and parity-argument: Bruhat comparison is not a count of inversions, and parity does not matter because an operation can be repeated.\nNo instructions addressed to an AI in the statement.",
+    "skeptic": "Nothing wrong found; the 0-Hecke and Bruhat argument in the text is correct as written. bitmask-dp is a real mask of at most 20 positions and n <= 20 is there for it. subset-dp is literally accurate, since the states are subsets that grow by one element, so it stays. A greedy cannot replace the DP in an obvious way: the b-condition says one of several suffix counts must be tight, so there can be several maximal prefix sets. Considered and not added: state-compression (a third name for the same mask), sorting (the judge tag 'sortings' describes the operation, not a technique used), greedy (only the O(n) test of one subset), bfs over (a, b) states (dies at about n = 7), inversion-count (inversion sets matter, their number does not)."
+  },
+  "skeptic_check": "Derived independently and reached the same reduction: every operation is a series of adjacent ones, repeating a step undoes its swap but not its sort, so a needs a permutation g below some h in Bruhat order where h sorts b into c, and both conditions depend only on the prefix sets of h, hence a DP over subsets. My own DP (forward by layers, sorted position lists, matroid greedy by value) and a brute force of a different shape (moves that leave b fixed are merged with union-find, the rest are a DP by inversions of b) agree on all triples with n <= 5 (1,742,049) and 37,325,815 sampled triples with n = 6, 0 mismatches. Literal forward search with every segment operation: 73,964 triples with n = 7 (24,015 YES) and 832 with n = 8, both my DP and theirs always right. The two DPs also agree on 24,000 cases with n = 9 to 16, half YES, and every instance built by a random walk is answered YES. Samples 4/4. Slowest n = 20 input (all three equal and sorted, so every subset is good) takes 0.03 s against 3 s."
+}

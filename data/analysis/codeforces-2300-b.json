@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2300-b",
+  "title": "Fish Love Bottle",
+  "source_url": "https://codeforces.com/contest/2300/problem/B",
+  "solution": "Let W(x,y) say whether the mover wins holding x caps against y. Every turn destroys exactly one cap, so the game is finite, and by induction on the total W is monotone: more own caps or fewer opponent caps never hurts. Giving the minimum l leaves the opponent the fewest caps and the mover the most, so it is at least as good as any other gift, and r1 and r2 are irrelevant. Play is therefore forced: over a full round the first player changes by l2-l1-1 and the second by l1-l2-1. The first player needs n > l1 to make the opening move, otherwise they lose at once. If l2 > l1 the first player never shrinks while the second drops by at least 2 per round, so the first wins. If l2 < l1 the second survives their first turn (m + l1 > l2) and never shrinks, so the second wins. If l1 = l2 both lose one cap per round: the first player fails in round n-l1, the second in round m, so the first wins exactly when n - l1 > m. O(1) per test with 64-bit integers.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ closed form reproduces the 9 sample cases. Compared with a full game search that tries every legal gift on all 254,016 cases with n, m <= 14 and both ranges inside 1..8: 0 mismatches (the first player wins 102,810). The same run found 0 violations of the monotonicity claim and 0 positions where some gift wins but the minimum gift does not. The compiled binary also matched a separate memoised game on 10,000 random cases. O(1) per test, so timing is not a concern."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "game-theory",
+      "greedy"
+    ],
+    "tags": [
+      "game-theory",
+      "math",
+      "greedy"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "game-theory",
+      "greedy"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "game-theory: two optimal players; the solution is a monotonicity proof on winning positions followed by comparing who runs out first.\ngreedy: the key step is that always giving the minimum is a dominant strategy, which removes every choice from the game.\nRejected simulation: rounds can number up to 10^18, only the per-round drift is compared.\nRejected game-dp and grundy-numbers: the state space is far too large and no per-state table or nimber is used.\nRejected number-theory and parity-argument: only sizes are compared, no divisibility or parity.",
+    "skeptic": "Solution and labels stand; only the summary changed. The old one gave the rule as l1 against l2, then n - l1 against m, and left out that the first player must be able to open at all (n > l1). Read literally it names the wrong winner on 176,176 of the 2,944,656 cases and on sample 5 (2 2 2 4 3 5). 'first player wins condition' goes from rank 79 to 6, and none of the 19 queries I tried got worse. Ranks are from an offline copy of the search with this batch added, on queries I wrote: a sanity check, not a benchmark. greedy is earned: always giving the minimum is the one idea that removes every choice. Considered and not added: simulation (up to 10^18 rounds), game-dp and grundy-numbers (no table or nimber), parity-argument. The round numbers in the solution text count from 0. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived the same rule before reading the proposal. A full game search that tries every legal gift covers 2,944,656 cases (n, m up to 22, both ranges anywhere inside 1..12): the rule, as worded in the new summary, is right on all of them. In the same positions the minimum gift is never worse than another gift and the monotonicity claim never fails. The round counts given for l1 = l2 hold on 19,200 states. The proposer's program matches exact integer arithmetic on 300,000 large cases placed around the boundaries up to 10^18, and gives 9/9 sample answers."
+}

@@ -1,0 +1,30 @@
+{
+  "id": "codeforces-106925-f",
+  "title": "Clock Synchronization",
+  "slug": "106925-f-clock-synchronization",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106925/problem/F",
+  "source_topic": "ICPC / Dhaka Regional 2026",
+  "source_tags": [],
+  "statement": "Given N clocks with initial values and up to 2*10^5 constraints clock(v) - clock(u) = d arriving one by one, skip each constraint that contradicts the accepted ones and otherwise report the minimum number of clocks to overwrite. Weighted union-find (DSU with potentials) tracks offsets; each component keeps its most frequent implied offset, with frequency maps merged small to large.",
+  "tags": [
+    "graph",
+    "data-structure",
+    "union-find"
+  ],
+  "patterns": [
+    "union-find",
+    "dsu-on-tree",
+    "hash-map"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "union-find": 0.97,
+      "dsu-on-tree": 0.82,
+      "hash-map": 0.5
+    }
+  }
+}

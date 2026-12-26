@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-2287-c",
+  "title": "Cirno and the Math Problem",
+  "slug": "2287-c-cirno-and-the-math-problem",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2287/problem/C",
+  "source_topic": "Codeforces / Contest 2287",
+  "source_tags": [
+    "bitmasks",
+    "brute force",
+    "dp",
+    "math",
+    "number theory"
+  ],
+  "statement": "Count strictly increasing arrays of length n with values in 1..m whose adjacent elements are coprime, modulo 2, for up to 10^4 queries with n and m up to 5*10^4. Run a DP over the last value in which a bitset holds the parity for every length at once; coprime predecessors come from Mobius inclusion-exclusion over squarefree divisors, whose signs vanish mod 2.",
+  "tags": [
+    "number-theory",
+    "dynamic-programming",
+    "bit-manipulation",
+    "combinatorics"
+  ],
+  "patterns": [
+    "dynamic-programming",
+    "mobius-inversion",
+    "bit-manipulation",
+    "inclusion-exclusion",
+    "divisor-enumeration",
+    "combinatorics",
+    "number-theory"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "dynamic-programming": 0.9,
+      "mobius-inversion": 0.85,
+      "bit-manipulation": 0.75,
+      "inclusion-exclusion": 0.7,
+      "divisor-enumeration": 0.5
+    }
+  }
+}

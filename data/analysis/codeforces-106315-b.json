@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-106315-b",
+  "title": "Your Next Line Is, \"What A Cool Problem!\"",
+  "source_url": "https://codeforces.com/gym/106315/problem/B",
+  "solution": "Let the setter keep the set of vocabulary words that agree with every answer so far. Upper bound: the guesser always names an unguessed letter that occurs in some remaining word (one exists unless the word is fully revealed). If the answer is 'absent', every remaining word containing that letter is dropped, so at least one word disappears; once a single word is left the guesser knows it and never misses again. That allows at most v - 1 misses. Each miss also rules out a different letter and the final word still needs a letter, so at most a - 1 misses. Hence the setter needs a >= n + 1 and v >= n + 1. Construction: if both hold, put n + 1 constant words aa..a, bb..b, ... of length l into the vocabulary and fill the remaining places with any other words, which is possible because v <= a^l. Any guess can be answered 'absent' by moving to a constant word whose letter is still unguessed, and this survives n guesses. So the answer is YES exactly when min(a, v) > n. It is O(1) per test for t up to 2*10^5, and l never matters.",
+  "solution_check": {
+    "verified": true,
+    "how": "Python solution reproduces the sample (YES YES YES NO NO). Brute force: full minimax of the game (every letter guess, every consistent reveal pattern or 'absent') over every vocabulary of size v, for 110 triples (a, l, v) with a <= 5, l <= 4 and at most 20000 vocabularies each. The best number of misses the setter can force gave the same YES/NO as min(a, v) > n for all n from 1 to 26 (2860 comparisons, 0 mismatches), including v below, equal to and above a."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "game-theory",
+      "constructive-algorithm"
+    ],
+    "tags": [
+      "game-theory",
+      "math",
+      "constructive-algorithm"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "game-theory",
+      "constructive-algorithm"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "game-theory: the whole problem is a guaranteed-win question in a two-player adversary game, settled by a strategy for each side. constructive-algorithm: sufficiency is an explicit vocabulary of n + 1 single-letter words. Rejected game-dp (minimax was only my brute force; the accepted solution is one comparison). Rejected greedy (the guesser's rule 'name any letter still possible' is a proof step, nothing is optimised in code). Rejected interactive (the program does not talk to a judge; the game is only described). Rejected bitmask-dp and string-matching (26 letters and words appear only in the story). Text came from a PDF with a garbled strategy diagram; the statement and sample are readable and consistent.",
+    "skeptic": "Every claim in the solution text checks out, including that l never matters. The PDF text is usable: the bounds 2*10^5 and v <= a^l survived and the sample agrees; only the strategy diagram is garbled. constructive-algorithm is the debatable label because the output is only YES/NO, but the witness vocabulary is half of the argument and the corpus already labels decision problems this way (e.g. codeforces-1878-c, codeforces-1312-a), so it stays. Considered and not added: game-dp (minimax is only the brute force), greedy (guesser rule is a proof step), interactive (no judge dialogue)."
+  },
+  "skeptic_check": "Derived n < min(a, v) independently before reading the proposal: each useful miss drops a word and a letter (upper bound), constant words aa..a, bb..b reach it, extra words never hurt the setter. Sample reproduced (YES YES YES NO NO). Own C++ game solver (setter can force r more misses, bitmask of consistent words, every reveal pattern) over 204358 vocabularies: every vocabulary for 14 (alphabet, length) pairs including (2,4), (3,2), (4,2), (7,1), and every vocabulary of the sizes v that have at most 40000 subsets for (3,3) and (5,2). Best forced misses = min(a, v) - 1 on all 101 (a, l, v) triples, 0 mismatches, and no single vocabulary exceeds either bound."
+}

@@ -1,0 +1,24 @@
+{
+ "id": "kattis-forkitover",
+ "platform": "kattis",
+ "title": "Fork It Over",
+ "slug": "forkitover",
+ "source_url": "https://open.kattis.com/problems/forkitover",
+ "source_topic": "ICPC / 2026 South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+ "source_text": "Anna orders lunch for the office every day. Each delivery comes with some bags of utensils, and each bag has a fork, a spoon and a knife for one person. In theory, the restaurant sends one bag for every person eating. In practice, the kitchen seems to decide the number of bags with a dice roll, so some days there are more bags than people, and some days there are fewer. Anna hates waste. When a delivery brings more bags than there are people at lunch, she puts the extra bags in a drawer that serves as the office reserve. The drawer never fills up: it holds every bag Anna puts in it. When a delivery brings too few bags, the people left without one take a bag from the reserve, for as long as it lasts. If the reserve runs out and someone is still staring at their food without a fork, Anna walks to the store and buys exactly as many bags as are still missing. The bags she buys are used right away, so none of them end up in the reserve. Anna has ordered lunch for $n$ days, and the reserve was initially empty. Given the number of bags and the number of people on each day, how many bags did Anna buy at the store in total? Input The first line of input contains an integer $n$ ( $1 \\leq n \\leq 100$ ), the number of days. The $i$ -th of the next $n$ lines contains two integers between $1$ and $1\\, 000$ , inclusive: the number of bags in the delivery on day $i$ , and the number of people who need a bag on day $i$ . Output Output a single integer, the total number of bags Anna buys at the store over the $n$ days. Sample Input 1 Sample Output 1 5 2 4 5 1 3 3 1 6 4 2 3",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 1.7,
+  "label": "easy",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:19:03+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+  "position": 8,
+  "full_solves": 123
+ }
+}

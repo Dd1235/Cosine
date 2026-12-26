@@ -1,0 +1,47 @@
+{
+  "id": "codeforces-2292-g",
+  "title": "Soft Memories",
+  "source_url": "https://codeforces.com/contest/2292/problem/G",
+  "solution": "The larger tone always advances, so a match is worth winner minus loser minus k. Sum per photo instead of per match: a photo with w wins adds w times its tone and, unless it is the champion, loses once and subtracts its tone once. Its coefficient is w-1, or w = r for the champion. In a bracket of n = 2^r photos the win counts are fixed: one photo has r wins and 2^(r-1-j) photos have exactly j wins for j = 0..r-1. So the coefficients are r, r-2, r-3 (twice), r-4 (4 times), ..., 0 (n/4 times), -1 (n/2 times), whatever the order. By the rearrangement inequality the best assignment gives larger coefficients to larger tones: the n/2 smallest photos of the box lose at once, and the largest photos take the high win counts in sorted order. This is achievable, since everyone then loses to a photo with more wins and at least the same tone. Sort descending, build prefix sums, evaluate every power of two n <= m in O(log m), and take the maximum with 0 for n = 1. Total O(m log m); sums reach about 1.3*10^14, so 64-bit integers are needed.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution compared with two brute forces: a literal one that tries every bracket size and every ordered choice of photos and simulates the rounds (4000 random cases, m<=8), and an exact DP over subsets split into equal halves (4000 random cases with m 8..17, so brackets of 16 are covered; it also agrees with the literal one on 2000 cases): 0 mismatches. All 5 sample cases pass. m=200000 runs in 0.03 s and t=10000 with m=20 in 0.02 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "sorting",
+      "contribution-technique",
+      "exchange-argument"
+    ],
+    "tags": [
+      "greedy",
+      "sorting",
+      "math",
+      "array"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "greedy",
+      "sorting",
+      "contribution-technique"
+    ],
+    "rejected_patterns": [
+      {
+        "pattern": "exchange-argument",
+        "reason": "It appears only as the one-line proof that larger values take larger coefficients (the rearrangement inequality), which greedy and sorting already say. The idea to find here is that a bracket fixes every coefficient, so someone looking for exchange-argument practice would not find it. The solver also calls it only the proof."
+      }
+    ],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: extremes are chosen (largest photos win most, n/2 smallest lose in round one) and assigned in sorted order. sorting: the sorted order is the assignment itself, not a preparation step. contribution-technique: the key step rewrites the sum over matches as a fixed coefficient (wins - 1) per photo. exchange-argument: the assignment is proved by the rearrangement inequality (swap two photos out of order); lower because it is only the proof. Rejected prefix-sum: used once for block sums, a plain loop over n for each bracket size is also linear overall. Rejected dynamic-programming and divide-and-conquer: the bracket is recursive but no recursion over states is needed; the subset DP was only my brute force. Rejected simulation: the tournament is never played out. Rejected game-theory: no opposing players. No text addressed to an AI in the statement.",
+    "skeptic": "Summary fix: it said each number contributes (wins - 1) times its value. That is wrong for the champion, who never loses; on 2000 literal random brackets the formula missed the true score 1997 times, while (wins - losses) never did. The solution text already handles the champion correctly, so the fix is one word in the summary. contribution-technique is the real key and stays. exchange-argument was kept on codeforces-2292-e because balancing the runs is what makes that feasibility check correct; here the swap is a textbook step after the real idea. Considered and not added: prefix-sum (block sums only; a plain loop over each bracket size is also linear in total), dynamic-programming and divide-and-conquer (nothing is computed recursively), simulation (the bracket is never played). The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived the fixed coefficients (wins minus losses per photo) and the sorted assignment before reading the proposal. My program computes the value round by round from sums of the largest and smallest values, without coefficients. My brute force tries every subset of size 1, 2, 4 or 8 and, in every round, every perfect matching of the photos still in play. Both programs match it on 1255 exhaustive inputs (every multiset of up to 5 tones from -2..2, k 0..4) and 1500 random ones with m 6-9; for 16-photo brackets both match the proposer's exact subset DP, itself cross-checked against my brute force on 600 cases, on 300 inputs with m 16-17. 0 mismatches, 5/5 samples. The best size is 1, 2, 4 and 8 in 116, 191, 646 and 547 of the random cases, so trying every size matters: always taking the largest bracket fails 309 times, and using only the n largest photos fails 1087 times. m = 2*10^5 takes 0.02 s and the total reaches 131072000000000, matching the 1.3*10^14 in the text."
+}

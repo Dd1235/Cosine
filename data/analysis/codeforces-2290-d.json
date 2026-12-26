@@ -1,0 +1,42 @@
+{
+  "id": "codeforces-2290-d",
+  "title": "Letters Down",
+  "source_url": "https://codeforces.com/contest/2290/problem/D",
+  "solution": "Letters only move down, and operation x turns every x into x - 1 at once. Take a mirror pair with letters lo < hi. The position holding lo can only stay or drop, so the position holding hi must descend to lo or below, which uses each operation lo+1, ..., hi at least once. So every letter in the union of the intervals (lo, hi] over all mismatched pairs is forced. Doing each forced operation once, in order from z down to b, is also enough: hi slides to lo step by step, and from then on both positions change together. The answer is the size of this union of intervals on the 26-letter line. It can be computed by marking letters in O(n + 26), by a greedy scan from z to b that applies x whenever x is the larger letter of some mismatched pair (at most 26n steps), or by union-find that merges the run lo..hi and counts successful merges. All are trivial for n = 2*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "Three separate C++ solutions (interval marking, z-to-b greedy simulation, union-find on letters) pass all 5 sample cases. All three match an exact shortest-sequence search on every string of length <= 6 over 5 letters (19530 cases) and on 4000 random strings (n <= 9, up to 9 letters), 0 mismatches. They also agree with each other on 9000 full-alphabet strings. n = 200000 runs in at most 0.02 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "interval-union",
+      "greedy",
+      "union-find",
+      "palindrome"
+    ],
+    "tags": [
+      "string",
+      "greedy",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "interval-union",
+      "greedy",
+      "union-find",
+      "palindrome"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "interval-union: the answer is the length of the union of intervals (lo, hi] on the alphabet line. greedy: scanning x from z to b, an operation is applied exactly when x is the larger letter of a mismatched pair, which is forced; this is a full solution on its own. union-find: merging letters lo..hi and counting merges is a complete solution, implemented and verified; it is heavier than needed, hence the lower confidence. palindrome: the reduction works on mirror pairs s[i], s[n+1-i], though no palindrome algorithm is involved. Rejected difference-array and line-sweep: only a way to mark coverage of 26 cells. Rejected two-pointers: comparing s[i] with s[n+1-i] is just two indices. Rejected string-matching and hashing: not used. No embedded instructions in the statement.",
+    "skeptic": "Nothing wrong. interval-union, greedy and union-find are each backed by a complete program that matches the oracle. palindrome is the weakest label but kept: the task is solved on mirrored pairs and the corpus labels codeforces-2267-a (Turn Into a Palindrome) the same way. The closest corpus problem, atcoder-abc206-d, also carries union-find and greedy; there any two values can be merged, here the whole run lo..hi must be, which is what makes the answer a union of intervals. Considered and not added: difference-array (their main program marks the 26 cells with one, but a plain loop over lo+1..hi does as well), two-pointers (just two indices), line-sweep, connected-components. All 9 queries I tried in an offline copy of the search put it in the top 10."
+  },
+  "skeptic_check": "5 samples. Oracle: breadth-first search over strings, one level per operation. All 19,530 strings of length 1 to 6 over a..e, 6,000 random strings of length up to 10 over windows of at most 8 letters, 600 short strings over the whole alphabet: 0 mismatches for the marking, z-to-b greedy and union-find programs and for my own version. n = 2*10^5 (three shapes) and 10^4 tests of 20 take at most 0.04 s."
+}

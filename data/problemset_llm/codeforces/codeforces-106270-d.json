@@ -1,0 +1,33 @@
+{
+  "id": "codeforces-106270-d",
+  "title": "Save the Wonderland",
+  "slug": "106270-d-save-the-wonderland",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106270/problem/D",
+  "source_topic": "ICPC / Dhaka Regional 2025",
+  "source_tags": [],
+  "statement": "Given a tree with N up to 10^5 vertices, place K guards on vertices so that every vertex is within distance R of some guard, with R as small as possible (the k-center problem on a tree). Binary search on the radius R; for a fixed R, a greedy from the leaves up places a guard only when the farthest uncovered vertex is exactly R away and counts guards.",
+  "tags": [
+    "tree",
+    "greedy",
+    "binary-search",
+    "graph"
+  ],
+  "patterns": [
+    "binary-search-answer",
+    "greedy",
+    "tree-dp",
+    "binary-search",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798324315,
+    "pattern_confidence": {
+      "binary-search-answer": 0.95,
+      "greedy": 0.9,
+      "tree-dp": 0.6
+    }
+  }
+}

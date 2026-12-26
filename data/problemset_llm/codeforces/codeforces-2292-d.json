@@ -1,0 +1,32 @@
+{
+  "id": "codeforces-2292-d",
+  "title": "Unexpected Precipitation",
+  "slug": "2292-d-unexpected-precipitation",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2292/problem/D",
+  "source_topic": "Codeforces / Contest 2292",
+  "source_tags": [
+    "dp",
+    "games"
+  ],
+  "statement": "Given n pairs of prices x_i, y_i (n up to 2*10^5), two players on opposite sides visit them in order: the one on the left either makes both pay their side's price or skips, which swaps the sides. Spending more wins; the task is to decide the winner under optimal play. By symmetry a backward minimax DP on score difference works: v_i = max(x_i - y_i + v_(i+1), -v_(i+1)).",
+  "tags": [
+    "game-theory",
+    "dynamic-programming",
+    "array"
+  ],
+  "patterns": [
+    "game-dp",
+    "game-theory",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "game-dp": 0.97,
+      "game-theory": 0.88
+    }
+  }
+}

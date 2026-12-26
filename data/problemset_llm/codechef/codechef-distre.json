@@ -1,0 +1,31 @@
+{
+ "id": "codechef-distre",
+ "title": "All Distinct",
+ "slug": "distre",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/DISTRE",
+ "source_topic": "ICPC / Chennai Regional 2025",
+ "source_tags": [],
+ "statement": "Given an array of length n up to 5*10^5 with values 1 to k, each present, count the subarrays [l, r] that can be rearranged (shuffled) so that the whole array has a window of k consecutive distinct elements. The key reduction joins the longest distinct run just outside one end of the subarray with the shortest range covering all k values, and both bounds move monotonically with two pointers.",
+ "tags": [
+  "array",
+  "two-pointers",
+  "counting"
+ ],
+ "patterns": [
+  "two-pointers",
+  "sliding-window"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "two-pointers": 0.93,
+   "sliding-window": 0.9
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

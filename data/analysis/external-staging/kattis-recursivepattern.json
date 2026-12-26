@@ -1,0 +1,24 @@
+{
+ "id": "kattis-recursivepattern",
+ "platform": "kattis",
+ "title": "Recursive Pattern",
+ "slug": "recursivepattern",
+ "source_url": "https://open.kattis.com/problems/recursivepattern",
+ "source_topic": "ICPC / 2026 South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+ "source_text": "Solving too many competitive programming problems can trick the mind into noticing patterns where they may not even exist. Today’s sanity check involves looking for “recursive” $2 \\times 2$ patterns in everyday objects. The simplest recursive pattern is any $2 \\times 2$ square of tiles, where each tile is either an ‘ X ’ or an ‘ o ’. Figure 1 : One of the simplest recursive patterns. To make your pattern more interesting, you can “apply” a second $2 \\times 2$ square onto your existing pattern. This is done by replacing every ‘ X ’ in the existing pattern with this new square and replacing every ‘ o ’ in the existing pattern with a $2 \\times 2$ square of ‘ o ’ tiles. After this is done, the pattern is now twice as wide and twice as tall! Figure 2 : “Applying” a second square onto the first pattern. This can be done any number of times. Each time, you can apply any $2 \\times 2$ square, not necessarily the same one as before. You found a 2D grid of ‘ X ’ and ‘ o ’ tiles in the wild that you suspect might be a subrectangle within a recursive pattern. Given this 2D grid, determine if there exists any recursive pattern that contains this grid as a subrectangle. Input The first line of input contains two positive integers $r$ and $c$ ( $1 \\leq r \\cdot c \\leq 2 \\cdot 10^5$ ), the number of rows and columns of your 2D grid. The next $r$ lines describe the rows of the grid from top to bottom. Each of them contains $c$ characters, giving the tiles of its row from left to right. Every character is either ‘ X ’ or ‘ o ’. Output Output $1$ if there is a recursive pattern containing the input grid as a subrectangle, and $0$ otherwise. Sample Input 1 Sample Output 1 2 2 XX Xo 1 Sample Input 2 Sample Output 2 2 3 oXo Xoo 1 Sample Input 3 Sample Output 3 6 45 ooXXXooXooXXXXooooXXXooXXXooXoooXoXXXXoXooXoo ooXooXoXoXXooooooXXoooXooXXoXoooXooXoooXooXoo ooXXXooXoXooooooooXoooXoooXoXoooXooXoooXooXoo ooXoXXoXoXooXXoooooXooXoooXoXoooXooXoooXXXXoo ooXooXoXoXXooXoooooXXoXooXXoXXooXooXoooXooXoo ooXXXooXooXXXXoooXXXoooXXXoooXXXoooXoooXooXoo 0",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 7.8,
+  "label": "hard",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:19:03+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+  "position": 15,
+  "full_solves": 21
+ }
+}

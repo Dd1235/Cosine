@@ -1,0 +1,29 @@
+{
+ "id": "codechef-seqdom",
+ "platform": "codechef",
+ "title": "Sequence Domination",
+ "slug": "seqdom",
+ "source_url": "https://www.codechef.com/problems/SEQDOM",
+ "source_topic": "ICPC / Amritapuri Regional 2025",
+ "source_text": "*As part of the National Smart Grid Mission, engineers at the Power Grid Corporation of India are designing an automated load-shedding protocol for n high-capacity industrial zones. Each zone i is assigned two priority coefficients, ai​ and bi​, ranging from 1 to m. These coefficients represent the indigenous \"Efficiency Ratings\" of different equipment manufacturers. The power demand in the grid is modeled by a super decreasing sequence v, where each zone's load is so significant that it outweighs the combined demand of all subsequent zones in the hierarchy. To ensure that the \"Type-A\" manufacturing sector always contributes more to the national grid stability than \"Type-B,\" the ratings must be chosen such that the weighted contribution of a is greater than or equal to b for every possible super decreasing load profile. Your task is to calculate the total number of valid pairs of rating sequences (a,b) that satisfy this strategic requirement, helping the mission control ensure a stable and prioritized energy distribution across the country.* --- An integer sequence $v_1, v_2, \\ldots v_n$ is called **super decreasing** if $v_n \\ge 0$, and $v_i \\geq v_{i+1} + v_{i+2} + \\ldots + v_n$ for all $1 \\le i < n$. Given positive integers $n$ and $m$, find the number of pairs of integer sequences $a$ and $b$ of length $n$, such that: 1. $1 \\le a_i, b_i \\le m$ for all $1 \\le i \\le n$. 2. For all *super decreasing* sequences $v$ of length $n$, $\\displaystyle\\sum_{i=1}^{n} a_i v_i \\geq \\sum_{i=1}^{n} b_i v_i$. Since the number of pairs of such sequences can be very large, print the number modulo $998\\,244\\,353$. Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists a single line of input, containing two space-separated integers $n$ and $m$. Output For each test case, print the number of pairs of integer sequences of length $n$ that satisfy the required conditions, modulo $998\\,244\\,353$. Constraints - $1 \\leq t \\leq 100$ - $1 \\leq n, m \\leq 100$ - The sum of $n$ over all test cases won't exceed $100$. Sample Input 4 1 1 2 2 2 1 34 43 Sample Output 1 10 1 711021868 **Test case $1$:** The only possible pair of sequences is $([1], [1])$, and it is valid. **Test case $2$:** The following are valid pairs of sequences: - For $b = [1, 1]$, any choice of $a$ is valid. There are four possible choices. - For $b = [1, 2]$, valid choices of $a$ are $[1, 2], [2, 1], [2, 2]$. - For $b = [2, 1]$, valid choices of $a$ are $[2, 1], [2, 2]$. - For $b = [2, 2]$, the only valid choice of $a$ is $[2, 2]$. So, the number of valid pairs of sequences equals $4+3+2+1 = 10$.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "2-01-2026",
+ "problem_author": "nishank_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCAMRRP25",
+  "position": 8,
+  "problem_code": "SEQDOM",
+  "replay_solves": {
+   "successful": 3,
+   "total": 6,
+   "accuracy": 50.0,
+   "replay_only": true
+  }
+ }
+}

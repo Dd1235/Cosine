@@ -1,0 +1,28 @@
+{
+  "id": "codeforces-106315-b",
+  "title": "Your Next Line Is, \"What A Cool Problem!\"",
+  "slug": "106315-b-your-next-line-is-what-a-cool-problem",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106315/problem/B",
+  "source_topic": "ICPC / Dhaka Online Round 2025",
+  "source_tags": [],
+  "statement": "Given up to 2*10^5 queries with alphabet size a, vocabulary size v, word length l and n allowed wrong guesses (all at most 26), the task is to decide whether the setter of a Hangman game, who picks the vocabulary and may adversarially switch the hidden word, can always win. Each useful wrong guess removes one letter and at least one word, so the condition is min(a, v) > n.",
+  "tags": [
+    "game-theory",
+    "math",
+    "constructive-algorithm"
+  ],
+  "patterns": [
+    "game-theory",
+    "constructive-algorithm"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798324315,
+    "pattern_confidence": {
+      "game-theory": 0.9,
+      "constructive-algorithm": 0.65
+    }
+  }
+}

@@ -272,7 +272,7 @@
         </section>
       </div>
       <details class="search-filters" id="search-filters">
-        <summary><span>Filters</span><span id="filter-summary" class="filter-summary">all judges · any difficulty</span></summary>
+        <summary><span>Filters</span><span id="filter-summary" class="filter-summary">all judges · any difficulty · any contest</span></summary>
         <div class="filter-panel">
           <div class="filter-actions">
             <button type="button" class="judge-chip level-chip" id="level-apply" aria-pressed="false" disabled>my level</button>
@@ -332,28 +332,52 @@
           >
             all ✕
           </button>
-          <span id="collection-chips" class="collection-chips"></span>
-          <button
-            type="button"
-            id="collection-add"
-            class="judge-chip judge-add hidden"
-            aria-haspopup="listbox"
-            aria-expanded="false"
-            aria-controls="collection-picker"
-          >
-            + competition
-          </button>
-          <div
-            id="collection-picker"
-            class="collection-picker"
-            role="listbox"
-            aria-label="competition collections"
-            hidden
-          ></div>
         </span>
         <span id="latency-summary" class="latency-summary"></span>
       </div>
-      <div id="collection-resources" class="collection-resources" hidden></div>
+      <!-- Contests, by where and when they ran. Filled from /api/collections,
+           so the row stays hidden until there is something to choose. -->
+      <div
+        class="judge-row contest-row-filters hidden"
+        id="contest-row"
+        role="group"
+        aria-label="filter by contest"
+      >
+        <span class="judge-label">contests:</span>
+        <select class="filter-select contest-select" data-facet="region" aria-label="ICPC region" title="ICPC region, e.g. Asia West">
+          <option value="">any region</option>
+        </select>
+        <select class="filter-select contest-select" data-facet="country" aria-label="country">
+          <option value="">any country</option>
+        </select>
+        <select class="filter-select contest-select" data-facet="site" aria-label="city" title="the regional site, e.g. Kanpur">
+          <option value="">any city</option>
+        </select>
+        <select class="filter-select contest-select" data-facet="year" aria-label="year" title="the year in the contest's name">
+          <option value="">any year</option>
+        </select>
+        <select class="filter-select contest-select" data-facet="stage" aria-label="round">
+          <option value="">any round</option>
+        </select>
+        <span id="collection-chips" class="collection-chips"></span>
+        <button
+          type="button"
+          id="collection-add"
+          class="judge-chip judge-add hidden"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-controls="collection-picker"
+        >
+          + competition
+        </button>
+        <div
+          id="collection-picker"
+          class="collection-picker"
+          role="listbox"
+          aria-label="competition collections"
+          hidden
+        ></div>
+      </div>
       <!-- Difficulty is per-judge, so this row only appears once a judge is
            selected — there is no cross-judge scale to offer before then. -->
       <div
@@ -364,6 +388,10 @@
       ></div>
         </div>
       </details>
+      <!-- Outside the filter panel on purpose: these are the contests you asked
+           for and the way in and out of each one, so they have to be there when
+           the panel is folded. -->
+      <div id="collection-resources" class="collection-resources" hidden></div>
       <p id="status" class="status"></p>
       <details id="notes-export" class="notes-export" hidden>
         <summary>export notes</summary>
@@ -376,6 +404,12 @@
         </div>
         <p id="notes-export-status" role="status" aria-live="polite"></p>
       </details>
+      <button
+        id="contest-hint"
+        class="pattern-pill hidden"
+        type="button"
+        title="your search names a contest"
+      ></button>
       <button
         id="pattern-pill"
         class="pattern-pill hidden"
@@ -556,6 +590,7 @@
       <a href="/debug.html">debug</a>
     </footer>
     <script src="/difficulty.js"></script>
+    <script src="/contest-facets.js"></script>
     <script src="/sheets.js"></script>
     <script src="/notes-pdf.js"></script>
     <script src="/notes-export.js"></script>

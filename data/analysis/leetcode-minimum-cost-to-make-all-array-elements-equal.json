@@ -1,0 +1,35 @@
+{
+  "id": "leetcode-minimum-cost-to-make-all-array-elements-equal",
+  "title": "Minimum Cost to Make All Array Elements Equal",
+  "source_url": "https://leetcode.com/problems/minimum-cost-to-make-all-array-elements-equal/",
+  "solution": "Operations only copy existing values, so the final common value x comes from elements already equal to x, and writing any other value can only destroy copies of x. Every useful operation therefore writes x. Of the prefix operations only the one with the largest index matters, and of the suffix operations only the one with the smallest, so at most one of each is used, at p and q, costing p*x and (n-1-q)*x. Everything between p and q must already be x, so the best choice is p = l, q = r for some maximal block [l, r] of equal values, with cost (l + n-1-r) * x; a side already at the border costs 0. The exception is a block made of only the first or only the last element: indices 0 and n-1 are never allowed as operation centres, so it cannot be spread and is skipped. Since n >= 3, an interior index always gives a valid block. Take the minimum over all maximal blocks in one scan: O(n) time, O(1) memory for n = 10^5, with 64-bit costs up to about 10^14.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution: 3/3 worked samples; matched an exact Dijkstra over whole-array states (operations applied literally) on 2808 exhaustively generated arrays (lengths 3-6 over {1,2,3}, 3-5 over {1,2,5,9}, 7 and 8 over two values) and on 4000 random arrays of length 3-8, 0 mismatches. n = 10^5 ran in about 0.1 ms."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy"
+    ],
+    "tags": [
+      "array",
+      "greedy"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: an exchange-style observation (only operations writing the final value help, at most one prefix and one suffix operation) leaves one candidate cost per block of equal values; confidence is moderate because what remains is a plain minimum over one scan.\nRejected two-pointers: l and r only delimit runs of equal values, which is two indices, not the technique.\nRejected brute-force: one O(1) formula per run with n up to 10^5.\nRejected exchange-argument: it is only the proof, nothing is ordered or swapped by it.\nRejected binary-search-answer, ternary-search and prefix-sum, the usual labels for make-all-equal problems: there is no cost curve over target values and no range sum here.\nRejected dynamic-programming: no recurrence is needed.",
+    "skeptic": "Tried to break it with overlapping prefix/suffix operations, cheap intermediate values and lone end elements: none beats the per-run formula. greedy is thin (one minimum over runs) but it is the only canonical label that describes the reduction and it matches corpus practice for observation-based minimum-cost problems; confidence 0.6 is fair. Considered and not added: two-pointers (l and r only delimit runs), counting, brute-force, exchange-argument, dynamic-programming."
+  },
+  "skeptic_check": "Derived independently first (lower bound: every position not left untouched must be written at least once with the final value, untouched positions form one interval inside a single run that contains an interior index; so cost = value * (n - run length)). My own Python solution passes 3/3 samples and equals the exact optimum on 70986 array states: a multi-source Dijkstra from the all-equal arrays over reversed literal operations gives the true optimum for every array of lengths 3-10 over small alphabets (including weighted ones such as 2,3,5,7 and random picks up to 100). The proposer's C++ function matches my separate formula on 400000 random arrays (n 3-14, values up to 10^9) and 300 arrays of n = 10^5; extreme case needs 64-bit (about 10^14); linear scan takes about 0.1 ms."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-2206-j",
+  "title": "Worldwide Playlist",
+  "source_url": "https://codeforces.com/contest/2206/problem/J",
+  "solution": "Let pos[v] be the position of song v in a. The next target is always taken at its first upcoming occurrence, so going from b_i to b_{i+1} plays (pos[b_{i+1}] - pos[b_i]) mod n songs, which is non-zero, and reaching b_1 from the start plays pos[b_1] songs. The differences telescope, so only wraparounds matter: total plays = pos[b_n] + n * D, where D is the number of indices i < n with pos[b_i] > pos[b_{i+1}] (descents of the sequence pos[b_1..n]). The n fully heard songs are not skips, so the answer is pos[b_n] + n * (D - 1). An update swaps two values of a (changing pos of two songs) or two entries of b. Either way only the adjacent pairs touching two indices of b change, at most four pairs. Subtract their old contributions to D, apply the swap together with the inverse arrays, and add the new contributions. This is O(1) per day and O(n + d) overall for n, d up to 2*10^5, with 64-bit answers.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution passes both samples. Stress against a brute force that runs 0-1 BFS over states (songs heard, playlist position) with explicit skip and listen moves, so it does not assume the greedy: 1,500 random tests with n <= 8 and d <= 10 (8,913 days), 0 differences. n = d = 200,000 random ran in 0.07 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "contribution-technique",
+      "counting"
+    ],
+    "tags": [
+      "array",
+      "math",
+      "permutation",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "contribution-technique",
+      "counting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "contribution-technique: the answer is a sum of independent contributions of adjacent pairs of b, and each swap is handled by removing and re-adding the at most four affected contributions.\ncounting: after telescoping, the only quantity maintained is the count of descents (wraparounds) of pos over b.\nRejected modular-arithmetic: the cyclic distance uses one mod n, but no modular reasoning beyond that.\nRejected segment-tree and fenwick-tree: no range query exists, the total changes by O(1) terms per point swap.\nRejected simulation: walking the playlist would cost O(n^2) per day.\nRejected greedy: taking the next occurrence is forced, not a choice to argue about.\nSame technique as CSES Collecting Numbers II (count of adjacent inversions of position under swaps).\nJudge tag math agrees with the closed form.",
+    "skeptic": "No defects found; the telescoping, the count of at most four affected pairs and the summary are all accurate. contribution-technique is lowered from 0.8 to 0.65: there is no exchange of a sum over many objects as in the usual subarray problems, but writing the total as independent terms of adjacent pairs and replacing only the affected terms per swap is the whole algorithm, and no canonical label is closer. counting is the weak one and stays at 0.4 as pair counting (adjacent pairs of b whose positions are out of order). Considered and not added: inversion-count (only adjacent pairs matter, never all inversions), modular-arithmetic (one mod n in a cyclic distance), segment-tree and fenwick-tree (no range query is needed), difference-array (carried by the sibling cses-2217 Collecting Numbers II, but no difference array appears), simulation (walking the playlist is O(n^2) a day)."
+  },
+  "skeptic_check": "Derived skips = pos[b_n] - n + n * (descents of pos over b) independently and wrote my own O(1)-per-swap program. Both samples pass. Against a 0-1 BFS over (playlist position, songs heard) with explicit skip and listen moves it agreed on 1,500 tests (n <= 8, 10,428 days), and against a literal walk of the playlist on 200 tests (n <= 60, 5,980 days, 40 percent adjacent swaps, where the touched pairs overlap): 0 mismatches for mine and theirs. n = d = 200000 runs in 0.06 s and identically in both programs; the largest answer was 39999600001, so 64-bit is needed."
+}

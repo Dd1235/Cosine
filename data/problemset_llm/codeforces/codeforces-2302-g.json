@@ -1,0 +1,33 @@
+{
+  "id": "codeforces-2302-g",
+  "title": "Reversing Tree Edges",
+  "slug": "2302-g-reversing-tree-edges",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2302/problem/G",
+  "source_topic": "Codeforces / Contest 2302",
+  "source_tags": [
+    "dp",
+    "sortings",
+    "trees"
+  ],
+  "statement": "Given a tree with n up to 4*10^5 vertices and directed edges, the task is to reverse the fewest edges so that no directed path is longer than k. Assign each vertex a level from 0 to k, increasing along every edge; the tree DP over levels is a step function, compressed per vertex to its minimum cost, smallest and largest optimal level, and best cost beside a unique optimum.",
+  "tags": [
+    "tree",
+    "dynamic-programming",
+    "sorting"
+  ],
+  "patterns": [
+    "tree-dp",
+    "dp-optimization",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "tree-dp": 0.97,
+      "dp-optimization": 0.6
+    }
+  }
+}

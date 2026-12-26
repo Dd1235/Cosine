@@ -1,0 +1,49 @@
+{
+  "id": "codeforces-2305-g2",
+  "title": "Leaf Fall and a Bird (Hard Version)",
+  "source_url": "https://codeforces.com/contest/2305/problem/G2",
+  "solution": "Fix r. The remaining tree stays connected and contains r, so v != r can only be deleted into its parent in the tree rooted at r, after all its children are gone. Hence v is deletable iff a_v < a_parent and all its children are deletable, and f(r) is n minus the number of deletable vertices. Rerooting: for each directed edge v->p store whether v's side collapses completely and how many vertices it loses. Every vertex keeps the number of neighbor sides that do not collapse and the sum of losses, so leaving out one neighbor costs O(1), and one pass up plus one pass down gives f for every r. Shorter equivalent: peel leaves without a bird to get the unique core S, on which f(r) = |S|. For r outside S, values strictly increase along its deletion path to S, so with the bird at r no path vertex can be deleted in either direction while everything else is unaffected; f(r) = |S| + dist(r, S), read off from the parents recorded while peeling. Both run in O(n) for total n up to 2*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "Three C++ solutions (rerooting DP, leaf peeling plus distance, DP rooted at the maximum vertex plus distance) reproduce the sample. Compared with a brute force that explores every reachable set of remaining vertices for every r, assuming nothing about order: all labelled trees with n = 2..5 and small values (34,556 cases) and 12,000 random trees with n <= 11, 0 mismatches. All three agree on 800 trees with n = 100..1500. n = 2*10^5 path, star and random tree: at most 0.04 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "rerooting-dp",
+      "tree-dp",
+      "greedy",
+      "topological-sort",
+      "dfs"
+    ],
+    "tags": [
+      "tree",
+      "graph",
+      "dynamic-programming",
+      "greedy"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "rerooting-dp",
+      "tree-dp",
+      "greedy",
+      "topological-sort"
+    ],
+    "rejected_patterns": [
+      {
+        "pattern": "dfs",
+        "reason": "Scaffolding, and the proposal calls it generic itself. The rooted passes can use any parent-before-child order: the proposer's rerooting program uses BFS order and the peeling solution uses a leaf queue. rerooting-dp and tree-dp already name the idea a searcher would want."
+      }
+    ],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "rerooting-dp: an answer is needed for every root and the rooted recurrence is easy, so moving the root in O(1) is the direct solution; implemented and verified.\ntree-dp: deletable[v] and the subtree loss are a bottom-up tree DP; rooted at the maximum vertex it is already enough together with the distance formula.\ngreedy: deleting whenever possible is optimal because the core left by peeling does not depend on the order.\ntopological-sort: the queue of leaves is Kahn-style peeling, and with recorded parents it solves the problem without rerooting.\ndfs: setter tag and the traversal that computes the DP; generic, so lowest.\nRejected multi-source-bfs: distances to the core could be found that way, but the parents from the peel already give them.\nRejected binary-lifting and lca: only the distance to the nearest core vertex is needed and it propagates down in order.\nLimits equal the easy version; the extra work is only the per-root output.",
+    "skeptic": "Solution, summary and the other four labels stand. dfs moves from patterns to tags: it is the setter's topic tag and keeps queries such as 'tree dfs delete leaves' at the same rank, without claiming it as the technique. rerooting-dp is the direct solution because an answer is needed for every root. tree-dp is also a complete route by itself: root at a maximum vertex, mark deletable vertices bottom-up, then add the distance to the core. topological-sort fits the leaf queue (the corpus has it on leetcode-minimum-height-trees). greedy is the weakest one that still holds: deleting whenever possible is optimal because deletions never block each other. Considered and not added: multi-source-bfs. My own program used it for the distance to the core, but the parents recorded while peeling give the same distance, so it is one way to finish rather than the idea."
+  },
+  "skeptic_check": "Own C++ peel plus multi-source BFS from the surviving core, and own rerooting DP, against a literal brute force that explores every reachable set of remaining vertices for each r under the deletion rule. Sample passes. All 1076965 cases on labelled trees with n = 2..6 (values up to n for n <= 4, up to 4 for n = 5, up to 3 for n = 6) and 37500 random trees with n <= 9 match, 0 mismatches. f(r) = |S| + dist(r, S) with S connected was also checked directly on 1078465 brute-force outputs. The proposer's three programs agree with mine on the exhaustive set, a 1500-tree random batch, a batch with n up to 3000 and n = 2*10^5 path, star and random trees (mine take 0.05 s at most; f reaches 200000 on the path)."
+}

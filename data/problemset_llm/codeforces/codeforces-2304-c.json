@@ -1,0 +1,28 @@
+{
+  "id": "codeforces-2304-c",
+  "title": "Minimum Difference",
+  "slug": "2304-c-minimum-difference",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2304/problem/C",
+  "source_topic": "Codeforces / Contest 2304",
+  "source_tags": [
+    "constructive algorithms",
+    "math"
+  ],
+  "statement": "Given n <= 100 and a sum s up to 10^9, the task is to construct n distinct positive integers with total s and the smallest possible difference between maximum and minimum, or print -1 when s < n(n+1)/2. The construction takes n consecutive integers starting at the quotient of s - n(n-1)/2 by n and adds 1 to the r largest, where r is the remainder.",
+  "tags": [
+    "math",
+    "constructive-algorithm"
+  ],
+  "patterns": [
+    "constructive-algorithm"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "constructive-algorithm": 0.9
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2294-d",
+  "title": "Drama",
+  "source_url": "https://codeforces.com/contest/2294/problem/D",
+  "solution": "Along an arrangement the prefix OR only grows and the suffix OR only shrinks, so once b_i > 0 it stays positive. The answer is n - |A|, where A is the smallest front set with OR(A) > OR(rest) (answer 0 if only the whole array works). Fix the highest bit b where the two ORs differ: A has it and the rest does not, so every element containing b must be in A. On the higher bits it is enough that A covers every bit present in the array: if the rest misses one of them, OR(A) is only larger. With F = elements containing b and need = higher bits of the total OR missing from OR(F), the cost is |F| plus the fewest other elements whose OR covers need. That is a set cover on at most 6 bits: dp[mask] = fewest elements, with at most 128 distinct values as transitions. Take the minimum over the 7 choices of b. O(n + 7*64*128) per test, about 6*10^7 steps for 1000 tests.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution passes all 6 sample cases. Stress: 15000 random cases (n 2-7) against a literal search over all arrangements, and 4000 cases (n up to about 85, all 7 bits, heavy duplicates) against an independent exact DP over pairs (OR of front, OR of back), 0 mismatches; optimal covers of 0 to 5 extra elements all occurred. 1000 tests of n = 100 and one test of n = 100000 each run in about 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "bitmask-dp",
+      "bit-manipulation"
+    ],
+    "tags": [
+      "bit-manipulation",
+      "dynamic-programming",
+      "array"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "bitmask-dp",
+      "bit-manipulation"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "bitmask-dp: dp[mask] = fewest elements whose OR covers mask, over at most 7 bits because values are below 2^7; the small value bound exists only for this step (same shape as Smallest Sufficient Team).\nbit-manipulation: comparing two ORs through their highest differing bit is the reduction that makes the set cover appear.\nRejected brute-force (judge tag): only the 7 choices of the deciding bit are enumerated, the cover itself is a DP.\nRejected subset-dp and state-compression: they would only repeat bitmask-dp, there is no split into sub-masks.\nRejected dfs / backtracking (judge tag): a recursive search for the at most 6 covering elements is possible, but memoised by mask it is the same DP.\nRejected greedy: taking the element that covers most missing bits is wrong, e.g. [1, 14 x5, 112 x5, 54 x5] has optimum 13 and that greedy gives 12.\nRejected prefix-sum: the prefix and suffix ORs only appear in the definition.\nNo text addressed to an AI in the statement.",
+    "skeptic": "Solution, labels and tags stand; only the summary changed. 'or' is a stopword in the tokenizer, so 'the prefix OR is greater than the suffix OR' was indexed as 'prefix greater suffix' and the operation was never named. It now says 'bitwise OR' and uses the statement's own word 'indices'. In an offline copy of the search the problem is on the first page for 20 of 22 queries instead of 14 ('reorder array bitwise or' 14 to 1, 'bitwise or of prefix greater than bitwise or of suffix' 9 to 2, 'bitwise or permutation of array maximize count' 36 to 4) and no query loses more than one place. I wrote the queries, so this is a sanity check, not a benchmark. Considered and not added: hitting-set (the cover step is a set cover on at most 6 bits, which the summary already says, and the corpus does not use that label for this shape, see Smallest Sufficient Team), bfs (my version walks the same 128 states breadth first, which is the same DP), brute-force (judge tag; only the deciding bit is enumerated), subset-dp and state-compression (they repeat bitmask-dp). Nothing in the statement is addressed to an AI."
+  },
+  "skeptic_check": "Derived independently and built another way: for each of the 128 masks that can bound the back OR, force out everything not inside it, then BFS over OR values for the fewest extra elements that push the front above it. The 6 samples pass. All 20,332 multisets with n = 2..5 over 0..15 and 6,000 random arrays with n <= 8 against every permutation, and 6,000 more with n = 9..15 against every front subset: 0 mismatches for both programs. Seven large inputs (n = 10^5, or 1,000 tests of n = 100) agree and the proposer's program takes at most 0.01 s. Three planted bugs in the cover step are caught. The counterexample quoted against greedy covering is right (13 against 12)."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "codeforces-2303-c",
+  "title": "One-Step Shuffle",
+  "slug": "2303-c-one-step-shuffle",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2303/problem/C",
+  "source_topic": "Codeforces / Contest 2303",
+  "source_tags": [
+    "dp"
+  ],
+  "statement": "Given n heights in a row (n up to 2*10^5), each student may stay or move to an adjacent seat, so elements move at most one position and the result is the original order with some disjoint adjacent swaps. The task is to minimize the sum of absolute differences between neighbors. A linear dynamic programming over prefixes keeps two states, whether the last two elements were swapped or not.",
+  "tags": [
+    "array",
+    "dynamic-programming"
+  ],
+  "patterns": [
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "dynamic-programming": 0.98
+    }
+  }
+}

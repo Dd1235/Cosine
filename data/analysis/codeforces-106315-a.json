@@ -1,0 +1,45 @@
+{
+  "id": "codeforces-106315-a",
+  "title": "Delete, Deduct, and Destroy",
+  "source_url": "https://codeforces.com/gym/106315/problem/A",
+  "solution": "Split x at digit k: x = H*10^k + d*10^(k-1) + L with L < 10^(k-1). Deleting d gives f(x,k) = 10^(k-1) * (9H + d), and L is free, so each valid (H, d) contributes 10^(k-1) pairs. For a target z > 0 and each k with 10^(k-1) dividing z, the quotient w needs 9H + d = w with 0 <= d <= 9: one solution if w mod 9 != 0, two (d = 0 or d = 9) if w mod 9 = 0. Since 10 = 1 mod 9, w mod 9 is the digit sum of z mod 9 for every k. So g(z) = c * (repunit with lo ones), where lo is the position of the lowest nonzero digit and c is 1 or 2, minus 1 when z has a single digit (x would have one digit), and g(0) = 0. Repunits are precomputed mod p. Each update maintains the digit sum, the number of nonzero digits and the lowest nonzero position with an ordered set, a segment tree or a min-heap with lazy deletion. O((n + q) log n) for n, q <= 10^6.",
+  "solution_check": {
+    "verified": true,
+    "how": "Three C++17 programs (std::set, segment tree, lazy-deletion heap) all print the sample 11 0 0 2. The formula equals a definition-level enumeration of all (x, k) for every z < 10^4. Stress: 600 random cases with n <= 4 (11906 queries) against that enumeration, and 500 cases with n <= 60 (10159 queries) against a big-integer count over (H, d, k), 0 failures. n = q = 10^6 on random, alternating lowest digit, clearing and filling orders: at most 0.28 s for any of the three, equal outputs."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "modular-arithmetic",
+      "ordered-set",
+      "counting",
+      "segment-tree",
+      "heap"
+    ],
+    "tags": [
+      "math",
+      "number-theory",
+      "data-structure",
+      "string"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "modular-arithmetic",
+      "ordered-set",
+      "counting",
+      "segment-tree",
+      "heap"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "modular-arithmetic: the count of solutions of 9H + d = w is decided by the residue mod 9, i.e. the digit sum mod 9 (the family rule adds number-theory). ordered-set: a set of nonzero positions gives the lowest nonzero digit after each update, the natural way to do the dynamic part. counting: the answer is a closed-form count of pairs with k-1 free low digits. segment-tree and heap: each replaces the set and was implemented, tested and timed; the heap needs lazy deletion. Rejected digit-dp (nothing is counted digit by digit, the count is closed form). Rejected prefix-sum (the repunit table is a one-line precompute). Rejected combinatorics (no binomials or arrangements, only 10^(k-1) free choices). Rejected string-matching and simulation (deleting digits is only the definition of f).",
+    "skeptic": "Solution text and labels stand. Only the summary changed: 'depends only on the digit sum mod 9 and the trailing zeros' is false for one-digit numbers (7 and 16 share both values but g(7) = 0 and g(16) = 1; all 9 one-digit classes differ, none for z >= 10), so that exception is now stated. The solution text already had it. ordered-set, segment-tree and heap are three complete alternatives for the dynamic lowest nonzero digit and each passes the limit, so all three stay. Considered and not added: number-theory (the family rule adds it from modular-arithmetic), combinatorics (only free low digits, no arrangement count), prefix-sum (repunit table is a precompute)."
+  },
+  "skeptic_check": "Derived f = 10^(k-1) * (9H + d) independently; same closed form. Own C++ brute force that deletes each digit textually gives g(z) for all z < 200000 (x enumerated to 6Z, no hits beyond 3Z): 0 mismatches with the closed form. Own solver (64-ary bitset for the lowest nonzero digit) plus their set, segment tree and heap programs: sample ok; 1500 random update sequences (46121 queries, n <= 5) against that table and 400 long cases (6241 queries, up to 400 digits) against big-integer counting over (k, H, d), 0 failures in all four. n = q = 10^6 on 4 new adversarial inputs (random toggles, clear and fill in random order, lowest digit repeatedly removed and restored): equal outputs, worst set 0.52 s, segment tree 0.18 s, heap 0.10 s, limit 2 s."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "codeforces-2305-a",
+  "title": "Quiet-Hour Alarm",
+  "slug": "2305-a-quiet-hour-alarm",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2305/problem/A",
+  "source_topic": "Codeforces / Contest 2305",
+  "source_tags": [
+    "brute force",
+    "implementation"
+  ],
+  "statement": "Given an alarm with first ring at minute a, interval d and a quiet hour [l, r], find the minute of the k-th ring. A ring scheduled inside [l, r] is postponed to r+1, and the next ring is set d minutes after the actual ring. With k up to 100 and minutes up to 1000, simulate the rings one by one, moving any time inside the interval to r+1.",
+  "tags": [
+    "implementation",
+    "simulation"
+  ],
+  "patterns": [
+    "simulation"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "simulation": 0.97
+    }
+  }
+}

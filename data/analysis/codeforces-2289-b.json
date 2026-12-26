@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-2289-b",
+  "title": "Problem from Chebarkul",
+  "source_url": "https://codeforces.com/contest/2289/problem/B",
+  "solution": "In a subsequence of length k, the element a_j can stand at position i exactly when at least i-1 elements lie before it and at least k-i lie after it, that is i <= j <= i + n - k. So position i takes every value of the window a[i .. i+n-k], and it counts exactly when that window of fixed length w = n - k + 1 is constant. The k choices of i are exactly the k windows of length w. Scan the array keeping the length of the current run of equal elements; the window ending at j is constant when that run has length at least w, so add one for each such j. Equivalently, each maximal run of length L contributes max(0, L - w + 1), or a window with a frequency array counts the moments when it holds one distinct value. Time is O(n) and extra memory O(1), or O(n) with the frequency array, for a total n of 2*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++ solutions (equal-run counter, and fixed window with a frequency array) pass all 7 sample cases. Both were compared with literal enumeration of every subsequence of length k: 6003 exhaustive cases (all arrays over 1..min(n,3) with n <= 6, every k) and 6000 random cases with n <= 11, 0 mismatches. n = 2*10^5 runs in under 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "sliding-window",
+      "two-pointers"
+    ],
+    "tags": [
+      "array",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "sliding-window"
+    ],
+    "rejected_patterns": [
+      {
+        "pattern": "two-pointers",
+        "reason": "Not earned. In the window view both ends move in lockstep because the length n-k+1 is fixed, and in the run view the whole solution is one counter that resets when a value changes; no pointer is moved by a condition, so someone looking for two-pointers practice would not find it here. The proposer gave it only 0.4."
+      }
+    ],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "sliding-window: the key reduction turns subsequences of length k into the k windows of fixed length n-k+1, each tested for being constant.\ntwo-pointers: the same count comes from splitting the array into maximal equal runs [l, r) and adding max(0, L-(n-k)) per run; low confidence, because the run scan is simple.\nRejected subsequence-dp and combinatorics: subsequences appear only in the statement, nothing is counted or optimized over them.\nRejected sparse-table, monotonic-queue, segment-tree (min = max per window): correct but heavier than needed; the judge tag data structures refers to such versions.\nRejected prefix-sum: a prefix count of adjacent unequal pairs also works, but only restates the run scan.\nRejected counting and hash-map: the frequency array in one version is scaffolding for 'one distinct value'.",
+    "skeptic": "Only the label list changed; solution, summary and tags stand. sliding-window is earned: turning 'all subsequences agree at position i' into 'the fixed window a_i .. a_(i+n-k) is constant' is the whole problem. Some corpus entries do give two-pointers to plain run scans (cses-1069), which is the loose use I would not extend. Considered and not added: sparse-table, segment-tree and monotonic-queue (range min equals range max works, and is probably what the judge tag 'data structures' means, but an O(n) run counter makes them unnecessary), counting, combinatorics and subsequence-dp (no frequency, count of selections or DP over subsequences is involved)."
+  },
+  "skeptic_check": "Derived independently: position i can take any of a_i .. a_(i+n-k), so the answer is the number of constant windows of length n-k+1, i.e. the sum over maximal equal runs of max(0, L-(n-k)). My closed form passes 7/7 samples and equals a deletion-based brute force (builds the set of all length-k subsequences) on 3585 exhaustive cases (every binary array with n <= 8, every k) and 4000 random cases with n <= 10; both of the proposer's programs agree on all of them. 60 batches with total n = 2*10^5 also agree between my formula and both programs. O(n) is well inside 1 s."
+}

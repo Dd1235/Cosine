@@ -1,0 +1,45 @@
+{
+  "id": "codeforces-2206-a",
+  "title": "Compare Suffixes",
+  "source_url": "https://codeforces.com/contest/2206/problem/A",
+  "solution": "A plain comparison sort needs about log2(1000!) = 8530 queries, so the structure of suffixes must be used. Insert S(n), S(n-1), ..., S(1) into a sorted list. When S(i) is inserted, the rank of S(i+1) is already known, and two suffixes with the same first letter are ordered exactly like their next suffixes. Cut the sorted list wherever the rank of the next suffix drops; the first letter must change at each cut, so there are at most 26 runs. If S(i) can be treated as a member of some run, its slot inside that run is forced by the rank of S(i+1). These at most 26 slots have at most 52 border elements, and binary search over the borders takes at most 6 queries. If S(i) falls strictly between the slots, an ordinary binary search inside that gap costs at most 10 more queries and the insertion creates exactly one new cut. The letter itself need not be new (in aba the second a does it, by separating a from b), but cuts never disappear and there are at most 25 of them, so this happens at most 25 times. The total is at most 6*999 + 25*10 = 6244 <= 6260 queries, with O(n^2) local work for n <= 1000.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution. In-process judge: all strings with alphabet 1-4 and small length (67,752 strings), plus 5,845 strings of length 1000 (random for 9 alphabet sizes, letters appearing late or gradually, periodic, Fibonacci, block and run patterns, hill climbing for a bad case): 73,597 tests, 0 wrong orders, worst case 5,899 queries. Instrumented maxima match the proof: 6 queries in the first phase, 10 in the second, 25 new-letter events, 26 runs. The interactive binary was also played over pipes against a simulated interactor on the sample string icpc and 60 further games: all correct, at most 5,738 queries, 0.03 s per game."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "A plain comparison sort needs about log2(1000!) = 8530 queries, so the structure of suffixes must be used. Insert S(n), S(n-1), ..., S(1) into a sorted list. When S(i) is inserted, the rank of S(i+1) is already known, and two suffixes with the same first letter are ordered exactly like their next suffixes. Cut the sorted list wherever the rank of the next suffix drops; the first letter must change at each cut, so there are at most 26 runs. If S(i) can be treated as a member of some run, its slot inside that run is forced by the rank of S(i+1). These at most 26 slots have at most 52 border elements, and binary search over the borders takes at most 6 queries. If S(i) falls strictly between the slots, an ordinary binary search inside that gap costs at most 10 more queries and the insertion creates exactly one new cut. The letter itself need not be new (in aba the second a does it, by separating a from b), but cuts never disappear and there are at most 25 of them, so this happens at most 25 times. The total is at most 6*999 + 25*10 = 6244 <= 6260 queries, with O(n^2) local work for n <= 1000.",
+  "proposed": {
+    "patterns": [
+      "interactive",
+      "binary-search",
+      "suffix-array",
+      "sorting",
+      "lexicographic-order"
+    ],
+    "tags": [
+      "string",
+      "interactive",
+      "binary-search",
+      "sorting"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "interactive",
+      "binary-search",
+      "suffix-array",
+      "sorting",
+      "lexicographic-order"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "interactive: hidden string, limited comparison queries.\nbinary-search: every insertion is a binary search, first over the borders of at most 26 candidate slots, then inside one gap; the query limit 6260 = 6*1000 + 26*10 is exactly this count.\nsuffix-array: the required output is the suffix array, and the key step is the induced-order property of suffix arrays (same first letter means same order as the next suffixes).\nsorting: the whole algorithm is a binary insertion sort with fewer comparisons than the n log n bound.\nlexicographic-order: the saving comes only from how lexicographic comparison peels off the first letter; lowest confidence.\nRejected binary-search-answer: positions are searched, no answer value is tested.\nRejected string-matching, rolling-hash and suffix-automaton: the string is never visible.\nRejected divide-and-conquer: a merge sort variant does not use the letter bound.\nRejected constructive-algorithm: the order is unique.\nJudge tag 'interactive' is right but gives no technique.",
+    "skeptic": "The algorithm, query bound and labels stand; only wording changed. The proposal says that a suffix falling between the slots means a new letter has been found, and its summary charges 10 queries for each new letter. That is false: in 33310 of my recorded gap events the letter was already present (shortest case: aba). What appears is a new cut between two runs, which is what the bound of 25 really counts, so the total of 6244 is unaffected. The summary now also names the suffix array, which is the required output and the term people search. Labels: suffix-array is earned (the output is the suffix array and the key step is its induced-order property); sorting is the outer algorithm (binary insertion sort below the n log n comparison bound); lexicographic-order is the weakest but the corpus pairs it with suffix-array on cses-3225. Considered and not added: divide-and-conquer (a merge sort does not use the letter bound), string-matching and hashing (the string is never visible)."
+  },
+  "skeptic_check": "Derived the same algorithm from the statement and wrote my own version, then ran it and the proposer's solve() against an in-process judge that knows the true suffix order: 38920 exhaustive strings (alphabets 1 to 5, lengths up to 11) and 2721 strings of length 1000 (random, letters appearing late, periodic, block patterns, 800 steps of hill climbing). 0 wrong orders for either program, worst case 5869 queries. Instrumented maxima match the proof: 6 queries in the first phase, 10 in the second, 25 gap events, 26 runs. The proposer's binary also played 48 piped games against my own interactor (icpc, n = 2, all equal letters, random up to n = 1000): all correct, at most 5733 queries, no extra output."
+}

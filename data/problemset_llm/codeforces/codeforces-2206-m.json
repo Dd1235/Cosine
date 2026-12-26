@@ -1,0 +1,33 @@
+{
+  "id": "codeforces-2206-m",
+  "title": "Deformed Balance",
+  "slug": "2206-m-deformed-balance",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2206/problem/M",
+  "source_topic": "Codeforces / Contest 2206",
+  "source_tags": [],
+  "statement": "Given a bracket string S with total length up to 10^6, find the fewest characters to add before and after S so the result fits a deformed bracket grammar and is balanced once one closing parenthesis is appended. The grammar reduces to a signed prefix sum whose direction flips at every ')', which must stay nonnegative alongside the usual bracket height; prefix minima and parity cases give O(n).",
+  "tags": [
+    "string",
+    "parentheses",
+    "greedy",
+    "prefix-sum",
+    "math"
+  ],
+  "patterns": [
+    "greedy",
+    "prefix-sum",
+    "parity-argument"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "greedy": 0.6,
+      "prefix-sum": 0.65,
+      "parity-argument": 0.55
+    }
+  },
+  "difficulty": 2900
+}

@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-2302-h",
+  "title": "Scales Game",
+  "source_url": "https://codeforces.com/contest/2302/problem/H",
+  "solution": "On a remaining row [l, r] a mover behind by D wins exactly when D <= M(l, r): taking w > D leaves the opponent behind by w - D, who loses iff w - D > M(rest). With b = a - 1 this gives M(l, r) = max(0, b_l - M(l+1, r), b_r - M(l, r-1)), a take-from-either-end game where a player may also stop. The answer is the largest prefix sum P_k with P_k <= M(k+1, n). The O(n^2) table is too slow, but a local maximum x <= y >= z can be replaced by the single value max(0, x - y + z) without changing M. What remains is a valley, where taking the larger end is optimal, so M is the alternating sum of its values sorted in decreasing order. Add elements from right to left: the falling left part is a stack, and a new value not above its top collapses it pair by pair (amortized O(n)). One stored partial sum per stack element, prefix alternating sums of the right part and a binary search give M for every suffix (a segment tree over values also works). Total O(n log n).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution gives the sample output (0 0 2 3 1 5). Against a memoised simulation of the literal rules (real pan totals, every k): 12,000 rows with n <= 11, 0 mismatches, 6,274 nonzero answers. Against the O(n^2) threshold table: 3,600 rows with n <= 250, all 458,801 suffix values M(l, n) equal, not only the final answers. The collapse rule was checked exhaustively at 231,715 local peaks of 110,887 small sequences, and the larger-end greedy on all 1,575 valleys among them. A segment-tree variant agrees on 6,000 rows. Eight inputs with n = 5*10^5 (random, sorted, valley, saw, blocks and others): both versions agree, at most 0.01 s for the stack version and 0.14 s for the segment tree."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "game-theory",
+      "monotonic-stack",
+      "greedy",
+      "segment-tree"
+    ],
+    "tags": [
+      "game-theory",
+      "greedy",
+      "data-structure",
+      "array"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "game-theory",
+      "monotonic-stack",
+      "greedy",
+      "segment-tree"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "game-theory: two players, optimal play, and the solution is an analysis of the game value (a threshold on the deficit).\nmonotonic-stack: suffixes are built from the right, the falling left part of the valley is a monotone stack, and a smaller new value pops and merges it; this is what makes all suffixes affordable.\ngreedy: once local maxima are collapsed both players simply take the larger end, which turns the game into a sorted alternating sum.\nsegment-tree: verified alternative for keeping the alternating sum of a changing sorted multiset, matches the judge tag data structures; lower confidence because the stack version does not need it.\nRejected interval-dp and game-dp: the interval recurrence is only the starting point, with n = 5*10^5 the table cannot be computed.\nRejected binary-search and prefix-sum: used once per push to find a rank, scaffolding.\nRejected binary-search-answer: winning is not monotone in k (in sample 4, k = 1 loses and k = 2 wins), so every suffix is examined.\nRejected grundy-numbers: the state carries a numeric deficit and there is no sum of independent games.",
+    "skeptic": "Solution, labels and tags stand; only the summary changed. It said every move must make the mover's total strictly larger, which any weight does; the rule is strictly larger than the opponent's total. It also never said that a player without a legal move loses. monotonic-stack is earned: the falling left part of the valley is a monotone stack whose merging pops make all n suffixes affordable. greedy is earned because taking the larger end is optimal once the local maxima are collapsed. segment-tree is a fair lower-confidence label: my own independent solution used one for the sorted alternating sum, although the stack version shows it is not required. Considered and not added: interval-dp and game-dp (the recurrence over [l, r] is only the starting point; with n = 5*10^5 the table cannot be computed, so the constraint rules them out), stack (monotonic-stack covers it), binary-search (one rank lookup per push), binary-search-answer (winning is not monotone in k: in sample 4, k = 1 loses and k = 2 wins), grundy-numbers (the state is a numeric deficit, not a sum of games)."
+  },
+  "skeptic_check": "Derived the threshold recurrence and the peak collapse on my own first. The recurrence equals a literal game search with real pan totals on 76,859 rows (all rows with n <= 7 over small masses, random n <= 12), and the collapse rule plus sorted alternating sum equals the interval table on 301,450 rows. My own O(n log n) program (collapsing stack plus segment tree) equals the literal game on another 76,859 rows with n <= 14 and the O(n^2) table on 30,000 rows with n <= 201. The solver's stack and segment-tree programs, rebuilt from source, are right on 51,261 exhaustive rows with n <= 8 and 40,000 random rows with n <= 120 (20,400 nonzero answers), and every suffix threshold of the stack version equals the table there. The samples match. On 7 rows with n = 5*10^5, some built so that the early exit never fires, and on 10^4 rows of 50, both programs and mine agree; the stack version takes 0.01 s, the segment tree 0.18 s."
+}

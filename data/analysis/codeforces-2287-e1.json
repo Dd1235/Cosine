@@ -1,0 +1,37 @@
+{
+  "id": "codeforces-2287-e1",
+  "title": "Marisa Kirisame and the Game (Easy Version)",
+  "source_url": "https://codeforces.com/contest/2287/problem/E1",
+  "solution": "If the maxima differ, the owner of the larger one wins: that piece cannot be removed and kills one enemy piece per turn. If the maxima tie but one side has more copies, that side trades copies until only it has any, and wins. With c copies each, the useful moves are trading a top pair and killing the opponent's strongest smaller piece. Let x_t be the sub-game reached if Alice starts trading after t mutual kills, y_t the same for Marisa. With Alice to move the value is max(x_0, min(y_0, max(x_1, min(y_1, ...)))), with a draw at the end; it is mirrored for Marisa. Each x_t or y_t is decided at once by the two top values and their multiplicities, except when both sides hold the same top value in equal numbers, which is a smaller state of the same kind. So run a DP over (value, tied copies, mover) from the weakest value up. There are at most 2*min(n, m) states, and each scans the weaker values while tracking the balance of piece counts, giving O(n^2), about 10^8 simple steps for n = m = 10^4.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 quadratic DP passes all 5 samples. Ground truth is an exact retrograde solver over all sub-multisets that allows every duel and resolves endless skipping as a draw; it was itself checked against literal play with a turn limit on 15535 positions. Exhaustive agreement for both movers: 41757 positions with n+m <= 10 and 4 values, 283921 with n+m <= 9 and 6 values, 26013 with n+m <= 13 and 3 values, 4540 with n+m <= 16 and 2 values. Also 649695 random positions with tied maxima and up to 37 pieces: 0 mismatches. An earlier rule that ignored draws failed this test and was replaced. The formula rests on this testing, not on a full written proof. Slowest n = m = 10^4 input tried: 0.12 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "game-dp",
+      "game-theory"
+    ],
+    "tags": [
+      "game-theory",
+      "dynamic-programming"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "game-dp",
+      "game-theory"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "game-dp: the outcome of each tied state is a nested max/min over smaller tied states, computed from the weakest value up; at n, m <= 10^4 the plain O(n^2) DP is a full solution. game-theory: the reduction to the largest piece, its multiplicity and two useful moves is an optimal-play argument with win, draw and loss. Rejected grundy-numbers: the game is partisan and can last forever, so it is not a sum of impartial games. Rejected prefix-sum and dp-optimization: they are needed only at the hard version's limits; here the balance is a running counter inside the scan. Rejected sorting and two-pointers as patterns: sorting and merging the two lists is preparation. Rejected greedy: always killing the strongest smaller piece is a dominance step inside the game analysis. No instructions addressed to an AI were found in the statement.",
+    "skeptic": "The solver calls the max/min formula tested but not proven; it can be proved. A stronger or larger set, or having the move, never hurts, so the only useful moves are trading a tied top pair and killing the strongest smaller piece. Trading once and killing later is never better than killing first: after the kill, whatever the opponent does, the mover can still make that trade and stands at least as well. So each turn is 'trade all c now' or 'kill and wait', which is the formula. At n, m <= 10^4 the O(n^2) scan is a complete solution, so dp-optimization and prefix-sum belong only to the hard version. game-dp and game-theory are both earned; grundy-numbers is rightly rejected (partisan, with draws). The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived the same stopping recurrence independently (my first version, which ignored draws, failed; the three-valued one holds). Own literal game solver with every legal duel, self-sacrifice included, and skip/skip scored as a draw: 523,759 positions, both movers (all 123,759 pairs of multisets with up to 9, 7, 6 and 5 pieces a side over 2, 3, 4 and 5 values, plus 400,000 random near-equal positions with up to 13 a side), 0 mismatches against the proposer's quadratic DP and two programs of my own written on suffix pairs. They also agree on 48,412 larger cases up to n = 9,900. All 5 samples pass. Slowest n = m = 10^4 input: 0.09 s."
+}

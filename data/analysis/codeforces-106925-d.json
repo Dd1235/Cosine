@@ -1,0 +1,47 @@
+{
+  "id": "codeforces-106925-d",
+  "title": "Prompt Caching",
+  "source_url": "https://codeforces.com/gym/106925/problem/D",
+  "solution": "Every prompt is a root path in one trie. Walk the version tree from the root: an append inserts its letters below the parent's trie node, a removal jumps to the k-th ancestor of that node (binary lifting, or a path array with undo), so the trie has at most 5*10^5 + 1 nodes per input. The LCP of two prompts is the depth of the LCA of their trie nodes, and in a set of trie nodes sorted by trie DFS order the best pair is always a pair of neighbors, as in a suffix array. For each version node keep an ordered set of the DFS ranks in its subtree and the best neighbor LCP. Merge child sets into the parent small-to-large: each inserted rank is compared with its predecessor and successor, and the answer is the maximum of these values and the child answers. Every rank moves O(log N) times, so the total is O(N log^2 N) plus O(total length), with O(1) LCP from a range minimum over neighbor LCPs. Segment tree merging keyed by rank (leftmost rank, rightmost rank, best) is an equally valid alternative.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two independent C++ solutions: (1) path array with undo, small-to-large std::set, range-minimum LCP; (2) binary lifting for removals and LCA, segment tree merging. Both match all 3 sample cases and a brute force on explicit strings (every pair in every subtree) on 25200 random trees with up to 25 nodes, random labels, alphabets of 1-3 letters. They agree with each other on 18 large inputs (2 trees of 10^5 nodes, six shapes), on 10^4 tests of 20 nodes, and on 4 inputs with exactly 5*10^5 appended characters. Worst times 0.24 s and 0.51 s against a 2 s limit; peak memory at the full limits 86 MB and 179 MB of 256 MB."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "trie",
+      "dsu-on-tree",
+      "lca",
+      "ordered-set",
+      "binary-lifting",
+      "segment-tree"
+    ],
+    "tags": [
+      "tree",
+      "string",
+      "trie",
+      "data-structure"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "trie",
+      "dsu-on-tree",
+      "lca",
+      "ordered-set",
+      "binary-lifting",
+      "segment-tree"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "trie: strings are too long to store per version, so each version is a pointer into one shared trie. dsu-on-tree: per-subtree answers come from small-to-large merging over the version tree. lca: LCP of two prompts is the depth of the trie LCA. ordered-set: predecessor/successor in trie DFS order are the only pairs to test. binary-lifting: k-th trie ancestor for the remove operation (and LCA); avoidable with a path array and undo, hence 0.6. segment-tree: segment tree merging is a complete alternative to the ordered sets, implemented and checked, lowest confidence because it is the second route. Rejected string-hashing: no hash is needed once the trie exists. Rejected suffix-array: only the neighbor-LCP idea is shared. Rejected sparse-table and tree-flattening: scaffolding for O(1) LCP and the DFS ranks. Rejected tree-dp: the merged state is a set, not a DP value. No text in the statement addressed to an AI.",
+    "skeptic": "Nothing to correct. segment-tree stays although it is the second route: merging segment trees keyed by trie preorder is a complete solution, and it is the one I arrived at independently. binary-lifting is the usual way to do the remove operation (k-th trie ancestor). Considered and not added: tree-flattening and sparse-table (they only supply DFS ranks and O(1) LCA depth), string-hashing (not needed once the trie exists). Small wording point: with T tests the tries hold at most 5*10^5 + T nodes in total; the 5*10^5 + 1 in the text is per test."
+  },
+  "skeptic_check": "Wrote a different program before opening the proposal (trie, binary lifting for removals, a dynamic segment tree over trie preorder per version node, merged bottom-up). It and both of theirs match a brute force on explicit strings, every pair in every subtree, on 72000 random version trees (N<=14, alphabets of 1-3 letters, parents that may have a larger number than the child); in 16445 of these trees some subtree's answer is larger than any parent-child pair in it gives. Samples match. 15 near-limit inputs (two trees of 10^5 nodes, five shapes, alphabets of 1, 2 and 26, about 4.0-4.4*10^5 letters): all three agree, worst 0.27 s and 158 MB against 2 s and 256 MB."
+}

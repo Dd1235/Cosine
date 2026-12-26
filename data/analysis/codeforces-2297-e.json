@@ -1,0 +1,46 @@
+{
+  "id": "codeforces-2297-e",
+  "title": "Array Generator",
+  "source_url": "https://codeforces.com/contest/2297/problem/E",
+  "solution": "Since lcp(a_i, a_j) = p_ij <= |a_i|, every |a_i| >= S_i, and the length bound forces |a_i| = S_i. Arrays i and j share their first d letters iff p_ij >= d, so the trie of the arrays is determined by p, and different children of a node need different letters. The minimum k is therefore the largest number of children of a trie node (at least 1). Construction: insert the arrays in order. For array i take the earlier array b with the largest L = p_ib, reuse the first L trie nodes of b, then append S_i - L new nodes, each new child taking the next unused letter of its parent. This gives lcp(i, j) = min(L, p_bj) for every other earlier j, so if that differs from p_ij the answer is No. Time and memory are O(n^2 + sum S), about 5*10^6. Two other solutions pass: union-find over pairs in decreasing p, whose merge tree (a Kruskal reconstruction tree) is the compressed trie, with a check that every component is a clique; and a top-down DFS that splits each group at its minimum p.",
+  "solution_check": {
+    "verified": true,
+    "how": "Three C++ solutions (trie insertion, union-find merge tree, top-down DFS) reproduce the 5 sample tests exactly. Under a checker (all lcps, lengths, alphabet) they match a literal search for the minimum k on 96,042 distinct small matrices (every one for n = 2..6 with small entries) and 3,600 random ones (n = 4..8), and an O(n^3) triple test plus a direct count of classes on 2,500 matrices with n <= 40. On 7 maximum-size inputs every lcp was recomputed, and 3 large No cases were rejected, in at most 0.03 s and 49 MB; limits 3 s and 512 MB."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "trie",
+      "constructive-algorithm",
+      "union-find",
+      "dfs",
+      "kruskal-reconstruction-tree"
+    ],
+    "tags": [
+      "tree",
+      "string",
+      "constructive-algorithm",
+      "graph",
+      "data-structure"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "trie",
+      "constructive-algorithm",
+      "union-find",
+      "dfs",
+      "kruskal-reconstruction-tree"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "trie: the LCP matrix fixes a trie, p_ij is the depth where two arrays part, and k is its maximum branching.\nconstructive-algorithm: the arrays themselves must be printed.\nunion-find: complete second solution, merging pairs in decreasing p and checking that components are cliques; also a judge tag.\ndfs: complete third solution, recursively splitting groups by depth; also a judge tag.\nkruskal-reconstruction-tree: the merge tree of the union-find solution, lower confidence because the trie view is simpler.\nRejected string-hashing and rolling-hash (judge tag hashing): hashing can compare prefixes when checking the matrix, but an O(n^2) minimum check does it exactly, so it is optional scaffolding.\nRejected lca: depths are read off directly, no ancestor queries.\nRejected divide-and-conquer: groups are split by the matrix, nothing is combined.\nThe statement text contained nothing addressed to an AI.",
+    "skeptic": "Nothing wrong found. trie is the core. union-find and dfs are each a complete solution in the proposed code and both are judge tags. kruskal-reconstruction-tree is the weakest label but earned: merging pairs in decreasing p builds exactly that tree, p_ij is the depth where i and j meet, and the arrays are read off it. Considered and left out: string-hashing (judge tag hashing), since prefix hashes could check the pairs but comparing trie node ids at depth p_ij and p_ij + 1 does it exactly in O(1) per pair, as my solution does; minimum-spanning-tree, since the same merge order is already covered by kruskal-reconstruction-tree; lca, since depths are read directly."
+  },
+  "skeptic_check": "5 samples. Forward enumeration: I listed 5.1 million tuples of arrays for (n, max length, letters) = (2,5,3), (3,4,3), (3,5,2), (4,3,3), (5,2,3), (6,1,4), computed each LCP matrix and kept the smallest alphabet per matrix. My solution and all three proposed programs return that k, or No, on all 96,260 matrices (807 feasible). 3,000 random matrices with n <= 45 (958 infeasible) agree with an O(n^3) triple test and a direct class count. Every pair was rechecked letter by letter on six maximum-size feasible inputs, and two infeasible ones with n = 2000 are rejected; the feasible ones take at most 0.04 s and 49 MB."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "codeforces-2296-d",
+  "title": "DevOps Best Practices 2",
+  "source_url": "https://codeforces.com/contest/2296/problem/D",
+  "solution": "Read the snapshot once and keep a hash map from file path to the first owner seen holding it open. When a path appears again under a different username, put it into a set of corrupted files; the set stores each path once even if many users hold it. If every later owner equals the first one, all holders are the same user and the file is safe, so remembering only the first owner is enough. Finally print the size of the set and its paths in any order. There are at most 100 processes with at most 10 files each, so at most 1000 paths of up to 127 characters, about 1.3*10^5 characters to hash: the running time is linear in the input size. Mapping each path to the set of its owners and printing the paths with two or more owners is the same solution.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution matches the sample. Compared with a brute force that checks every pair of processes with different owners for common paths on 1500 random snapshots (n <= 8, 1..4 users, up to 12 paths; 687 with a non-empty answer): 0 mismatches. A maximum-size snapshot (100 processes, 10 files each, 127-character paths, 31-character names) runs in under 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "hash-map"
+    ],
+    "tags": [
+      "string",
+      "hash-map",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "hash-map"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "hash-map: grouping users by path is the whole solution here, not a lookup helper inside another idea.\nRejected string-hashing and rolling-hash: no hand-written string hash is needed, only a standard map with string keys.\nRejected simulation: the snapshot is static, nothing is stepped through.\nRejected brute-force: comparing all pairs of entries fits (at most 1000 entries), but grouping by path is what anyone would write.\nRejected sorting: sorting (path, owner) pairs works too, but adds nothing over a map.\nJudge tag data structures agrees with a map or set.\nNo instructions addressed to an AI in the statement.",
+    "skeptic": "Nothing wrong found. Remembering only the first owner is enough: if any later owner differs from it there are two users, otherwise all are equal. hash-map alone is the right label set, since grouping owners by path is the whole problem. Considered and not added: sorting (works, but only replaces the map), string-hashing (no hand-written hash), simulation (the snapshot is static)."
+  },
+  "skeptic_check": "Two versions of my own (a set of owners per path; sort all (path, owner) pairs and scan equal runs) agree with the proposer's program on 2,000 random snapshots with up to 12 processes, very short clashing paths and user names that are also paths (1,318 with a non-empty answer). Each printed path is distinct and the count line matches. The sample passes, a process with 0 files prints 0, and a maximum-size snapshot (100 processes, 10 files each, 127-character paths) takes 0.013 s."
+}

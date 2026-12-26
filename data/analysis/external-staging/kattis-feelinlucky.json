@@ -1,0 +1,24 @@
+{
+ "id": "kattis-feelinlucky",
+ "platform": "kattis",
+ "title": "Feelin' Lucky?",
+ "slug": "feelinlucky",
+ "source_url": "https://open.kattis.com/problems/feelinlucky",
+ "source_topic": "ICPC / 2026 South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+ "source_text": "The night before a contest, you play slot machine games on your phone. If you are lucky enough at these games, that Math.random() solution might just get accepted the next day! While playing, you notice that one of the slot machines has four reels, each with some uppercase English letters on it. Every time it spins, the machine shuffles the reels into a random order, and each reel stops on one of its letters. You win if the four letters spell ICPC when read from left to right. You are curious whether you can win on this machine. Input The input consists of four lines, one for each reel. Each line lists the letters on that reel: a string of distinct uppercase English letters ( A – Z ). All four strings have the same length, between $1$ and $26$ , inclusive. A letter can appear on more than one reel. Output Output $1$ if it is possible to win, and $0$ otherwise. Sample Input 1 Sample Output 1 APRKGL CPERST ICPZXQ CLORTD 1 Sample Input 2 Sample Output 2 ZCKIWB HMCRAS OLPGUD TPYEKN 0",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 2.8,
+  "label": "medium",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:19:03+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+  "position": 7,
+  "full_solves": 86
+ }
+}

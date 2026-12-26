@@ -17,6 +17,20 @@ one function, the same one the page boots from. Logout keeps competitions, as
 it keeps judges. A `practice=1` link ignores `contest=` on load — practice
 excludes the source contest by definition, so the pair can only be empty.
 
+Contests can also be chosen by where and when they ran. Five menus under
+Filters — region (ICPC's own: Asia West, Asia Pacific, Asia East and so on),
+country, city, year and round — narrow each other, and the contests that remain
+are listed newest first above the results, each one a click from its contest
+page. The URL carries the choice as
+`region=asia-west&country=india&site=kanpur&year=2026&stage=regional`. Values of
+one facet are alternatives (`stage=prelims,online-round`), different facets have
+to hold for the same contest, and a combination nothing satisfies matches
+nothing. `kanpur 2026` typed as a search appears in no statement, so the page
+offers that contest instead. `year` is the one in the contest's name: Amritapuri
+2025 is 2025 although it was held in January 2026. The registry validator wants
+a region and a year on every ICPC contest and refuses a city that two entries
+put in different countries, because every value is a menu entry.
+
 Collection membership is separate from judge and technique. Browse uses the
 published problem order. Every card that belongs to a collection carries a
 small competition tag (the collection's short name); clicking it adds that
@@ -66,6 +80,16 @@ published at once as a `labels-pending` record — the problem's own words and
 the judge's tags, none of our labels, so it can never match a technique filter
 — and reviewed labels replace that in place later through the same gate
 (`scripts/publish_pending.py`, then `scripts/publish_external.py`).
+
+A Kattis or Codeforces gym contest can go through the same first tier, one
+registry collection at a time (`publish_pending.py --collection <id>`). Those
+judges publish no tags, so the record is the statement alone — its opening and
+the sentence that asks the question — and `annotation.model` says
+`statement-only`. The 2026 Indian and Dhaka sets, the Asia Pacific Championship,
+NERC and SWERC went through the full solve and review; the other regionals of
+that season are first-tier records where a judge hosts the statements. National
+rounds, sets published only as a PDF, and the Chinese regionals, whose
+statements are not ours to copy, are links.
 
 Find similar keeps the source in the URL, excludes the source and verified
 aliases, and filters before pagination. It retains the current facets and saved

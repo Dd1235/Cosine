@@ -1,0 +1,52 @@
+{
+  "id": "codeforces-2299-l",
+  "title": "Packing Hats",
+  "source_url": "https://codeforces.com/contest/2299/problem/L",
+  "solution": "Fix the left edge of the photo at 0 and place people from left to right, each at the leftmost feasible position x_j. This greedy gives the smallest possible x_j for everyone at once, so the answer is max(x_j + r_j). The lower bounds are x_j >= r_j; x_j >= x_i + r_j for every earlier taller i; and x_j >= x_i + r_i for every earlier shorter i. Positions increase along the line, so among taller people only the nearest one to the left, g, matters. A shorter person i before g is already covered: x_g >= x_i + r_i, hence x_j > x_i + r_i. So the third bound is needed only for people between g and j, all shorter than j. Keep a stack of decreasing heights where each entry stores the maximum of x + r over itself and everything it popped. When j arrives, pop the shorter entries, take the maximum of their stored values, read g from the new top, and push j. Everyone is pushed and popped at most once, so the total is O(n) for n up to 10^5. Fenwick trees with prefix maxima over heights give O(n log n) directly.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 monotonic-stack solution and a separate Fenwick-tree solution both reproduce the sample (9, 9). Stress 1: 3000 random tests with n <= 5 and radii <= 4 against an exhaustive search over all integer placements that checks the literal pairwise rules: 0 mismatches. Stress 2: 6000 random tests with n <= 60 and radii up to 10^6 against the O(n^2) all-pairs recurrence: 0 mismatches. Large: n = 10^5 random, increasing, decreasing, zigzag and one-huge-hat inputs, and 10^5 single-person tests: both versions agree, 0.004 s for the stack and 0.03 s for the Fenwick version against a 2 s limit."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "monotonic-stack",
+      "greedy",
+      "fenwick-tree"
+    ],
+    "tags": [
+      "array",
+      "greedy",
+      "data-structure",
+      "stack"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "monotonic-stack",
+      "greedy",
+      "dynamic-programming",
+      "cartesian-tree",
+      "fenwick-tree"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [
+      {
+        "pattern": "dynamic-programming",
+        "reason": "The quantity computed is x_j = max(r_j, x_i + r_j over taller earlier i, x_i + r_i over shorter earlier i), a longest-path recurrence over all earlier people, and the stack or Fenwick tree is what brings its O(n^2) transitions down. The corpus already labels the same forced-earliest-value recurrence this way (leetcode-parallel-courses-iii, leetcode-steps-to-make-array-non-decreasing)."
+      },
+      {
+        "pattern": "cartesian-tree",
+        "reason": "A second complete solution: the tallest person between two taller walls L and R splits the line into independent halves, since people on opposite sides of them are already far enough apart, so D(L,R) = max(shorter wall's radius, D(L,m) + D(m,R)) over the Cartesian tree by height. Implemented and checked on all the tests above, O(n)."
+      }
+    ],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "monotonic-stack: the previous taller person plus an aggregate over the popped shorter ones gives the leftmost position in O(1) amortized.\ngreedy: placing everyone at the leftmost feasible position is optimal because all constraints are lower bounds on differences.\nfenwick-tree: the direct alternative keeps prefix maxima over height ranks (x + r for shorter, x for taller); implemented and verified, and a segment tree does the same job.\nRejected dynamic-programming and dp-on-dag: x_j is formally a longest path over earlier people, but it is computed as a forced placement and there is no choice of state.\nRejected binary-search-answer: the minimum length comes out directly.\nRejected coordinate-compression: only a ranking step inside the Fenwick version.\nRejected cartesian-tree: the stack implicitly builds one, but the tree itself is never used.\nNo text in the statement addressed to an AI.",
+    "skeptic": "The solution and the three proposed labels stand. The proposer turned down cartesian-tree because their code never uses the tree; the split at the tallest person does use it and is the shortest derivation I found. dynamic-programming is the weaker of the two additions: every value is forced, so greedy and dynamic-programming describe the same recurrence from two sides. The summary now names the previous greater element and the monotonic stack: 'monotonic stack dp previous greater element' goes from rank 48 (BM25) / 738 (dense) to 4 / 250 with the new labels included, and queries about hats, line and radius stay at rank 1 or 2 (offline copy of the search; I wrote the queries, so a sanity check only). Storing the maximum over everything an entry popped is harmless but not needed: the directly popped people are enough. Considered and not added: dp-on-dag (no graph is built), divide-and-conquer (the same split as the Cartesian tree), segment-tree (comes with fenwick-tree through the family rule)."
+  },
+  "skeptic_check": "Own programs: an exhaustive search over integer placements that applies the pairwise rule literally, the O(n^2) all-pairs longest path, a stack that looks only at directly popped people, and a Cartesian-tree recursion. Samples give 9 and 9. 16,000 random tests (n <= 40, radii up to 10^8) agree across all of these and both proposed programs; the 4,000 of them with n <= 5 also match the exhaustive search. Seven inputs with 100,000 people (random, increasing, decreasing, zigzag, valley, one huge hat, all single-person tests) give the same output from the Cartesian-tree, stack and Fenwick versions in at most 0.03 s."
+}

@@ -1,0 +1,49 @@
+{
+  "id": "codeforces-2299-d",
+  "title": "Night Tours",
+  "source_url": "https://codeforces.com/contest/2299/problem/D",
+  "solution": "We need the best simple path with exactly d <= 7 vertices. A dense graph (K35) has over 10^10 such paths, so split at the middle city. A half path has at most 3 roads and is fixed by its two end roads, so there are only O(m^2) half paths over all centres, about 1.3 million in the worst case tried. For each left half take the best right half S of the same centre; if they share a city x, move to the best half that avoids x, and so on to depth 3, which needs at most 40 list scans per centre. An equivalent O(m^2) enumeration for d = 7 fixes roads (a2,a3) and (a5,a6) and takes a1, a4, a7 from precomputed top 6 or 5 neighbour lists, enough because few cities are forbidden. Randomized alternative: color coding. Give every city a random color out of d and run a DP over (set of colors used, last city) in O(2^d * m). One round keeps the optimal path colorful with probability d!/d^d = 0.0061, so 4,500 rounds fail with probability 1e-12 and take 0.25 s.",
+  "solution_check": {
+    "verified": true,
+    "how": "Four C++ solutions (meet in the middle with branching, meet in the middle with sorted halves and pruning, two fixed roads plus top lists, color coding DP) reproduce all 3 samples and agree with a plain DFS over all simple paths on 4,000 random graphs with n<=14 and 400 with n up to 40, m up to 130 (positive, negative and impossible answers), and with each other on 300 full-size graphs (m about 600, d 4-7). On 19 worst cases (K35, hubs, complete bipartite, heavy cities) the deterministic ones take at most 0.05 s and color coding 0.25 s; only the pruning version is unsafe (1.3 s when one city dominates)."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "meet-in-the-middle",
+      "bitmask-dp",
+      "randomized-algorithm",
+      "brute-force"
+    ],
+    "tags": [
+      "graph",
+      "dynamic-programming",
+      "brute-force",
+      "bit-manipulation"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "meet-in-the-middle",
+      "bitmask-dp",
+      "randomized-algorithm"
+    ],
+    "rejected_patterns": [
+      {
+        "pattern": "brute-force",
+        "reason": "Trying every path is what the limits rule out: K35 has 1.7*10^10 of them, and a DFS pruned with the best-walk upper bound still ran past 6 s when one city dominates. The enumeration that does happen, all half paths or all pairs of roads, is the first step of the meet in the middle and is already covered by that label. The tag of the same name is dropped too."
+      }
+    ],
+    "added_patterns": [],
+    "rejected_tags": [
+      "brute-force"
+    ]
+  },
+  "notes": {
+    "solver": "meet-in-the-middle: deterministic solution, halves around the centre city are enumerated and the best disjoint pair is joined. randomized-algorithm: color coding, the standard technique for a best simple path with k vertices, fits the limit with failure 1e-12. bitmask-dp: the DP of color coding runs over subsets of at most 7 colors, a real mask of size 2^7. brute-force: the small m allows enumerating all pairs of roads and filling the gaps from top-few lists; lower confidence because plain path enumeration is far too slow. Rejected backtracking/dfs: exhaustive search visits over 10^10 paths on K35. Rejected hamiltonian-dp: the mask is over colors, not over cities. Rejected shortest-path, dijkstra, bellman-ford: cities must be distinct, so walk-based relaxation is wrong. Rejected state-compression: duplicates bitmask-dp.",
+    "skeptic": "Solution text and summary stand. Both routes are complete and independent: the deterministic split at the middle city, and color coding (randomized-algorithm for the coloring, bitmask-dp for the DP over at most 2^7 color sets). The 0.25 s figure for color coding holds for the version that buckets edges by color pair; a plain adjacency-list DP with the same 4,500 rounds (theirs and mine) takes 0.4 to 1.35 s for d = 7, so implementation matters under the 1 s limit. Considered and not added: dfs and backtracking (only list the halves), hamiltonian-dp (the mask is over colors, not cities), state-compression (repeats bitmask-dp), hitting-set (conflicts are avoided by a short branching, no hitting set is asked for), sorting and greedy (only order the short tail lists)."
+  },
+  "skeptic_check": "Own programs written first: a plain recursion over all simple paths, a deterministic solver (enumerate the three middle cities, attach tails from short lists that stay optimal under any 4 forbidden cities) and my own color coding. They and all four proposed solvers agree on 3,700 random graphs with n <= 30 (every d from 1 to 7, positive, negative and impossible answers). Mine, both deterministic proposals and the fast color coding agree on 900 full-size graphs (m about 600, cliques, glued cliques, hubs, bipartite, dominant cities). On 26 worst-case files, three timed runs each, the deterministic ones need at most 0.07 s and the bucketed color coding at most 0.28 s. All 3 samples match. Checked claims: 1.69*10^10 paths on K35, 1.27 million half paths, d!/d^d = 0.00612, failure 1.0*10^-12 after 4,500 rounds."
+}

@@ -1,0 +1,42 @@
+{
+  "id": "codeforces-2287-d",
+  "title": "Patchouli Knowledge and the String",
+  "source_url": "https://codeforces.com/contest/2287/problem/D",
+  "solution": "With q_t = p_t - 1 and 0-based positions, a_k[t] = s[(q_t + k) mod n]. If two shifts agree on the first L characters they also agree on the first L - 1, so binary search L. For a fixed L, hash the length-L prefix of a_k as H_k = sum over t < L of r_t * val(s[(q_t + k) mod n]) with random weights r_t modulo an NTT prime. Put r_t at index q_t of an array w; then H_k = sum over x of w[x] * val(s[(x + k) mod n]), a cyclic cross-correlation, so one convolution with s written twice gives the hashes of all n shifts in O(n log n). Sort them: a repeated value means some pair has LCP >= L. There are about 5*10^9 pairs, so two independent weight vectors are used, which makes a false match negligible. A rolling hash cannot be slid here, because a prefix of a_k is a scattered set of positions, not a substring. About 17 checks with NTT size 2^18 give O(n log^2 n) in total.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 NTT solution modulo 998244353 with two weight vectors passes all 3 samples, both with random weights and with polynomial weights B^t. Compared with a brute force that builds every a_k from the statement and takes the best LCP: 5000 cases with n <= 12 (all pairs), 600 with n <= 400, 12 with n near 2000, plus 1000 with n = 100, on random, near-constant, periodic and Fibonacci strings: 0 mismatches. n = 10^5 worst cases take 0.3 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "fft",
+      "string-hashing",
+      "binary-search-answer",
+      "randomized-algorithm"
+    ],
+    "tags": [
+      "string",
+      "fft",
+      "binary-search"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "fft",
+      "string-hashing",
+      "binary-search-answer",
+      "randomized-algorithm"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "fft: evaluating the prefix hash of all n shifts at once is a cyclic cross-correlation, the step that makes the problem solvable. string-hashing: equality of scrambled prefixes is decided by comparing hashes. binary-search-answer: the search is over the LCP length and the feasibility test (do two shifts share a length-L prefix) is the hard part, so the label is earned. randomized-algorithm: correctness is probabilistic and rests on random weights or a random base. Rejected rolling-hash: the hash is never rolled, since permuted prefixes are not substrings of s. Rejected suffix-array and z-function: they need contiguous substrings. Rejected brute-force (a judge tag): n^2 pairs of shifts are too many. No instructions addressed to an AI were found in the statement; the word assistant in the story refers to a character.",
+    "skeptic": "This is a case where binary-search-answer is earned: the test 'do two shifts share a scrambled prefix of length L' is the whole difficulty, and it needs one correlation per L. fft computes the n prefix hashes at once, string-hashing decides equality, and the weights must be random, so randomized-algorithm stands as a secondary label. I agree with rejecting rolling-hash (no window is ever rolled, a prefix is a scattered set of positions), suffix-array and z-function. With about 5*10^9 pairs and 17 checks a single 30-bit hash would give false hits, so the two weight vectors in the solution are necessary, not decoration. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived the same method independently and coded it with a different modulus (one 64-bit prime instead of two 30-bit hashes). Mine, theirs and my literal brute force (builds every a_k from the statement's formulas, tries all pairs) agree on 6,120 cases: 6,000 with n = 2-9 and 120 with n = 20-90, on random, near-constant, exactly periodic, near-periodic and Thue-Morse strings, 0 mismatches. The two fast programs also agree on 36 cases with n of 6000-8300 and on 7 inputs of total length 10^5. The 3 sample cases pass. Worst time at n = 10^5: 0.2 s mine, 0.26 s theirs, limit 5 s."
+}

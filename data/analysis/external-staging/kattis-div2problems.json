@@ -1,0 +1,24 @@
+{
+ "id": "kattis-div2problems",
+ "platform": "kattis",
+ "title": "Division 2 Problems",
+ "slug": "div2problems",
+ "source_url": "https://open.kattis.com/problems/div2problems",
+ "source_topic": "ICPC / 2026 North America Mid-Central Regional",
+ "source_text": "A regional programming contest is introducing a Division 2 problem set. Some judges are known for turning every problem they work on into one that is too difficult for the intended division. The organizers call these individuals problematic judges . This is where you come in. For each of several proposed problems, you have obtained the names of all the judges working on it. In addition, you have a list of the names of all the problematic judges. Given this information, determine the problems that are safe to add to the Division 2 set: the problems that have no problematic judges working on them. Input The first line contains two space-separated integers $p$ and $n$ ( $1 \\le p \\le 50$ , $1 \\le n \\le 10$ ), the number of problem proposals for Division 2 and the number of problematic judges, respectively. The second line contains $n$ distinct uppercase strings separated by spaces, representing the problematic judges. Each string contains between $1$ and $20$ letters, inclusive. The input for each problem follows. The problems are numbered from $1$ through $p$ , and information about them appears in numerical order using two lines per problem. The first line for each problem contains a positive integer $j$ ( $1 \\le j \\le 10$ ), the number of judges who worked on it. The second line contains $j$ distinct uppercase strings separated by spaces, representing those judges. Each name contains between $1$ and $20$ letters, inclusive. Output On one line, output the numbers of the problems that are safe to put in the Division 2 problem set, in numerical order and separated by spaces. It is guaranteed that at least one problem is safe. Sample Input 1 Sample Output 1 7 2 CHRISTIAN ETHAN 3 ARUP JACKSON BEN 1 SYLVIA 4 ETHAN BOB EDWIN CHRISTIAN 5 ALICE BOB CHAD DEMI ELLE 2 NIKHIL CHRISTIAN 3 PARSA AHMED NICK 4 ZIHAN ZAK PETER ETHAN 1 2 4 6",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 1.3,
+  "label": "easy",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:18:05+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC North America Mid-Central Regional",
+  "position": 1,
+  "full_solves": 248
+ }
+}

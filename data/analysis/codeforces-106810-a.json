@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-106810-a",
+  "title": "Whirlpool",
+  "source_url": "https://codeforces.com/gym/106810/problem/A",
+  "solution": "Treat points as complex numbers z = x + iy and let m = a + bi. The whirlpool is z -> c + m(z - c) = m z + t with t = c(1 - m). Since b != 0, m != 1, so 1 - m is invertible and choosing the real-valued center freely is the same as choosing any translation t freely. Treasure i lands on spot j exactly when t = z_j - m z_i. For a fixed t each treasure has one image, and the spots are distinct, so it is counted at most once. The answer is therefore the heaviest translation vector: enumerate all n^2 ordered pairs (i, j), add w_i to a hash map entry keyed by the exact integer vector z_j - m z_i, and take the maximum. Coordinates of the vector stay near 2*10^12 and sums below 10^12, so 64-bit integers suffice. Complexity is O(n^2) time and memory; with n <= 1000 and total n <= 2000 that is at most 2*10^6 insertions. Sorting the vectors gives O(n^2 log n).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution matches the sample (7, 10, 9). Stress against an exact rational brute force that solves for the center itself for every pair and then simulates the whirlpool on all points: 1200 random tests (n <= 7, small lattices, planted orbits, and coordinates to 10^8 with |a|,|b| to 10^4), 0 mismatches, 403 of them with more than one safe treasure. Worst case of two tests with n = 1000 took 0.02 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "hash-map",
+      "geometry",
+      "counting"
+    ],
+    "tags": [
+      "geometry",
+      "math",
+      "hash-map",
+      "array"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "hash-map",
+      "geometry",
+      "counting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "hash-map: after the reduction the whole algorithm is a weighted frequency table of n^2 offset vectors, as in max points on a line or image overlap; it is not a side lookup.\ngeometry: the key step is seeing the map as a spiral similarity z -> mz + t and that the free center makes every translation t reachable.\ncounting: the answer is the weighted mode of the pair offsets (pair counting by key).\nRejected brute-force: all pairs are enumerated, but the insight is what to key them by; trying centers directly is O(n^3).\nRejected sorting: only an alternative container for the same frequency count.\nRejected rolling-hash and randomized-algorithm: keys are exact integer pairs, no string or random hashing is part of the idea.\nThe sample in the text has its line breaks collapsed; it parses unambiguously.",
+    "skeptic": "Nothing wrong. b != 0 makes 1-m invertible, so the center gives every translation, and distinct spots mean a treasure is counted once per offset. The three labels hold: hash-map is the whole algorithm after the reduction, geometry is the reduction, and the taxonomy maps pair counting to counting; in the repo's own BM25 the counting label moves the query 'pair counting hash map' from rank 29 to 11 and geometry moves 'geometry counting' from 25 to 7. Considered and not added: sorting (my version sorts the vectors, but that only replaces the hash map), brute-force (pairs are enumerated, but trying centers directly is O(n^3))."
+  },
+  "skeptic_check": "Own C++ (sort the n^2 exact offset vectors as 128-bit keys) passes the sample and matches my own brute force, which solves for the center with exact fractions for every pair and applies the statement's formula to every point: 6000 random tests with n <= 9, many with planted orbits, 0 mismatches (3195 save more than one treasure, 688 save all). The proposer's program, rebuilt from source, matches the same brute force on 3000 more. Both agree on four inputs of two tests with n of 992 to 1000 each (coordinates, |a| and |b| at the limits, random, grid, line); theirs takes at most 0.03 s and 49 MB."
+}

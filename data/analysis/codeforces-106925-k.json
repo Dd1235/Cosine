@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-106925-k",
+  "title": "Greedy Subsequence",
+  "source_url": "https://codeforces.com/gym/106925/problem/K",
+  "solution": "G(X) is the lexicographically largest subsequence of length M. After a pick of digit d with rem picks and len digits left, the first len - rem digits belong to the old window and must be <= d; one more digit is unrestricted. Let W[rem][len][d][s] count suffixes meeting this whose picks sum to s. The next pick is either some d' <= d, whose leftmost position is handled by T[len] = d' * T[len-1] + W[rem-1][len-1][d'], or a larger digit exactly at the new window end, where the earlier digits are free up to d and all remaining digits are forced picks. The table depends only on rem and len, so it is built once: 20*100*10*200 = 4*10^6 states. For a bound U, fix each prefix of U followed by a smaller digit and keep its greedy stack (pop smaller digits while enough digits remain). Sum over how many stack entries survive, using W minus the suffixes that fail to displace the next entry. Shorter lengths are added likewise. The answer is F(R) - F(L-1), about 4*10^4 steps per query.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution reproduces the sample (1, 148, 465042822). 18000 random queries with X below 10^9 and M <= 7 match the literal greedy applied to every X (15549 nonzero answers). 24 queries with up to 100 digits and M <= 5 match an independent digit DP over explicit stack tuples. 1542 queries on windows of up to 2500 consecutive numbers with up to 100 digits and M up to 20 match the literal greedy. Counts over all S add up to R-L+1 in 60 of 60 cases. 0 mismatches overall; T = 500 with 100-digit bounds takes 0.02 s, 33 MB (limit 2 s)."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "digit-dp",
+      "monotonic-stack"
+    ],
+    "tags": [
+      "dynamic-programming",
+      "math",
+      "combinatorics",
+      "string"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "digit-dp",
+      "monotonic-stack"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "digit-dp: counting numbers in [L, R] by a digit property, with prefix-of-bound splitting and a shared table of free suffixes. monotonic-stack: the state of a fixed prefix is the greedy stack that pops smaller digits while enough digits remain, and the count splits on how many entries survive; central to handling the bound but not the only way to track it. Rejected greedy: it is the definition of G(X) and the title, not a choice the solver makes. Rejected subsequence-dp: no DP over chosen subsequences, the pick is deterministic. Rejected lexicographic-order: a useful view, kept in the summary, but nothing is ranked or compared. Rejected combinatorics as a pattern: the closed-form pieces (powers and digit-sum counts) are only helpers inside the DP.",
+    "skeptic": "Every step of the solution text checks out, including the subtraction W minus V per surviving stack entry (V is a subset of W because entries only increase once no pops are left, and those cases are skipped), 4*10^6 table states and about 4*10^4 steps per query. monotonic-stack is not forced: my version replaces it with the literal greedy and still fits. I kept it because the picks fixed by a prefix are exactly the stack that a longer suffix may pop, the count is split by how many entries survive, and it is what someone looking for this problem would type: 'digit dp monotonic stack' ranks 4th with the label and 51st without, 'largest subsequence of length k monotonic stack' 10th against 79th, while plain 'monotonic stack' puts it only 102nd. Considered and not added: greedy (the definition of G(X), already in the title and summary), subsequence-dp (the subsequence is determined, not chosen), lexicographic-order (a view kept in the summary), combinatorics and counting as patterns (powers and digit-sum counts are helpers). Summary is accurate, 69 words, 393 characters, unchanged."
+  },
+  "skeptic_check": "Own C++ version written pick by pick with no stack (table indexed by picks, free digits, old window bound and first pick; the greedy is run literally on the known digits of each prefix). Literal greedy over every X: 6000 queries with X up to 10^9 and M up to 8 (5488 nonzero), 0 mismatches for my program and the proposer's; on a seventh of those X the greedy result was also compared with the lexicographically largest M-digit subsequence, no difference. 1664 queries on windows of up to 3000 consecutive numbers with up to 100 digits and M from 8 to 20 match the literal greedy. On 12 ranges of 10^8 long numbers the counts over S add up exactly and fit a random sample of 40000 numbers each. 20000 random queries up to 100 digits: the two programs agree. Sample passes. T = 500 at 100 digits: 0.02 s for the proposer's program, 0.31 s for mine, limit 2 s."
+}

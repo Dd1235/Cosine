@@ -1,0 +1,44 @@
+{
+  "id": "codeforces-2296-g",
+  "title": "Garland Giveaway",
+  "source_url": "https://codeforces.com/contest/2296/problem/G",
+  "solution": "Let the chosen path be w_1..w_m. Cutting its edges leaves m fragments, and the first i fragment sizes add up to the size of the side of edge (w_i, w_{i+1}) that contains w_i. A bag size d works exactly when d divides every fragment. By these prefix sums that is the same as: d divides n, and d divides one side (hence both sides) of every cut edge. Root the tree and let sub[v] be the size of the subtree below the edge (parent(v), v). A single edge allows gcd(sub[v], n), and a longer path is never better than any of its edges, so the best bag size is D = max over v of gcd(sub[v], n), reached by the endpoints of that edge. A pair attains D exactly when D divides sub[v] for every edge on its path, that is, when both vertices are in the same component of the forest made of such edges. Find the components during the traversal or with union-find, and add c(c-1)/2 for each component of size c, in 64 bits. One DFS plus n gcds gives O(n log n) for n up to 3*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution matches both sample cases. Stress against a brute force that really cuts the path for every pair, collects the fragment sizes and tries every bag size: 4,000 random trees with n <= 18 (random, path-like, star-like, and trees glued from equal blocks), 0 mismatches, 2,833 of them with a best bag size above 1. A separate union-find version passed another 4,000 trees with 0 mismatches. Path, star and random trees with n = 3*10^5 and 50,000 trees of 6 vertices all ran in at most 0.03 s, and both versions agree on them."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "gcd",
+      "dfs",
+      "connected-components",
+      "union-find"
+    ],
+    "tags": [
+      "tree",
+      "graph",
+      "number-theory",
+      "dfs",
+      "union-find"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "gcd",
+      "dfs",
+      "connected-components",
+      "union-find"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "gcd: the bag size is the gcd of the fragment sizes, and the reduction turns it into the maximum of gcd(subtree size, n) over edges.\ndfs: subtree sizes are the only input the reduction needs, computed in one traversal.\nconnected-components: the answer is the number of vertex pairs inside components of the edges divisible by D.\nunion-find: merging the endpoints of those edges and summing products of sizes solves the counting step directly (I ran this version too).\nRejected tree-dp and subtree-dp: nothing beyond subtree sizes is computed, and dfs already says that.\nRejected divisor-enumeration: testing each divisor of n against all edges also works, but the direct maximum of gcds makes it pointless.\nRejected greedy (a judge tag): no choice is made greedily, a path is just never better than its best edge.\nRejected centroid-decomposition and lca: pairs on paths are counted without looking at any path.\nRejected prefix-sum: it appears in the proof only, not in the algorithm.",
+    "skeptic": "Nothing wrong found. The prefix-sum argument is right: all fragments are divisible by d iff d divides n and one side of every cut edge, so a longer path is never better than its edges and optimal pairs are exactly the pairs inside one component. All four labels describe a step that is actually done. Considered and not added: divisor-enumeration (my version uses it and works, but taking the largest gcd directly makes it unnecessary), subtree-dp and tree-dp (only subtree sizes are computed, covered by dfs), greedy (judge tag, no greedy choice is made), counting (pairs per component is one formula). number-theory is implied by gcd."
+  },
+  "skeptic_check": "Ground truth from the statement: for every pair cut the path edges, flood the fragments, try every bag size. On all 280,392 labelled trees with 2..8 vertices and 20,000 random or block-built trees with 12 to 36 vertices (277,558 trees with a best bag above 1), the proposer's DFS program, their union-find program and my own version (divisors of n from large to small, first one owned by an edge, components of its edges) all match. Both samples pass. Path, star, random and block trees with 3*10^5 (or 277,200) vertices and 50,000 trees of 6 take at most 0.09 s; the star gives 44,999,850,000, so 64 bits are needed as stated."
+}

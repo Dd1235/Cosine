@@ -1,0 +1,24 @@
+{
+ "id": "kattis-permpairs2",
+ "platform": "kattis",
+ "title": "Substring Permutation Pairs",
+ "slug": "permpairs2",
+ "source_url": "https://open.kattis.com/problems/permpairs2",
+ "source_topic": "ICPC / 2026 North America Mid-Central Regional",
+ "source_text": "Grace and Josh have written strings $S_1$ and $S_2$ , respectively, on strips of letter tiles. Christian gives them a harder challenge: to make a display from a strip, each person first chooses one nonempty contiguous block of tiles, then rearranges every tile in that block into a string $T$ . This is the more flexible version of Christian’s whole-string puzzle: the chosen block may begin and end anywhere in its strip instead of having to use the entire strip. Count the number of distinct nonempty strings $T$ that both Grace and Josh can make. In other words, $T$ must be a permutation of some nonempty contiguous substring of $S_1$ and also a permutation of some nonempty contiguous substring of $S_2$ . A nonempty contiguous substring is obtained by deleting zero or more characters from the beginning and zero or more characters from the end while leaving at least one character. A string $T$ is a permutation of a string $U$ if $T$ can be formed by rearranging the characters of $U$ ; in particular $T$ and $U$ have the same length and the same multiset of letters. The chosen substrings may be shorter than the complete input strings; all nonempty contiguous substrings of each input string are considered. Each distinct string $T$ is counted once, even if it is a permutation of several different substrings of either input string. The answer fits in a signed 64-bit integer. Input The first line contains the string $S_1$ ( $1 \\leq |S_1| \\leq 16$ ). The second line contains the string $S_2$ ( $1 \\leq |S_2| \\leq 16$ ). Both strings consist only of lowercase English letters ( a – z ). Output Output a single integer: the number of distinct nonempty strings $T$ that are permutations of some contiguous substring of $S_1$ and also permutations of some contiguous substring of $S_2$ . Sample Input 1 Sample Output 1 abc cba 13 Sample Input 2 Sample Output 2 aab ba 4",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 3.6,
+  "label": "medium",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:18:05+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC North America Mid-Central Regional",
+  "position": 8,
+  "full_solves": 29
+ }
+}

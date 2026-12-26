@@ -1,0 +1,33 @@
+{
+  "id": "codeforces-106810-h",
+  "title": "Vanishing Fairy Tale",
+  "slug": "106810-h-vanishing-fairy-tale",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106810/problem/H",
+  "source_topic": "ICPC / Dhaka Online Round 2026",
+  "source_tags": [],
+  "statement": "Given an array of N <= 10^5 integers, choose a subsequence and keep, negate (flip sign) or zero each chosen element; beauty is the number of distinct integers obtained. For each query K, count modulo 998244353 the ways whose beauty is a multiple of K. Each distinct value gives a generating function of its frequency; divide and conquer FFT (NTT) finds their polynomial product; sum coefficients over multiples of K.",
+  "tags": [
+    "combinatorics",
+    "math",
+    "fft",
+    "divide-and-conquer"
+  ],
+  "patterns": [
+    "fft",
+    "combinatorics",
+    "divide-and-conquer",
+    "inclusion-exclusion"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798324315,
+    "pattern_confidence": {
+      "fft": 0.92,
+      "combinatorics": 0.75,
+      "divide-and-conquer": 0.6,
+      "inclusion-exclusion": 0.45
+    }
+  }
+}

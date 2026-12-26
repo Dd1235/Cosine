@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2296-i",
+  "title": "Ice Skating",
+  "slug": "2296-i-ice-skating",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2296/problem/I",
+  "source_topic": "Codeforces / Contest 2296",
+  "source_tags": [
+    "binary search",
+    "dp",
+    "implementation",
+    "two pointers"
+  ],
+  "statement": "Given a grid (up to 4000 x 4000) of ice, snow and blocked cells, one path moving only right or down turns its cells into ice; the task is to maximize the side of an all-ice square. A square works iff it has no blocked cell and no snow cell strictly below-left of another. Solved in O(nm) by a maximal-square DP or two pointers over rows; binary search also fits.",
+  "tags": [
+    "dynamic-programming",
+    "matrix",
+    "array",
+    "implementation"
+  ],
+  "patterns": [
+    "grid-dp",
+    "two-pointers",
+    "binary-search-answer",
+    "dynamic-programming",
+    "binary-search"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "grid-dp": 0.8,
+      "two-pointers": 0.75,
+      "binary-search-answer": 0.45
+    }
+  }
+}

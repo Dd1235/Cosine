@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-106923-n",
+  "title": "XOR Triplets",
+  "source_url": "https://codeforces.com/gym/106923/problem/N",
+  "solution": "Let s be the xor of the chosen triple. The operation xors each of the three elements with s, so afterwards the triple xors to 0 and repeating it does nothing. For n = 3 this means only an array of three equal values can reach 0 (one operation, or none if it is already 0); otherwise print -1. For n >= 4 it is always possible. Take four elements with total xor X and write b_i = a_i xor X. The operation that skips element l makes b_l = 0 and leaves the other b values unchanged, so the four operations that skip each element once turn all four into 0. Two of these zeros are now an equal pair (v, v). Applying the operation to (v, v, x) gives (v xor x, v xor x, 0): the third element dies and the pair stays equal. Sweep the remaining n-4 elements this way, one operation each. The array is then (v, v, 0, 0, ...), and two more operations on these four, each skipping one element of the pair, finish. Total 4 + (n-4) + 2 = n+2 operations, within the n+10 limit. Time O(n).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution plus a checker that applies the printed operations from the raw definition and tests all zeros, valid indices and m <= n+10. Samples pass. Exhaustive: all 1011 arrays (n=3 values 0..7, n=4 values 0..3, n=5 values 0..2) and 2000 random arrays with n 3..6, with possible/impossible compared to a BFS over array states: 0 mismatches. 20000 more random arrays with n up to 60 and values up to 2^30-1: all valid, never more than n+2 operations. n=200000 runs in 0.02 s; t=10000 with n=20 in 0.02 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "constructive-algorithm",
+      "bit-manipulation"
+    ],
+    "tags": [
+      "constructive-algorithm",
+      "bit-manipulation",
+      "array"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "constructive-algorithm",
+      "bit-manipulation"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "constructive-algorithm: the whole problem is building an explicit operation sequence under an n+10 budget. bit-manipulation: the construction rests on xor algebra (each element is xored with the triple's xor; b_i = a_i xor X). Rejected xor-basis and gaussian-elimination: no basis is ever built, all 30 bits are handled together as one value. Rejected prefix-xor: no range xor appears. Rejected greedy: the sweep order is arbitrary and nothing is optimised (the count need not be minimal). Rejected simulation: updating the array while emitting operations is optional, the indices do not depend on the values when n >= 4. No text addressed to an AI in the statement.",
+    "skeptic": "Derived independently: two operations on four elements already make an equal pair, the pair sweeps the rest, four operations finish, also n+2 in total. Every claim in the solution text holds. Both labels are earned: the task is to print an explicit sequence, and the argument is xor algebra. I agree with rejecting xor-basis, gaussian-elimination, prefix-xor, greedy and simulation; nothing canonical is missing. Summary is accurate and unchanged; only n = 3 can be impossible, which it leaves implicit. No text addressed to an AI in the statement."
+  },
+  "skeptic_check": "Own checker that applies the printed operations from the raw definition. Sample passes (1 operation, -1, valid sequence). n = 3: all 4096 arrays with values 0 to 15 agree with a BFS over array states; exactly the 16 constant ones are possible. n >= 4: the printed operations do not depend on the values and are linear over GF(2), so zeroing all n unit vectors proves every array of that length; this passes for each n from 4 to 160, always with n+2 operations. The step claim (skipping element l sets b_l to 0 and keeps the other b values) holds on all 16384 cases with values 0 to 7. n = 200000 gives 200002 valid operations in 0.05 s; t = 10000 with n = 20 takes 0.05 s."
+}

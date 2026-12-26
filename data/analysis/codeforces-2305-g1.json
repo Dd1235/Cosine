@@ -1,0 +1,49 @@
+{
+  "id": "codeforces-2305-g1",
+  "title": "Leaf Fall and a Bird (Easy Version)",
+  "source_url": "https://codeforces.com/contest/2305/problem/G1",
+  "solution": "First ignore the bird. A leaf v with a_v < a_u stays deletable while u exists, and u could only vanish into v if a_u < a_v, so the order does not matter and greedy peeling always ends in the same core S. If r is in S, the bird blocks nothing and f(r) = |S|. If r is outside S, whatever remains contains S and also r, so f(r) >= |S| + 1. The optimal starting vertices are therefore exactly the core, and the answer is |S|. To compute it, keep a queue of leaves: pop v, compare it with its only remaining neighbor u, delete it if a_v < a_u, and push u once its degree drops to 1. One-pass alternative: a vertex of maximum value is never deletable, so root the tree there; v is deletable exactly when a_v < a_parent and all its children are deletable, a bottom-up tree DP, and the answer is the number of non-deletable vertices. Computing f(r) for all r by rerooting, as the hard version asks, also works. Each is O(n) for total n up to 2*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "Three C++ solutions (leaf queue, DP rooted at the maximum, rerooting plus counting minima) match the sample. Compared with a brute force that explores every reachable set of remaining vertices for every r, assuming nothing about order: all labelled trees with n = 2..5 and small values (34,556 cases) and 12,000 random trees with n <= 11, 0 mismatches. All three agree on 800 trees with n = 100..1500. n = 2*10^5 path, star and random tree: at most 0.04 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "tree-dp",
+      "greedy",
+      "topological-sort",
+      "dfs",
+      "rerooting-dp"
+    ],
+    "tags": [
+      "tree",
+      "graph",
+      "greedy",
+      "dynamic-programming"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "tree-dp",
+      "greedy",
+      "topological-sort",
+      "rerooting-dp"
+    ],
+    "rejected_patterns": [
+      {
+        "pattern": "dfs",
+        "reason": "Scaffolding, and the proposal calls it generic itself. It is only the traversal that evaluates the tree DP, which tree-dp already names; no visiting order, entry time or stack matters. The leaf-queue solution has no DFS at all, and the rerooting program walks the tree in BFS order."
+      }
+    ],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "Limits are the same as in the hard version; only the output differs (a count instead of all f(r)), so the labels follow the simpler task.\ntree-dp: deletable[v] from its children, rooted at the maximum vertex, gives the answer in one bottom-up pass.\ngreedy: deleting whenever possible is optimal because the final core does not depend on the order.\ntopological-sort: the degree-based queue of leaves is Kahn-style peeling, the label the corpus uses for leaf removal (Minimum Height Trees).\ndfs: the single DFS from the maximum vertex is a complete solution, and it is the setter tag; generic, so lower.\nrerooting-dp: computing every f(r) and counting minima solves it too, but it is more than this version needs.\nRejected bfs: the queue holds leaves, and distances or levels are never used here.\nRejected simulation: the point is the order-independence proof, not replaying steps.\nRejected tree-center: peeling depends on values and does not end in the center.",
+    "skeptic": "Solution, summary and the other four labels stand. dfs moves from patterns to tags: it is the setter's topic tag and keeps queries such as 'tree dfs delete leaves' at the same rank, without claiming it as the technique. Limits equal the hard version, only the output differs. topological-sort is right for a degree-based leaf queue; the corpus has it on leetcode-minimum-height-trees. greedy is modest but earned: delete whenever possible, justified by the order-independence that also gives the answer |S|. rerooting-dp stays as the weakest label: computing f(r) for all r and counting the minima passes at these limits and is what one writes without spotting the core. Considered and not added: bfs (no levels or distances are used here), tree-center (peeling depends on values, not on position)."
+  },
+  "skeptic_check": "Own C++ leaf-queue peel and own rerooting DP against a literal brute force that explores every reachable set of remaining vertices for each r under the deletion rule, then counts the minima. Sample passes. All 1076965 cases on labelled trees with n = 2..6 (values up to n for n <= 4, up to 4 for n = 5, up to 3 for n = 6) and 37500 random trees with n <= 9 match, 0 mismatches. On 1078465 brute-force outputs I also checked the claims directly: the best r are exactly the survivors, there are as many of them as the minimum f, they are connected, and every maximum-valued vertex is one of them. The proposer's program agrees with mine on the exhaustive set, a 1500-tree random batch, a batch with n up to 3000 and three n = 2*10^5 trees (0.04 s at most)."
+}

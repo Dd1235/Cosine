@@ -1,0 +1,35 @@
+{
+  "id": "codeforces-106270-f",
+  "title": "Morning Walk",
+  "source_url": "https://codeforces.com/gym/106270/problem/F",
+  "solution": "Look at the other walker from Kabul's point of view. Their distance along the loop changes at the constant rate |v0 - v|, no matter whether they walk in the same or in opposite directions. They stand at the same place exactly when the relative distance covered since the first meeting at time t is a multiple of L, so meetings repeat every L / |v0 - v| seconds. During the remaining T - t seconds the relative distance is D = (T - t) * |v0 - v|, and the number of multiples of L in the closed range 0..D is 1 + floor(D / L). The 1 is the first meeting itself, and the closed right end counts a meeting that falls exactly at time T. No rational arithmetic is needed because everything is multiplied out: D is at most 10^7 * 2000 = 2 * 10^10, so 64-bit integers are required but enough. Speeds v = v0 are excluded by the statement, so the period is always finite. Each walker costs O(1), so the total time is O(sum of N), at most 2 * 10^5 operations.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution matches all 3 sample cases (4; 13 128 11; 6 1). Stress: 3,000 random small tests with 7,577 walkers against an independent brute force that uses exact fractions, places both people on the circle and compares their positions modulo L at every candidate time up to T; 0 mismatches, counts up to 235. The largest input (N = 2*10^5, L = 1, T = 10^7, answers up to 2*10^10 + 1) was also checked with exact integer ranges in Python; it runs in 0.02 s, and 10^4 test cases with 20 walkers each run in 0.03 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "counting"
+    ],
+    "tags": [
+      "math",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "counting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "counting: the answer is the number of multiples of L in a closed range, found with one floor division; it is the closest canonical label for a pure formula problem, so confidence is moderate. The useful search words (relative speed, circular track, laps, meeting, overtake) are carried by the summary.\nRejected simulation: walking meeting by meeting can take 2*10^10 steps for one walker, so nobody simulates it.\nRejected modular-arithmetic: positions are equal modulo L, but the solution never works with residues, only a quotient.\nRejected number-theory and gcd: no divisibility structure beyond one floor division; the rational period L/|v0-v| never has to be reduced.\nRejected geometry: the loop is only a length.",
+    "skeptic": "Solution, label and tags stand; only the summary wording changed. The old summary was accurate but never said circular or direction, the usual words for this textbook setup. In an offline copy of the search (corpus plus this batch) the fused rank moves from 72 to 1 for 'circular track', from 46 to 1 for 'two people walking in opposite directions on a circle', and from outside the top results to 2 for 'circular track opposite direction same direction overtake'; the queries that already found it keep first place. The first meeting may come later than one full period (sample 1: t = 45, period 10), so a walker can join the trail late; the formula only uses time after t, so this is harmless. counting is a loose but honest label for one floor division per walker, and nothing on the canonical list is closer. Considered and not added: modular-arithmetic (no residue is computed), number-theory and gcd (the period is never reduced), simulation (up to 2*10^10 meetings per walker), geometry (the loop is only a length)."
+  },
+  "skeptic_check": "Derived 1 + floor((T-t)*|v0-v|/L) before reading the proposal. My C++ and the proposer's binary both print the 3 sample cases. Both were compared with my own exact-fraction physical simulation, which walks the two people on the circle on a time grid unrelated to the meeting times and counts sign changes of the gap: 4,500 tests with 9,010 walkers, counts up to 406, 0 mismatches. Largest input (N = 2*10^5, L = 1, T = 10^7, relative speed 2000, answer 20000000001) agrees with exact Python integers and takes 0.02 s against 1 s."
+}

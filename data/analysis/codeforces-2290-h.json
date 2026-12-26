@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-2290-h",
+  "title": "Extra Road",
+  "source_url": "https://codeforces.com/contest/2290/problem/H",
+  "solution": "Root the tree at the capital. The new road u-v closes a cycle with the tree path from u to v. Closing a road of the cycle loses nothing; closing any other road loses the whole subtree below it. So pick the path that minimizes the largest subtree below an uncovered edge (a one-edge path can always be extended, so the non-adjacency rule never hurts). If the top w of the path is not the root, the edge above w costs size(w), more than anything inside w, so a path from the root through w is never worse. From the root the path enters two children, then one child per step. Skipping the heaviest child costs its full size, while entering it never costs more, so greedily take the two heaviest children of the root and afterwards always the heaviest child. The loss equals the maximum of the third largest child size at the root and the second largest child size at any other vertex. One DFS for subtree sizes gives this in O(n) for n up to 2*10^5; the answer is n minus the loss.",
+  "solution_check": {
+    "verified": true,
+    "how": "Greedy walk, closed form, a tree DP without any greedy assumption, and a binary search on the loss (all C++) pass the 5 sample cases and match a literal brute force (every new road, every closed road, graph search) on all 18247 labelled trees with 3 to 7 vertices and 3000 random trees with n = 8 to 16: 0 mismatches. They agree on 1500 trees with n <= 120. n = 200000 (path, stars, caterpillar, binary, random) runs in at most 0.03 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "dfs",
+      "tree-dp"
+    ],
+    "tags": [
+      "tree",
+      "graph",
+      "greedy",
+      "dfs"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy",
+      "dfs",
+      "tree-dp"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: always continuing the cycle into the heaviest child is the key step, with a short exchange proof. dfs: one traversal computes subtree sizes and the answer is read off per vertex. tree-dp: for each vertex, the smallest possible value of the largest uncovered subtree below it, minimized over the child the path enters, is a full solution without the greedy insight; implemented and verified. Rejected binary-search-answer (judge tag binary search): checking that all edges with subtree larger than L lie on one root path works, but the direct linear greedy is simpler, so the search adds nothing. Rejected bridges: no bridge finding is needed, the input is a tree; the word is in the summary instead. Rejected heavy-light-decomposition: only the notion of a heaviest child is used. Rejected tree-diameter and tree-centroid: path length and balance do not matter. No embedded instructions in the statement.",
+    "skeptic": "Nothing wrong. Each step of the argument holds: a path whose top is below the root already loses that whole subtree, and entering the heaviest child never costs more than skipping it. greedy is the idea. dfs is the label I questioned, because subtree sizes are often only scaffolding, but here the answer is read off directly in that one traversal, so it stays. tree-dp is a real second route: the best uncovered subtree below v, minimised over the child the path enters, needs no greedy insight. Considered and not added: binary-search-answer (judge tag binary search; testing whether all edges with subtree larger than L fit on one path works, but the linear greedy is simpler), bridges (the edges off the cycle are bridges, but none have to be found), heavy-light-decomposition (only the notion of a heaviest child is used). The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "All 5 samples. My own greedy and the closed form (third largest child of the root, second largest child elsewhere) both equal a literal oracle (every non-adjacent new road, every closed road, reachable set by bitmask) on all 280,391 labelled trees with 3 to 8 vertices and on 20,000 random trees with 9 to 16. The proposer's greedy, tree DP, closed form and binary search give the same output on 1,500 trees with n <= 130 and 10^4 trees of 20 vertices. At n = 2*10^5 the greedy takes at most 0.01 s on path, stars, caterpillar, binary and random trees."
+}

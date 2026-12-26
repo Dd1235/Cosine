@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-2304-g1",
+  "title": "Second Derivative (Permutation, Small Constraints)",
+  "source_url": "https://codeforces.com/contest/2304/problem/G1",
+  "solution": "Fixing the second differences fixes p up to a linear function. Let S be the double prefix sum of b (S_1 = S_2 = 0, S_3 = b_1, ...). Then p_i = x + (i-1)d + S_i, where x = p_1 and d = p_2 - p_1 are the only unknowns. Because p is a permutation of 1..n, d lies in [-(n-1), n-1], and the total must be n(n+1)/2, so for each d the start x is forced: x = (n(n+1)/2 - sum S - d*n(n-1)/2) / n, which has to be an integer. For each of the at most 2n-1 values of d, compute x and scan the n values, stopping at the first one that is outside 1..n or already used. A full scan without conflicts is a valid rearrangement; if no d works, print -1. This is O(n^2) per test, about 2 * sum n^2 <= 12.5 million steps. To avoid overflow, reject at once if some |b_i| > 2n, since a second difference of values in 1..n cannot be that large. Using the sum of squares as well gives a quadratic in d with at most two roots, an O(n) alternative.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution reproduces the sample exactly. Two stress runs of 4,441 cases with n <= 7 against the set of second differences of all n! permutations (every b in [-2n, 2n] for n = 3 and 4, every reachable b for n = 5, near misses and b_i = +-2*10^9), using a checker for the printed permutation: 0 failures. Two runs of 400 cases with n = 8..60 agree with an all-pairs (p_1, p_2) search and with an independent quadratic solver. n = 2500 ran in under 0.01 s and 10^4 tests of n = 25 in 0.02 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "brute-force",
+      "constructive-algorithm",
+      "prefix-sum"
+    ],
+    "tags": [
+      "array",
+      "math",
+      "constructive-algorithm"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "brute-force",
+      "constructive-algorithm",
+      "prefix-sum"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "brute-force: the small limit (sum of n^2 <= 6.25 million) is there so that all O(n) candidate first differences can be tried with an O(n) check each.\nconstructive-algorithm: any valid rearrangement must be printed, and it is rebuilt explicitly from the start value, the first difference and b.\nprefix-sum: the double prefix sum of b is the inversion that leaves only two unknowns, so it is the reduction itself; still a supporting step, hence below 0.5.\nRejected difference-array: 'derivative' is the wording of the statement; the label means range updates by difference marks, which do not occur.\nRejected backtracking and permutation-counting: once two values are fixed there is no branching, and nothing is counted.\nThe sum and sum-of-squares quadratic has no canonical label; it is covered by the math tag. Nothing here depends on the larger versions of the problem.",
+    "skeptic": "Solution text checks out: p_i = x + (i-1)d + S_i, at most 2n-1 values of d, x forced by the total, about 12.5 million steps, and the |b_i| > 2n cut prevents overflow. The O(n) quadratic it mentions was implemented and works. brute-force is the reason the small limits exist. constructive-algorithm is weaker (the array is nearly determined, never more than 2 preimages for n <= 8) but the output is an explicit arrangement or -1 and the judge tags agree. prefix-sum was the label I questioned most and kept: undoing two rounds of differencing with a double prefix sum is what leaves only two unknowns, so it is the reduction and not a passing range sum; the corpus labels a similar rebuild-from-differences problem, codeforces-2254-e, with all three labels. If one has to go, it is prefix-sum (it barely moves search: rank 9 against 11 for 'double prefix sum'). Considered and not added: difference-array (second differences are the input, not a tool the solution uses for range updates), permutation-counting (nothing is counted), linear-recurrence. Summary (67 words) is accurate."
+  },
+  "skeptic_check": "Two own solvers: C++17, every first difference d with p_1 fixed by 'the minimum is 1' (not by the sum, as the proposer does), and an O(n) Python one that solves the sum-of-squares quadratic for d. Both, and the proposer's program, give valid answers on the sample. Checked against the table of second differences of all n! permutations for n = 3..8 on 43753 cases (13263 solvable): every reachable b for n <= 6 and 5000 sampled for n = 7 and 8, every b in the box |b_i| <= 2n-1 for n = 3..5, 24000 near misses and 1800 inputs mixing in values up to 2*10^9; printed permutations are checked against the table. n = 2500 (zero, random, zigzag, late-failing, all +-2*10^9) takes at most 0.007 s and 10^4 tests of n = 25 take 0.03 s."
+}

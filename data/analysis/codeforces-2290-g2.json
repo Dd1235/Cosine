@@ -1,0 +1,47 @@
+{
+  "id": "codeforces-2290-g2",
+  "title": "Lakeside Trail (Hard Version)",
+  "source_url": "https://codeforces.com/contest/2290/problem/G2",
+  "solution": "Fix a steepness d. Any valid final profile satisfies v_i >= h_j - d * dist(i, j) for every j, with circular distance, and m_i = max over j of these bounds is itself valid, so m is the cheapest profile at every section and the least soil for d is the sum of m_i - h_i. The cost never grows with d and is 0 at the initial steepness, so binary search the smallest d with cost at most k. With n up to 10^6 the check must be linear, since trying all pairs is quadratic. The highest section never has to be raised, so cut the circle there and put it at both ends of the row; a bound that travels through it is dominated by its own bound, so the cut loses nothing. Then two passes give m: clockwise m_i = max(h_i, m_(i-1) - d), then counter-clockwise m_i = max(m_i, m_(i+1) - d). About 30 checks of two passes are roughly 6*10^7 steps, O(n log H). Sums reach 10^15, so 64-bit integers are needed.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution with the two-pass O(n) check passes all 6 sample cases. Compared with a literal brute force over every way to place at most k units on 7224 exhaustive small cases (n = 3 to 6) and 3000 random ones, with a relax-until-stable program on 1500 circles with n <= 40, and with the O(n^2) check on 400 circles with heights up to 10^9 and 10^4 circles of n = 100: 0 mismatches. n = 10^6 (random, single peak, alternating) runs in 0.07 s; the O(n^2) check already takes 24 s at n = 40000."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "binary-search-answer",
+      "greedy",
+      "dynamic-programming"
+    ],
+    "tags": [
+      "array",
+      "binary-search",
+      "greedy",
+      "dynamic-programming"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "binary-search-answer",
+      "greedy"
+    ],
+    "rejected_patterns": [
+      {
+        "pattern": "dynamic-programming",
+        "reason": "A second, weaker name for the step greedy already covers. The check is one running maximum in each direction, m_i = max(h_i, m_(i-1) - d), with no choice between options, and the proposer gave it 0.45. The two corpus entries with the same two-pass propagation, leetcode-candy and leetcode-maximum-building-height, carry greedy and not dynamic-programming."
+      }
+    ],
+    "added_patterns": [],
+    "rejected_tags": [
+      "dynamic-programming"
+    ]
+  },
+  "notes": {
+    "solver": "binary-search-answer: earned, the feasibility test (least soil for a fixed steepness on a circular array, in linear time) is the problem. greedy: a section is raised only when a neighbour forces it and only to neighbour - d, as in two-pass candy distribution; the result is minimal everywhere at once. dynamic-programming: the check is the recurrence m_i = max(h_i, m_(i-1) - d) run in both directions (judge tag dp agrees); lower confidence because it is a very light DP. Rejected brute-force: the all-pairs check that fits G1 is far too slow at n = 10^6 (measured 24 s at n = 40000). Rejected prefix-sum: only a running total. Rejected monotonic-queue: a window maximum over the doubled circle would work but is not needed. No embedded instructions in the statement.",
+    "skeptic": "Solution and summary stand; only the label list and its matching tag changed. binary-search-answer is earned: a linear feasibility test on a ring is the problem. Cutting at the highest section is safe because any bound passing through it is dominated by its own. brute-force is rightly absent, since the all-pairs check that fits G1 is quadratic. The judge tag dp presumably means the same recurrence. In BM25, the default ranker, an offline copy of the search with this batch added shows that dropping it hurts only the query that names dynamic programming (41 to 258), while 'circular array minimize maximum adjacent difference' goes from 5 to 3. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "All 6 samples. The proposed O(n) program equals my oracle, which tries every way to place at most k units, on 12,000 random circles with n = 3 to 6, and equals my own check (two laps each way round the ring, no cut at the maximum) on 1,500 circles with n <= 60 and heights up to 10^9 and on 10^4 circles of n = 100. At n = 10^6 it takes 0.06 s on random, single-peak, two-peak and alternating heights."
+}

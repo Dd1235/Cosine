@@ -1,0 +1,29 @@
+{
+  "id": "codeforces-2295-a",
+  "title": "Keys and Lockers",
+  "slug": "2295-a-keys-and-lockers",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2295/problem/A",
+  "source_topic": "Codeforces / Contest 2295",
+  "source_tags": [
+    "implementation",
+    "math"
+  ],
+  "statement": "Given up to 5 keys, where key i opens locker a_i (a_i up to 15), and lockers colored in repeating blocks of three as white, blue, white, the task is to find the smallest white locker any key opens, or -1 if none. The color is periodic modulo 3: a locker is blue exactly when its number leaves remainder 2, so take the minimum of the other values.",
+  "tags": [
+    "array",
+    "math",
+    "implementation"
+  ],
+  "patterns": [
+    "modular-arithmetic"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "modular-arithmetic": 0.7
+    }
+  }
+}

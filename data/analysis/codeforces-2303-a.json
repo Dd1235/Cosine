@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2303-a",
+  "title": "The Last Piece",
+  "source_url": "https://codeforces.com/contest/2303/problem/A",
+  "solution": "Work backwards from the final size 1. Suppose the piece kept after a break has c squares. If the entry is S, the eaten piece is longer, so the bar before the break had at least c + (c+1) = 2c+1 squares. If the entry is L, the eaten piece has between 1 and c-1 squares, so the bar had at least c+1 squares, and this needs c >= 2. Both minimums grow with c, so a larger size at any point never helps, and by induction taking the smallest size at every step is optimal. Feasibility depends only on the last letter: a single square cannot be the longer piece, so a diary ending in L gives -1. If it ends in S, then c >= 3 after the first backward step and every earlier L is possible. The algorithm starts with c = 1, reads s from right to left, and applies c = 2c+1 for S and c = c+1 for L. It takes O(|s|) time per test. Fifty S letters give 2^51 - 1, so 64-bit integers are needed.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 (g++ -O2) passes all 9 sample cases. Compared with an independent forward DP that, for every bar length n up to 4101 and every possible unequal split, records which diaries can end at exactly 1 square: all 4094 strings of length 1 to 11 match, 0 mismatches. t = 10^4 strings of length 50 take 0.03 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "simulation"
+    ],
+    "tags": [
+      "string",
+      "math",
+      "greedy"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "greedy",
+      "simulation"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: at every backward step the smallest possible size is kept, and this is optimal because both step functions increase with c.\nsimulation: the algorithm replays the breaks in reverse order with one running value; this is the label that covers the work-backwards idea.\nRejected dynamic-programming: only the minimum size is kept per step, with no choice between states.\nRejected bit-manipulation: 2c+1 looks like a shift, but nothing in the solution depends on bits.\nRejected constructive-algorithm: only the minimum n is asked for, not a sequence of breaks.\nRejected binary-search-answer: n comes directly from one reverse pass.\nStatement contained nothing addressed to an AI.",
+    "skeptic": "Solution and labels stand; only the summary changed. It said 'or -1' without saying when, and its backward rule followed literally gives 5 for SL, where the answer is -1. It now says that -1 means the last letter is L. Search rank is unaffected: 16 of my 23 queries reach the top 10 before and after in an offline copy of the search. simulation is the weaker label but kept: undoing the breaks from the end is the procedure, and the corpus labels codeforces-2274-a (undoing reflections in reverse) the same way. Considered and not added: dynamic-programming (one value per step), bit-manipulation, constructive-algorithm."
+  },
+  "skeptic_check": "9 samples. Oracle: forward enumeration of every legal unequal break for every bar length up to 1,027, which covers all 1,022 diaries of length 1 to 9: 0 mismatches; 511 are impossible and they are exactly the ones ending in L. 10^4 diaries of length up to 50 agree with my own version in 0.03 s, and fifty S give 2^51 - 1."
+}

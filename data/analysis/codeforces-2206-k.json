@@ -1,0 +1,42 @@
+{
+  "id": "codeforces-2206-k",
+  "title": "Time Display Stickers",
+  "source_url": "https://codeforces.com/contest/2206/problem/K",
+  "solution": "Only the counts of zeros (c0), ones (c1) and digits 0-5 (s) and the total n matter. Fix k and ask whether k displays can be made. A display 0x:MM needs one 0 and any digit; a display 1y:MM needs a 1 and a second digit from {0,1}. With z displays of the first kind, the hours lock z + 2(k - z) = 2k - z digits from {0,1}, which only shrinks as z grows, so greedily take z = min(c0, k). Then k is feasible exactly when c0 + c1 >= 2k - z, s >= 3k - z (each display also needs a tens-of-minutes digit 0-5) and n >= 4k; the two remaining slots accept anything. Feasibility is monotone, so binary search k in [0, n/4] with this O(1) check; scanning k also fits. Splitting on z gives the closed form min(floor((2*c0+c1)/2), c0+c1, floor((s+c0)/3), floor(s/2), floor(n/4)). Total O(n) to count digits plus O(log n) per test, for a total length of 10^6.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution (binary search with greedy check, asserting equality with the closed form on every test) passes the sample. Against a memoised exhaustive search over all 720 legal times: 6,000 random strings with n <= 17, 0 differences. Exhaustive over all 7,314 class-count vectors (zeros, ones, digits 2-5, digits 6-9) with total <= 18, 0 differences. n = 10^6 and 10,000 tests of length 100 each ran in 0.05 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "binary-search-answer",
+      "counting"
+    ],
+    "tags": [
+      "string",
+      "greedy",
+      "math",
+      "binary-search",
+      "counting"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy",
+      "binary-search-answer",
+      "counting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: the whole difficulty is the assignment argument, zeros go to the first hour digit first because 0x frees the second hour digit.\nbinary-search-answer: the count of zeros used as the hour tens digit is min(c0, k), so fixing k is what makes the assignment simple, and the feasibility test is the idea of the problem; the judge tag says binary search too. Confidence kept moderate because the check is O(1), so a linear scan over k <= n/4 or the closed-form minimum also passes.\ncounting: only class frequencies of digits enter the solution.\nRejected hall-theorem: the closed-form bounds are Hall-type conditions, but nobody needs the theorem to get them.\nRejected max-flow and bipartite-matching: slots versus stickers is a matching, but n = 10^6 and the class structure make it a counting check.\nRejected brute-force: enumerating the 720 times is not used.",
+    "skeptic": "Solution, claims and summary hold. binary-search-answer was the label to refute, and it only just survives. Against it: the check is O(1), so scanning k also fits; the answer is a minimum of four counts; and I verified that a direct greedy with no k at all (0 as first hour digit while zeros last, else 11; minute tens from 2-5, then 1, then 0; other slots from 6-9 first) is right on all 20,474 class vectors with n <= 24. For it: fixing k is what turns the assignment into one line (z = min(c0, k)), that test is the whole difficulty, it is a complete and natural accepted solution, and the only judge tag is binary search. Lowered from 0.55 to 0.5; greedy is the label that matters. counting is fair, since only digit frequencies enter any of the solutions. Considered and not added: simulation (the display-by-display greedy, but it is still the greedy), brute-force, hall-theorem and bipartite-matching (nobody needs them here)."
+  },
+  "skeptic_check": "Derived the answer independently as min(n/4, L/2, c0 + c1/2, (L + c0)/3) with floors, L = number of digits 0 to 5; the sample gives 1 2 2 0. An exact memoised packing search over the literal list of 720 times (235 distinct digit multisets) agreed on every split of n <= 16 stickers into zeros, ones, a low and a high digit (4,844 cases) and on 6,000 random strings: 0 mismatches. Their binary-search program matched my formula on 54,000 random strings of length up to 110 and on 5 strings of length 10^6, each in under 0.1 s; their printed closed form equals mine on a 25^4 grid of counts."
+}

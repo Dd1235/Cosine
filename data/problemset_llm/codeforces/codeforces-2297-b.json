@@ -1,0 +1,33 @@
+{
+  "id": "codeforces-2297-b",
+  "title": "Cut by GCD",
+  "slug": "2297-b-cut-by-gcd",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2297/problem/B",
+  "source_topic": "Codeforces / Contest 2297",
+  "source_tags": [
+    "math",
+    "number theory"
+  ],
+  "statement": "Given two integers a and b up to 10^9, find the smallest positive integer c such that gcd(a, c) != gcd(b, c), or print -1 if none exists. The answer is the smallest number that divides exactly one of a and b, always a prime power p^(min exponent + 1) for a prime with different exponents. Trial division or divisor enumeration up to sqrt(10^9) finds it.",
+  "tags": [
+    "math",
+    "number-theory"
+  ],
+  "patterns": [
+    "divisor-enumeration",
+    "prime-factorization",
+    "gcd",
+    "number-theory"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "divisor-enumeration": 0.85,
+      "prime-factorization": 0.85,
+      "gcd": 0.65
+    }
+  }
+}

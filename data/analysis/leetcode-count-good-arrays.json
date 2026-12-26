@@ -1,0 +1,36 @@
+{
+  "id": "leetcode-count-good-arrays",
+  "title": "Count Good Arrays",
+  "source_url": "https://leetcode.com/problems/count-good-arrays/",
+  "solution": "Go left to right and let ways[v] be the number of good choices for the prefix whose last chosen value is v. The first position gives ways[v] = 1 for 1 <= v <= nums[0]. At a later position with cap nums[i] the previous value must be v-1, v or v+1, so next[v] = ways[v-1] + ways[v] + ways[v+1] modulo 10^9+7 for 1 <= v <= nums[i], and next[v] = 0 above the cap. Values outside the previous range already hold 0, so the borders need no special case. Each array b follows exactly one path of states, so nothing is counted twice and 'distinct' needs no extra work. The answer is the sum of the last row. The transition reads only three neighbours, so prefix sums are unnecessary. Because every value is at most 100, the cost is O(n * max(nums)) = 10^7 additions for n = 10^5, with O(100) memory.",
+  "solution_check": {
+    "verified": true,
+    "how": "Python DP passes all 3 samples and matches a brute force that enumerates every candidate array on 6000 random cases (n <= 6, caps up to 6, some up to 12, n = 1 included). A C++ version gives the same samples and the same n = 10^5, all-100 result; that worst case takes 4.5 ms in C++ and 0.49 s in Python."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "dynamic-programming"
+    ],
+    "tags": [
+      "array",
+      "dynamic-programming",
+      "counting"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "dynamic-programming"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "dynamic-programming: the whole solution is a DP over (position, last value); no more specific canonical name fits. Same recurrence as CSES Array Description, which the corpus labels dynamic-programming only. Rejected grid-dp: the position-by-value table is a state space, not a given grid. Rejected counting and combinatorics as patterns: the count falls out of the recurrence, with no closed form or frequency argument; counting is kept as a topic tag. Rejected matrix-exponentiation: the caps change at every position and n is only 10^5. Rejected modular-arithmetic and prefix-sum: the modulus only reduces the output, and the transition has three terms.",
+    "skeptic": "No defects found. The cited precedent is real: CSES Array Description has the same recurrence and is labelled dynamic-programming only. One immaterial slip in the solution text: 10^7 is the number of state updates, each being two additions and a mod, not the number of additions. I tested a summary worded with 'absolute difference'; it gained on some queries and lost on others, so the original stays. Nothing in the statement is addressed to an AI."
+  },
+  "skeptic_check": "Derived independently before reading the proposal (DP on the last value). My own C++ forward DP and a separate right-to-left DP match an unpruned enumeration on all 3,905 cap arrays with caps 1-5 and n<=5, and a recursive enumeration on 5,000 random arrays (n<=11, caps to 100): 0 mismatches, 3 samples pass. The two DPs also agree on 20 arrays of length 2,000-5,000. Worst case n=10^5 with every cap 100: 9,999,900 state updates in 4.5 ms."
+}

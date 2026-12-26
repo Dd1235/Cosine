@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2292-a",
+  "title": "Picnic for Two",
+  "source_url": "https://codeforces.com/contest/2292/problem/A",
+  "solution": "Walking clockwise from slice 0 in steps of a visits 0, a, 2a, ... modulo l. With g = gcd(a, l), every visited index is a multiple of g, and the l/g values k*a mod l for k = 0..l/g-1 are all different, so the walk marks exactly the multiples of g below l and then returns to slice 0. In the same way step b marks exactly the multiples of h = gcd(b, l). A slice carries both marks iff it is a multiple of lcm(g, h). Since g and h both divide l, their lcm divides l too, and the count is l / lcm(g, h), O(log l) per test. Because l <= 22 and t <= 10^4, the literal approach is just as good: simulate each walk with a visited array of length l and count the slices marked twice, O(l) per test and about 4.4*10^5 steps in total. Steps larger than l need no special case, because gcd(a, l) = gcd(a mod l, l) and the simulation reduces modulo l anyway.",
+  "solution_check": {
+    "verified": true,
+    "how": "Closed form (C++17) and literal walk simulation (Python) both pass all 5 sample cases. They agree on the entire legal input domain (all 9261 triples with l 2-22 and a, b 1-21) and on 20000 random triples with l up to 400, 0 mismatches. 10^4 tests at l = 22 take under 0.05 s with the Python simulation."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "simulation",
+      "gcd"
+    ],
+    "tags": [
+      "math",
+      "number-theory",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "simulation",
+      "gcd"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "simulation: with l <= 22 walking both cycles with a visited array is a complete accepted solution and what most people would write.\ngcd: the walk with step a on a circle of length l covers exactly the multiples of gcd(a, l), which gives the closed form l / lcm(gcd(a, l), gcd(b, l)); verified equal to the simulation on every legal input.\nnumber-theory left out of patterns: it is only the family of gcd and is implied automatically; kept as a topic tag.\nRejected modular-arithmetic: the only use is wrapping an index around the circle.\nRejected cycle-detection: the cycle always closes at slice 0, nothing has to be detected.\nRejected brute-force and hash-map: the visited array is bookkeeping inside the simulation.\nJudge tags (implementation, math) agree with this. No text addressed to an AI in the statement.",
+    "skeptic": "simulation is earned: l <= 22 makes the literal walk a complete solution and it is what most people would write. gcd is earned: it is the whole of the closed form, and it brings in number-theory through the family rule. Considered and not added: modular-arithmetic (only wraps an index around the circle), brute-force (the literal walk is better described as simulation, no candidates are tried), cycle-detection (the walk always closes at slice 0, so nothing is detected). Summary is accurate, 66 words, and states both the constraint and the closed form. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived l / lcm(gcd(a, l), gcd(b, l)) from the statement before reading the proposal. My closed form and the proposer's program, both run through stdin, match my own literal walk (step until a slice repeats, intersect the two sets) on the whole legal input domain, 9261 triples with l 2-22 and a, b 1-21: 0 mismatches, and 5/5 samples. The same run asserts the claims in the solution text for every triple: each walk closes at slice 0, visits exactly the multiples of gcd(a, l), has length l / gcd(a, l), and gcd(a, l) = gcd(a mod l, l). Harness check: wrong formulas (l / (g*h), l / lcm(a, b)) fail on 1501 and 8973 triples. 10^4 tests at l = 22 take 0.04 s with the Python simulation, as claimed."
+}

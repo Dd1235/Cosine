@@ -1,0 +1,55 @@
+{
+  "id": "codeforces-106315-f",
+  "title": "Over Counting",
+  "source_url": "https://codeforces.com/gym/106315/problem/F",
+  "solution": "Let c = f(a). Every 1 gets c = 0, and a 0 gets the number of ones before it, which never decreases from one zero to the next. In f(c) a zero therefore has no larger earlier value, and a one counts the earlier zeros with c > 0, meaning zeros that have some 1 before them. So g(a) = (pairs with a 0 before a 1) - (leading zeros) * (number of ones). Now sum both parts over all arrangements of z zeros and o ones, n = z + o. Each of the C(n,2) position pairs holds (0, 1) in C(n-2, o-1) arrangements. The total number of leading zeros is the sum over k = 1..z of C(n-k, o), which is C(n, o+1) by the hockey-stick identity. The answer is C(n,2) * C(n-2, o-1) - o * C(n, o+1) modulo p, and 0 when o = 0. Factorials and inverse factorials up to 2*10^5 are precomputed, so a test costs O(n) to count the ones and O(1) for the formula.",
+  "solution_check": {
+    "verified": true,
+    "how": "The sample block in the text is a copy of problem E's input with output '0 0', so it cannot be run. The Note's table for 0011 is reproduced value by value, with total 4. The C++17 formula matches a literal brute force (f applied twice to every distinct permutation) for all 104 pairs (zeros, ones) with n <= 13, and an exact big-integer sum over position pairs for 60 random pairs with up to 120 zeros and 120 ones. n = 2*10^5 and 10^5 tests of n = 2 each run in about 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "combinatorics",
+      "contribution-technique",
+      "counting"
+    ],
+    "tags": [
+      "combinatorics",
+      "math",
+      "string"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "combinatorics",
+      "contribution-technique",
+      "permutation-counting",
+      "inversion-count"
+    ],
+    "rejected_patterns": [
+      {
+        "pattern": "counting",
+        "reason": "Replaced by the specific label. Its stated ground is that arrangements are counted modulo a prime, which is what permutation-counting names, and the only thing the program itself counts is the ones in the input. The proposer gave it 0.55."
+      }
+    ],
+    "added_patterns": [
+      {
+        "pattern": "permutation-counting",
+        "reason": "Both terms of the answer count distinct permutations of the string: C(n-2, o-1) of them have a 0 and a 1 at two given positions, and C(n-k, o) of them start with at least k zeros. It is also the natural search for a sum over all permutations, and codeforces-2293-d, the same kind of sum, already carries it. The proposer rejected it as plain binomial choices, but that is how permutations of a binary string are counted."
+      },
+      {
+        "pattern": "inversion-count",
+        "reason": "f(b) is the inversion table of b, so g(b) is the number of inversions of that table, and the first half of the solution works out which pairs of f(a) are inversions. The proposer rejected it because no inversion algorithm runs, but the corpus gives the label to formula problems too (codeforces-1777-b, codeforces-2300-d). It is the weakest of the four."
+      }
+    ],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "combinatorics: the answer is a closed form in binomial coefficients, using the hockey-stick identity for the leading zeros. contribution-technique: the sum over all permutations is swapped into a sum over position pairs, each counted in C(n-2, o-1) arrangements. counting: arrangements are counted modulo a prime. Rejected inversion-count: f looks like an inversion table, but no inversions of a given array are computed; the quantity is summed over all arrangements by formula. Rejected permutation-counting (the arrangements are plain binomial choices of the ones). Rejected modular-inverse (inverse factorials are scaffolding). Rejected brute-force and next-permutation style enumeration (n is 2*10^5). DATA PROBLEM: the statement's sample is wrong. Its input is a copy of problem E's and does not fit the format, and its output '0 0' contradicts the Note, which describes 0011 with answer 4. The Note is consistent with the definition.",
+    "skeptic": "The solution text is correct in every step, including the hockey-stick sum and the o = 0 case. One label replaced, one added, and a new summary: the old summary defined f and g but never said that g is an inversion count, nor that pairs are summed over all arrangements. Fused BM25 + dense rank in an offline copy of the search (corpus plus this batch), proposal -> final: 'sum of inversions over all permutations' 69 -> 6, 'inversion count' outside the top 200 -> 8, 'permutation counting' 30 -> 10, 'sum over all permutations' 29 -> 13, 'count inversions binary string' 55 -> 2. Cost: 'combinatorics' alone 52 -> 71, 'contribution technique' 4 -> 5. I wrote the queries, so this is a sanity check, not a benchmark. Considered and not added: modular-inverse and modular-arithmetic (inverse factorials are routine here), expected-value-dp (linearity of expectation gives the same formula, but there is no DP). DATA PROBLEM, confirmed: the sample block on the judge's page belongs to problem E, and '0 0' cannot be the answer for 0011, which the Note puts at 4."
+  },
+  "skeptic_check": "The printed sample cannot be run: its input is a copy of problem E's and its output '0 0' contradicts the Note. Applying f twice literally reproduces the Note's table for 0011 value by value (0 1 0 2 1 0, sum 4). My own C++ brute force (every distinct arrangement, f applied twice by definition) covers all 152 pairs (length, number of ones) with length <= 16: theirs matches 152/152, and so does my closed form C(n,o) * z * o(o-1) / (2(o+1)), which I derived first by symmetry over the gaps between the ones. The two formulas also agree on 2,000 tests of n = 100, 200 tests of n = 1000, five strings of n = 2*10^5 (mixed, all ones, all zeros, a single one, a single zero) and 10^5 tests of n = 2. Their program needs 0.01 s against 1 s."
+}

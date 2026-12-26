@@ -1,0 +1,31 @@
+{
+  "id": "codeforces-2206-c",
+  "title": "Upside Down Dijkstra",
+  "slug": "2206-c-upside-down-dijkstra",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2206/problem/C",
+  "source_topic": "Codeforces / Contest 2206",
+  "source_tags": [
+    "dfs and similar"
+  ],
+  "statement": "Given a connected undirected graph with n up to 10^5 vertices and m up to 2*10^5 edges, and a permutation S, assign positive edge weights so that a buggy Dijkstra using a max heap first pops vertices in order S, or report impossible. The max heap acts like a stack, so S must be a valid DFS preorder from vertex 1, and later-visited neighbors get smaller weights.",
+  "tags": [
+    "graph",
+    "dfs",
+    "constructive-algorithm"
+  ],
+  "patterns": [
+    "dfs",
+    "constructive-algorithm"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "dfs": 0.95,
+      "constructive-algorithm": 0.8
+    }
+  },
+  "difficulty": 2200
+}

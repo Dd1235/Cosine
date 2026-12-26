@@ -1,0 +1,33 @@
+{
+  "id": "codeforces-2304-a",
+  "title": "Tired Knights",
+  "slug": "2304-a-tired-knights",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2304/problem/A",
+  "source_topic": "Codeforces / Contest 2304",
+  "source_tags": [
+    "greedy",
+    "implementation"
+  ],
+  "statement": "Given a row of n <= 50 strengths, two adjacent elements x and y merge into max(x, y) - 1 until one remains; the task is to maximize the final value. The winner should duel as few times as possible: merging everything on each side first costs an end element 1 and an inner element 2. Greedy takes the best in O(n); interval DP over adjacent merges also fits.",
+  "tags": [
+    "array",
+    "greedy",
+    "dynamic-programming",
+    "implementation"
+  ],
+  "patterns": [
+    "greedy",
+    "interval-dp",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "greedy": 0.85,
+      "interval-dp": 0.55
+    }
+  }
+}

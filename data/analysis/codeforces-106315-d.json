@@ -1,0 +1,44 @@
+{
+  "id": "codeforces-106315-d",
+  "title": "Magical Flower Garden",
+  "source_url": "https://codeforces.com/gym/106315/problem/D",
+  "solution": "Write the maximum popcount of a subarray as the number of thresholds h in 1..30 it reaches. Then beauty = sum over h of F(n) minus the sum of F(len) over maximal runs whose popcounts are all below h, where F(k) = k(k+1)(k+2)/6 is the total length of all subarrays of k elements. OR never clears bits, so a popcount only rises, and going from p to p' splits one run on each level p+1..p'. Keep one ordered set of indices per popcount value. Its minimum is the leftmost flower with popcount p. Walking h from 30 down to p+1 and taking the nearest neighbours of index i in each set gives the blockers on both sides for every level, so an update costs O(30 log n). Alternatives: a segment tree whose node stores, for every h, the longest prefix and suffix below h (a merge adds ab(a+b+2)/2 per level), also O(30 log n) per update; or offline in reverse order, where splits become O(1) linked-list deletions, O(30(n + d)). With n + d <= 2*10^5 in total all are fast, and answers stay below 6*10^15.",
+  "solution_check": {
+    "verified": true,
+    "how": "Four C++17 programs (one std::set per popcount value, segment tree, one std::set per level, offline linked lists) all reproduce the sample 16 22 25 443 467 547. Stress against a direct O(n^2) recomputation: 2400 random tests with n <= 14 (about 14000 type-2 answers) per program, 0 failures. With n = d = 10^5 on 4 patterns (all flowers raised from 0 to 29 bits, one bit at a time, random, sparse) plus 1000 tests of n = 100 all outputs agree; worst times 0.04 s (sets per value), 0.07 s (segment tree), 0.42 s (sets per level), 0.04 s (offline)."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "ordered-set",
+      "segment-tree",
+      "contribution-technique",
+      "bit-manipulation",
+      "offline-queries"
+    ],
+    "tags": [
+      "array",
+      "data-structure",
+      "bit-manipulation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "ordered-set",
+      "segment-tree",
+      "contribution-technique",
+      "bit-manipulation",
+      "offline-queries"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "ordered-set: one set of indices per popcount value finds both the leftmost flower and the previous and next blocker on every level, a complete solution. segment-tree: point update with an O(30) merge of prefix and suffix runs keeps the subarray sum online, also a complete solution. contribution-technique: the sum over subarrays is split into one contribution per popcount threshold. bit-manipulation: OR only adds bits, which bounds the number of changes by 30 per element. offline-queries: reversing time turns splits into O(1) merges, a third complete solution. Rejected heap: a min-heap per popcount can find the leftmost flower, but only as a supporting step. Rejected monotonic-stack and cartesian-tree (they answer the static sum only). Rejected lazy-propagation (all updates are points). Rejected union-find and linked-list as labels: they only merge runs inside the offline version.",
+    "skeptic": "Every claim in the solution text holds, including the merge term ab(a+b+2)/2 and the O(1) reversed deletions. offline-queries is the weakest label but is a complete third solution, and the corpus uses it for reverse-time run merging (codeforces-722-c, leetcode-bricks-falling-when-hit, leetcode-maximum-segment-sum-after-removals). Considered and not added: union-find (my reverse-time DSU version is a complete solution, and those three problems carry the label, but here the natural solution is online and DSU would only be one way to merge runs inside the offline variant), heap (only finds the leftmost flower), linked-list (same role as DSU), monotonic-stack (static sum only)."
+  },
+  "skeptic_check": "Derived the threshold decomposition with F(m) = m(m+1)(m+2)/6 independently. Wrote a definition-level brute force (popcount and maximum recomputed for every subarray) and two solvers of my own: online with a 64-ary bitset per level, and offline reverse-time union-find. Sample ok for all. Stress: 5100 tests with n <= 60 (31655 type-2 answers, 32232 updates that changed a flower, popcounts up to 30), both of mine and all four of theirs equal the brute force. 240 tests with n, d <= 3000 (123334 answers): all six agree. Seven maximum-size inputs aimed at their worst cases (all 30 sets populated with a 30-level walk per update, 29 to 30 crossings per update, 1000 tests of n = 100): equal outputs, worst times one set per popcount value 0.07 s, segment tree 0.11 s, one set per level 0.39 s, offline 0.04 s, my union-find 0.05 s; limit 1 s. Largest answer seen 5.0*10^15, below the stated 6*10^15."
+}

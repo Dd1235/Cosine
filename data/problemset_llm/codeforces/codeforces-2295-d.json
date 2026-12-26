@@ -1,0 +1,29 @@
+{
+  "id": "codeforces-2295-d",
+  "title": "Big Jumps",
+  "slug": "2295-d-big-jumps",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2295/problem/D",
+  "source_topic": "Codeforces / Contest 2295",
+  "source_tags": [
+    "bitmasks",
+    "constructive algorithms"
+  ],
+  "statement": "Given a string of n directions L, R, U, D (n up to 2*10^5), move i marks the current point, then jumps 2^i units. The task is to count how often a jump passes strictly over a marked point. Powers of two make each jump longer than all earlier ones combined, so only a reversal on the same axis passes marks, one for each earlier move in that same-axis run.",
+  "tags": [
+    "string",
+    "math",
+    "counting"
+  ],
+  "patterns": [
+    "counting"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "counting": 0.65
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "leetcode-valid-prefix-sum-rearrangement",
+  "title": "Valid Prefix Sum Rearrangement",
+  "source_url": "https://leetcode.com/problems/valid-prefix-sum-rearrangement/",
+  "solution": "All values are positive, so prefix sums strictly increase and at most one prefix can equal k. The full sum never changes: if it equals k, return []. Otherwise sort ascending and scan the running sum (64-bit). If no prefix equals k, the order is valid. If the prefix ending at index i equals k, i is not the last index and one swap repairs it. Case 1, a[i] < max: swap a[i] with the last element. The sum before i is k - a[i] < k and the sum at i now exceeds k, so all later ones do too. Case 2, a[i] = max but a[0] < max: everything after i is also max. Swap a[0] with the last element: the sum before i becomes k - a[0] < k and the sum at i becomes k + max - a[0] > k. Case 3, all values equal: there is only one arrangement, so return []. Cost: O(n log n) for n up to 10^5. An O(n) greedy avoids sorting: append elements in any order, hold back one minimum and one maximum, and append one of them first whenever the next element would land exactly on k.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 (g++ -O2), three versions: sort plus one swap, an O(n) in-place repair, and the O(n) greedy with a reserved min and max. Both samples pass (sample 1 by checker, since any valid order is accepted). A checker (is a permutation, no prefix equals k) plus a brute force over all permutations for existence: exhaustive over every sequence with n <= 6, values 1..4 and every k (82830 cases) and 60000 random cases with n <= 7 and k biased to a hit; 0 failures for all three. The impossibility rule (total = k, or all values equal x with k a multiple of x and k <= n*x) was confirmed on 7852 (multiset, k) pairs. 11 adversarial cases with n = 10^5 and sums up to 10^14 pass in under 2 ms each."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "constructive-algorithm",
+      "greedy",
+      "prefix-sum"
+    ],
+    "tags": [
+      "array",
+      "constructive-algorithm",
+      "greedy",
+      "prefix-sum"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "constructive-algorithm",
+      "greedy",
+      "prefix-sum"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "constructive-algorithm: any valid order is accepted, and the work is building one plus proving exactly when none exists.\ngreedy: a one-pass left-to-right placement that dodges k using a reserved min or max solves it; I implemented it and it passed the same tests.\nprefix-sum: not used in passing; the key fact is that prefix sums of positive values strictly increase, so only one can equal k, and the scan is a running prefix sum.\nRejected sorting: the sort is only a convenient starting order; two verified O(n) versions do not need it.\nRejected exchange-argument: the swap repairs one bad prefix; it is not a proof that a greedy order is optimal.\nRejected subset-sum and dynamic-programming: the question is not whether some subset sums to k; one fixed order and one swap are enough.\nRejected randomized-algorithm: shuffle and retry fails on n-1 ones and a single 2 with 2 <= k <= n-1, where only 1 of the n distinct orders is valid.\nSame idea as Codeforces 1515A Phoenix and Gold, but here values may repeat, which is what adds cases 2 and 3 (from memory, not looked up).\nStatement contained nothing addressed to an AI.",
+    "skeptic": "No defects found. greedy is not filler here: the one-pass placement with a reserved min and max is a complete, tested solution. prefix-sum is the weakest label, since the scan is only a running total and no range sum is ever read, but I kept it: the condition and the key lemma (positive values make prefix sums strictly increasing, so at most one can equal k) are about prefix sums, and the corpus labels its closest analogue, Rearrange Array to Maximize Prefix Score, the same way. sorting is rightly left out because it is optional, and exchange-argument because nothing is proved optimal."
+  },
+  "skeptic_check": "Derived independently first: an O(n) repair without sorting (find the single hit, move a different value next to it) and the sort-plus-one-swap form. Checked by my own validator plus existence by brute force over all permutations: 32,871 exhaustive (array, k) cases with n<=6 (2,594 impossible), then 600,000 runs on random arrays with n<=60 and k biased to a hit, 0 failures. The impossibility rule (total = k, or all equal and k a multiple reached) matched brute force on every exhaustive case. The text's O(n) greedy, which I coded from the text alone, passes 26,771 exhaustive cases; the proposer's three compiled methods pass 40,000 random cases under my checker. The summary's claim that one swap with a different value always repairs a hit holds on all 11,642 (order, hit) cases with n<=7. Shuffle-and-retry claim confirmed: 1 valid order of 8 for seven 1s and one 2. n = 10^5 takes a few ms in Python."
+}

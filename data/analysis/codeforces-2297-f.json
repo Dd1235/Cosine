@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-2297-f",
+  "title": "Left Right, Right Left...",
+  "source_url": "https://codeforces.com/contest/2297/problem/F",
+  "solution": "An element that is moved ends in a fixed zone: moved odds form a block at the front, moved evens a block at the end, and untouched elements keep their relative order between them. So in the sorted array the moved odds are a prefix of odd values and the moved evens a suffix of even values. Moving as much as possible leaves the values from e = minimum even to o = maximum odd. The subarray is beautiful iff e > o, one parity is absent, or its elements with values in [e, o] already appear in increasing order. Shrinking a window raises e and lowers o, so every subarray of a beautiful one is beautiful, and the smallest valid left end L(r) never decreases as r grows. Two pointers compute all L(r): keep a segment tree indexed by value whose nodes store minimum position, maximum position and whether positions increase with value among present elements, and query it on [e, o]; e and o come from the sliding window. A query is Yes iff l >= L(r). Total time O(n log n + q). Balanced sets of present values and adjacent descents can replace the tree.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++ solutions (segment tree over values, ordered sets with descents) match all 9 sample answers. Both agree with true reachability, from a reverse BFS over the literal moves on all 109,600 arrangements of subsets of {1..8}, for every query of every permutation with n <= 8 (1,609,843 queries). They also match a direct per-window check on 400 permutations with n = 9 to 60 (285,080 queries). Six maximum-size inputs (total n = 5*10^5, total q = 2*10^6) agree with each other and take at most 0.15 s (tree) and 0.40 s (sets), limit 5 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "two-pointers",
+      "segment-tree",
+      "sliding-window",
+      "ordered-set"
+    ],
+    "tags": [
+      "array",
+      "data-structure",
+      "two-pointers",
+      "sorting"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "two-pointers",
+      "segment-tree",
+      "sliding-window",
+      "ordered-set"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "two-pointers: validity is hereditary, so the leftmost valid l is monotone in r and is found by a moving left pointer.\nsegment-tree: maintains whether positions increase with value over a value range while elements enter and leave.\nsliding-window: the same scan seen as a variable-size window with its minimum even and maximum odd.\nordered-set: a second complete solution keeps present values and adjacent descents in balanced sets; implemented and verified, lower confidence because the tree is the more direct choice.\nRejected monotonic-queue: only a helper for the window minimum and maximum.\nRejected offline-queries: queries are answered online in O(1) after the precomputation.\nRejected inversion-count: only the existence of an out-of-order adjacent pair matters, not a number of inversions.\nRejected simulation: the moves are never carried out.\nThe statement text contained nothing addressed to an AI.",
+    "skeptic": "Nothing wrong found. two-pointers and segment-tree are the core: a sub-window of a sortable window is sortable, so the leftmost valid l never moves back, and the tree over values tests whether positions increase. ordered-set is earned: a set of present values plus a set of out-of-order neighbours is a complete solution and takes 0.07 to 0.17 s on the maximum inputs, against 0.06 to 0.16 s for the proposed tree. sliding-window fits because elements really enter and leave the maintained structure. Considered and left out: monotonic-queue (it only supplies the window's minimum even and maximum odd, and my solution reads both from the tree), offline-queries (queries are answered in input order in O(1))."
+  },
+  "skeptic_check": "9 sample answers. My own forward BFS over the two raw moves agrees with my solution and both proposed programs on every query of every permutation with n <= 7 (158,323 queries) and on all windows of length <= 5 for the 40,320 permutations of n = 8 (1,209,600 queries). 700 permutations with n <= 36 (186,644 queries) agree with a direct out-of-order-pair test, and each of the 96,970 Yes windows was sorted by replaying the moves. Six maximum-size inputs (total n = 5*10^5, total q = 2*10^6) give identical output in at most 0.30 s, limit 5 s."
+}

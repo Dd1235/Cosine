@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-2285-c",
+  "title": "Max Substitution",
+  "slug": "2285-c-max-substitution",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2285/problem/C",
+  "source_topic": "Codeforces / Contest 2285",
+  "source_tags": [
+    "combinatorics",
+    "data structures",
+    "math",
+    "sortings",
+    "two pointers"
+  ],
+  "statement": "Given an array of n up to 2*10^5 positive integers, an operation replaces the unique largest element with any smaller positive integer. Count the distinct arrays reachable, modulo 10^9+7. After sorting in descending order, the changed elements are always the j largest, and each can independently take any value below the j-th largest, so the answer is a sum of modular powers that stops at the first duplicate value.",
+  "tags": [
+    "array",
+    "combinatorics",
+    "math",
+    "sorting"
+  ],
+  "patterns": [
+    "combinatorics",
+    "sorting",
+    "modular-exponentiation",
+    "number-theory"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "combinatorics": 0.9,
+      "sorting": 0.6,
+      "modular-exponentiation": 0.55
+    }
+  },
+  "difficulty": 1400
+}

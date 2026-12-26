@@ -1,0 +1,36 @@
+{
+  "id": "leetcode-time-needed-to-receive-candy",
+  "title": "Time Needed to Receive Candy",
+  "source_url": "https://leetcode.com/problems/time-needed-to-receive-candy/",
+  "solution": "Only the queue lengths matter, so keep two counters: a = adults left and p = position of the target child, initially numChildren + 1. At each bag the children's queue can use 8 candies plus the max(0, 4 - a) candies the adults leave unused. If p is at most that amount, the target child is served now and the current time is the answer. Otherwise subtract the amount from p, set a = max(0, a - 4) and add 5 minutes. While the target child is still waiting, the children's queue has used up its whole share, so nothing flows back to the adults before the answer is known. p falls by at least 8 per bag, so at most 13 bags are opened under the limits: O(numChildren) time, O(1) memory. The same process has a closed form. After k bags the children have received 12k - min(A, 4k) = max(8k, 12k - A) candies, so the answer is 5 * (min(ceil((C + 1) / 8), ceil((A + C + 1) / 12)) - 1), which is O(1).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 (g++ -O2) counter simulation and the closed form: both pass all 3 samples. Both were then compared with an independent Python model that moves individual people through two real queues, on every input the constraints allow (101 x 101 = 10201 cases): 0 mismatches. Largest answer is 60. No timing test needed: at most 13 iterations."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "simulation"
+    ],
+    "tags": [
+      "math",
+      "simulation",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "simulation"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "simulation: the solution replays the bags one by one with two counters; this is the whole algorithm.\nThe O(1) ceiling-division formula is a real alternative but has no canonical label, so it is covered by the math tag and the summary text.\nRejected queue: the word comes from the story; no queue structure is needed because only the two lengths matter.\nRejected greedy: the 8/4 split and the spill-over are fixed rules, no choice is made.\nRejected binary-search-answer: service time is monotone, but direct simulation or the formula is what anyone would write.\nRejected number-theory and modular-arithmetic: only a rounded-up division, no divisibility or residue argument.\nStatement contained nothing addressed to an AI.",
+    "skeptic": "Only the summary changed, by one word: 'one target child last' became 'one extra target child last', because the statement has numChildren children plus the target (numChildren + 1 in total) and the old wording could be read as numChildren including the target. Solution, labels and tags stand. simulation alone is right. queue is correctly left out: the queues are story, only their lengths matter, and the word is in the summary for text search. The formula has no canonical label and is covered by the math tag. The leftover rule matters (ignoring it is wrong on 2,040 of the 10,201 inputs) and the summary states it."
+  },
+  "skeptic_check": "Derived independently first (two counters, plus a closed form from children served after k bags = max(8k, 12k - A)). My literal model with two real queues, my counter loop and my closed form agree on the 3 samples, on every legal input (101 x 101 = 10,201 cases) and on a 31,356-point grid up to 399 adults and 699 children, 0 mismatches. The proposer's compiled program (simulation and formula) equals my literal model on all 10,201 inputs. Claims checked: at most 13 bags, largest answer 60, and no candy ever flows from the children's share to the adults while the target child is still waiting. Summary check: reading the target child as one of the numChildren gives a different time on 1,108 of 10,100 inputs, for example 0 instead of 5 for 9 adults and 8 children."
+}

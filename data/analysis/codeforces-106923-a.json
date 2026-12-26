@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-106923-a",
+  "title": "Adjacent Merging",
+  "source_url": "https://codeforces.com/gym/106923/problem/A",
+  "solution": "Any merge order is a binary tree over the row, so f[l][r] = best total for merging piles l..r. Trying every split is O(n^3), too slow for n = 5000. Exchange argument: look at a merge of X with a not larger composite pile Y = Y1 + Y2, where Y1 touches X. Building Y and then merging scores |Y1 - Y2| + X - Y1 - Y2 = X - 2*min(Y1, Y2). Absorbing Y1 and then Y2 into X instead scores (X - Y1) + (X + Y1 - Y2) = 2X - Y2 >= X + Y1, which is strictly more. So in an optimal tree the smaller side of every merge is a single original pile, and only the two end splits matter: f[l][r] = max(f[l+1][r] + |S(l+1..r) - a_l|, f[l][r-1] + |S(l..r-1) - a_r|), with S from prefix sums. That is O(1) per interval, O(n^2) time (12.5 million states) and O(n) memory when iterating by length. Totals reach about 1.25*10^16, so 64-bit integers are needed.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution passes all 6 sample cases. Stress: 4800 random cases (n <= 8) against a literal exhaustive search over all operation orders, and 1200 cases (n 9-45, skewed values) against the full-split O(n^3) interval DP, 0 mismatches. n = 5000 with random and with all-10^9 values runs in 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "interval-dp",
+      "exchange-argument"
+    ],
+    "tags": [
+      "dynamic-programming",
+      "array",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "interval-dp",
+      "exchange-argument"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "interval-dp: the whole solution is a DP over subarrays [l, r] of adjacent merges. exchange-argument: the lemma that replaces X+(Y1+Y2) by (X+Y1)+Y2 is what removes the split loop and makes n = 5000 feasible. Rejected prefix-sum: only used for interval sums. Rejected greedy: tested five natural greedies (grow from the maximum or from any start taking the larger, smaller or best-gain neighbour, and merging the locally best pair), all fail on small cases, e.g. [7,2,8,4] has optimum 22, growing from the max gives 21. Rejected dp-optimization and knuth-optimization: the split loop disappears through a structural lemma, not through a DP speed-up technique such as Knuth or convex hull trick. Rejected matrix-chain-multiplication: no split over all k is needed.",
+    "skeptic": "Derived independently: |x-y| = x+y-2*min(x,y), and absorbing a composite smaller pile piece by piece always scores strictly more, so one side is always a single pile. The exchange step in the solution text checks out algebraically, as does the 1.25*10^16 bound. interval-dp and exchange-argument are both earned. Considered and did not add prefix-sum (interval sums only), dp-optimization (the split loop goes away through a lemma, not a DP speed-up), greedy (growing one pile by the larger neighbour, the smaller neighbour or the best immediate gain fails on small arrays even from the best start, e.g. [2,1,1,3,1] for the larger neighbour)."
+  },
+  "skeptic_check": "Own O(n^2) DP (left end sweeping down) and own literal search over every merge order, both compared with the proposer's program: all arrays n=2..5 with values 1..5 (3900), all n=6 values 1..3 (729), all n=7 values 1..2 (128), 1500 random n=6..9 on mixed scales; 6257 cases, 0 mismatches. The same search walked every optimal order and found 0 merges whose smaller (or equal) side was a composite pile, which is the lemma the solution rests on. All 6 sample cases pass. n=5000 (random, all 10^9, alternating 1 and 10^9) agrees with my DP and runs in about 0.01 s."
+}

@@ -1,0 +1,29 @@
+{
+ "id": "codechef-scqr",
+ "platform": "codechef",
+ "title": "Score Queries",
+ "slug": "scqr",
+ "source_url": "https://www.codechef.com/problems/SCQR",
+ "source_topic": "ICPC / Amritapuri Regional 2025",
+ "source_text": "*As part of the National Green Hydrogen Mission, a distribution hub manages n hydrogen storage tanks, where ai​ represents the current pressure level of the i-th tank. To safely transport the hydrogen to industrial units, engineers use specialized extraction valves. In a single extraction cycle, a technician can select a group of tanks to depressurize by 1 unit each, provided that every selected tank currently has a distinct pressure level to prevent resonance in the manifold system. The efficiency of a configuration is measured by its score: the minimum number of extraction cycles required to completely empty all tanks. As the hub receives real-time supply updates, the pressure in tank p is frequently adjusted to a new value x. Your task is to calculate the efficiency score of the entire array after each update to ensure the facility maintains optimal throughput for India’s burgeoning green energy grid.* --- Suppose you are given an array $b$ consisting of $m$ positive integers. You can modify $b$ by performing the following operation: - Select a subsequence $s$ of indices from $\\{1, 2, \\ldots, m\\}$ such that $b_i \\ne b_j$ for all pairs $(i, j)$ where $i < j$ and both $i$ and $j$ are in $s$ (i.e., all selected indices must have distinct values in $b$). - Subtract $1$ from $b_i$ for all $i$ in $s$. Define $\\text{score}(b)$ to be the minimum number of operations needed to make all $m$ elements of $b$ equal to $0$. --- You are given an array $a$ consisting of $n$ positive integers. There will be $q$ updates. In each update, you will be given two integers $p$ and $x$, and you need to update $a_p := x$. After each update, print $\\text{score}(a)$. Updates to the array are permanent. Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists of multiple lines of input. - The first line of each test case contains two space-separated integers $n$ and $q$ — the length of the array and the number of updates to it. - The second line contains $n$ space-separated integers $a_1, \\ldots, a_n$ - The next $q$ lines describe the updates. The $i$-th of these $q$ lines contains two space-separated integers $p_i$ and $x_i$, denoting a point update of the form $a_{p_i} := x_i$. Output For each test case, output $q$ lines. The $i$-th line should contain a single integer — the score of the array $a$ after the $i$-th update. Constraints - $1 \\leq t \\leq 10^4$ - $1 \\leq n, q \\leq 2\\cdot 10^5$ - $1 \\le a_i \\le 10^9$ - $1 \\le p_i \\le n$ - $1 \\le x_i \\le 10^9$ - The sum of $n$ and the sum of $q$ over all test cases each won't exceed $2\\cdot 10^5$. Sample Input 1 3 3 1 1 1 3 1 2 2 1 343 Sample Output 3 3 343 **Test case $1$:** The array is initially $[1, 1, 1]$. 1. The first update functionally doesn't change the array, so it remains $[1, 1, 1]$. - We can't pick duplicate elements, so we're forced to perform one operation on each index. The score of the array is $3$. 2. The second update sets $a_2 = 2$, so now the array is $[1, 2, 1]$. The score of the array remains $3$, since we can do the following: - Move $1$: pick the subsequence $[2, 1]$ and subtract $1$ from each element. Now, $a = [1, 1, 0]$. - Moves $2$ and $3$: pick $[1]$. 3. The third update sets $a_1 = 343$, so that the array is now $[343, 2, 1]$. It can be shown that the score of this array is $343$.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "2-01-2026",
+ "problem_author": "nishank_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCAMRRP25",
+  "position": 6,
+  "problem_code": "SCQR",
+  "replay_solves": {
+   "successful": 3,
+   "total": 7,
+   "accuracy": 42.86,
+   "replay_only": true
+  }
+ }
+}

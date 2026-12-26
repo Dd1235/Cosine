@@ -1,0 +1,31 @@
+{
+  "id": "codeforces-2300-e",
+  "title": "Pochita the Rock!",
+  "slug": "2300-e-pochita-the-rock",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2300/problem/E",
+  "source_topic": "Codeforces / Contest 2300",
+  "source_tags": [
+    "interactive",
+    "two pointers"
+  ],
+  "statement": "Interactive problem: given a hidden permutation p of length n up to 2*10^4, a query on indices i and j tells whether the sum p_i + p_j is greater than n. Find the index of the maximum n in at most 2n queries. A zero answer eliminates both indices and yields the smallest witness so far, so a candidate pointer and a witness pointer only move forward (two pointers).",
+  "tags": [
+    "interactive",
+    "two-pointers",
+    "array"
+  ],
+  "patterns": [
+    "interactive",
+    "two-pointers"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "interactive": 0.97,
+      "two-pointers": 0.75
+    }
+  }
+}

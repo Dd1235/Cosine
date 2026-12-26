@@ -1,0 +1,37 @@
+{
+  "id": "codeforces-2287-a1",
+  "title": "Yukari Yakumo and the Boundary Stones (Easy Version)",
+  "source_url": "https://codeforces.com/contest/2287/problem/A1",
+  "solution": "The state is (ones, twos). A + either copies a 2 (count +1) or raises a 1 (count unchanged); a - either lowers a 2 (count unchanged) or deletes a 1 (count -1). A - never raises the count, so the best prefix is empty or ends in +, and every - inside it has a later +. A 2 is never worse than a 1, because it can imitate the 1 and leave an extra stone. So on +, copy whenever a 2 exists. On -, lower a 2 while at least two exist; with exactly one 2 left and some 1s, delete a 1, since the last 2 is what makes later + characters profitable. All other moves are forced. One pass, taking the maximum count over all prefixes, is O(m). Because x + y and m are at most 50, the direct DP also passes: keep the set of reachable (ones, twos) pairs after each character, at most about 5000 pairs, 50 steps and 100 tests, about 2.5*10^7 state visits.",
+  "solution_check": {
+    "verified": true,
+    "how": "Greedy (Python) and reachability DP (C++17) both pass all 4 sample cases. Brute force that simulates the literal list of stones over every prefix and every stone choice: all 510 spells of length 1..8 times all (x, y) with x + y in 1..5, 10200 cases, 0 mismatches for either solution. Greedy against DP on 20000 random tests at the full limits (x + y <= 50, m <= 50): 0 mismatches. DP on 100 tests of maximum size: 0.03 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "dynamic-programming"
+    ],
+    "tags": [
+      "greedy",
+      "dynamic-programming"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy",
+      "dynamic-programming"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: a one-pass rule (copy on +, lower a 2 on - unless it is the last one) is optimal by dominance of a 2 over a 1. dynamic-programming: limits of 50 make the DP over (ones, twos) per character a full solution, implemented and verified. Rejected simulation: the operations contain choices, so the work is in picking the stone, not in replaying a fixed process. Rejected brute-force: trying all stone choices without merging states is exponential; merging them is the DP. Rejected constructive-algorithm and interactive: those belong to the hard version, which is a different task. No instructions addressed to an AI were found in the statement.",
+    "skeptic": "Same rule as mine: the only real choice is a minus with one 2 left and some 1s, and there deleting a 1 dominates (after a following plus it gives the same count with a 2 in place of a 1). Both labels are earned at these limits: the greedy is a one-pass solution with a dominance proof, and x + y, m <= 50 makes the (ones, twos) reachability DP a full solution too (about 2.5*10^7 states). I agree with leaving out simulation and brute-force. Every claim in the solution text checks out. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived the greedy independently, then compared my own code with a literal brute force that applies each rule to each individual stone and keeps every reachable multiset: all 510 spells of length 1-8 with every (x, y) of 1-5 stones (10,200 cases) plus 2,981 random cases with up to 24 stones and length 30, 0 mismatches. My greedy also equals my own reachability DP over (ones, twos) on 60,000 random cases at the real limits (x + y <= 50, m <= 50), 0 mismatches. All 4 sample cases pass."
+}

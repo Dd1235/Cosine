@@ -1,0 +1,35 @@
+{
+  "id": "leetcode-sum-of-subarray-extremum-ratios-iv",
+  "title": "Sum of Subarray Extremum Ratios IV",
+  "slug": "sum-of-subarray-extremum-ratios-iv",
+  "platform": "leetcode",
+  "source_url": "https://leetcode.com/problems/sum-of-subarray-extremum-ratios-iv/",
+  "source_topic": "LeetCode / Weekly Contest 533",
+  "difficulty": "Hard",
+  "acceptance_rate": 24.8,
+  "source_tags": [],
+  "statement": "Given up to 10^5 distinct integers, each at most 10^5, the task is to sum floor(max / min) over all subarrays. Fix each value v as the minimum with its monotonic stack range; for every multiple k*v, count subarrays whose maximum reaches it, finding the nearest element >= k*v on each side by binary search. Distinct values bound the (v, k) pairs by a harmonic sum, O(M log M).",
+  "tags": [
+    "array",
+    "math",
+    "number-theory",
+    "data-structure"
+  ],
+  "patterns": [
+    "monotonic-stack",
+    "contribution-technique",
+    "binary-search",
+    "sparse-table"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "monotonic-stack": 0.85,
+      "contribution-technique": 0.8,
+      "binary-search": 0.75,
+      "sparse-table": 0.5
+    }
+  }
+}

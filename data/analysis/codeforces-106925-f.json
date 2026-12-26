@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-106925-f",
+  "title": "Clock Synchronization",
+  "source_url": "https://codeforces.com/gym/106925/problem/F",
+  "solution": "Keep a weighted union-find where pot(x) = clock(x) - clock(root). A constraint (u, v, d) inside one component is accepted exactly when pot(v) - pot(u) = d; between two components it is always accepted and joins them with a known offset. Inside a component all clocks are fixed once the root's clock is chosen, and server i keeps its reading only if the root's clock equals t_i - pot(i). So a component can keep as many servers as the highest frequency among the values t_i - pot(i), and the answer is N minus the sum of these highest frequencies. Store a frequency map per root. When two components join, move the map of the one with fewer servers into the other, shifting its keys by the offset between the roots; frequencies only grow, so the maximum is updated during insertion. A moved server's component at least doubles, so each server moves at most log2 N times: O(N log^2 N + M alpha(N)) with ordered maps, or O(N log N + M alpha(N)) expected with hash maps. Moving the map with fewer distinct keys instead has the same total bound by amortization. Potentials reach 2*10^14, so 64-bit integers are needed.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution reproduces the sample (0 1 -1 1 / 1 1). Stress: 3600 random cases with N <= 7, M <= 9 against a Python brute force that tests every subset of kept servers for consistency, and 3600 cases with N <= 3 against a C++ enumeration of every integer assignment in a wide enough window; 0 mismatches, with ignored constraints present throughout. N = M = 2*10^5: balanced merging with all offsets distinct 0.18 s, chain with d = 10^9 0.06 s, random 0.08 s (limit 2 s)."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "Keep a weighted union-find where pot(x) = clock(x) - clock(root). A constraint (u, v, d) inside one component is accepted exactly when pot(v) - pot(u) = d; between two components it is always accepted and joins them with a known offset. Inside a component all clocks are fixed once the root's clock is chosen, and server i keeps its reading only if the root's clock equals t_i - pot(i). So a component can keep as many servers as the highest frequency among the values t_i - pot(i), and the answer is N minus the sum of these highest frequencies. Store a frequency map per root. When two components join, move the map of the one with fewer servers into the other, shifting its keys by the offset between the roots; frequencies only grow, so the maximum is updated during insertion. A moved server's component at least doubles, so each server moves at most log2 N times: O(N log^2 N + M alpha(N)) with ordered maps, or O(N log N + M alpha(N)) expected with hash maps. Moving the map with fewer distinct keys instead has the same total bound by amortization. Potentials reach 2*10^14, so 64-bit integers are needed.",
+  "proposed": {
+    "patterns": [
+      "union-find",
+      "dsu-on-tree",
+      "hash-map"
+    ],
+    "tags": [
+      "graph",
+      "data-structure",
+      "union-find"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "union-find",
+      "dsu-on-tree",
+      "hash-map"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "union-find: weighted DSU with potentials decides acceptance and gives every offset. dsu-on-tree: the taxonomy's canonical name for small-to-large merging, which is what makes the per-component frequency maps affordable. hash-map: the frequency map of t_i - pot(i) is the object being merged and its largest count is the answer, so it is more than a lookup, but secondary. Rejected counting: true only in the loose sense of frequencies, already covered by hash-map. Rejected bellman-ford and shortest-path: these are equalities, not difference inequalities, so no relaxation is needed. Rejected two-sat, greedy, offline-queries: none is needed because the merging is online.",
+    "skeptic": "Only the complexity argument in the solution text is corrected; algorithm, summary and labels are unchanged and their code is fine. The text moved the smaller map and claimed each server changes map O(log N) times; equal keys merge, so a map can stay small and one server can move about N/2 times (measured). Moving the component with fewer servers makes that claim and the alpha(N) bound true; moving the map with fewer keys, as their code does, still costs O(N log N) key moves by amortization. dsu-on-tree is right because the taxonomy maps small-to-large merging to it. hash-map is the weakest label but the merged frequency map is the state, not a lookup. Considered and not added: counting (covered by hash-map), offline-queries (my two-pass version works, but online is just as easy)."
+  },
+  "skeptic_check": "Own two-pass solution written first (potential union-find for acceptance and final offsets, then small-to-large merging by number of servers). It and their program match a brute force that tries every subset of kept servers on 5000 random cases with N<=6, M<=8 (22461 answers, 4515 ignored constraints, 9272 constraints with u=v). Six inputs with N=M=2*10^5 (balanced, both chain directions, star, all equal, few values) and 10^4 tests of 20 agree, worst 0.24 s against 2 s. Sample matches. Instrumenting their merge rule on 10^5 pairs with readings {0,1} joined one after another: one server changes map 100000 times, while total key moves stay at 299998."
+}

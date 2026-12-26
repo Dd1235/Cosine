@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-106897-a",
+  "title": "Auction",
+  "source_url": "https://codeforces.com/gym/106897/problem/A",
+  "solution": "Let V(i,y) be the best profit from items i..n when Bob has y coins. On item i Alice either wins it, paying max(1, min(y,a_i)), or lets Bob win at any price d in 1..min(y,a_i), leaving him y-d. By induction V is non-increasing in y, so an item given away should always cost Bob the maximum. If a_i <= y, winning earns 0, so Alice lets Bob buy at price a_i: a free drain, y -= a_i. If a_i > y there are two options: win for a_i-y and keep y, or give the item up and bankrupt Bob, after which every later item costs 1 and earns a_j-1. So Bob's purse follows one forced path until a single break point. Scan once with cur = sum of (a_i-y) won so far; at every item with a_i > y try cur + sum over j>i of (a_j-1), and compare with never bankrupting him (if free drains bring y to 0, all remaining items go for 1). Every break point must be tried, the first is not always best. The same scan can be written as a two-state DP (Bob solvent / Bob broke). O(n) time, 64-bit sums.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution and a separately written two-state DP both reproduce the 5 sample cases. Compared with a literal simulation of the bidding rules (memoised on item, Bob's coins, price, holder; Alice tries every bid) on 34,000 random cases with n<=9, a_i<=25, x<=45: 0 mismatches (18,665 of the last 24,000 have a nonzero answer; using only the first break point or none is wrong on 966 of them). Worst cases (n=2*10^5; t=10^4 with n=20) run in 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "dynamic-programming"
+    ],
+    "tags": [
+      "greedy",
+      "array",
+      "dynamic-programming"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy",
+      "dynamic-programming"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: the whole reduction is the dominance argument that less money for Bob is never worse, which forces the free drains and makes any sacrifice a full bankruptcy. dynamic-programming: V(i,y) collapses to two states per item (solvent on the forced path / broke), and that two-state linear DP is a complete verified solution; no more specific canonical name fits. Rejected game-theory: Bob is scripted, there is no optimal opponent. Rejected prefix-sum: one suffix sum of (a_j-1), used once, and the DP form does not need it. Rejected exchange-argument: the proof is monotonicity of the value function, nothing is swapped. Rejected simulation: tracking Bob's purse is bookkeeping. Rejected binary-search-answer: no feasibility test.",
+    "skeptic": "No defects found. greedy is earned by the dominance argument (less money for Bob is never worse, so giveaways always cost him the maximum). dynamic-programming is earned too: the two-state linear DP is a complete solution and is the form I reached on my own. Summary checked against the statement: bidding rule, limits and the drain / buy / bankrupt options are all accurate."
+  },
+  "skeptic_check": "Derived independently before reading the proposal (same result: one forced path for Bob's purse, then a single bankruptcy point, written as a live/broke two-state scan). My C++ passes all 5 sample cases. Stress against my own literal move-by-move simulator of the auction (Alice tries every legal bid, memoised on item, money, price, holder): 6,747 cases (exhaustive small n<=4 plus random n<=7), 0 mismatches; an instrumented run confirmed about 1,000 game nodes per case and mostly non-zero answers. Claim checks on 35,432 brute-forced instances: V is non-increasing in Bob's money with 0 violations, and trying only the first break point is wrong on 717, only the last on 7,445, never breaking on 8,568, so 'every break point must be tried' is true. The proposer's sol.cpp and sol2.cpp agree with mine on 30,004 larger cases; n=2*10^5 runs in about 0.02 s against the 1 s limit, and sums need 64 bits (up to about 2*10^14)."
+}

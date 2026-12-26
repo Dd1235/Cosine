@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-106810-c",
+  "title": "In Agreement",
+  "source_url": "https://codeforces.com/gym/106810/problem/C",
+  "solution": "Root the tree at r and let S be the total weight. Since s_r = S, every subtree sum must be S modulo k. A non-root vertex v has deg(v) - 1 children, each with sum congruent to S, so s_v = a_v + (sum of children) becomes a_v + S(deg(v) - 2) = 0 mod k. Conversely, these congruences for all v != r give s_v = S mod k by induction from the leaves, and the root holds trivially. So the best k for root r is the gcd over v != r of b_v = |a_v + S(deg(v) - 2)|. It is nonzero, because some leaf other than r exists and has b = S - a_v > 0. The answer is the maximum over r of the gcd of all b except b_r, read off prefix and suffix gcds. Values stay below about 4*10^16, so 64-bit works. Cost O(n log S). Equivalently, for every edge k must divide the weight of the side containing the root, and a rerooting DP over directed edges with prefix/suffix gcds of children solves it in the same time.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ gcd-except-one formula matches the sample (3). Stress on 7200 random trees (n <= 8, weights <= 18, many with a planted modulus) against a definition-level brute force that tries every root and every k and recomputes all subtree sums: 0 mismatches, 5337 answers above 1. A separate C++ rerooting DP agreed on those and on 8000 trees with n <= 300 and weights to 10^6. Star, path and random trees with n = 2*10^5 and maximal weights ran in at most 0.05 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "gcd",
+      "rerooting-dp",
+      "modular-arithmetic",
+      "tree-dp"
+    ],
+    "tags": [
+      "tree",
+      "number-theory",
+      "math",
+      "dynamic-programming"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "gcd",
+      "rerooting-dp",
+      "modular-arithmetic",
+      "tree-dp"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "gcd: the largest valid k for a fixed root is literally a gcd, and the answer is a prefix/suffix gcd leaving one vertex out.\nrerooting-dp: the natural direct solution (gcd over edges of the root-side weight, for all roots); implemented in full and it agrees with the formula.\nmodular-arithmetic: the reduction substitutes congruent child sums to get a per-vertex congruence.\ntree-dp: subtree sums and subtree gcds are the first pass of the rerooting solution; the short formula does not need it, hence the lower confidence.\nRejected divisor-enumeration: k is never enumerated, the gcd gives it directly.\nRejected binary-search-answer: validity is not monotone in k.\nRejected prefix-sum: only prefix and suffix gcds are used, which gcd already covers.",
+    "skeptic": "Nothing wrong. The root's own congruence follows from the others because all the values a_v + S*(deg v - 2) add up to -S, and the gcd is never 0 because a leaf other than the root gives S - a_v > 0. rerooting-dp is earned: it is a complete second solution (k divides the root-side weight of every edge), which I ran. tree-dp is only the first pass of that second solution, so its 0.4 is fair; 17 of the corpus's 20 rerooting-dp problems carry both labels. Considered and not added: prefix-sum (the taxonomy maps prefix gcd to gcd), divisor-enumeration (k is never enumerated)."
+  },
+  "skeptic_check": "Own C++ (a_v + S*(deg v - 2) with prefix and suffix gcd) passes the sample and matches my own brute force (every root, every k from S+3 down, literal subtree sums) on 12000 random trees with n <= 8, half with a planted modulus: 0 mismatches, 8108 answers above 1. The proposer's formula program and rerooting program, both rebuilt from source, each match the same brute force on 12000 other trees. All three agree on star, path and random trees with n = 2*10^5; slowest 0.08 s against 1 s."
+}

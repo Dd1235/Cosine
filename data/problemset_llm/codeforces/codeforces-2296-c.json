@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-2296-c",
+  "title": "Cactus Oracle",
+  "slug": "2296-c-cactus-oracle",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2296/problem/C",
+  "source_topic": "Codeforces / Contest 2296",
+  "source_tags": [
+    "interactive",
+    "trees"
+  ],
+  "statement": "The task is to find a hidden tree on n <= 2000 vertices with at most 2*10^5 interactive queries. A query adds edges, optionally extending a saved query, and tells whether the graph is a cactus, i.e. whether tree paths between the added pairs are edge-disjoint. Randomized divide and conquer: the median of three random vertices acts as a centroid, and binary search over saved lists finds each vertex's branch.",
+  "tags": [
+    "interactive",
+    "tree",
+    "graph",
+    "divide-and-conquer",
+    "randomized-algorithm"
+  ],
+  "patterns": [
+    "interactive",
+    "divide-and-conquer",
+    "randomized-algorithm",
+    "binary-search",
+    "centroid-decomposition"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "interactive": 0.95,
+      "divide-and-conquer": 0.85,
+      "randomized-algorithm": 0.75,
+      "binary-search": 0.75,
+      "centroid-decomposition": 0.5
+    }
+  }
+}

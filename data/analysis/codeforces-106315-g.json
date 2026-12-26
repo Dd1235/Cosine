@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-106315-g",
+  "title": "The Matrix",
+  "source_url": "https://codeforces.com/gym/106315/problem/G",
+  "solution": "Let r_i and c_j be the row and column xors and S their total. Replacing M[i][j] by M[i][j] xor x changes r_i to r_i xor x and c_j to c_j xor x and nothing else, and every x is allowed. Look at one bit b of r_i and c_j: if both are 1, flipping it removes 2 * 2^b from the total; if both are 0, flipping adds that much; if they differ, the pair contributes 2^b either way. Bits are independent, so the best x is r_i AND c_j and the saving is 2 * (r_i AND c_j). It is never negative, so leaving the matrix unchanged is covered. The answer is S - 2 * max over all cells of (r_i AND c_j). There are exactly n*m row-column pairs, the same as the number of input values (at most 10^6 over all tests), so trying every pair is O(nm). Totals reach about 5*10^14, so 64-bit sums are needed.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution reproduces the sample 14 20 6 0. Brute force that replaces each single cell by every value with one bit more than the entries agrees on 2500 random matrices up to 4 by 4 with 1 to 4 bit entries (2118 of them can be improved). Inputs of 10^6 values (500000 by 2, 2 by 500000, 1000 by 1000, 1 by 500000, and 100000 tests of 2 by 5) finish in about 0.05 s and match a separate Python evaluation of the formula."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "bit-manipulation",
+      "brute-force"
+    ],
+    "tags": [
+      "bit-manipulation",
+      "matrix",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "bit-manipulation",
+      "brute-force"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "bit-manipulation: the solution is the per-bit argument that one xor change x acts on a row xor and a column xor at once, with the AND as the best saving. brute-force: after that, every one of the n*m row-column pairs is tried, and this is the intended complexity because n*m is the input size. Rejected greedy: bits are independent, so the best x is a formula (the AND), not a sequence of local choices. Rejected trie and xor-basis (the maximum AND over pairs is found by direct enumeration; no xor maximisation). Rejected prefix-xor (row and column xors are plain totals, no ranges). Rejected simulation and grid-traversal (the matrix is only read once).",
+    "skeptic": "Nothing to correct. bit-manipulation is the whole idea. brute-force was the label to question: another complete solution avoids the pairs (the bit filter above, O(30(n+m))), but there are exactly as many row-column pairs as input values, so trying every cell is the natural accepted solution and that observation is what makes it fit. The summary already ranks first or second in an offline copy of the search for 'row xor column xor', 'minimize sum of row xors and column xors', 'matrix xor' and 'replace one element in matrix minimize'; a version that spells out the identity was no better, so the original stays. Considered and not added: greedy (the best change is a formula, bits are independent), trie and xor-basis (no xor is maximized), prefix-xor (plain totals, no ranges)."
+  },
+  "skeptic_check": "Derived the same identity first (r + c - (r xor c) = 2 * (r AND c), so the best saving is twice the largest AND of a row xor and a column xor). My program finds that maximum without trying pairs: fix bits from high to low and keep a bit if some row xor and some column xor both contain the whole mask. Literal brute force: overwrite every cell with every value of one bit more than the entries and recompute all xors. On 6,600 random matrices up to 5 by 5 with 1 to 6 bit entries (4,773 of them improvable) brute force, mine and theirs agree. The sample 14 20 6 0 passes. Mine and theirs also agree on seven shapes with 5*10^5 to 10^6 cells, 10^5 tests of 2 by 5, and a 499999 by 1 matrix of 2^30-1 entries whose answer 536868764016354 confirms the 64-bit remark. Their program needs at most 0.05 s against 1 s."
+}

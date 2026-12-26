@@ -1,0 +1,29 @@
+{
+ "id": "codechef-eqoppx",
+ "platform": "codechef",
+ "title": "X Makes the Difference",
+ "slug": "eqoppx",
+ "source_url": "https://www.codechef.com/problems/EQOPPX",
+ "source_topic": "ICPC / Chennai Regional 2025",
+ "source_text": "You are given an integer $n$. We call a positive integer $x$ *good* with respect to $n$, if there exists a permutation$^\\dagger$ $p$ of the integers $\\{1, 2, \\ldots, n\\}$ such that $$ |p_i - p_{n + 1 - i}| = x $$ for *all* $1 \\le i \\le n$. Here, $|d|$ denotes the absolute value of $d$. For example, $|1| = 1, |-2| = 2, |0| = 0$. Count the number of integers that are *good* with respect to the given integer $n$. $^\\dagger$ A permutation of the integers $\\{1, 2, \\ldots, n\\}$ is an array of length $n$ that contains every integer from $1$ to $n$ exactly once each. Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists of a single line of input, containing one integer $n$. Output For each test case, output a single integer — the number of *good* integers $x$. Constraints - $1 \\leq t \\leq 10^5$ - $1 \\leq n \\leq 2\\cdot 10^5$ - There is **no constraint** on the sum of $n$ across all tests. Sample Input 3 2 3 4 Sample Output 1 0 2 **Test case $1$:** The only good integer with respect to $n = 2$ is $x = 1$. Both $[1, 2]$ and $[2, 1]$ are permutations that make $x = 1$ good. **Test case $2$:** It can be proved that no integer is good with respect to $n = 3$.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "29-12-2025",
+ "problem_author": "nishank_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCCHNRP25",
+  "position": 11,
+  "problem_code": "EQOPPX",
+  "replay_solves": {
+   "successful": 88,
+   "total": 335,
+   "accuracy": 28.66,
+   "replay_only": true
+  }
+ }
+}

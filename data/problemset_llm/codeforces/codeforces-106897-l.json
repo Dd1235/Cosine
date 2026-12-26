@@ -1,0 +1,37 @@
+{
+  "id": "codeforces-106897-l",
+  "title": "Tree Generation",
+  "slug": "106897-l-tree-generation",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106897/problem/L",
+  "source_topic": "ICPC / Chennai Regional 2026",
+  "source_tags": [],
+  "statement": "Count arrays of n-1 residues modulo n for which edges (x_i, x_i + a_i mod n) can be chosen to form a tree on n vertices, modulo a prime p, with n up to 500. By a Hall/Rado condition, an array is good exactly when every divisor d of n divides at most n - d entries; count bad arrays by maximal violated divisor, a DP over divisors with binomials.",
+  "tags": [
+    "math",
+    "combinatorics",
+    "number-theory",
+    "dynamic-programming",
+    "graph"
+  ],
+  "patterns": [
+    "combinatorics",
+    "dynamic-programming",
+    "hall-theorem",
+    "divisor-enumeration",
+    "inclusion-exclusion",
+    "number-theory"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "combinatorics": 0.92,
+      "dynamic-programming": 0.8,
+      "hall-theorem": 0.7,
+      "divisor-enumeration": 0.7,
+      "inclusion-exclusion": 0.6
+    }
+  }
+}

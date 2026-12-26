@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-2206-d",
+  "title": "Christmas Tree Un-decoration",
+  "source_url": "https://codeforces.com/contest/2206/problem/D",
+  "solution": "Let f(v) be the minimum number of operations whose endpoint lies in the subtree of v. The children need sum f(c) operations, all of which pass through v, and v itself needs at least a_v, so f(v) = max(a_v, sum over children of f(c)) and the answer is f(1). Recomputing this for each of up to 2*10^5 updates is too slow, so the DP is made dynamic. Split the tree into heavy paths and let L_v be the sum of f over the light children of v. Along a heavy path f(v) = max(a_v, L_v + x), where x is the value of the heavy child. Functions x -> max(A, x + B) are closed under composition: (A1,B1) after (A2,B2) is (max(A1, B1+A2), B1+B2). Keep one segment tree of such functions per heavy path. An update changes one leaf, recomputes the value at the path top, adds the difference to L of the parent of that top, and continues upwards through at most O(log n) light edges. Time O(n + q log^2 n), memory O(n), with 64-bit sums up to 2*10^14.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution matches both sample tests (11 answers). Stress 1: 1,200 random test cases with n <= 5 against a brute force straight from the definition (enumerate how many operations end at each vertex, minimise the total): 4,165 answers, 0 mismatches, which also confirms the recurrence. Stress 2: 2,500 inputs with n <= 60 and values up to 10^9 on 8 tree shapes against an O(n) DP recomputation after every change: 134,781 answers, 0 mismatches. Timing with n = q = 200000 on random, binary, path, star, caterpillar, sqrt-path and recursive heavy-path-worst trees, both random and root-propagating updates: at most 0.08 s; 10000 small tests in 0.04 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "heavy-light-decomposition",
+      "segment-tree",
+      "tree-dp"
+    ],
+    "tags": [
+      "tree",
+      "dynamic-programming",
+      "data-structure"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "heavy-light-decomposition",
+      "segment-tree",
+      "tree-dp"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "heavy-light-decomposition: the DP is maintained under updates by splitting the tree into heavy paths, only O(log n) paths change per update.\nsegment-tree: each heavy path stores the composition of functions x -> max(A, x+B), order matters and point updates are needed, so a Fenwick tree does not fit.\ntree-dp: the answer itself is the subtree recurrence f(v) = max(a_v, sum f(children)).\nThe usual name of the whole technique is dynamic DP (DDP) on a tree; it has no canonical slug, so it is spelled out in the summary.\nRejected link-cut-tree and centroid-decomposition: a top tree or a link-cut tree could store the same function composition, but nothing in the tree changes shape and I did not implement them.\nRejected matrix-exponentiation: the functions can be written as max-plus matrices, but no matrix power is taken.\nRejected greedy: the recurrence is immediate, no exchange argument is needed.\nRejected lazy-propagation: only point updates.\nJudge tags 'data structures', 'dp', 'trees' agree.",
+    "skeptic": "Solution and labels stand as proposed; the only change is one phrase of the summary. It said an operation decrements every vertex on the path, but a vertex that is already empty is skipped, and that floor is why the answer is a max rather than an infeasibility test, so it now says every still positive number. All claims in the solution text check out (composition rule, O(log n) light edges, sums up to 2*10^14). All three labels are the solution itself, not scaffolding: the recurrence is the tree DP, and heavy paths plus an ordered segment tree of functions are what make it survive updates. Considered and not added: link-cut-tree (the same functions can live in one, but the tree never changes shape), sqrt-decomposition with virtual-tree (compressing the tree per block of queries fits the limits but is a detour), matrix-exponentiation (no matrix power), subtree-dp (tree-dp already covers it), dynamic-programming (the taxonomy adds it from tree-dp)."
+  },
+  "skeptic_check": "Derived the same recurrence and function composition independently. My program uses a different structure (one global balanced tree over all heavy chains, O(log n) per update). Both programs give the 11 sample answers. Against a literal breadth-first search over ornament vectors (operations exactly as stated, floor at zero included) on 250 random tests with n <= 6 and values up to 3: 887 answers, both programs all correct. Mine against the proposer's on 12000 tests with n, q <= 200 and values up to 10^9: 1208850 answers, 0 differences. Six tree shapes from a path to a random recursive tree with n = q = 200000 agree, and the proposer's program needs at most 0.10 s."
+}

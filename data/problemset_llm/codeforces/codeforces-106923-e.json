@@ -1,0 +1,33 @@
+{
+  "id": "codeforces-106923-e",
+  "title": "Distinct Subarray",
+  "slug": "106923-e-distinct-subarray",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106923/problem/E",
+  "source_topic": "ICPC / Kanpur Regional 2026",
+  "source_tags": [],
+  "statement": "Given an array (n up to 2*10^5), let f map each index to the length of the longest subarray of distinct elements containing it. For every prefix the task is to find the minimum unit decrements that turn it into some f(a). Each index should keep the longest window containing it whose minimum is at least the window length: two pointers plus a monotonic stack for suffix max updates.",
+  "tags": [
+    "array",
+    "data-structure",
+    "two-pointers",
+    "sliding-window"
+  ],
+  "patterns": [
+    "two-pointers",
+    "monotonic-stack",
+    "sliding-window",
+    "segment-tree"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "two-pointers": 0.8,
+      "monotonic-stack": 0.8,
+      "sliding-window": 0.65,
+      "segment-tree": 0.5
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-106923-b",
+  "title": "Card Duel",
+  "source_url": "https://codeforces.com/gym/106923/problem/B",
+  "solution": "A played card stays in hand and a smaller or pointwise weaker hand is never better, so both players always play their strongest remaining card x and discard the opponent's x strongest cards. Sort both hands in descending order and keep i, j = cards already lost by Alice and Bob: Alice's turn does j += a[i] (she wins if j >= m), Bob's turn does i += b[j] (he wins if i >= n). Every turn removes at least one card, so one duel is simulated in O(n + m). Upgrades: each of Alice's cards is played at most once, because the card just played is the first one Bob discards, so D upgrades spread in any way add at most D to the total she discards. Putting all D on her strongest card, always played first, adds the full D at once, so by induction j is never smaller and i never larger than with any other spread. So the only question is the smallest D, and winning is monotone in D with D = m always enough. Binary search D and simulate each duel: O((n + m) log(n + m)) including the sort.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution passes the 3 sample cases. Brute force = exact game solver over every discard subset (including zero discards and cycles) plus every distribution of upgrades: all 3907 sorted inputs with n, m <= 4 and 700 random inputs up to 5 x 7, 0 mismatches. A second O(n + m) backward two-pointer solution agrees on 10000 random cases up to 60 x 60 and on 6 large tests. Worst case n = m = 2*10^5 runs in about 0.02 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "binary-search-answer",
+      "greedy",
+      "simulation",
+      "game-theory"
+    ],
+    "tags": [
+      "game-theory",
+      "greedy",
+      "binary-search",
+      "sorting"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "binary-search-answer",
+      "greedy",
+      "simulation",
+      "game-theory"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "binary-search-answer: the minimum upgrade count is found by testing a count D, and the test itself (play out the whole optimal duel with D added to the top card) is the substance of the solution, not a trivial check. greedy: two dominance arguments, strongest-versus-strongest play and all upgrades on the strongest card. simulation: the duel is played out turn by turn on two sorted arrays. game-theory: two-player optimal play, resolved by dominance; no Grundy or game DP, so game-dp and grundy-numbers are rejected. Rejected sorting: only prepares the hands. Rejected two-pointers: the main solution just advances two indices during the simulation. A linear alternative exists (for i from n-1 down, least number of Bob's lost cards from which Alice still wins, with one monotone pointer) and I verified it, but it is not the solution people would normally write, so I did not label it.",
+    "skeptic": "Both dominance claims hold (strongest card against strongest cards; all upgrades on the strongest card), confirmed by the exhaustive solver. binary-search-answer is one of the legitimate uses: the test plays out the whole duel, and binary search plus simulation is what people would write. The linear alternative (fewest of Bob's cards that must be gone, one monotone pointer) also works, but it is a refinement nobody needs, so I did not add two-pointers or dynamic-programming. sorting stays a tag only."
+  },
+  "skeptic_check": "Own literal game solver (any card, any discard subset including the empty one, passing cycles resolved by fixpoint, every distribution of upgrades): all 3907 sorted inputs with n, m <= 4 plus 900 random up to 5 x 6, 0 mismatches against the proposer's program and my own O(n+m) solution. None of the 47376 positions solved is a draw. A naive play-out with a linear scan over the upgrade count agrees on 6000 random cases up to 40 x 40. Winning was monotone in the upgrade count in all 1500 cases checked. 3 sample cases pass. n = m = 2*10^5 runs in about 0.02 s."
+}

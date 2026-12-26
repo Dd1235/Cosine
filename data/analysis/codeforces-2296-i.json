@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-2296-i",
+  "title": "Ice Skating",
+  "source_url": "https://codeforces.com/contest/2296/problem/I",
+  "solution": "A square without X consists of flat cells only, so one right/down path can finish it iff its snow cells form a chain: no snow cell lies strictly below and strictly left of another. This property passes to sub-squares. DP: f(r,c) is the largest good side with bottom-right corner (r,c); it is at most 1 + the minimum of the left, upper and upper-left values. For such a side k those three smaller squares are good, so a bad pair must join bottom row and top row, left and right column, or bottom row and right column. Each test is O(1) with nearest-snow tables in four directions. Decrease k until all pass; k grows by at most 1 along a diagonal, so the total is O(nm) for 16*10^6 cells. Another O(nm) solution moves two pointers over the top and bottom row: a fixed row band is scanned column by column, and the run of columns restarts at an X or when the lowest snow cell of the previous non-empty column is below the highest one of the new column. The same scan inside a binary search on the side gives O(nm log min(n,m)).",
+  "solution_check": {
+    "verified": true,
+    "how": "Four C++ solutions (corner DP, two pointers over rows, binary search on the side, diagonal two pointers with 2D prefix sums) pass the 4 samples. Compared with a literal brute force that tries every right/down path: all 559,380 grids up to 3 x 4 and 60,000 random grids up to 6 x 6, 0 mismatches. Compared with a direct pair test on 20,000 random grids up to 14 x 14, 0 mismatches. On six kinds of 4000 x 4000 grids they need at most 0.15, 0.08, 0.20 and 0.29 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "grid-dp",
+      "two-pointers",
+      "binary-search-answer"
+    ],
+    "tags": [
+      "dynamic-programming",
+      "matrix",
+      "array",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "grid-dp",
+      "two-pointers",
+      "binary-search-answer"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "grid-dp: maximal-square style DP over the bottom-right corner, with an O(1) border test; complete O(nm) solution.\ntwo-pointers: top and bottom row only move forward because a good square contains good smaller ones; also the diagonal window view, both verified.\nbinary-search-answer: a separate natural solution where the linear feasibility scan for a fixed side is the real work (judge tag binary search agrees); lower confidence because the direct O(nm) solutions do without it.\nRejected prefix-sum: 2D prefix sums can replace the nearest-snow tables, but they are only a lookup.\nRejected longest-increasing-subsequence: the snow cells must form a chain, but no longest chain is computed.\nRejected sliding-window: same movement as two-pointers, kept under one name.\nRejected grid-traversal and bfs: no search over the grid is needed, any chain inside a clear square can be joined by a path.\nNo instructions addressed to an AI in the statement.",
+    "skeptic": "Nothing wrong found. binary-search-answer was the label to question and it is earned here: my own first solution was that one, the check for a fixed side (each window's non-empty rows must step right as they go down) is the whole difficulty, O(nm log) passes with a factor of ten to spare, and the judge tag agrees. It stays last because the DP and the two-pointer solutions do without it. grid-dp and two-pointers are two separate complete O(nm) solutions. Considered and not added: prefix-sum (2D sums can answer the 'any snow in this strip' test on a diagonal window, but only as a lookup that nearest-snow tables replace), sliding-window (the same movement as two-pointers), longest-increasing-subsequence (snow must form a chain, but no longest chain is computed), monotonic-stack (the usual largest-rectangle tool does not apply, since the bad pairs are not a per-column height condition). Summary checked: 70 words, accurate, names the 4000 x 4000 limit and the reduction."
+  },
+  "skeptic_check": "Derived first: inside a square with no X the path covers all snow exactly when no snow cell is strictly below-left of another, which sub-squares inherit; the three border cases of their DP are the only ones left once the left, upper and upper-left squares of side k-1 are good. My own solution (binary search on the side, every column window walked row by row, comparing only consecutive non-empty rows) and my own brute force (for every square, a DP finds the most of its snow cells one right/down path over the whole grid can visit) pass 4/4 samples. The brute force, mine and their four programs agree on 120,000 random grids up to 7x7 and 6,000 up to 13x13, half of them with a planted staircase of snow. On seven kinds of 4000x4000 grids all five programs give the same side, each in at most 0.28 s against 3 s."
+}

@@ -1,0 +1,42 @@
+{
+  "id": "codeforces-2295-f",
+  "title": "Monkey Jumps",
+  "source_url": "https://codeforces.com/contest/2295/problem/F",
+  "solution": "All moves cost 1, so the distances come from a BFS starting at S; the problem is that the number of two-step jumps u -> v -> k can be the sum of deg(v)^2, about 4*10^10 for a star. For a fixed u and springboard v with h_v <= h_u, the condition is h_k <= 2h_u - h_v. If the neighbors of v are sorted by height, the allowed k form a prefix of that list. BFS assigns distances in non-decreasing order, so once a prefix of v's list has been visited, scanning it again can never improve anything. Keep one pointer per v: when u is popped, for each neighbor v with h_v <= h_u visit v itself, then advance v's pointer while the next neighbor's height is at most 2h_u - h_v, giving every unvisited vertex distance d_u + 1. Each ordered pair (u, v) is examined once and each pointer moves at most deg(v) steps, so BFS is O(n + m) and sorting is O(m log m). An equivalent version adds one helper node per slot of the sorted lists, linked by zero-cost edges to the previous slot, and runs 0-1 BFS.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++ versions (BFS with forward-only pointers; helper-node graph with 0-1 BFS) match both sample files (6 cases). Both agree with a brute force that lists every legal jump pair and runs plain BFS on 40200 random graphs (n up to 45, distances up to 9). Star, hub, clique, path and many-small-tests inputs at the limits ran in at most 0.02 s and 0.09 s, with identical output."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "bfs",
+      "shortest-path",
+      "two-pointers",
+      "graph-modeling"
+    ],
+    "tags": [
+      "graph",
+      "shortest-path",
+      "bfs"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "bfs",
+      "shortest-path",
+      "two-pointers",
+      "graph-modeling"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "bfs: every jump costs 1, and BFS order is what makes it safe to never rescan a visited prefix.\nshortest-path: the output is single-source minimum jump counts.\ntwo-pointers: a monotone pointer over each height-sorted neighbor list turns a sum of squared degrees into O(m); in the helper-node version the limit 2h_u - h_v and the prefix end grow together as u moves along the same sorted list.\ngraph-modeling: the other full solution, which I implemented and tested, replaces the implicit two-step edges with chains of helper nodes.\nRejected zero-one-bfs and dijkstra: they only appear as the search run on the helper-node graph; every jump costs 1, so plain BFS solves the problem directly.\nRejected binary-search (judge tag): it can locate the prefix end but is replaceable scaffolding.\nRejected sorting: preparation of the lists.\nRejected dfs and brute-force (judge tags): DFS does not give minimum jump counts, and enumerating all two-step jumps is too slow.",
+    "skeptic": "Nothing wrong found. two-pointers was the label to question. It is earned: the forward-only pointer over each sorted list is what turns the sum of squared degrees into O(m), and in the helper-node version the limit 2h_u - h_v and the prefix end really do advance together. Considered and not added: zero-one-bfs (it is only the search run on the helper-node graph, and plain BFS solves the problem; it would be the next label to add if you want that alternative covered), dijkstra, binary-search (one of two ways to find the prefix end), sorting (prepares the lists). 'Scanning each edge once' in the summary is slightly loose, since an edge sits in two lists and each list entry is consumed once, but the linear bound it conveys is right, so I left it. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived independently. My own version (Dijkstra with one helper node per slot of each height-sorted list, slot found by binary search) and a literal brute force that lists every legal jump from the two rules agree with both proposed programs on 80,000 random graphs (n up to 40, distances up to 11) and on 10^4 tests with n = m = 20. Both sample files pass (6 cases). Star, dense, complete bipartite, path and 20-hub inputs at the limits give identical output, with the proposed BFS at 0.02 s or less."
+}

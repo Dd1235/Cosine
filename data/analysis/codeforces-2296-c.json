@@ -1,0 +1,46 @@
+{
+  "id": "codeforces-2296-c",
+  "title": "Cactus Oracle",
+  "source_url": "https://codeforces.com/contest/2296/problem/C",
+  "solution": "Adding a pair (u,v) closes a cycle along the tree path u-v, so the answer is 1 exactly when the tree paths of all listed pairs are pairwise edge-disjoint. solve(C), with C a connected vertex set: pick three random vertices a, b, c of C and scan C for their median, the only x for which (x,a), (x,b), (x,c) are disjoint. With probability at least 1/2 every branch of x keeps at most 5/6 of C, so x acts as a centroid. Then split C into the branches of x. Keep saved lists L_j = {(x,r_1),...,(x,r_j)} with one representative per branch. L_j + (x,u) fails exactly when u lies in one of the first j branches, so a binary search over saved prefixes finds the branch of u, and u opens a new branch if the full list still passes. Recurse on every branch together with x; two remaining vertices are an edge. Expected depth is O(log n), and a level costs O(1 + log(branches)) queries per vertex, so at most O(n log^2 n) expected queries. Measured maximum for n = 2000: 56452 of the allowed 200000.",
+  "solution_check": {
+    "verified": true,
+    "how": "Cactus = edge-disjoint paths was confirmed by enumerating simple cycles on 30000 random graphs. The C++ solver recovered the tree against a simulated judge on all 18247 labelled trees with 3..7 vertices (2 seeds each) and in 3990 runs at n = 2000 over 52 tree shapes (paths, stars, spiders, caterpillars, k-ary, random): max 56452 queries, sum of k about 9*10^4 of 5*10^6. Over real pipes, a separate Python interactor that enforces all limits accepted both sample trees, 300 random trees and 3 trees with n = 2000."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "interactive",
+      "divide-and-conquer",
+      "randomized-algorithm",
+      "binary-search",
+      "centroid-decomposition"
+    ],
+    "tags": [
+      "interactive",
+      "tree",
+      "graph",
+      "divide-and-conquer",
+      "randomized-algorithm"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "interactive",
+      "divide-and-conquer",
+      "randomized-algorithm",
+      "binary-search",
+      "centroid-decomposition"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "interactive: the tree is only visible through cactus queries, and the query budget is the whole difficulty.\ndivide-and-conquer: split the hidden tree at one vertex and recurse on its branches.\nrandomized-algorithm: the median of three random vertices is a balanced splitter with constant probability; no vertex degrees or sizes are known beforehand.\nbinary-search: finds a vertex's branch over saved prefix lists, which is what the 'extend a previous query' feature is for; replacing it by a linear scan needed far more than 200000 queries on trees with many short branches.\ncentroid-decomposition: same recursion, but the splitter is an approximate centroid found by sampling, hence 0.5.\nRejected tree-centroid: no exact centroid is computed.\nRejected binary-search-answer: the search is over branches, not over an answer value.\nRejected constructive-algorithm: the tree is identified, not designed.\nRejected bridges and cycle-detection: the cactus test is done by the judge; for the solver it is only a path-disjointness test.\nNo instructions addressed to an AI in the statement.",
+    "skeptic": "Nothing wrong found. Proof of the 1/2 claim: root at a true centroid; a bad median lies in a subtree with t < 1/6 of the vertices that holds two of the three samples, and the sum of 3t^2 - 2t^3 over disjoint such subtrees is at most 4/9. When x is itself one of a, b, c the pair (x,x) is skipped, which the text leaves unsaid but the code does; k stays within n-1 even for n = 3. centroid-decomposition was the label to question: my solver shows it is not needed, but here splitting at a balanced vertex and recursing on its branches is the whole plan, so 0.5 is fair. interactive, divide-and-conquer, randomized-algorithm and binary-search are common to both solutions, and the statement's 'not adaptive' remark supports randomization. Considered and not added: constructive-algorithm (the tree is identified, not built), tree-centroid (no exact centroid), tin-tout-ancestor-check (only my variant tests ancestors, by query)."
+  },
+  "skeptic_check": "Their program over real pipes against my interactor, which decides 'cactus' by splitting the multigraph into blocks (no tree paths used) and enforces p, k <= n-1, the query limit and the sum of k: all 144 labelled trees with 3..5 vertices, 300 random trees with 6..30 vertices and both sample trees recovered. Against my in-memory judge: 2,880 runs at n = 2000 over 48 shapes, 0 wrong, worst 52,584 queries. Re-running the proposer's stress gives a worst case of 56,151, so the quoted 56,452 is credible. Balance claim: lowest observed chance of a good median 0.655, and it is provably at least 5/9. A different solver of mine (random root path sorted by ancestor tests, the rest hung on it by binary search over saved lists, no median or centroid) also recovers every tree, worst 88,564 queries."
+}

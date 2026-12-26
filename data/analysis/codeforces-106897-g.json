@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-106897-g",
+  "title": "Palindromic Substrings",
+  "source_url": "https://codeforces.com/gym/106897/problem/G",
+  "solution": "A palindromic substring s[l..r] has s_l = s_r, so f(s) is at most the number of pairs l <= r with equal letters. That number is a(a+1)/2 + b(b+1)/2 for every string, and 0^a 1^b reaches it, so it is the maximum. Equality holds exactly when every substring with equal end letters is a palindrome. Split s into runs. If run i has length at least 2 and run i+2 exists, the substring from the second-to-last letter of run i to the first letter of run i+2 reads x x y..y x, which is not a palindrome; the mirrored argument covers run i+2. So with three runs the outer two have length 1 (x y^r x), and with four or more runs all have length 1 (alternating). All of these do satisfy the condition. The count is therefore 2 (the two block strings), plus 1 if a = 2, plus 1 if b = 2 (form x y^r x), plus 2 if a = b >= 2, plus 1 if |a-b| = 1 and a+b >= 5 (alternating). It never exceeds 6, so the modulus never matters. O(1) per test, and the maximum, about 10^18, fits in 64 bits.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 closed form passes all 5 sample cases. Exhaustive check: enumerated every binary string of length 2..25 (about 67 million), counted palindromic substrings directly, and both the maximum and the count match for all 300 pairs (a, b). The equality characterisation was checked separately up to length 160 by growing, letter by letter, exactly the strings in which every substring with equal ends is a palindrome: 12720 pairs (a, b), 0 mismatches. 10^4 queries with a, b up to 10^9 run in 0.004 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "palindrome",
+      "combinatorics",
+      "counting"
+    ],
+    "tags": [
+      "string",
+      "math",
+      "combinatorics"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "palindrome",
+      "combinatorics",
+      "counting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "palindrome: the whole solution is a structural fact about palindromic substrings (equal end letters, and which strings make every such substring a palindrome). combinatorics: closed-form extremal bound C(a+1,2) + C(b+1,2) plus counting the extremal strings by cases. counting: the bound is a count of equal-letter index pairs; weakest of the three. Rejected modular-arithmetic: the count is at most 6, so the modulus 998244353 is a red herring. Rejected manacher, palindrome-dp and string hashing: no string is given and lengths reach 2*10^9, so no palindrome algorithm runs. Rejected constructive-algorithm: no string has to be printed. Rejected brute-force: small cases reveal the pattern, but the accepted solution is a formula. No instructions addressed to an AI were found in the statement.",
+    "skeptic": "No defects found. The proof step was checked: a run of length >=2 with a later run of the same letter gives x x y..y x, which is not a palindrome, so three runs force outer runs of 1 and four or more runs force alternation; every such string does meet the bound. counting is the weakest label but earned, since the bound is a count of equal-letter pairs and half of the answer is a count of extremal strings."
+  },
+  "skeptic_check": "Derived independently before reading the proposal and reached the same bound, the same run-structure argument and the same formula. Checked against my own exhaustive enumeration of every binary string of length 2..20 (palindromes counted by centre expansion): all 190 pairs (a,b) match on both the maximum and the count. Longer lengths checked by extending strings that meet the bound one letter at a time and recounting palindromes from scratch: 1,770 pairs with a+b up to 60, 0 mismatches for my code and for the proposer's. The two programs also agree on 10,000 queries up to 10^9 including (10^9,10^9), (10^9,10^9-1) and (2,10^9); the maximum there is about 10^18 and fits in signed 64 bits. O(1) per test."
+}

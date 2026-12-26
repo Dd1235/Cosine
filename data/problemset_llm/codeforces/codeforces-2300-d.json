@@ -1,0 +1,35 @@
+{
+  "id": "codeforces-2300-d",
+  "title": "As for Me, I Like Myself Very Much",
+  "slug": "2300-d-as-for-me-i-like-myself-very-much",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2300/problem/D",
+  "source_topic": "Codeforces / Contest 2300",
+  "source_tags": [
+    "combinatorics",
+    "math",
+    "sortings"
+  ],
+  "statement": "Given m up to 2*10^9 and a non-decreasing array b of length n up to 10^5, count initial arrays with values in 1..m that can become b, modulo 998244353, when an operation swaps adjacent a_i > a_{i+1} and lowers the larger by one. This is a bubble sort, so arrays match permutations through their inversion table, and the answer is the product of min(j, m - b_j + 1).",
+  "tags": [
+    "combinatorics",
+    "math",
+    "array",
+    "sorting"
+  ],
+  "patterns": [
+    "combinatorics",
+    "permutation-counting",
+    "inversion-count"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "combinatorics": 0.92,
+      "permutation-counting": 0.85,
+      "inversion-count": 0.6
+    }
+  }
+}

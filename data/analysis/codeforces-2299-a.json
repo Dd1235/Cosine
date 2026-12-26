@@ -1,0 +1,37 @@
+{
+  "id": "codeforces-2299-a",
+  "title": "Messy Candles",
+  "source_url": "https://codeforces.com/contest/2299/problem/A",
+  "solution": "Reversing an aligned block of length 2^k and then reversing each of its halves swaps the two halves and keeps their inner order; conversely, a block reversal is a swap of the halves plus a reversal of each half. So the moves generate exactly the swaps of sibling subtrees in the perfect binary tree over positions, and the permutation is sortable iff every aligned block of 2^k positions holds 2^k consecutive values. Check it by divide and conquer: recurse into both halves, combine min and max, and require max - min + 1 = block length at every node. The same test can run bottom-up: with 0-indexed values, each adjacent pair must differ only in the lowest bit; replace the pair by value / 2 and repeat n times. Another equivalent form is a merge sort whose merge step may only swap the two halves, followed by a check that the result is sorted. The check is O(2^n) per test (O(n * 2^n) for the merge-sort form), with the sum of 2^n at most 2^20.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ bottom-up check and a separate C++ top-down min/max recursion (which also runs the swap-only merge sort and asserts agreement) reproduce the sample. Compared with a literal BFS over the allowed aligned reversals: all permutations for n=1,2,3 (2 + 24 + 40320, of which 2, 8 and 128 are sortable) and 97,768 permutations for n=4 (all 32,768 reachable ones, 60,000 near misses, 5,000 random): 0 mismatches. Sizes 2^20 and 10^4 tests of 2^6 run in at most 0.06 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "divide-and-conquer"
+    ],
+    "tags": [
+      "array",
+      "divide-and-conquer",
+      "sorting",
+      "tree"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "divide-and-conquer"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "divide-and-conquer: the solution is the halving recursion over aligned blocks (min/max combine, or merge sort with swap-only merges). Rejected segment-tree (the judge tag says data structures): the block tree is built once and never queried or updated, a plain recursion does it. Rejected bit-manipulation: the pair test a xor 1 and the shift are only a compact way to write the bottom-up check. Rejected greedy and simulation: no choice is made, the group of moves is characterised and tested. Rejected tree-isomorphism: positions and values are labelled, it is a direct per-node check. Rejected constructive-algorithm: only yes/no is asked.",
+    "skeptic": "No defects found. The generation claim holds in both directions (a block reversal is a swap of halves plus a reversal of each half; for k = 1 the halves are single candles), and 'every aligned block holds consecutive values' is equivalent to 'holds an aligned block of values' because the two halves of 1..2^n are forced to be the lower and upper half at each level. divide-and-conquer is the only label the solution earns. Considered and not added: sorting (the swap-only merge sort is the same recursion and never sorts a general input; it stays a tag), segment-tree (judge tag says data structures, but the block tree is never queried or updated), bit-manipulation (value >> k is only compact notation for the block index), tree-isomorphism (leaves are labelled, so it is a direct per-node check)."
+  },
+  "skeptic_check": "Derived it independently as a prefix test: with 0-indexed values, for every k the two halves of each aligned block of size 2^k must agree on value >> k. My C++ version and both proposed programs were compared with a literal BFS over the allowed reversals starting from the sorted order: all 40,346 permutations for n = 1, 2, 3 (reachable: 2, 8, 128) and 92,768 permutations for n = 4 (all 32,768 = 2^15 reachable ones plus 60,000 near misses made by 1 or 2 swaps, 35,667 yes in total): 0 mismatches. Sample matches. n = 20 (one sortable, one near miss) and 10^4 tests of n = 6 run in at most 0.06 s."
+}

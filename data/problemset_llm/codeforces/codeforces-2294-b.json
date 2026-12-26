@@ -1,0 +1,28 @@
+{
+  "id": "codeforces-2294-b",
+  "title": "Koshary II",
+  "slug": "2294-b-koshary-ii",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2294/problem/B",
+  "source_topic": "Codeforces / Contest 2294",
+  "source_tags": [
+    "constructive algorithms",
+    "math"
+  ],
+  "statement": "Given a target x and a number of jumps k (both up to 10^9), decide whether exactly k jumps of length 1, 2 or 3, with no two consecutive jumps of equal length, can sum to x. Alternating 1,2 gives the minimum sum, alternating 3,2 gives the maximum, and grouping jumps into pairs constructs every sum in between, so an O(1) range check decides it.",
+  "tags": [
+    "math",
+    "constructive-algorithm"
+  ],
+  "patterns": [
+    "constructive-algorithm"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "constructive-algorithm": 0.75
+    }
+  }
+}

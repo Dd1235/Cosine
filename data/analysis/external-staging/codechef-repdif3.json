@@ -1,0 +1,29 @@
+{
+ "id": "codechef-repdif3",
+ "platform": "codechef",
+ "title": "Game of Three",
+ "slug": "repdif3",
+ "source_url": "https://www.codechef.com/problems/REPDIF3",
+ "source_topic": "ICPC / Chennai Regional 2025",
+ "source_text": "Alice and Bob are playing a game with **three** positive integers $a_1$, $a_2$, and $a_3$. The players take turns, with Alice moving first. On their turn, the current player can perform the following operation: - Choose two distinct indices $i$ and $j$ ($i \\ne j$) such that both $a_i > 0$ and $a_j > 0$. - Calculate $d = |a_i - a_j|$. Here $|x|$ denotes the absolute value of $x$. For example, $|1| = 1, |-2| = 2, |0| = 0$. - Set both $a_i = d$ and $a_j = d$. The game ends when a player cannot perform an operation. This happens when there are fewer than two positive integers among $[a_1, a_2, a_3]$. The player who first cannot perform an operation **wins** the game. In other words, the **last** player to make a valid move loses. Determine whether Alice has a winning strategy. Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists of a single line of input, containing three space-separated integers $a_1, a_2$ and $a_3$. Output For each test case, output $\\texttt{Yes}$ if Alice has a winning strategy, and $\\texttt{No}$ otherwise. You can output the answer in any case (upper or lower). For example, the strings $\\texttt{yEs}$, $\\texttt{yes}$, $\\texttt{Yes}$, and $\\texttt{YES}$ will be recognized as positive responses. Constraints - $1 \\leq t \\leq 10^5$ - $1 \\leq a_1, a_2, a_3 \\leq 10^9$ Sample Input 6 1 1 1 1 2 2 1 2 3 8 5 3 2 3 5 1 2 10 Sample Output No No Yes Yes Yes No **Test case $1$:** Alice is forced to choose two ones on her move. So, on Bob's turn the values will always be $[0, 0, 1]$, and he cannot make a move - thus Bob always wins. **Test case $3$:** Alice has a winning strategy as follows: - On her first move, she chooses $i = 1$ and $j = 3$. This does the following: - $d = |a_1 - a_3| = 2$ is the difference. - Set $a_1 = a_3 = 2$. - The values are now $[2, 2, 2]$. - Bob now has to play with $[2, 2, 2]$. No matter what he does, the set of values after his move will be $[0, 0, 2]$, so Alice cannot make a move and wins.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "29-12-2025",
+ "problem_author": "nishank_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCCHNRP25",
+  "position": 4,
+  "problem_code": "REPDIF3",
+  "replay_solves": {
+   "successful": 17,
+   "total": 107,
+   "accuracy": 15.89,
+   "replay_only": true
+  }
+ }
+}

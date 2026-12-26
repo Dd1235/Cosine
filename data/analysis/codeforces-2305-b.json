@@ -1,0 +1,45 @@
+{
+  "id": "codeforces-2305-b",
+  "title": "Stable Wall",
+  "source_url": "https://codeforces.com/contest/2305/problem/B",
+  "solution": "Treat each layer as the set of columns that hold a brick. The wall is stable exactly when every layer is a subset of the layer directly below it, so from top to bottom the layers must form a chain under inclusion. A subset never has more bricks than its superset, so in any valid order the brick counts do not decrease from top to bottom, and neighbouring layers with equal counts must be identical. So if a valid order exists, any order sorted by brick count builds the same wall, whatever the tie-breaking. This leaves one order to test: sort the layers by brick count and check, for each adjacent pair, that every brick of the smaller layer has a brick in the same column of the larger one. If a check fails, no order works. The cost is O(n*m + n log n) per test, about 2*10^5 cell checks in total. Checking that all pairs of layers are comparable by inclusion, in O(n^2 * m), is also correct and fits the limits.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 (g++ -O2) passes all 7 sample cases. Compared with a brute force that tries every stacking order and checks the wall cell by cell: all 5050 inputs with n <= 4 and m <= 3 (exhaustive, 1590 YES) and 12000 random inputs with n, m <= 6, half of them shuffled nested layers with or without one flipped cell (8128 YES), 0 mismatches. The pairwise-inclusion variant gives the same answers on all of them. Worst cases (20 tests of 100x100, and 10^4 tests of 20x1) run in under 0.1 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "sorting",
+      "greedy"
+    ],
+    "tags": [
+      "string",
+      "sorting",
+      "greedy",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "sorting"
+    ],
+    "rejected_patterns": [
+      {
+        "pattern": "greedy",
+        "reason": "Filler: nothing is chosen or optimised. A layer cannot have more bricks than the layer below it, so sorting by brick count leaves one candidate wall, and the program only verifies it. Every stackable set of layers with n <= 5, m <= 3 has exactly one valid wall. The solution text describes no greedy step, and the proposer rated the label 0.55."
+      }
+    ],
+    "added_patterns": [],
+    "rejected_tags": [
+      "greedy"
+    ]
+  },
+  "notes": {
+    "solver": "sorting: ordering the layers by brick count is the key idea, because it leaves a single order to verify.\ngreedy: the layer with the most bricks is forced to the bottom, then the next one, with no need to try other orders.\nRejected brute-force (judge tag): trying all orders is impossible for n = 100; testing all pairs for inclusion is valid but it is a plain O(n^2 * m) check, not a search.\nRejected bit-manipulation (judge tag bitmasks): a bitset can hold a layer for the subset test, but a cell-by-cell comparison costs the same, so it is an implementation detail.\nRejected bitmask-dp and state-compression: there is no DP over subsets and n, m go up to 100.\nStatement contained nothing addressed to an AI.",
+    "skeptic": "The solution, its claims and the summary are correct; only the label greedy (and the tag greedy) is dropped. Retrieval was checked with the repo's BM25 in memory: without greedy the problem stays first for 'stack layers of bricks' and moves up slightly for 'sort by popcount subset check' and 'sort rows by number of ones and check subset'. Considered and not added: brute-force (judge tag; comparing all pairs of layers in O(n^2 * m), about 2*10^7 steps, is also accepted, but it checks a property and does not search candidates, and trying all orders is hopeless at n = 100), bit-manipulation (judge tag bitmasks; the subset test can be an AND of bitsets at the same cost, which is an implementation detail). Statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Own sort-and-check, own all-pairs inclusion check (no sorting) and a rebuild of the wall from column heights, against trying every stacking order: all 5,050 walls with n <= 4, m <= 3 (1,590 YES) and 40,000 random walls with n, m <= 7 (26,003 YES), 0 mismatches. All 7 sample cases pass. The proposer's program matches mine on 30,000 more random cases and on two full-size inputs (20 tests of 100 x 100, and 10^4 small tests), under 0.1 s. Separate count for the greedy question: of the 1,431 multisets of layers with n <= 5, m <= 3, 550 can be stacked and each of them has exactly one valid wall."
+}

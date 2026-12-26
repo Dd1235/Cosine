@@ -1,0 +1,24 @@
+{
+ "id": "kattis-nevertellmetheodds",
+ "platform": "kattis",
+ "title": "Never Tell Me the Odds!",
+ "slug": "nevertellmetheodds",
+ "source_url": "https://open.kattis.com/problems/nevertellmetheodds",
+ "source_topic": "ICPC / 2026 North America Mid-Central Regional",
+ "source_text": "The Millennium Falcon is traveling across the galaxy, tasked with delivering supplies to the Rebel base while evading the Empire’s powerful Death Star. There are $N$ planets in the galaxy, connected by $N-1$ bidirectional hyperspace tunnels so that there is exactly one route between every pair of planets. Planet $M$ is the Falcon’s starting location, planet $R$ is the Rebel base, and planet $D$ is the Death Star. These three planets are distinct. Unfortunately, the Falcon’s navigation computer is broken! Whenever the Falcon is at a planet other than $R$ or $D$ , the computer chooses one of the tunnels incident to the Falcon’s current planet uniformly at random, and the Falcon travels through it. If the Falcon reaches $R$ , the journey immediately ends in success; if it reaches $D$ , the journey immediately ends in failure. Compute the probability that the Falcon reaches $R$ before it reaches $D$ . Input The first line contains an integer $N$ ( $3 \\leq N \\leq 2\\cdot 10^5$ ), the number of planets. The second line contains three pairwise distinct integers $M$ , $R$ , and $D$ ( $1 \\leq M,R,D \\leq N$ ): the starting planet, the Rebel base, and the Death Star. Each of the next $N-1$ lines contains two distinct integers $a$ and $b$ ( $1 \\leq a,b \\leq N$ ), denoting a bidirectional tunnel between planets $a$ and $b$ . Output Output the probability that the Falcon reaches $R$ before it reaches $D$ . Your answer must have an absolute or relative error of at most $10^{-9}$ . Sample Explanation In the first sample, the probability that the Falcon reaches $R$ before $D$ is $2/3$ . In the third sample, the probability that the Falcon reaches $R$ before $D$ is again $2/3$ . Sample Input 1 Sample Output 1 5 1 2 5 1 2 1 3 3 4 3 5 0.666666666666667 Sample Input 2 Sample Output 2 4 2 4 3 1 2 2 3 3 4 0.000000000000000 Sample Input 3 Sample Output 3 5 5 1 4 1 2 2 3 3 4 2 5 0.666666666666667",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 3.9,
+  "label": "medium",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:18:05+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC North America Mid-Central Regional",
+  "position": 3,
+  "full_solves": 26
+ }
+}

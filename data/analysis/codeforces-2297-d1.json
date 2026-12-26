@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2297-d1",
+  "title": "Add and Protect (easy version)",
+  "source_url": "https://codeforces.com/contest/2297/problem/D1",
+  "solution": "Let c_i be the number of times index i is chosen and T the sum of all c_i. The final value is b_i = a_i + T - c_i (mod m). Summing over i gives sum b = sum a + (n-1)T (mod m), so with g = gcd(n-1, m) the sum modulo g never changes. Conversely, take any target array b with values in [0, m-1] and sum b = sum a (mod g). The congruence (n-1)T = sum b - sum a (mod m) is then solvable, and the counts c_i = a_i + T - b_i (mod m) add up to T modulo m, so b is reachable. The task becomes: the largest sum of n values in [0, m-1] with a given residue modulo g. Start from all values m-1, total U = n(m-1), and lower one element by d = (U - sum a) mod g, which is possible because d <= g-1 <= m-1. The answer is U - ((U - sum a) mod g). For n = 1, gcd(0, m) = m gives a_1 as expected. Time is O(n + log m) per test, and values stay below 2*10^14.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ formula matches all 6 sample tests. Compared with a BFS over every array reachable by the literal operation: all 1,274 arrays with n <= 4 and m <= 5, plus 1,500 random arrays (n up to 9, m up to 60, 887 of them with gcd(n-1, m) > 1), no mismatch. Maximum inputs (n = 2*10^5 with m near 10^9, and 10^4 tests of n = 20) run in at most 0.02 s, limit 2 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "gcd",
+      "modular-arithmetic"
+    ],
+    "tags": [
+      "array",
+      "math",
+      "number-theory"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "gcd",
+      "modular-arithmetic"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "Limits are identical to D2. This version only asks for the maximum sum, so no counts are restored and its labels are narrower.\ngcd: the reachable sums are exactly one residue class modulo gcd(n-1, m) (Bezout).\nmodular-arithmetic: everything is derived from congruences modulo m.\nRejected modular-inverse, chinese-remainder-theorem and constructive-algorithm: only the solvability of the congruence is used here, it is never solved.\nRejected greedy: lowering one element from the all m-1 array is a one-line formula.\nRejected parity-argument: parity in the sample note is just the case gcd = 2.\nThe statement text contained nothing addressed to an AI.",
+    "skeptic": "Nothing wrong found. The limits are the same as in D2 (n up to 2*10^5, m up to 10^9); the difference is the output. Only the maximum sum is asked here, so the congruence is never solved, and modular-inverse, chinese-remainder-theorem and constructive-algorithm belong to D2 only. number-theory does not need to be listed because the taxonomy families add it from gcd and modular-arithmetic. Considered and left out: greedy (lowering one element of the all m-1 array is a one-line formula), parity-argument (just the case gcd = 2)."
+  },
+  "skeptic_check": "6 samples. My own BFS over every array reachable by the raw operation agrees with my formula and the proposed program on 3,104 exhaustive arrays (n <= 4 with m <= 6, n = 5 with m <= 3; 1,717 of them with gcd(n-1, m) > 1) and 4,000 random ones (n <= 10, m <= 40; 1,507 with gcd > 1). n = 2*10^5 with m = 10^9 and 10^4 tests of n = 20 each take 0.01 s."
+}

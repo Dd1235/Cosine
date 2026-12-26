@@ -1,0 +1,37 @@
+{
+  "id": "codeforces-2287-b",
+  "title": "Satori Komeiji and the Metro",
+  "slug": "2287-b-satori-komeiji-and-the-metro",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2287/problem/B",
+  "source_topic": "Codeforces / Contest 2287",
+  "source_tags": [
+    "binary search",
+    "greedy",
+    "two pointers"
+  ],
+  "statement": "Given stop times at n <= 10^5 stations in a line, choose the stops of two trains so that every pair of stations shares a train, minimizing the maximum travel time, where a trip costs the sum of stop times between its ends. One train must stop everywhere and the other skips a contiguous block, so the task becomes splitting the array into three contiguous parts maximizing the minimum sum.",
+  "tags": [
+    "array",
+    "two-pointers",
+    "binary-search",
+    "greedy"
+  ],
+  "patterns": [
+    "two-pointers",
+    "binary-search",
+    "prefix-sum",
+    "greedy"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "two-pointers": 0.85,
+      "binary-search": 0.65,
+      "prefix-sum": 0.55,
+      "greedy": 0.5
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-106923-m",
+  "title": "Visible Groups",
+  "source_url": "https://codeforces.com/gym/106923/problem/M",
+  "solution": "No four people i<j<k<l are pairwise visible: i seeing k needs p_j < p_k, while j seeing l needs p_k < p_j. So every group has size 1, 2 or 3, worth 0, 1 or 3. In a visible pair with shorter member x, the other is the previous greater or next greater element of x. A visible triple is exactly (previous greater, x, next greater) with x the shortest. Build the Cartesian tree (max at the root) with a monotonic stack. The subtree of x is the gap between its taller bounds L and R. Let f[x][a][b] be the best strength of groups whose shortest member lies in that subtree; a and b say whether L and R may still be used. At x, either lend x to the left child's subtree or to the right child's, or form {L,x} for +1, {x,R} for +1, or {L,x,R} for +3, adding the children's values with the matching availability flags. The left child has bounds (L,x) and the right child (x,R), so each group is counted once, at its shortest member. The answer is f[root][0][0]. Processing by increasing height avoids recursion. O(n) time and memory.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution compared with a brute force written straight from the statement (subset DP over all partitions into mutually visible groups of any size). Sample matches. All 46232 permutations with n 2..8 and 6000 random permutations with n 9..13 agree, and the largest mutually visible group seen was 3. n=200000 random, increasing, decreasing and valley-shaped (degenerate tree) inputs and t=10000 with n=20 each run in under 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "cartesian-tree",
+      "tree-dp",
+      "monotonic-stack"
+    ],
+    "tags": [
+      "array",
+      "dynamic-programming",
+      "tree"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "cartesian-tree",
+      "tree-dp",
+      "monotonic-stack"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "cartesian-tree: the visibility graph is the Cartesian tree plus its bounding ancestors, and the DP runs on its nodes. tree-dp: 4 states per node (are the left and right taller bounds still free), merged from two children. monotonic-stack: pairs and triples are exactly previous/next greater relations, and the stack builds the tree in O(n). Rejected greedy: four natural greedies (shortest-first or tallest-first, triangles-first or one pass) are all wrong on some permutation with n <= 7. Rejected interval-dp: n is 2*10^5, only n Cartesian intervals matter. Rejected divide-and-conquer: splitting at the maximum is the same Cartesian recursion, with no separate combine technique. Rejected bipartite-matching: groups may be triangles, and the tree structure makes a matching algorithm unnecessary. No text addressed to an AI in the statement.",
+    "skeptic": "Every claim in the solution text holds, including the four-person contradiction and counting each group once at its shortest member. I looked hard for a missing greedy label: nine natural orders for picking triangles (middle height up or down, right end, span length, middle position, bound heights, fewest conflicts), each followed by an optimal choice of pairs, are all wrong on some permutation with n <= 8, for example 3241657 gives 5 instead of 6 for shortest-first. So leaving greedy out is right, and so is leaving out interval-dp, divide-and-conquer and bipartite-matching. monotonic-stack is earned: pairs and triples are exactly previous/next greater relations. Summary is accurate and unchanged. No text addressed to an AI in the statement."
+  },
+  "skeptic_check": "Derived the same structure (groups of at most 3, triples = previous greater, x, next greater, DP on the Cartesian tree) before reading the proposal. My brute force is a partition search over the raw visibility graph with groups of any size; the proposer's program matches it on the sample, on all 409112 permutations with n 2 to 9 and on 3000 random permutations with n 10 to 16. A second program of mine, a left-to-right DP over the used/free bits of the decreasing stack that builds no Cartesian tree, agrees on 1500 inputs with n 30 to 400 (random, zigzag, nearly sorted). Random, increasing, decreasing, valley, peak and zigzag inputs with n = 200000 take at most 0.024 s; t = 10000 with n = 20 takes 0.01 s."
+}

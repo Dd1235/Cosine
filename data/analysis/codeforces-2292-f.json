@@ -1,0 +1,50 @@
+{
+  "id": "codeforces-2292-f",
+  "title": "Pink-Black",
+  "source_url": "https://codeforces.com/contest/2292/problem/F",
+  "solution": "Model the walk by states (vertex, color of the edge just used). An edge u-v of color c gives arcs (u, other color) -> (v, c) and (v, other color) -> (u, c). An alternating closed walk is exactly a directed cycle in this graph of 2n states and 2m arcs, so the task is to count the components whose states contain a directed cycle. Kahn's topological sort or a three-color DFS finds them. The same peeling works directly on the original graph: a vertex whose remaining edges all have one color cannot lie on an alternating closed walk, because the walk enters and leaves every vertex with different colors. Remove such vertices with a queue, updating the per-color degrees of neighbors. If anything survives, every surviving vertex still has both colors, so one can keep walking and always leave by the other color; some state repeats and closes a walk. Hence a component counts iff at least one of its vertices survives. Label the components with BFS or union-find and count those with a survivor. Total time O(n + m).",
+  "solution_check": {
+    "verified": true,
+    "how": "Three C++17 solutions (monochromatic-vertex peeling, Kahn on the state digraph, three-color DFS on the state digraph) and a brute force that enumerates edge sequences up to length 2n straight from the definition. All pass the 6 sample cases. Brute vs peeling and Kahn: all colored graphs with n<=4 without repeated same-color edges (4165 graphs) and 63000 random multigraphs with n 4..9: 0 mismatches; the DFS version matches brute on all 4096 graphs with n=4. All three agree on 18000 random graphs with n up to 60. n=m=100000 (path, star, cycle, random) runs in under 0.03 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "cycle-detection",
+      "topological-sort",
+      "graph-modeling",
+      "connected-components",
+      "dfs"
+    ],
+    "tags": [
+      "graph",
+      "dfs",
+      "topological-sort"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "cycle-detection",
+      "topological-sort",
+      "graph-modeling",
+      "layered-graph",
+      "connected-components",
+      "dfs"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [
+      {
+        "pattern": "layered-graph",
+        "reason": "The solution's first step replaces each vertex by two copies, one per last edge color, and runs a standard algorithm on the expanded graph. The taxonomy folds state-expanded-graph and state-augmentation into this label, so queries using those phrases are expanded with its words. In an in-memory BM25 index of the current corpus it moves the problem from rank 54 to 2 for 'state expanded graph', 57 to 4 for 'state augmentation' and 229 to 8 for 'layered graph'."
+      }
+    ],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "cycle-detection: the walk exists iff the (vertex, last color) digraph has a directed cycle. topological-sort: Kahn's queue peeling, on states or directly on vertices left with one color, is the shortest solution. graph-modeling: splitting each vertex by last edge color is the key step. connected-components: the answer is a count of components holding a cycle. dfs: a three-color DFS on the state graph was also implemented and verified. Rejected union-find (judge tag dsu): only one of several ways to name components, no DSU idea. Rejected layered-graph: accurate in a loose sense (two copies of each vertex) but in this corpus it means shortest paths over layers. Rejected strongly-connected-components: works but is heavier than needed. Rejected constructive-algorithm (judge tag): nothing is constructed, the output is one count. Rejected bipartite-graph and parity-argument: odd cycles joined by an alternating path also count, as sample 3 shows. No text addressed to an AI in the statement.",
+    "skeptic": "Only the label list changed; solution, summary and tags stand. The solver rejected layered-graph because the corpus uses it for shortest paths. That is mostly true (most of its 10 problems), but Conveyor Belts carries it for max flow and Longest V-Shaped Diagonal Segment for a DP, and the vertex split is the key step here. The cost is small: the problem also moves up for 'modified dijkstra', which aliases to the same label, but only to rank 31. Confidence is 0.5 because the peeling solution avoids the split. cycle-detection, topological-sort, graph-modeling and dfs are each earned by a working solution. connected-components is the closest to scaffolding, but the answer is literally a count of components, so it stays. Considered and not added: strongly-connected-components (my version uses it, but it is heavier than needed for finding a cycle), union-find (judge tag dsu; it only names components), bipartite-graph and parity-argument (odd cycles joined by an alternating path also count), constructive-algorithm (judge tag; nothing is built). The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived the (vertex, last edge color) state graph and the peeling view before reading the proposal. My program uses a third method (strongly connected components of size > 1 on the state graph). My brute force works from the definition with no length bound: it fixes a first edge and direction, follows every legal continuation, and asks whether some edge returns to the start in the other color. My program and all three of the proposer's (vertex peeling, Kahn, three-color DFS) match it on all 4165 graphs with n <= 4 that have at most one edge of each color per vertex pair, 20000 random multigraphs with n <= 12, 15000 random simple graphs with n <= 11 and 6000 random graphs with n <= 80: 0 mismatches. 6/6 samples. Harness check: 'some vertex has both colors' fails on 12290 of the simple graphs, and counting only simple alternating cycles fails on 8 of 4000, so repeated vertices and edges really matter. n = m = 10^5 (path, cycle, star, random) takes at most 0.04 s."
+}

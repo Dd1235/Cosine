@@ -1,0 +1,24 @@
+{
+ "id": "kattis-fooddelivery",
+ "platform": "kattis",
+ "title": "Food Delivery Deadlines",
+ "slug": "fooddelivery",
+ "source_url": "https://open.kattis.com/problems/fooddelivery",
+ "source_topic": "ICPC / 2026 North America Mid-Central Regional",
+ "source_text": "Josh is a courier who must fulfill $n$ food orders. All $n$ orders are available at time $0$ . Josh handles one order at a time and finishes it before starting another. Order $i$ requires $p_i$ units of time to prepare and deliver, and it has a promised deadline $d_i$ . Suppose the courier arranges the orders into some sequence. Let $C_i$ be the time when order $i$ finishes: the running total of the preparation-and-delivery times of that order and every order processed before it. The lateness of order $i$ is \\[ C_i - d_i . \\] The lateness is negative when an order is delivered before its deadline and positive when it is delivered late. Josh wants to choose the processing sequence so as to make the customers as happy as possible, which here means minimizing the maximum lateness over all orders, \\[ L_{\\max } \\; =\\; \\max _{1 \\le i \\le n} \\bigl(C_i - d_i\\bigr) . \\] Compute this minimum possible value of $L_{\\max }$ . Note that it may be negative if every order can be delivered comfortably before its deadline. Input The first line contains a single integer $n$ , the number of orders ( $1 \\le n \\le 2 \\cdot 10^5$ ). Each of the next $n$ lines contains two integers $p_i$ and $d_i$ : the processing time and the deadline of order $i$ , where $1 \\le p_i, d_i \\le 10^9$ . Output Output a single line containing one integer: the minimum possible value of the maximum lateness $L_{\\max }$ . This value may be negative. Sample Explanation In the first sample there are three orders with $(p, d)$ equal to $(3, 5)$ , $(2, 3)$ , and $(4, 12)$ . One optimal processing sequence is $(2, 3)$ , $(3, 5)$ , $(4, 12)$ . Its finishing times are $2$ , $5$ , and $9$ , so the latenesses are $-1$ , $0$ , and $-3$ . The maximum is $0$ . In the third sample, both orders finish before their deadlines. One optimal sequence has latenesses $-8$ and $-15$ , so the maximum lateness is $-8$ . Sample Input 1 Sample Output 1 3 3 5 2 3 4 12 0 Sample Input 2 Sample Output 2 2 1 100 10 10 0 Sample Input 3 Sample Output 3 2 2 10 3 20 -8",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 2.5,
+  "label": "easy",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:18:05+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC North America Mid-Central Regional",
+  "position": 2,
+  "full_solves": 38
+ }
+}

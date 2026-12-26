@@ -1,0 +1,29 @@
+{
+  "id": "leetcode-maximize-score-after-zeroing-subtrees",
+  "title": "Maximize Score After Zeroing Subtrees",
+  "slug": "maximize-score-after-zeroing-subtrees",
+  "platform": "leetcode",
+  "source_url": "https://leetcode.com/problems/maximize-score-after-zeroing-subtrees/",
+  "source_topic": "LeetCode / Weekly Contest 528",
+  "difficulty": "Medium",
+  "acceptance_rate": 66.9,
+  "source_tags": [],
+  "statement": "Given a rooted tree with n up to 10^5 nodes and possibly negative scores, every non-leaf node must zero all scores in the subtree of exactly one child (op 1) or at most one child (op 0). The task is to maximize the total remaining score. A bottom-up tree DP sums the children's best subtree scores and drops the smallest when forced or when it is negative.",
+  "tags": [
+    "tree",
+    "dynamic-programming",
+    "dfs"
+  ],
+  "patterns": [
+    "tree-dp",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "tree-dp": 0.97
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "leetcode-maximum-billboard-revenue",
+  "title": "Maximum Billboard Revenue",
+  "source_url": "https://leetcode.com/problems/maximum-billboard-revenue/",
+  "solution": "Without a digital billboard this is a weighted choice of points at least gap apart. Scan cities left to right with L[i+1] = max(L[i], revenue[i] + L[p]), where p is the number of cities at positions <= positions[i]-gap, and build R the same way from the right. If city i is digital, every other billboard is at distance >= 2*gap, so its left and right sides are independent and the total is boost*revenue[i] + L[a] + R[b], where a counts cities at positions <= positions[i]-2*gap and b is the first city at position >= positions[i]+2*gap. The answer is the maximum of L[n] (no digital) and this value over all i. The compatible indices come from binary search in O(n log n), or from monotone pointers in O(n) because the thresholds only increase with i. An equivalent single pass keeps three states: no digital yet, digital is the last one built, and digital used with a normal one last. Positions are at most 10^5, so the DP can also be indexed by coordinate. Totals exceed 32 bits. Any of these is instant for n = 10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "Four Python implementations (prefix/suffix DP with binary search, the same DP with two pointers, a one-pass three-state DP, and a DP over the coordinate axis) and a brute force over every subset and every choice of the digital billboard all give 10, 12 and 7 on the samples. Stress: 40,000 random cases with n <= 9 agree with the brute force for all four; the digital billboard strictly helped in 19,794 of them. The four also agree with each other on 200 cases with n in 50..400. Worst case n = 10^5 runs in under 0.05 s in Python for gap 1, 3 and 10^5."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "dynamic-programming",
+      "binary-search",
+      "two-pointers",
+      "interval-scheduling"
+    ],
+    "tags": [
+      "array",
+      "dynamic-programming",
+      "binary-search"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "dynamic-programming",
+      "binary-search",
+      "two-pointers",
+      "interval-scheduling"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "dynamic-programming: take-or-skip DP over sorted cities with a used-the-digital-one state (or prefix DP plus suffix DP); no more specific canonical name fits. binary-search: predecessor lookup 'last city at distance >= gap (or 2*gap)', the standard way to make the transition O(log n), the same role as in weighted job scheduling; it is not binary-search-answer. two-pointers: the thresholds are monotone, so moving pointers replace the search and give O(n); implemented and verified. interval-scheduling: the normal-billboard recurrence is weighted interval scheduling with equal-length blocked intervals, matching the corpus label on Maximize Meeting Earnings with Idle Gaps; 0.5 because the statement has points, not intervals. Rejected binary-search-answer: nothing is searched over the answer. Rejected greedy: a high-revenue city can block two neighbours worth more together. Rejected prefix-sum: L and R are DP maxima, not sums. Rejected sorting: the input is already sorted. Rejected monotonic-queue-optimization and segment-tree: the transition reads one prefix maximum, no window. Nothing in the statement was addressed to an AI.",
+    "skeptic": "No defects found. interval-scheduling was the label I tried hardest to remove, and it stands: city x becomes a normal interval [x, x+gap) and a digital interval [x-gap, x+2*gap), and the task is exactly weighted interval scheduling with at most one digital interval (checked against the brute force on 6,000 cases, 0 mismatches). 0.5 is fair because the statement shows points, not intervals. binary-search and two-pointers are both complete ways to find the compatible city. Summary is accurate at the 70-word limit; unchanged."
+  },
+  "skeptic_check": "Derived independently first, two ways: prefix/suffix DP joined at the digital city, and a forward DP with a digital-used flag. Both pass 3/3 samples and match a brute force over every subset and digital choice on 6,000 random cases with n <= 10 (the digital billboard strictly helps in 4,435). The proposer's four implementations match my brute force on 6,000 more cases, about half of them with positions up to 1,000 or 10^5 and gaps up to the full range, and boost up to 10^5: 0 mismatches. n = 10^5 runs in under 0.07 s in Python for each form; the largest total I hit is 19,999,800,000, so the 64-bit claim holds. Their reported stress counts reproduce exactly."
+}

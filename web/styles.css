@@ -2112,6 +2112,32 @@ html[data-theme="light"] .note-dialog::backdrop { background: rgba(20, 30, 25, 0
   box-shadow: var(--shadow);
 }
 .collection-picker[hidden] { display: none; }
+/* The contest menus sit in the filter panel as their own line, in the same
+   voice as the chips above them: a set one reads like a lit chip. */
+.contest-row-filters { display: flex; margin-top: 0.8rem; font-size: 0.78rem; }
+.contest-select {
+  color: var(--text-muted);
+  font-size: inherit;
+  /* Where it is supported a menu is as wide as its choice, not its longest one. */
+  field-sizing: content;
+  border: 1px solid var(--border);
+  border-radius: var(--r-chip);
+  padding: 0.05rem 1.3rem 0.05rem 0.45rem;
+  max-width: 14rem;
+}
+.contest-select:hover,
+.contest-select:focus-visible { color: var(--text); border-color: var(--border-strong); }
+.contest-select.is-set {
+  color: var(--accent);
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  font-weight: 600;
+}
+.contest-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.4rem; }
+.contest-list details { flex-basis: 100%; margin-top: 0; }
+.contest-list details[open] summary { margin-bottom: 0.35rem; }
+.contest-list details .contest-link { margin: 0 0.4rem 0.35rem 0; }
+.contest-link[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
 .competition-more { cursor: default; opacity: .75; }
 .labels-pending { color: var(--text-dim); font-style: italic; }
 .result-meta .review-pending {
@@ -2161,6 +2187,8 @@ html[data-theme="light"] .note-dialog::backdrop { background: rgba(20, 30, 25, 0
 .collection-resources summary { cursor: pointer; overflow-wrap: anywhere; }
 .collection-resources ul { margin: 6px 0; padding-left: 20px; }
 .collection-heading { justify-content: space-between; }
+/* With nothing to say, the note must not hold the button off to the right. */
+.collection-heading > :empty { display: none; }
 .collection-resources[hidden] { display: none; }
 .cses-estimate { white-space: normal; }
 /* The band is an estimate; the border says how much the two reviews agreed —
@@ -2233,6 +2261,8 @@ html[data-theme="light"] .note-dialog::backdrop { background: rgba(20, 30, 25, 0
 .similar-explanation { opacity: .85; }
 .result-title[role="button"]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @media (max-width: 720px) {
+  /* The same thumb height as the chips, and 16px for the Safari zoom trap. */
+  .contest-select { font-size: 16px; min-height: 34px; }
   .judge-chip.collection-chip { white-space: normal; text-align: left; }
   .collection-resources { overflow-wrap: anywhere; }
   /* No room to float a menu over a 350px column: it takes the next row of the

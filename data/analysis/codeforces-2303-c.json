@@ -1,0 +1,35 @@
+{
+  "id": "codeforces-2303-c",
+  "title": "One-Step Shuffle",
+  "source_url": "https://codeforces.com/contest/2303/problem/C",
+  "solution": "If nobody moves more than one seat, the permutation is a set of disjoint swaps of neighbours. Seat 1 goes to student 1 or student 2, and if student 2 takes it, student 1 must take seat 2; then repeat on the rest. So the new row consists of students who stay and of swapped pairs. Let keep[i] be the minimum unevenness of the first i seats when student i stays (last height a_i), and swap[i] the same when students i-1 and i are swapped (last height a_{i-1}). Then keep[i] = min(keep[i-1] + |a_{i-1} - a_i|, swap[i-1] + |a_{i-2} - a_i|) and swap[i] = |a_i - a_{i-1}| + min(keep[i-2] + |a_{i-2} - a_i|, swap[i-2] + |a_{i-3} - a_i|), starting from keep[1] = 0 and swap[2] = |a_1 - a_2|. The answer is min(keep[n], swap[n]). This is O(n) time, and O(1) memory if only the last two positions are stored. The sum can reach about 10^14, so 64-bit integers are needed.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 (g++ -O2) passes all 10 sample cases. Stress: 7360 cases (every array with n = 2 to 5 and values 1 to 4, plus 6000 random with n <= 8 and values up to 10^9) against a brute force that filters all n! permutations by |i - p(i)| <= 1: 0 mismatches. n = 2*10^5 runs in about 0.01 s on random, alternating and paired extreme values."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "dynamic-programming"
+    ],
+    "tags": [
+      "array",
+      "dynamic-programming"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "dynamic-programming"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "dynamic-programming: a linear DP over prefixes with one flag (last pair swapped or not) is the whole solution; the taxonomy has no more specific name for it, and the judge tag is also dp.\nRejected partition-dp: the row does split into blocks of size 1 and 2, but the cost sits between blocks and depends on the previous block, unlike a free segmentation with a cost per segment.\nRejected greedy: a left-to-right pass that swaps whenever this lowers the current sum fails on [1, 4, 2] (gives 4, optimum 3).\nRejected state-compression and bitmask-dp: one boolean, no mask.\nRejected permutation-counting: the allowed permutations are optimized over, not counted.\nStatement contained nothing addressed to an AI.",
+    "skeptic": "Solution and the single label stand; the summary change is small and optional. The rule |i - j| <= 1 was only given through seats, so 'elements move at most one position' is now stated, and 'neighbours' became 'neighbors', because the tokenizer does not join the two spellings and the corpus mostly uses the second (35 statements to 12). In an offline copy of the search, 'rearrange array where each element moves at most one position' goes from 130 to 5 and top-10 hits over my 24 queries from 19 to 21; dropping students and seats altogether ranked worse (16). I wrote the queries, so read this as a sanity check. One label is right: leetcode-minimum-swaps-to-make-sequences-increasing, the same kind of two-state DP, also carries only dynamic-programming. Considered and not added: partition-dp (the cost sits between blocks), greedy (a left-to-right pass of improving swaps is wrong on 5,770 of the 21,840 small arrays), state-compression, permutation-counting."
+  },
+  "skeptic_check": "10 samples. Oracle: backtracking that gives every seat a student from distance at most 1. All 21,840 arrays with n = 2 to 7 and values 1 to 4, plus 20,000 random arrays with n <= 14 and values up to 10^9: 0 mismatches for the proposed program and for my own version. The number of allowed permutations is 2, 3, 5, 8, 13, ... (Fibonacci), as disjoint adjacent swaps require. Both programs agree on four shapes with n = 2*10^5 and on 10^4 tests of 20, in at most 0.03 s."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "codeforces-2295-d",
+  "title": "Big Jumps",
+  "source_url": "https://codeforces.com/contest/2295/problem/D",
+  "solution": "Let P_j be the point marked at time j. Take move i, say horizontal, and an earlier mark P_j. P_i - P_j is the signed sum of moves j..i-1. If any of those moves were vertical, their signed sum of distinct powers of two would be an odd multiple of the smallest one, hence nonzero, and P_j would not lie on the line of move i. So only marks from the current block of consecutive same-axis moves can be passed. For such a mark the offset has the sign of move i-1, because 2^(i-1) exceeds the sum of all smaller powers, and its length is at most 2^i - 2^j < 2^i. Therefore, if s_i is opposite to s_(i-1), the jump passes strictly over every mark P_j of the block, and if s_i equals s_(i-1) it passes none. The answer is the sum, over positions where the direction reverses on the same axis, of the number of same-axis moves directly before i. Keep a run counter during one scan: O(n) time, O(1) extra memory for a total n of 2*10^5. The answer reaches about n^2/2 = 2*10^10, so use 64 bits.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution matches the sample (4 cases). Stress against an exact big-integer simulation that tests every marked point against the open segment of every move: all strings of length 1 to 8 over LRUD plus 3000 random strings of length 9 to 70, 90380 cases, all match. n = 200000 alternating LR ran in under 0.01 s and gave 19999900000."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "counting"
+    ],
+    "tags": [
+      "string",
+      "math",
+      "counting"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "counting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "counting: after the observation the answer is a sum of run lengths kept by one counter in a linear scan.\nRejected bit-manipulation (judge tag bitmasks): powers of two only supply the fact that one jump exceeds all earlier ones; no mask or bit operation is used.\nRejected constructive-algorithm (judge tag): nothing is constructed, the output is a count.\nRejected simulation: coordinates reach 2^200000, so the walk itself cannot be simulated.\nRejected geometry and segment-intersection: the plane disappears once marks are grouped by axis runs.\nRejected two-pointers: there is a single index and a run counter.",
+    "skeptic": "Only the summary changed; the solution and the label stand. The old wording, 'one per move in the current same-axis run', can be read as including the reversing move itself, which gives 2, 0, 8, 2 on the samples instead of 1, 0, 6, 1. The new wording says 'each earlier move' and also spells out 'powers of two'. In an in-memory copy of the search with this batch added, 'powers of two walk on coordinate plane passes over earlier points' goes from rank 9 to 1 and the three other queries I tried keep ranks 1, 1 and 2. I wrote those queries, so read this as a sanity check, not a benchmark. Considered and not added: bit-manipulation (judge tag bitmasks; powers of two supply the key inequality, but no mask or bit operation is used), simulation (coordinates reach 2^200000), geometry, contribution-technique. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived independently. My own block formula (a reversal at offset j of a same-axis block passes exactly j marks) and a literal walk in 128-bit coordinates, testing every mark against the open segment of every move, both agree with the proposed program on 369,524 strings: all strings of length 1 to 9 over LRUD plus 20,000 random ones up to length 120 (330,022 have a nonzero answer). The 4 sample cases pass. n = 200000 alternating LR gives 19999900000 in under 0.01 s."
+}

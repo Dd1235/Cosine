@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-2299-i",
+  "title": "The Hole Story",
+  "source_url": "https://codeforces.com/contest/2299/problem/I",
+  "solution": "Let h(x) be the height of the pan at horizontal position x. A hole at (x,y) reaches (x',y') exactly when the lowest bar between x and x' is at least max(y,y'). Lowering a hole never loses anything, so every hole can sit on the floor, and a hole at x reaches the top of bar i only if all bars between them are at least as high as bar i. Hence bar i is covered to its top if and only if some hole lies in I_i, the maximal stretch around bar i where all heights are >= h_i. The task becomes stabbing all intervals I_i with the fewest points. Any two intervals are nested or disjoint, so it is enough to stab the minimal ones, which are exactly the bars higher than both neighbours: their intervals are pairwise disjoint, because a lower bar of positive width separates two peaks, and every other I_i contains a peak. One hole per local maximum is therefore both necessary and sufficient. Scan the boundary and count the horizontal edges above the floor whose previous and next vertices are both lower: O(n) for n up to 2*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution gives 3 and 1 on the two samples. Independent brute force places holes at every cell centre, edge midpoint and lattice point, tests visibility by the literal rectangle-inside-polygon definition, and finds an exact minimum set cover: all 583 height sequences with 1-4 columns of height 1-4 and 5 columns of height 1-3, plus 400 random ones with 5-8 columns, 0 mismatches (random starting vertex each time, answers 1 to 4). A pan with 200,000 vertices ran in 0.03 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "geometry",
+      "hitting-set"
+    ],
+    "tags": [
+      "geometry",
+      "greedy",
+      "array",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "greedy",
+      "geometry",
+      "hitting-set"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: one hole per peak is forced by disjoint intervals and is enough by nesting; this exchange-style argument is the whole solution.\ngeometry: the reduction rests on rectangle visibility in an orthogonal polygon (holes can be lowered to the floor), and the input is a polygon boundary.\nhitting-set: after the reduction the problem is to stab nested-or-disjoint intervals with the fewest points; lower because the final code only counts peaks.\nRejected monotonic-stack: histogram problems often need nearest smaller bars, but here comparing adjacent bars is enough.\nRejected interval-scheduling: sorting intervals and stabbing greedily would work after computing every interval, but it is much more than the problem needs.\nRejected cartesian-tree: the intervals are its subtrees and the answer is its number of leaves, but no tree is built.\nRejected polygon-area and line-sweep: nothing of the kind is used.",
+    "skeptic": "Solution and labels stand; only the summary changed. hitting-set is earned by the reduction to stabbing intervals with the fewest points, but the summary never mentioned intervals, so someone describing the problem that way could not reach it: 'stab nested intervals with fewest points' goes from rank 288 (BM25) / 949 (dense) to 1 / 266 and 'minimum points to pierce all intervals' from 209 / 21 to 58 / 17. The art gallery queries stay at rank 1; 'count local maxima in histogram' goes from 5 / 9 to 3 / 21 (offline copy of the search with this batch added; I wrote the queries, so a sanity check only). greedy is slightly lower than proposed: it covers the choice of one hole per peak at floor level, but the final program is a single count of peaks. Considered and not added: interval-scheduling (greedy stabbing after computing every maximal interval does solve it and is what my check does, but it is a detour once the intervals are seen to be nested), monotonic-stack and cartesian-tree (neighbour comparison is enough)."
+  },
+  "skeptic_check": "Own checker built from the statement: holes and targets both range over every critical coordinate and every midpoint between neighbouring ones, a pair is visible when the closed rectangle lies in the closed pan, and an exact set cover is found by branching. On 2,000 random histograms with 1 to 9 bars of random widths, listed from a random starting vertex, the exact cover, the proposed program and my own route (maximal interval of every bar, then greedy stabbing by right end) agree; answers 1 to 5. Stabbing equals the peak count on 3,000 more histograms with up to 60 bars. Both samples give 3 and 1. Three inputs with 200,000 vertices and heights up to 10^9 give the right count in 0.06 s."
+}

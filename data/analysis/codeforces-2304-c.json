@@ -1,0 +1,44 @@
+{
+  "id": "codeforces-2304-c",
+  "title": "Minimum Difference",
+  "source_url": "https://codeforces.com/contest/2304/problem/C",
+  "solution": "The smallest sum of n distinct positive integers is 1 + 2 + ... + n = n(n+1)/2, so the answer is -1 when s is below that. Otherwise n distinct integers always have max - min >= n - 1, with equality only for n consecutive integers x, x+1, ..., x+n-1, whose sum is n*x + n(n-1)/2. Let t = s - n(n-1)/2, x = t div n and r = t mod n; t >= n gives x >= 1. Start from the consecutive run beginning at x, which is short of s by exactly r < n, and add 1 to each of its r largest elements. The numbers stay distinct, because raising a suffix only opens a gap below it, and the sum becomes s. If r = 0 the difference is n - 1, the lower bound. If r > 0 no consecutive run has sum s, so at least n is needed, and the construction gives exactly n. The work is O(n) per test, about 10^5 output numbers for t = 1000 and n = 100.",
+  "solution_check": {
+    "verified": true,
+    "how": "Sample run: every printed set is valid and optimal (test 3 prints 1 2 4 5, the same difference 4 as the sample's 4 1 5 2). A checker (length, distinct, positive, sum, difference equal to the optimum) was run against a brute force enumerating all sets of n distinct positive integers with sum s: all 315 pairs with n = 1..7 and s = 1..45, 77 of them impossible, 0 failures. 20,000 random pairs up to n = 100 and s = 10^9 checked for validity and the lower bound. t = 1000 with n = 100 ran in 0.03 s in Python."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "constructive-algorithm",
+      "greedy"
+    ],
+    "tags": [
+      "math",
+      "constructive-algorithm",
+      "greedy"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "constructive-algorithm"
+    ],
+    "rejected_patterns": [
+      {
+        "pattern": "greedy",
+        "reason": "Filler: the set is written down directly from one quotient and one remainder and proved optimal by a lower bound. No step picks a locally best option, and the proposer gave it only 0.4."
+      }
+    ],
+    "added_patterns": [],
+    "rejected_tags": [
+      "greedy"
+    ]
+  },
+  "notes": {
+    "solver": "constructive-algorithm: the task is to print one optimal set, and the solution is an explicit construction (a consecutive run plus a raised suffix) with a matching lower bound.\ngreedy: the same set comes from starting at 1..n and spreading the surplus as evenly as possible, giving the remainder to the largest elements; secondary, hence the lower confidence.\nRejected modular-arithmetic: a single quotient and remainder is arithmetic, not a modular technique.\nRejected binary-search and binary-search-answer: the start of the run could be searched for, but a division gives it directly.\nRejected number-theory: only the arithmetic-series sum is used.",
+    "skeptic": "Solution and summary stand; greedy is gone from both patterns and tags. The bound is argued correctly: difference n - 1 needs n consecutive integers, so it is possible only when n divides s - n(n-1)/2, and otherwise raising the r largest gives exactly n. I tried a version of the summary built around 'sum' and 'minimize' in an offline copy of the search: some queries gained and others lost, so the original stays. Considered and not added: modular-arithmetic and number-theory (one division with remainder), binary-search (the start of the run comes from that division), partition-dp. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Sample run valid and optimal. My oracle (for each minimum, add larger values in increasing order and keep the smallest possible maximum per count and sum) gives the best difference for all 1,800 pairs with n <= 12 and s <= 150, 352 of them impossible; every output of the proposed program is valid and reaches it. On 20,000 random pairs up to n = 100 and s = 10^9, including sums next to n(n+1)/2, outputs are valid and meet the bound (n - 1 for a consecutive sum, otherwise n). t = 1000 with n = 100 takes 0.02 s."
+}

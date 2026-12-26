@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2287-a2",
+  "title": "Yukari Yakumo and the Boundary Stones (Hard Version)",
+  "source_url": "https://codeforces.com/contest/2287/problem/A2",
+  "solution": "Let y be the hidden number of stones of power 2; the answer is n + y, so one reply k must separate all n + 1 values of y. Let T be the current number of 2s. Under optimal play a + raises T and the stone count by 1 once T >= 1, while a - is free if T >= 2 (lower a 2) and costs one stone if T = 1. Send +-- repeated n-1 times, then one +. While T >= 2 each block +-- adds one stone and lowers T by 1, so after y-1 blocks T = 1 and the count is n + y - 1; the next + gives n + y at position 3(y-1) + 1. From then on every block gains one stone and loses one, so the shortest best prefix is k = 3y - 2. If y = 0 the first + only turns a 1 into a 2 and the count never passes n, so k = 0. Hence y = ceil(k/3), and we print n + ceil(k/3). The spell has length 3n - 2 <= 298, well under 999, and each test costs O(n).",
+  "solution_check": {
+    "verified": true,
+    "how": "Ran the Python solution through pipes against a simulated interactor, whose Yukari is an exhaustive reachability DP over (ones, twos) in C++17 that returns the shortest prefix with the maximum count. The interactor reproduces both sample replies (0 and 1) and matches a brute force on the literal stones in 10200 small cases. All 5150 pairs (n, y) with n in 1..100 and y in 0..n were played: 0 wrong answers, longest spell 298."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "constructive-algorithm",
+      "interactive"
+    ],
+    "tags": [
+      "interactive",
+      "constructive-algorithm",
+      "string"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "constructive-algorithm",
+      "interactive"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "constructive-algorithm: the whole task is designing one string for which the n + 1 possible hidden states give n + 1 different replies. interactive: a hidden state, a flushed query and a decoded reply, although there is only one round. Rejected greedy: it describes how the interactor plays and is needed only to analyse the string; the program itself makes no greedy choice. Rejected binary-search: a single non-adaptive query leaves nothing to bisect. Rejected dynamic-programming: that is the easy version's technique. No instructions addressed to an AI were found in the statement.",
+    "skeptic": "Solution and labels stand; only the summary changed. The proposed one never said what must be output (the sum of the initial powers) and called the interactor 'the player'; it now states the goal, says it is a single query, and keeps the reduction (a string whose reply gives the number of 2s). The solution's block argument is exact: while at least two 2s are left a block +-- gains one stone, afterwards it only breaks even. I agree that greedy describes the interactor, not the program. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived the same string independently (one plus and two minuses per block, reply 3y - 2). Wrote my own C++ interactor that keeps every reachable (ones, twos) state under the literal rules and returns the shortest prefix with the maximum count: all 5,150 pairs (n, y) with n in 1-100 and y in 0-n give k = 3y - 2 (0 when y = 0), the decoded sum is right every time, longest spell 298. It reproduces both sample replies (0 and 1)."
+}

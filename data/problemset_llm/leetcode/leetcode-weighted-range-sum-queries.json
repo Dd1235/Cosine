@@ -1,0 +1,31 @@
+{
+  "id": "leetcode-weighted-range-sum-queries",
+  "title": "Weighted Range Sum Queries",
+  "slug": "weighted-range-sum-queries",
+  "platform": "leetcode",
+  "source_url": "https://leetcode.com/problems/weighted-range-sum-queries/",
+  "source_topic": "LeetCode / Weekly Contest 530",
+  "difficulty": "Hard",
+  "acceptance_rate": 51.7,
+  "source_tags": [],
+  "statement": "Given an array of up to 10^5 integers and up to 10^5 operations, support point updates and report weighted range sums 1*nums[l] + 2*nums[l+1] + ... + (r-l+1)*nums[r]. Since each weight is i-(l-1), the answer is the range sum of i*nums[i] minus (l-1) times the range sum of nums[i], so two Fenwick trees or one segment tree handle every operation in O(log n).",
+  "tags": [
+    "array",
+    "data-structure",
+    "fenwick-tree",
+    "segment-tree"
+  ],
+  "patterns": [
+    "fenwick-tree",
+    "segment-tree"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "fenwick-tree": 0.96,
+      "segment-tree": 0.88
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-2285-e",
+  "title": "Arithmetic Subarray",
+  "source_url": "https://codeforces.com/contest/2285/problem/E",
+  "solution": "Think of the elements as points (i, a_i). In the final arithmetic window the unchanged elements all lie on one line with an integer slope, and everything else in the window is changed. If a window holds c points of a line and at most k other cells between them, the leftover changes extend it to length min(n, c + k), and any optimal window has this form, so the task is to maximise c. At most k cells are changed, so two consecutive kept points are at most k + 1 apart. Enumerate every pair (i, j) with j - i <= k + 1 whose difference is divisible by j - i, about n*k <= 10^7 pairs, and group the endpoints by line (slope, intercept) with sorting or a hash map. On each line, slide two pointers over its sorted points, moving the left one while (span - number of points) exceeds k, and record the largest count c. The answer is min(n, c + k). Total O(nk log(nk)) with sorting, or O(nk) expected with hashing.",
+  "solution_check": {
+    "verified": true,
+    "how": "All 4 sample cases match (5, 4, 3, 4). Two independent brute forces: 922 tiny arrays (n up to 5) trying every choice of changed positions and every replacement value in a wide integer range, and 5000 random or near-linear arrays (n up to 9) trying every kept subset and window; no mismatch. A second implementation (hash-map chains with a deque instead of a global sort) agrees on 1500 arrays with n up to 200 and on 20 large inputs. Slowest large input, n = 2*10^5 and k = 50, takes 1.1 s; peak memory 826 MB, under the 1024 MB limit."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "two-pointers",
+      "sliding-window",
+      "hash-map"
+    ],
+    "tags": [
+      "array",
+      "two-pointers",
+      "data-structure",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "two-pointers",
+      "sliding-window",
+      "hash-map"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "two-pointers: per line, the left pointer advances while the window contains more than k cells off the line; this is what finds the answer.\nsliding-window: the same step seen as the classic longest window with at most k replacements, applied to each candidate line.\nhash-map: grouping pairs by (slope, intercept), as in max points on a line; verified with a hash-map implementation, medium confidence.\nRejected sorting (judge tag): in the sort-based version it only groups equal lines and the hash version needs no sort.\nRejected greedy (judge tag): spending leftover changes at the ends of the window is a one-line remark.\nRejected binary-search-answer: feasibility is monotone in the length, but the direct two-pointer scan already gives the maximum.\nRejected geometry: lines through (i, a_i) are only a way to say same slope and intercept.\nRejected dynamic-programming: the number of misses must be tracked along a line, which the window does directly.\nNo embedded instructions in the text.",
+    "skeptic": "two-pointers and sliding-window are the step that finds the answer: longest stretch of a line with at most k misses. hash-map is earned: grouping pairs by (slope, intercept) is the max-points-on-a-line idea, my own solution does it with a hash map and no sort, and leetcode-max-points-on-a-line carries the label. The corpus twin with k = 1, leetcode-longest-arithmetic-sequence-after-changing-at-most-one-element, also carries two-pointers. Agree with rejecting sorting (one of two ways to group equal lines), greedy (using leftover changes at the window ends), binary-search-answer and geometry. The summary is accurate and already says arithmetic progression, slope and intercept. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived min(n, c + k) independently, with c the most points of one integer-slope line whose span leaves at most k other cells between them. My literal brute force (every integer slope, every window, changes = length minus the highest frequency of a_i - d*i) was itself checked against trying real replacement values on 234 tiny arrays. Against it, my own one-pass hash-map version and the proposer's program both match on 36500 arrays (30000 with n <= 9, 6000 with n <= 25, 500 with n <= 60; 14634 of them with a non-trivial answer), and they agree with each other on 3000 arrays with n <= 400 and on 21 large inputs (constant, highly composite differences, small values, noisy line; n = 2*10^5 with k = 50 or 1, k = 1500, k = 1000, and 10^4 small tests). 4/4 sample answers. Worst case for the proposer: 1.1 s of 6 s and 826 MB of 1024 MB; the hash-map version peaks at 440 MB and 1.7 s."
+}

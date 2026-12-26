@@ -1,0 +1,29 @@
+{
+ "id": "codechef-makexy",
+ "platform": "codechef",
+ "title": "X To Y",
+ "slug": "makexy",
+ "source_url": "https://www.codechef.com/problems/MAKEXY",
+ "source_topic": "ICPC / Amritapuri Regional 2025",
+ "source_text": "*As part of the National Supercomputing Mission, researchers are testing a high-precision arithmetic unit for an indigenous supercomputer. This unit operates on an extremely large bit-width of $10^{100}$ bits to handle complex scientific simulations. To verify the efficiency of the data bus, engineers must transform an initial bit-string x into a target configuration y using the processor's two core hardware instructions: an incremental step (adding 1) and a global bit-shuffle (reordering the bit-stream). Because these operations consume clock cycles, the goal is to determine the most efficient path between these two massive numerical states to optimize the supercomputer's throughput.* --- You are given two integers $x$ and $y$, in a $10^{100}$ bits system. For example, $x = 5$ is represented as $\\underbrace{00\\ldots 00}_{(10^{100}-3) \\text{ zeros}}\\ 101$. In each turn, you can perform one of the following two operations on $x$: - Add $1$ to $x$. If $x$ overflows, it becomes $0$. - Reshuffle the bits of $x$. That is, rearrange the bits of $x$ in any order you want. For example, if $x$ has binary representation $\\underbrace{00\\ldots 00}_{(10^{100}-3) \\text{ zeros}}\\ 101$, you can rearrange it to $\\underbrace{00\\ldots 00}_{(10^{100}-3) \\text{ zeros}}\\ 110$ or $1\\ \\underbrace{00\\ldots 00}_{(10^{100}-2) \\text{ zeros}}\\ 1$, etc. Find the minimum number of turns needed to make $x$ equal to $y$. Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists of a single line of input, containing two space-separated integers $x$ and $y$. Output For each test case, output a single integer — the minimum number of turns needed to change $x$ to $y$. Constraints - $1 \\leq t \\leq 10^5$ - $1 \\le x, y \\le 10^{18}$ Sample Input 4 1 2 3 1 3 4 7 7 Sample Output 1 2 1 0 **Test case $1$:** A single addition is enough to turn $x = 1$ into $y = 2$. **Test case $2$:** An optimal solution is as follows: 1. Add $1$ to $x$. It now equals $4$. 2. Shuffle the bits of $x$. Since $x = 00\\ldots 00100$ currently, it can be shuffled to become $00\\ldots 00 001$, which is equal to $y$. So, the answer is $2$. It can be shown that one move is not enough. **Test case $4$:** $x$ is already equal to $y$.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "2-01-2026",
+ "problem_author": "nishank_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCAMRRP25",
+  "position": 11,
+  "problem_code": "MAKEXY",
+  "replay_solves": {
+   "successful": 15,
+   "total": 157,
+   "accuracy": 10.19,
+   "replay_only": true
+  }
+ }
+}

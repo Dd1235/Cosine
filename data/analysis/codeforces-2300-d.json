@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-2300-d",
+  "title": "As for Me, I Like Myself Very Much",
+  "source_url": "https://codeforces.com/contest/2300/problem/D",
+  "solution": "Undo the operation starting from b: an adjacent pair (u,v) with u <= v becomes (v+1,u), so the element moving left gains one. Treat the elements of b as tokens 1..n in sorted order and, for an arrangement of the tokens, let c_j be the number of smaller tokens to the right of token j; its height is then b_j + c_j. For neighbours p (left) and q (right): if p > q then c_p >= c_q + 1, so p is strictly taller; if p < q then c_p <= c_q, so p is not taller. Hence the operation applies exactly at adjacent inversions, the process is bubble sort, every arrangement sorts to b, and the array determines the arrangement because the swaps can be read off the heights. The initial arrays are therefore the permutations with b_j + c_j <= m for every j. The inversion table (c_1..c_n), 0 <= c_j <= j-1, is a bijection with permutations and its entries are independent, so the answer is the product over j of min(j, m - b_j + 1) modulo 998244353. O(n) time; b is already sorted.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ formula reproduces the 4 sample cases. For n <= 6 with small m (1,725 pairs of b and m) every array in [1..m]^n was run through the literal operation in all possible orders and counted by its sorted result: 0 mismatches, and no initial array reached two different sorted results. It also matches a reverse search from b on 400 random cases with n <= 7 and m <= 14. Two tests with n = 10^5 and m = 2*10^9 take 0.02 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "combinatorics",
+      "permutation-counting",
+      "inversion-count"
+    ],
+    "tags": [
+      "combinatorics",
+      "math",
+      "array",
+      "sorting"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "combinatorics",
+      "permutation-counting",
+      "inversion-count"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "combinatorics: the count is a product of independent choices, one factor min(j, m - b_j + 1) per element.\npermutation-counting: initial arrays are in bijection with permutations of the elements of b whose inversion-table entries respect the cap m.\ninversion-count: each height is b_j plus the number of inversions it takes part in as the larger element, which is the whole derivation; lower confidence because nothing is counted with a tree or merge sort.\nRejected sorting as a pattern (judge tag): b is given sorted and nothing is sorted; the operation merely behaves like bubble sort, so it stays a topic tag.\nRejected modular-arithmetic: only a product under a modulus.\nRejected dynamic-programming and simulation: the closed product needs neither.",
+    "skeptic": "Nothing wrong found. inversion-count is the weakest label and I tried to refute it, since the program never counts inversions. It stays because each height is b_j plus the number of inversions that element has with smaller ones, and the inversion table is what turns the count into a product. Considered and not added: sorting (a judge tag; the operation behaves like bubble sort but the solution sorts nothing; bubble sort is in the summary and sorting in the tags), modular-arithmetic (only a product under a modulus), dynamic-programming. The summary is accurate. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived the product of min(j, m - b_j + 1) before reading the proposal. For n up to 7 with small m, I ran the literal operation in every order from all 205,496 starting arrays: each start reaches exactly one sorted array, and the counts match the formula and the proposer's program on all 4,127 (b, m) pairs. On 95,400 arrangements (n up to 7) I checked each step of the argument: heights are b_j + c_j, the operation applies exactly at adjacent inversions, the arrays are all distinct, and they are exactly what undoing the operation from b reaches. The program also matches Python integers on 3,000 large random cases. 4/4 sample answers; two tests with n = 10^5 take 0.02 s."
+}

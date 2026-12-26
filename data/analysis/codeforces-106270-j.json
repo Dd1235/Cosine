@@ -1,0 +1,42 @@
+{
+  "id": "codeforces-106270-j",
+  "title": "C-Style String Length",
+  "source_url": "https://codeforces.com/gym/106270/problem/J",
+  "solution": "Scan the string once from left to right with an index i and a counter. If S[i] is 0 it is a plain character: add 1 and move by one. If S[i] is a backslash, look at the next character: if there is none, the escape sequence is incomplete and the whole literal is INVALID; if it is another backslash, the pair decodes to one character, so add 1; if it is 0, the pair is the NUL terminator, so strlen stops counting. After the first NUL a flag freezes the counter but the scan goes on, because validity is a property of the whole literal: a lone backslash at the very end makes it INVALID even when a NUL came earlier. An escape pair always moves the index by two, which is why a run of backslashes must be consumed in pairs and not looked at one character at a time. Every character is visited once, so the time is O(|S|) per test and O(10^6) in total, with O(1) extra memory.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution matches all 4 sample cases. It was compared with an independent Python version (regex check of the whole literal, then decoding to a real character list with a NUL appended and taking the index of the first NUL) on every one of the 131,070 strings over the two characters with length 1 to 16: 0 mismatches, 43,690 of them INVALID. Ten strings of length 10^5 (the 10^6 total limit) also agree and run in under 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "simulation"
+    ],
+    "tags": [
+      "string",
+      "implementation",
+      "simulation"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "simulation",
+      "expression-parsing"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [
+      {
+        "pattern": "expression-parsing",
+        "reason": "The proposal left it out because nothing is nested and there are no operators, but this taxonomy defines the label more widely: 'parsing' and 'string-parsing' are aliases of it, and the nearest corpus problems carry it (HTML Entity Parser, Remove Comments, String to Integer atoi). Reading a C literal token by token, with an error for an incomplete escape, is the whole solution, not scaffolding. In an offline copy of the search it moves 'string parsing' from unranked to 37 and 'expression parsing' to 41, so it becomes findable without getting ahead of the calculator problems."
+      }
+    ],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "simulation: the solution executes the scanning rules of the statement character by character; there is no other idea.\nRejected expression-parsing: this is flat tokenising of two-character escapes, with no operators, precedence or nesting, so it would mislead someone looking for parser problems.\nRejected parity-argument: the parity of each backslash run gives an equivalent view (an odd run at the end is INVALID, an odd run before a 0 is a NUL), but the plain scan needs no such argument.\nRejected string-matching: nothing is searched for beyond the next character.\nReading used: validity is checked on the whole string, so a NUL followed later by a lone trailing backslash is INVALID (the statement says S is INVALID if it contains an incomplete escape sequence). The samples do not test this case, and it does not change the label.",
+    "skeptic": "Solution, summary and tags stand; the only change is the added label, a judgement call at 0.5 confidence that can be dropped without harm. Specific queries (strlen, escape sequences, backslash, C string literal) already put the problem first. The samples do not cover a NUL followed later by a lone trailing backslash, and that reading matters: it decides 2,354 of the 8,190 strings up to length 12. INVALID is the right answer there, because the statement says a string containing an incomplete escape is INVALID and to report that instead, and a C compiler rejects such literals (checked on 52 of them), but it cannot be confirmed without the judge. Real C reads \\00 as one octal escape; that never changes the result, since it only swallows zeros after the first NUL (checked on 5,460 raw literals). Considered and not added: parity-argument (an equivalent view through the parity of backslash runs, which I used myself, but nobody needs it for a plain scan) and string-matching."
+  },
+  "skeptic_check": "Own C++ written before reading the proposal, from a different view: an odd trailing run of backslashes is INVALID, and an odd run before a 0 is the NUL. Checked on all 32,766 strings over the two characters with length 1 to 14: the 21,844 complete ones were compiled as real C literals and passed to strlen, the other 10,922 are INVALID by the token grammar, which I confirmed with the compiler on all 62 strings up to length 5. 0 mismatches for my program and for the proposer's (binary and rebuild). Also equal on 4,008 long strings (up to 10^5 characters, edge shapes included). The sample passes, and the 10^6 limit takes under 0.1 s against 1 s."
+}

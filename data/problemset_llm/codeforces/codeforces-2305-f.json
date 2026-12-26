@@ -1,0 +1,35 @@
+{
+  "id": "codeforces-2305-f",
+  "title": "Tour Guides",
+  "slug": "2305-f-tour-guides",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2305/problem/F",
+  "source_topic": "Codeforces / Contest 2305",
+  "source_tags": [
+    "data structures",
+    "dp",
+    "greedy",
+    "two pointers"
+  ],
+  "statement": "Given an array a of n <= 2*10^5 values, a group is a subarray of consecutive elements whose size equals a_i for at least one member i; the task is to maximize the number of disjoint (non-overlapping) groups. This is greedy interval scheduling by earliest right end: the segment after the last cut grows until its length reaches the minimum a_i inside it, then a new segment starts, O(n).",
+  "tags": [
+    "array",
+    "greedy",
+    "dynamic-programming"
+  ],
+  "patterns": [
+    "greedy",
+    "interval-scheduling",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "greedy": 0.9,
+      "interval-scheduling": 0.65,
+      "dynamic-programming": 0.45
+    }
+  }
+}

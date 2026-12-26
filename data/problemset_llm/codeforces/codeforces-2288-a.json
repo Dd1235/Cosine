@@ -1,0 +1,31 @@
+{
+  "id": "codeforces-2288-a",
+  "title": "Youmu Konpaku and the Duel",
+  "slug": "2288-a-youmu-konpaku-and-the-duel",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2288/problem/A",
+  "source_topic": "Codeforces / Contest 2288",
+  "source_tags": [
+    "brute force",
+    "math"
+  ],
+  "statement": "Given a target with x health (x up to 10^4) and attack power 1, each move either charges, gaining one stack worth +1 power, or attacks for the current power and then loses one stack. The task is to find the minimum number of moves to deal x damage. All charges can come before all attacks, so brute force the number of charges and count the attacks needed.",
+  "tags": [
+    "math",
+    "brute-force",
+    "greedy"
+  ],
+  "patterns": [
+    "brute-force",
+    "greedy"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "brute-force": 0.9,
+      "greedy": 0.6
+    }
+  }
+}

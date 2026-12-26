@@ -1,0 +1,31 @@
+{
+  "id": "leetcode-game-of-divisible-sums",
+  "title": "Game of Divisible Sums",
+  "slug": "game-of-divisible-sums",
+  "platform": "leetcode",
+  "source_url": "https://leetcode.com/problems/game-of-divisible-sums/",
+  "source_topic": "LeetCode / Weekly Contest 528",
+  "difficulty": "Medium",
+  "acceptance_rate": 61.0,
+  "source_tags": [],
+  "statement": "Two players take the one or two leftmost elements of an array with n up to 10^5. If the sum taken is divisible by 3 the other player moves next, otherwise the same player moves again. The task is to return the first player's score minus the second's under optimal play. A linear game DP over suffixes stores the best score difference for the player to move.",
+  "tags": [
+    "array",
+    "dynamic-programming",
+    "game-theory"
+  ],
+  "patterns": [
+    "game-dp",
+    "game-theory",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "game-dp": 0.96,
+      "game-theory": 0.85
+    }
+  }
+}

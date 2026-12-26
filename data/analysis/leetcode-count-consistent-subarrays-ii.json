@@ -1,0 +1,45 @@
+{
+  "id": "leetcode-count-consistent-subarrays-ii",
+  "title": "Count Consistent Subarrays II",
+  "source_url": "https://leetcode.com/problems/count-consistent-subarrays-ii/",
+  "solution": "The AND of a subarray never exceeds its minimum m, and it equals m exactly when m is a submask of every element. Charge each consistent subarray to the leftmost occurrence i of its minimum: elements to the left must be strict supermasks of nums[i], elements to the right supermasks of nums[i] (a supermask is automatically >= it). If L and R are the nearest positions breaking these conditions, element i contributes (i - L) * (R - i). Being a supermask is transitive, so a monotonic stack finds L and R in O(n): pop while the top is a (strict) supermask of the current value, since everything the popped element had absorbed is then a supermask too. Other complete ways to get L and R: the nearest index with a 0 in each set bit of nums[i] (plus the last equal value), O(20 n); or a sparse table of range ANDs with a binary search on each side, O(n log n). Keeping the at most 20 distinct ANDs ending at each right end also works. All fit n = 2*10^5; the count needs 64 bits.",
+  "solution_check": {
+    "verified": true,
+    "how": "Four separate C++17 solutions (submask monotonic stack, per-bit nearest zero, sparse table + binary search, distinct-AND groups): 3/3 worked samples each; 60000 random arrays (n 1-14, five value distributions) all matched an O(n^3) brute force written from the definition. At n = 2*10^5 on 6 stress shapes (all equal, random, one bit off, nested masks, zeros, ruler) all four agreed and every run took under 40 ms."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "contribution-technique",
+      "bit-manipulation",
+      "monotonic-stack",
+      "sparse-table",
+      "binary-search"
+    ],
+    "tags": [
+      "array",
+      "bit-manipulation",
+      "stack",
+      "counting"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "contribution-technique",
+      "bit-manipulation",
+      "monotonic-stack",
+      "sparse-table",
+      "binary-search"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "contribution-technique: every subarray is counted at the leftmost occurrence of its minimum as (i-L)*(R-i).\nbit-manipulation: the key reduction is AND = min iff the minimum is a submask of all elements; the per-bit nearest-zero version solves it outright.\nmonotonic-stack: finds L and R in O(n) by popping supermasks (verified as a standalone solution).\nsparse-table and binary-search: a range-AND table plus binary search for the furthest boundary is a complete solution (verified at n = 2*10^5); lower confidence because the stack makes it unnecessary.\nRejected sliding-window and two-pointers: consistency is not monotone in the left end, e.g. [0,1,2] is consistent but [1,2] is not.\nRejected binary-search-answer: the binary search is over a boundary index, not the answer.\nRejected segment-tree and divide-and-conquer: possible but never needed. Rejected hash-map: only stores the last index of an equal value.",
+    "skeptic": "No defects found. The mirror problem already in the corpus, Count Good Subarrays (OR equals some element), carries monotonic-stack, bit-manipulation and contribution-technique, so the core labels are consistent. sparse-table and binary-search are kept: a range-AND table with one binary search per side is a complete solution (91 ms at the limit), and only 7 corpus problems carry sparse-table, so that search gains a real example. Agree with rejecting sliding-window and two-pointers: [0,1,2] is consistent while [1,2] is not. Nothing in the statement is addressed to an AI."
+  },
+  "skeptic_check": "Derived independently before reading the proposal (AND = min iff the minimum is a submask of every element; count each subarray at its leftmost minimum). My own C++ has four methods: submask monotonic stack, nearest zero per bit, sparse table with binary search, and distinct-AND groups. All four match a brute force written from the definition on 57,928 exhaustive arrays (values 0-7 for n<=5, values 0-3 for n=6-7) and 40,000 random arrays (n<=40, values to 10^6), 0 mismatches, and pass the 3 samples. On 6 shapes with n=2*10^5 they agree; the slowest run took 103 ms. Claims checked: the stack makes at most 2.0 jumps per element, so O(n) holds; the bound of 20 distinct ANDs is reached exactly; answers reach 20000100000, so 64 bits are needed; dropping the leftmost tie rule is wrong on 3,224 of 5,000 small arrays."
+}

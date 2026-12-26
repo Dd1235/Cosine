@@ -1,0 +1,24 @@
+{
+ "id": "kattis-mushroomisland",
+ "platform": "kattis",
+ "title": "Mushroom Island",
+ "slug": "mushroomisland",
+ "source_url": "https://open.kattis.com/problems/mushroomisland",
+ "source_topic": "ICPC / 2026 South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+ "source_text": "Many blocky adventurers often embark on long journeys looking for the rarest biome in the world: the Mushroom Island! This beautiful island is incredibly hard to find, lying alone in the middle of a vast ocean. You are given a map of the world. On this map, every biome (excluding oceans) is marked with a dot at its center. Every dot is at most $100$ miles away from another dot, except the one marking the Mushroom Island, which is at least $10\\, 000$ miles away from every other dot! All distances are Euclidean. All of the dots are indistinguishable, so you cannot immediately tell which dot corresponds to the Mushroom Island. However, given the coordinates of each dot and the distance rules above, can you identify which dot is the Mushroom Island? Figure 1 : Illustration of Sample 1. The dots near the origin are magnified on the left. The biome shapes are only decorative and do not matter. Every dot near the origin is at most $100$ miles away from another dot, which lies on or inside its dashed circle of radius $100$ miles, while dot $4$ , the Mushroom Island, is at least $10\\, 000$ miles away from every other dot. Input The first line of input contains an integer $n$ ( $3 \\leq n \\leq 2 \\cdot 10^5$ ), the number of dots. Each of the next $n$ lines contains two integers between $1$ and $10^5$ , inclusive, the $x$ - and $y$ -coordinates of a dot in miles. No two dots are at the same location. The dots are numbered from $1$ to $n$ in the order they are given. It is guaranteed that the locations of the dots satisfy the conditions described above. Output Output a single integer, the number of the dot that marks the Mushroom Island. Sample Input 1 Sample Output 1 7 10 10 210 110 90 10 10000 10000 270 190 90 90 10 90 4 Sample Input 2 Sample Output 2 5 100 190 150 170 49000 5960 99900 99950 99960 99910 3",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 6.4,
+  "label": "hard",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:19:03+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+  "position": 11,
+  "full_solves": 153
+ }
+}

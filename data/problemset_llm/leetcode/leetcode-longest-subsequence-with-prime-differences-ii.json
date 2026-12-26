@@ -1,0 +1,35 @@
+{
+  "id": "leetcode-longest-subsequence-with-prime-differences-ii",
+  "title": "Longest Subsequence With Prime Differences II",
+  "slug": "longest-subsequence-with-prime-differences-ii",
+  "platform": "leetcode",
+  "source_url": "https://leetcode.com/problems/longest-subsequence-with-prime-differences-ii/",
+  "source_topic": "LeetCode / Weekly Contest 532",
+  "difficulty": "Medium",
+  "acceptance_rate": 32.9,
+  "source_tags": [],
+  "statement": "Given an array nums with n up to 1000 and values up to 10^7, find the length of the longest subsequence in which the absolute difference of every two adjacent chosen elements is a prime number. Dynamic programming over the last chosen index runs in O(n^2): extend each earlier index whose difference is prime, checking primes in O(1) with a sieve up to 10^7.",
+  "tags": [
+    "array",
+    "dynamic-programming",
+    "number-theory",
+    "math"
+  ],
+  "patterns": [
+    "subsequence-dp",
+    "sieve",
+    "primality-test",
+    "dynamic-programming",
+    "number-theory"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "subsequence-dp": 0.92,
+      "sieve": 0.85,
+      "primality-test": 0.65
+    }
+  }
+}

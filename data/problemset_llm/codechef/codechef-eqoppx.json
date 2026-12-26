@@ -1,0 +1,32 @@
+{
+ "id": "codechef-eqoppx",
+ "title": "X Makes the Difference",
+ "slug": "eqoppx",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/EQOPPX",
+ "source_topic": "ICPC / Chennai Regional 2025",
+ "source_tags": [],
+ "statement": "Given n, count the positive integers x for which some permutation p of 1..n has |p_i - p_(n+1-i)| = x for every i, over up to 10^5 queries with n up to 2*10^5. The numbers must split into pairs differing by exactly x, which forces blocks of length 2x, so the answer is the number of divisors of n/2 for even n and 0 for odd n.",
+ "tags": [
+  "math",
+  "number-theory"
+ ],
+ "patterns": [
+  "divisor-enumeration",
+  "sieve",
+  "number-theory"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "divisor-enumeration": 0.93,
+   "sieve": 0.5,
+   "number-theory": 0.7
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

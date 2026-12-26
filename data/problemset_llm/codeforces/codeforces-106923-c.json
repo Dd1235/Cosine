@@ -1,0 +1,29 @@
+{
+  "id": "codeforces-106923-c",
+  "title": "Cyclic Painting",
+  "slug": "106923-c-cyclic-painting",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106923/problem/C",
+  "source_topic": "ICPC / Kanpur Regional 2026",
+  "source_tags": [],
+  "statement": "Given a cyclic array of up to 2*10^5 elements with values up to 100, an operation picks two equal elements and paints the whole cyclic path between them in that value. The task is to count distinct reachable arrays modulo 998244353. Each result is one closed walk of single steps and jumps to the next equal value, so cut the circle and run a linear counting DP per value.",
+  "tags": [
+    "dynamic-programming",
+    "combinatorics",
+    "array",
+    "counting"
+  ],
+  "patterns": [
+    "dynamic-programming",
+    "counting"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "dynamic-programming": 0.95,
+      "counting": 0.6
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-2296-k",
+  "title": "Kirino's Patrol",
+  "slug": "2296-k-kirino-s-patrol",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2296/problem/K",
+  "source_topic": "Codeforces / Contest 2296",
+  "source_tags": [
+    "data structures",
+    "dp",
+    "geometry"
+  ],
+  "statement": "Given a convex polygon around the origin and m posts on an enclosing circle (n, m up to 2*10^5), the task is to pick posts including post 1 so that the closed route strictly contains the polygon with minimum perimeter. Two pointers find the farthest post reachable by a chord missing the polygon; a DP with chord length (sine) costs is sped up by a Li Chao segment tree.",
+  "tags": [
+    "geometry",
+    "dynamic-programming",
+    "data-structure"
+  ],
+  "patterns": [
+    "li-chao-tree",
+    "dp-optimization",
+    "geometry",
+    "two-pointers",
+    "segment-tree",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "li-chao-tree": 0.8,
+      "dp-optimization": 0.8,
+      "geometry": 0.75,
+      "two-pointers": 0.6,
+      "segment-tree": 0.5
+    }
+  }
+}

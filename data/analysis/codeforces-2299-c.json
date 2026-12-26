@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-2299-c",
+  "title": "Railway Modernization",
+  "source_url": "https://codeforces.com/contest/2299/problem/C",
+  "solution": "By induction a line of grade k is a simple path of 2^k original edges: the two merged paths are edge-disjoint and share an end, and in a tree they then meet only there. Conversely any simple path of 2^k edges can be merged by halves. So the largest grade is g = floor(log2(D)) for tree diameter D, and the count is the maximum number of edge-disjoint paths of length exactly L = 2^g, which equals the maximum for length at least L since paths can be trimmed. Root the tree and go bottom-up, storing for each vertex the longest unfinished path hanging from it. Finishing one more path always beats a longer hanging path, because a hanging path helps at most one later path. At a vertex take child lengths plus one; lengths >= L finish alone; sort the rest and pair as many as possible with sum >= L (two pointers, or match the smallest with its smallest sufficient partner in a multiset), so that the spare one passed up is as long as possible. Diameter by two BFS runs, total O(n log n).",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++ versions (sorted two pointers with a binary search for the spare child; multiset pairing with another root) reproduce the sample. Compared with a literal search over every sequence of upgrade operations on 6,000 random trees with n<=11, and with an exact path-packing DP over edge subsets on 16,000 more trees with 9<=n<=17 (paths, spiders, caterpillars, random; grades 1-4, counts up to 8): 0 mismatches. n=10^5 path, star, random, binary, spider and 10^4 small tests each run in about 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "tree-dp",
+      "greedy",
+      "tree-diameter",
+      "two-pointers"
+    ],
+    "tags": [
+      "tree",
+      "greedy",
+      "dynamic-programming",
+      "graph"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "tree-dp",
+      "greedy",
+      "tree-diameter",
+      "two-pointers"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "tree-dp: each vertex returns (finished paths, longest hanging path) computed from its children. greedy: finishing a path first is always safe, and the children are paired greedily with sum >= L. tree-diameter: the first answer is floor(log2(diameter)) and it fixes the path length L. two-pointers: maximum pairing of sorted child lengths with sum >= L is the per-vertex core step; lower confidence because a multiset with lower_bound does the same job. Rejected binary-search and ordered-set: only ways to find the spare child. Rejected binary-lifting: the doubling grades just say that lengths are powers of two. Rejected binary-search-answer: L comes directly from the diameter. Rejected dfs: plain traversal. Rejected bipartite-matching: the pairing has a threshold structure that greedy solves.",
+    "skeptic": "No defects found. The claims hold: merged paths stay simple because two edge-disjoint tree paths with a common end meet only there; exact length and length at least L have the same maximum by trimming; a hanging path can help at most one later path, so counting first is safe. tree-dp (per-vertex state: finished count, longest spare path), greedy and tree-diameter are all real steps. two-pointers is the weakest label but earned: pairing sorted child lengths with sum >= L is the per-vertex core, and the proposed program does exactly that. Considered and not added: ordered-set (multiset with lower_bound is an equivalent way to pair, not a separate idea), binary-search (only finds the spare child), binary-lifting (powers of two are only the lengths), binary-search-answer (L is read off the diameter), bipartite-matching (threshold structure makes greedy enough)."
+  },
+  "skeptic_check": "Own C++ solution (L = 2^floor(log2 diameter), rooted at a diameter end, multiset pairing of child lengths) derived before reading theirs. It and both proposed programs were compared with my literal search over every sequence of upgrade operations on 3,400 random trees with n <= 11 (grades 0 to 3), and with my exact branch-and-bound packing of edge-disjoint paths of exactly L edges on 24,000 random trees with n <= 24 plus 20,000 spider-like trees with n <= 26 (grades 0 to 4, counts up to 5): 0 mismatches. The three programs also agree on 12,000 trees with n up to 480 and on seven shapes with n = 10^5 (path, star, random, binary, long, two spiders), each in about 0.02 s. Sample matches."
+}

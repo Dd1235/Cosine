@@ -1,0 +1,47 @@
+{
+  "id": "codeforces-2299-g",
+  "title": "Christmas Tree Decoration",
+  "source_url": "https://codeforces.com/contest/2299/problem/G",
+  "solution": "Long-path decomposition: every node keeps its deepest child, splitting the tree into chains, each from a top at depth t to a bottom at depth h. Handle the required depths l from largest to smallest and give each the unused chain with h >= l and the smallest t <= l; answer with its node at depth l. The top's parent lies on a chain that starts higher and ends at least as deep, so that chain was taken earlier and the parent is lit: exactly l - t + 1 lights are added. Optimality, level by level: at depth x an operation l >= x can only pass through a node whose subtree reaches depth l, so at most a maximum matching of such pairs is lit there. The allowed sets only grow as l decreases, so matching in decreasing l whenever a free node exists is optimal, and the smallest-t rule does that at every x at once. If no chain is left, all nodes at depth l are lit and any works. A min-heap keyed by t receives a chain once l drops to its h; every chain is walked once: O(n log n).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution lights 8 lights on the sample, the optimum, with every depth respected. Stress with a checker: 48,000 random trees with up to 11 lights and 5 operations against all possible choices, and 12,000 trees with up to 60 lights and up to 60 operations against an independent min-cost-flow optimum (about 9,200 of them cannot light everything), 0 mismatches. A second solution (lazy segment tree over DFS order, 16,800 tests) reaches the same counts, also on the large files. n = 10^6 as path, star, binary, caterpillar and random trees: at most 0.2 s, segment tree 0.5 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "Long-path decomposition: every node keeps its deepest child, splitting the tree into chains, each from a top at depth t to a bottom at depth h. Handle the required depths l from largest to smallest and give each the unused chain with h >= l and the smallest t <= l; answer with its node at depth l. The top's parent lies on a chain that starts higher and ends at least as deep, so that chain was taken earlier and the parent is lit: exactly l - t + 1 lights are added. Optimality, level by level: at depth x an operation l >= x can only pass through a node whose subtree reaches depth l, so at most a maximum matching of such pairs is lit there. The allowed sets only grow as l decreases, so matching in decreasing l whenever a free node exists is optimal, and the smallest-t rule does that at every x at once. If no chain is left, all nodes at depth l are lit and any works. A min-heap keyed by t receives a chain once l drops to its h; every chain is walked once: O(n log n).",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "heap",
+      "exchange-argument",
+      "segment-tree"
+    ],
+    "tags": [
+      "tree",
+      "greedy",
+      "data-structure",
+      "graph"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "greedy",
+      "heap",
+      "segment-tree"
+    ],
+    "rejected_patterns": [
+      {
+        "pattern": "exchange-argument",
+        "reason": "It was only the proof of the greedy, and the greedy does not need it: a per-level matching bound proves optimality with no swap (see the solution text). The algorithm is not derived from an exchange, and greedy already covers the idea."
+      }
+    ],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: largest distance first, then the path with the most unlit lights; the order matters (smallest first fails when a shallow choice blocks a deep one).\nheap: a min-heap by root depth holds the usable unlit subtrees and gives the best path at every step; this is what makes 10^6 lights fast.\nexchange-argument: optimality and the irrelevance of ties are proved by swapping the ends of two operations.\nsegment-tree: verified alternative; keep the gain of every light of the current depth in DFS order and subtract 1 on a subtree whenever a light goes on. Heavier than the heap, so low.\nRejected heavy-light-decomposition: the chains follow the deepest child, not the heaviest, and no path queries are asked.\nRejected tree-dp and dfs: subtree heights are a one-pass preparation.\nRejected euler-tour and lazy-propagation: they belong only to the slower alternative.\nRejected sorting: ordering the depths is a counting pass.",
+    "skeptic": "The algorithm is right; the solution text is replaced because its exchange proof has a hole. It says that if the lowest lit ancestor u of the greedy node was not lit by earlier operations, a remaining operation passes through u, but u can be lit by the current operation alone (root 1, child 2, leaves 3 and 4 under 2, one operation of depth 2). That case is easy to repair, so nothing in the program changes. segment-tree stays as a checked second route at low confidence. Summary unchanged: it is accurate, and a rewrite of mine that described the chains ranked worse in an offline copy of the search (my own queries, a sanity check only). Considered and not added: heavy-light-decomposition (nearest canonical name, but chains follow the deepest child, not the heaviest, and there are no path queries; the summary carries the words long-path decomposition), interval-scheduling (chains are depth intervals that each serve one operation, but nobody would search that), tree-dp and dfs (subtree heights only), sorting (orders the depths), euler-tour and lazy-propagation (parts of the slower route only)."
+  },
+  "skeptic_check": "Derived a static version first (long-path chains fixed in advance, no lit marks, heap by chain top) with a different proof, then compared. 48,000 random trees (n <= 18, up to 8 operations; 29,628 of them cannot light everything in reach): my program, the proposed heap program and the proposed segment tree all reach the exhaustive optimum with every depth respected, and the level-by-level bound in the corrected text equals that optimum every time. Five files of 10^6 nodes each (two brooms with chains of many lengths, a spider, a narrow window tree, and 10^4 small trees): the same totals, equal to the sum of l - t + 1, in at most 0.12 s for the heap versions and 0.34 s for the segment tree. The sample gives 8."
+}

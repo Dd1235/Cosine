@@ -1,0 +1,29 @@
+{
+ "id": "codechef-rgg",
+ "platform": "codechef",
+ "title": "Red Green Game",
+ "slug": "rgg",
+ "source_url": "https://www.codechef.com/problems/RGG",
+ "source_topic": "ICPC / Amritapuri Regional 2025",
+ "source_text": "*As India establishes its first major semiconductor fabrication plant, engineers are fine-tuning the automated logic gates used in 28nm chip production. Two control algorithms, Alice and Bob, take turns processing a stream of logic signals represented by Red (Low-energy) and Green (High-energy) pulses. Both algorithms begin with an internal state of \"Low\" (Red). Processing a Green pulse flips the algorithm's state between Low and High, while a Red pulse keeps the current state locked. The efficiency of the final circuit depends on how many algorithms end in the \"High\" state. Alice's logic is designed to maximize this high-energy output, while Bob’s error-correction logic seeks to minimize it to prevent overheating.* --- Alice and Bob play a game. They initially have $x$ red balls and $y$ green balls. Alice and Bob each have a color that is initially *red*. They take turns alternately, with Alice going first. On each turn, a player does the following: - Pick a ball and remove it. - If the picked ball is *red*, the player's color remains unchanged. - If the picked ball is *green*, the player's color flips: if it was *red*, it becomes *green*, and if it was *green*, it becomes *red*. The game ends when there are no balls left. The score of the game is the total number of *green* colors at the end (i.e., count how many players have *green* at the end). Alice wants to maximize the score, while Bob wants to minimize it. Determine the score if both players play optimally. Input - The first line of input will contain a single integer $t$, denoting the number of test cases. - Each test case consists of a single line of input, containing two space-separated integers $x$ and $y$ — the number of red and green balls, respectively. Output For each test case, output a single integer — the score of the game if both players play optimally. Constraints - $1 \\leq t \\leq 10^5$ - $0 \\leq x, y \\leq 10^9$ - $x+y \\ge 1$ Sample Input 4 1 0 0 1 2 1 0 2 Sample Output 0 1 1 2 **Test case $1$:** Alice's only move is to choose a red ball, which doesn't change her color. The game then ends with both players having red. The answer is $0$. **Test case $2$:** Alice's only move is to choose a green ball, which changes her color from red to green. The game then ends with Alice having green and Bob having red. The answer is $1$, since one player has green.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "nishank-adm"
+ ],
+ "date_added": "2-01-2026",
+ "problem_author": "nishank_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCAMRRP25",
+  "position": 5,
+  "problem_code": "RGG",
+  "replay_solves": {
+   "successful": 56,
+   "total": 178,
+   "accuracy": 33.15,
+   "replay_only": true
+  }
+ }
+}

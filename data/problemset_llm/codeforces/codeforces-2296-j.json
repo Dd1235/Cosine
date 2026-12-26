@@ -1,0 +1,35 @@
+{
+  "id": "codeforces-2296-j",
+  "title": "Janus's Lock",
+  "slug": "2296-j-janus-s-lock",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2296/problem/J",
+  "source_topic": "Codeforces / Contest 2296",
+  "source_tags": [
+    "bitmasks",
+    "dp",
+    "math",
+    "sortings"
+  ],
+  "statement": "Given permutations a, b and a target c of size n <= 20, one operation reverses a chosen segment of a and simultaneously sorts the same segment of b in increasing order. The task is to decide whether both can become c. Operations reduce to adjacent swaps paired with compare-exchanges, and a bitmask DP over subsets of positions grows a chain of valid prefix sets in O(2^n n).",
+  "tags": [
+    "dynamic-programming",
+    "bit-manipulation",
+    "permutation",
+    "math"
+  ],
+  "patterns": [
+    "bitmask-dp",
+    "subset-dp",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "bitmask-dp": 0.95,
+      "subset-dp": 0.6
+    }
+  }
+}

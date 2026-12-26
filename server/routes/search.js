@@ -173,7 +173,7 @@ function createSearchRouter({ indexes, defaultRanker, problems, collectionRegist
     const pattern = SLUG_RE.test(patternRaw) ? patternRaw : "";
     const platforms = parsePlatforms(req.query.platform, KNOWN_PLATFORMS);
     const bands = parseSelection(req.query.difficulty);
-    const contests = collections.parse(req.query.contest);
+    const contests = collections.resolve(req.query);
     // Sorting is only offered inside one judge — see difficulty.js. When it is
     // refused, say why rather than quietly returning relevance order.
     const wantSort = parseSort(req.query.sort);
@@ -353,7 +353,7 @@ function createSearchRouter({ indexes, defaultRanker, problems, collectionRegist
     const offset = Math.max(0, Number.parseInt(req.query.offset, 10) || 0);
     const sourceId = collections.canonical(req.params.problemId);
     const platforms = parsePlatforms(req.query.platform, KNOWN_PLATFORMS);
-    const contests = collections.parse(req.query.contest);
+    const contests = collections.resolve(req.query);
     const bands = parseSelection(req.query.difficulty);
     const pattern = String(req.query.pattern || '');
     const filter = String(req.query.filter || 'all');

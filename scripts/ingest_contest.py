@@ -507,11 +507,20 @@ def kattis_registry_entry(spec: dict[str, Any], url: str, display: str,
     if date and date.group(1) in MONTHS:
         held = f"{date.group(3)}-{MONTHS[date.group(1)]:02d}-{int(date.group(2)):02d}"
         name = display[:date.start()].strip()
+    finals = bool(re.search(r"world\s*finals", name, re.I))
+    year = re.search(r"(20\d{2})", name)
     return {
         "id": slugify(name),
         "name": name,
         "family": "icpc",
-        "stage": "world-finals" if re.search(r"world\s*finals", name, re.I) else "regional",
+        "stage": "world-finals" if finals else "regional",
+        # The contest menus filter by these. A source page names a contest, not
+        # where it was held, so what the name does not settle is left null and
+        # `npm run validate` refuses a regional until a person has filled it in.
+        "region": "World" if finals else None,
+        "country": None,
+        "site": None,
+        "year": int(year.group(1)) if year else None,
         "problems": [f"kattis-{r['slug']}" for r in rows],
         "evidence": [url],
         "held_date": held,
@@ -627,7 +636,8 @@ def ingest_kattis(spec: dict[str, Any], dry_run: bool,
 # rather than staging a half-read contest that a reviewer would have to notice.
 
 CODECHEF_CONTEST_API = "https://www.codechef.com/api/contests/{code}"
-CODECHEF_SITES = ("amritapuri", "kolkata", "kharagpur", "chennai", "kanpur", "gwalior")
+CODECHEF_SITES = ("amritapuri", "kolkata", "kharagpur", "chennai", "kanpur", "gwalior", "mathura")
+CODECHEF_LETTER_RE = re.compile(r"^([A-Z]\d?)\s+-\s+(\S.*)$")
 
 
 def codechef_number(value: Any, cast: Any = int) -> Any:
@@ -660,6 +670,13 @@ def codechef_contest_rows(data: dict[str, Any]) -> list[dict[str, Any]]:
                      # section, and /problems/<CODE> 404s for those. False means
                      # "known absent"; None means the field was not there.
                      "in_practice": codechef_flag(prob.get("is_added_to_practice"))})
+    # Since 2025 the replays are named "A - Array Balancing". That is a letter
+    # and a title, but only when every row says so: one problem that happens to
+    # be called "B - Tree" is just called that.
+    lettered = [CODECHEF_LETTER_RE.match(row["name"]) for row in rows]
+    if rows and all(lettered):
+        for row, hit in zip(rows, lettered):
+            row["letter"], row["name"] = hit.groups()
     return rows
 
 
@@ -683,27 +700,27 @@ def codechef_contest_identity(name: str) -> dict[str, Any]:
     "ACM-ICPC Asia-Amritapuri Onsite Replay Contest 2017" is the only statement
     of site, year and stage anywhere in the API. A regional shared between two
     cities is named for its host first ("Asia-Kolkata-Kanpur"), so the LEFTMOST
-    site in the name wins; "Online Round" is the all-India prelims, which has no
-    site at all. An unrecognised name keeps its own slug — visibly wrong to the
-    human who reviews this skeleton, rather than quietly filed under a city it
-    was never held in."""
+    site in the name wins; "Online Round" and "Preliminary Online" are the
+    all-India prelims, which has no site at all. An unrecognised name keeps its
+    own slug — visibly wrong to the human who reviews this skeleton, rather than
+    quietly filed under a city it was never held in."""
     year_match = re.search(r"(20\d{2})", name)
     year = int(year_match.group(1)) if year_match else None
     label = str(year) if year else "unknown-year"
     short_year = f"{year % 100:02d}" if year else "??"
     season = f"{year}-{year + 1}" if year else None
-    if re.search(r"online\s+round", name, re.I):
+    if re.search(r"online\s+round|\bprelim", name, re.I):
         return {"id": f"icpc-india-prelims-{label}", "name": f"ICPC India Prelims {label}",
                 "short": f"India Prelims {short_year}"[:16], "stage": "prelims",
-                "location": "India", "season": season}
+                "site": None, "year": year, "location": "India", "season": season}
     hits = [(m.start(), site) for site in CODECHEF_SITES
             for m in [re.search(site, name, re.I)] if m]
     site = min(hits)[1].title() if hits else None
     return {"id": f"icpc-asia-{site.lower()}-{label}" if site else slugify(name),
             "name": f"ICPC {site} Regional {label}" if site else name,
             "short": (f"{site} {short_year}" if site else name)[:16],
-            "stage": "regional", "location": f"{site}, India" if site else "India",
-            "season": season}
+            "stage": "regional", "site": site, "year": year,
+            "location": f"{site}, India" if site else "India", "season": season}
 
 
 def codechef_source_topic(name: str) -> str:
@@ -731,10 +748,15 @@ def codechef_registry_entry(spec: dict[str, Any], rows: list[dict[str, Any]],
         "family": "icpc",
         "season": ident["season"],
         "stage": ident["stage"],
+        "region": "Asia West",
+        "country": "India",
+        "site": ident["site"],
+        "year": ident["year"],
         "location": ident["location"],
         "organizer": "ICPC",
         "evidence": [url],
-        "problems": [{"id": f"codechef-{slugify(r['code'])}", "order": r["position"],
+        "problems": [{"id": f"codechef-{slugify(r['code'])}",
+                      **({"letter": r["letter"]} if r.get("letter") else {"order": r["position"]}),
                       "code": r["code"], "title": r["name"],
                       # /problems/<CODE> is the live practice page; a problem
                       # never added to practice only exists inside the contest.
@@ -805,6 +827,8 @@ def ingest_codechef(spec: dict[str, Any], dry_run: bool,
             print(f"    skip {pcode}: {exc}")
             continue
 
+        if row.get("letter"):
+            record["title"] = row["name"]   # the problem API repeats the letter
         # Third-party text is data, not instructions — same strip as Kattis.
         record["source_text"], stripped = strip_agent_canaries(record["source_text"])
         stats["canaries"] += stripped

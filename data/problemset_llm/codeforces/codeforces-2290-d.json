@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2290-d",
+  "title": "Letters Down",
+  "slug": "2290-d-letters-down",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2290/problem/D",
+  "source_topic": "Codeforces / Contest 2290",
+  "source_tags": [
+    "data structures",
+    "dsu",
+    "greedy",
+    "implementation",
+    "strings"
+  ],
+  "statement": "Given a lowercase string of length n up to 2*10^5, one operation picks a letter other than a and replaces all its occurrences with the previous letter. The task is to find the minimum number of operations that make the string a palindrome. Each mismatched mirror pair forces every letter above the smaller up to the larger, so the answer is the size of a union of letter intervals.",
+  "tags": [
+    "string",
+    "greedy",
+    "implementation"
+  ],
+  "patterns": [
+    "interval-union",
+    "greedy",
+    "union-find",
+    "palindrome"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "interval-union": 0.65,
+      "greedy": 0.65,
+      "union-find": 0.5,
+      "palindrome": 0.45
+    }
+  }
+}

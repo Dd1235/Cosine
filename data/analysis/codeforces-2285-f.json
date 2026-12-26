@@ -1,0 +1,42 @@
+{
+  "id": "codeforces-2285-f",
+  "title": "Mooclear Reactor 3",
+  "source_url": "https://codeforces.com/contest/2285/problem/F",
+  "solution": "Keep every molecule as a member list with a component id per atom (union-find by explicit lists). To combine A and B with |A| <= |B|, look for a reactive pair between them: for each atom x of A take the cheaper of scanning the reactive list of x for atoms now in B, or scanning the atoms of B and testing each pair in a hash set, so x costs min(deg(x), |B|). If a pair is found, reset all atoms of both to singletons; otherwise relabel A into B. A molecule of s atoms took s-1 merges since its atoms were last single, so resets are paid for by merges and relabelling is O(log n) amortized. Explosions break the usual small-to-large bound on degrees (two hubs of degree 10^5 can be merged and exploded forever), but the min(deg, size) rule keeps the check at O(sqrt(m)) amortized per experiment. Total O(n + m + q sqrt(m)) for n, m, q up to 2*10^5. An offline divide and conquer over the timeline, compressing a range of L experiments to O(L) nodes and O(min(m, L^2)) reactive pairs, reaches the same bound.",
+  "solution_check": {
+    "verified": true,
+    "how": "Both sample tests match (4 3 5 5 4 and 3 2 1 1). The main solution and the separately written offline divide and conquer each match a literal set simulation on 10400 random cases with n up to 40 (138793 experiments, 38763 explosions). On 11 inputs with q = 2*10^5, including hub, bipartite and balanced-merge adversaries, both agree with each other and with a naive merger. Main solution: at most 0.51 s, 23 MB and 6.5*10^7 steps. The naive merger needs 10^10 steps (7 s) on the two-hub input, so the size cut-off is necessary."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "union-find",
+      "dsu-on-tree",
+      "sqrt-decomposition",
+      "divide-and-conquer"
+    ],
+    "tags": [
+      "graph",
+      "data-structure",
+      "union-find"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "union-find",
+      "dsu-on-tree",
+      "sqrt-decomposition",
+      "divide-and-conquer"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "union-find: the state is a disjoint-set structure with member lists that is merged and occasionally reset (judge tag dsu agrees).\ndsu-on-tree: used only because it is the taxonomy's canonical name for small-to-large merging (small-to-large-merging is an alias of it); there is no tree in this problem.\nsqrt-decomposition: the degree-versus-size threshold is what gives O(sqrt(m)) per experiment; plain small-to-large by degree was measured at 10^10 steps on a two-hub input.\ndivide-and-conquer: verified alternative, offline over the experiment timeline, also O(q sqrt(m)); lower confidence because the online merge is much shorter. Judge tag agrees, but I do not know which solution the setters intended.\nRejected offline-queries: only the alternative is offline, and divide-and-conquer already names it.\nRejected simulation: applying the merges directly is the part that is too slow.\nRejected hash-map: a set of pairs for constant-time lookups is scaffolding.\nRejected dsu-rollback: explosions reset to singletons, they do not undo the latest unions.\nRejected connected-components and graph-modeling: the reactive pairs are given and nothing is traversed.\nNo embedded instructions in the text.",
+    "skeptic": "The O(sqrt(m)) amortized claim holds. A molecule of s atoms costs at most s(s-1)/2 pair tests over its s-1 merges, and at most O(m(1 + log(s/sqrt(m)))) list steps; the first bound handles s up to about sqrt(m) and the second handles larger s, and each gives O(sqrt(m)) per merge there. The factor is not an artifact of a weak solution: triangle detection reduces to this problem (merge the neighbours of each vertex one by one, an explosion means a triangle, then reset with one special pair), which I checked on 2171 graphs. That is why sqrt-decomposition is earned here; codeforces-1468-m carries it for the same kind of size threshold. dsu-on-tree is kept because the taxonomy defines it as small-to-large merging and maps that phrase to it; it will also show a problem without a tree to people who search dsu on tree. divide-and-conquer is a working alternative and a judge tag; it is the slower route, so its low confidence is right. Considered and not added: offline-queries (only the alternative is offline), hash-map (constant-time pair lookup), connected-components, dsu-rollback. Tiny omission in the text, not worth a rewrite: relabelling adds O(q log n), which matters only when m is tiny. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Reached the same merge rule before reading the proposal and implemented it differently (fixed heavy/light degree cut at sqrt(m), bit rows for heavy atoms, linked member lists). My literal set simulation agrees with my program, the proposer's program and the proposer's offline divide and conquer on 19800 random tests with n <= 60 (392216 experiments, 122458 explosions, up to 56 atoms exploding at once); the proposer's program also matches it on every sequence of 4 experiments over every reactive graph on 4 atoms (82944 cases). On 41 large inputs (two hubs, reactive hubs, molecules of 300 to 2000 atoms built by balanced, chain, skewed and blocked merges, complete bipartite, multipartite, random graphs from dense n = 633 to n = 2*10^5, no pairs, 10^4 small tests) all three agree. Proposer: at most 0.54 s and 6.2*10^7 steps; divide and conquer: at most 2.3 s of the 4 s limit, on dense random graphs. Small-to-large by degree alone needs exactly 10^10 steps on two hubs, as claimed. 9/9 sample answers."
+}

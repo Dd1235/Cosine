@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-2302-e",
+  "title": "Acyclic to Acyclic",
+  "source_url": "https://codeforces.com/contest/2302/problem/E",
+  "solution": "It is always possible, with exactly as many flips as there are edges whose directions differ. Take a topological order P of the first graph and Q of the second (Kahn's algorithm). Turn the vertex order P into Q by insertion sort: go through the vertices v in the order Q and move v left past every vertex that is not placed yet, one adjacent swap at a time. Swapping adjacent vertices u, v of the current order flips the edge u->v if it exists, and the new order is a topological order of the new graph, so the graph is acyclic after every flip. Two vertices are swapped only if P and Q disagree on them, so each differing edge is flipped exactly once and no other edge moves; the number of flips is at most m. There is no need to simulate the swaps: collect the differing edges u->v of the first graph and sort them by (position of v in Q ascending, position of u in P descending), which is exactly the order in which insertion sort meets them. Total time is O(n + m log m), memory O(n + m).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution reproduces the sample output exactly. Independent Python checker replays every flip on the edge set, requires the edge to exist and re-tests acyclicity with Kahn after each one: 12,000 random graphs with n <= 12 (37,693 flips), 0 failures. Exhaustive check for every graph with n <= 4: all 6,372 ordered pairs of acyclic orientations are reachable by BFS over legal flips (so -1 never occurs), the BFS distance equals the number of differing edges, and the solution is valid on every pair. Timing with 2*10^5 edges (path, star, near-complete graph on 633 vertices, random sparse): 0.06 s or less, final graph equal to the target and flips <= m in all four."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "topological-sort",
+      "constructive-algorithm",
+      "sorting"
+    ],
+    "tags": [
+      "graph",
+      "topological-sort",
+      "constructive-algorithm",
+      "sorting"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "topological-sort",
+      "constructive-algorithm",
+      "sorting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "topological-sort: the whole argument lives on the topological orders of the two DAGs; both are computed and one is morphed into the other.\nconstructive-algorithm: the output is any valid sequence of flips, and the proof that it always exists is the construction itself.\nsorting: the flip order is literally insertion sort of one order into the other, implemented as a sort of the differing edges by (position in Q, minus position in P); it is the key step and not preprocessing.\nRejected inversion-count: the flips are the inversions between P and Q restricted to edges, but nothing is counted.\nRejected cycle-detection and reachability: both inputs are guaranteed acyclic and the invariant replaces any cycle test.\nRejected judge tags chinese-remainder-theorem, fft, max-flow, union-find and shortest-path: none of them has any role in the solution; they look like noise tags.\nThe -1 branch of the output format is never used.",
+    "skeptic": "No defects found. The three claims the text rests on are true: a swap of two neighbours in the current order flips at most one edge and leaves a valid topological order, each differing pair is swapped exactly once, and -1 never occurs. sorting stays because the output order IS the insertion-sort order, not a preprocessing step. Considered and not added: greedy (flipping any legal differing edge also works in principle, but finding a legal one needs reachability tests, so nobody would solve it that way), inversion-count (the flips are inversions restricted to edges, but nothing is counted), cycle-detection and reachability (the invariant replaces them). The judge tags chinese remainder theorem, fft, flows, dsu and shortest paths have no role here."
+  },
+  "skeptic_check": "Derived independently before reading the proposal and reached the same construction (flip order = differing edges sorted by position of the head in the target order, then by descending position of the tail in the source order). My own C++17 version and theirs both match the sample. A separate checker replays every flip, requires the edge to be present and re-tests acyclicity with a coloured DFS (not Kahn): all 6,372 ordered pairs of acyclic orientations on every graph with n <= 4, plus 15,000 random pairs with n <= 11 for each program (different seeds, about 60,000 flips each), 0 failures, and the number of flips always equals the number of differing edges. 2*10^5 edges (near-complete on 633 vertices, path, star, random sparse) run in 0.04 s or less."
+}

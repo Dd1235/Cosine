@@ -1,0 +1,37 @@
+{
+  "id": "codeforces-2295-c",
+  "title": "Tedious Problem",
+  "source_url": "https://codeforces.com/contest/2295/problem/C",
+  "solution": "Scan left to right and keep prev, the final value chosen for the previous element (0 at the start). For element a_i the candidates are a_i, a_i + x and a_i * x; take the smallest one that is >= prev and write its symbol, or print -1 if none qualifies. This stays ahead of every other solution: by induction, after i elements the greedy value is the minimum last value over all valid choices for the prefix, because a smaller prev only enlarges the set of allowed candidates and so can only lower the next minimum. Hence if the greedy gets stuck, no assignment works, and otherwise its string is valid. When x = 1 or a_i = 1 some candidates tie or a_i * x < a_i + x, so the three values must be compared rather than tried in a fixed order. The largest value is 10^9 * 10^9 = 10^18, which fits in a signed 64-bit integer. Time is O(n) with O(1) extra memory besides the output, for a total n of 2*10^5. A DP over the three options per index (is option c at index i reachable) also solves it in O(9n).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution reproduces the sample exactly (7 cases). A checker validated every printed string, and feasibility was compared with brute force over all 3^n choices on 19120 small arrays (n <= 7; 10505 feasible, 8615 infeasible) and with an independent 3-state DP on those plus 300 arrays of length 50 to 400 with values up to 10^9: no mismatch. n = 200000 with maximum values ran in 0.02 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "dynamic-programming"
+    ],
+    "tags": [
+      "array",
+      "greedy"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy",
+      "dynamic-programming"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: keeping the previous value as small as possible is the whole solution, with a stay-ahead proof.\ndynamic-programming: a reachability DP over the 3 options per index is a full O(n) alternative (I used it as a cross-check) and is a judge tag; low confidence because the greedy is what most people write.\nRejected constructive-algorithm: the output string is only the record of the greedy choices.\nRejected exchange-argument: the proof is stay-ahead, not swapping.\nRejected sorting: the array must become sorted, but nothing is ever sorted.",
+    "skeptic": "Nothing wrong found. The claim that the three values must be compared rather than tried in a fixed order is true; the shortest failures have length 4, for example [2,1,2,1] with x = 2. dynamic-programming is earned at low confidence: I wrote that DP as my own solution and it produces valid strings, not only yes or no. Considered and not added: constructive-algorithm and exchange-argument, for the proposer's reasons. Optional wording only: 'add x' instead of 'increased by x' would suit queries phrased as 'add or multiply'. I left the summary alone because it is accurate and already states the reduction. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived independently. My own reachability DP with parent links and a literal 3^n search agree with the proposed greedy on feasibility for 95,980 small arrays (37,683 feasible): every array of length 1 to 5 over 1..6 with x = 1..6, plus 40,000 random ones up to n = 9. A checker validated every printed string. The DP also agrees on 600 arrays of length 50 to 600 built from a planted answer with values up to 10^9 (595 feasible). The 7 sample cases pass, and n = 200000 at maximum values takes 0.01 s. The proposer's checker reproduces its reported counts."
+}

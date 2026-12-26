@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-2296-m",
+  "title": "Matching Skies",
+  "source_url": "https://codeforces.com/contest/2296/problem/M",
+  "solution": "Build the bipartite graph projectors - stars and find a maximum matching. There are n projectors and only n-1 stars, so some projector r stays unmatched. Search along alternating paths from r: from a projector go to every unseen star it shows, and from a star go to the projector matched with it. A free star is never met, since that would be an augmenting path. The reached projectors R and their stars N(R) satisfy |N(R)| = |R| - 1, a violator of Hall's condition. Give r colour 0 and give the partner of each star the colour opposite to the projector from which the star was discovered. Then every star of N(R) is shown by its discoverer and by its partner, which have different colours, and no projector in R shows a star outside N(R). So both colour classes are non-empty and have the same union N(R). Kuhn's algorithm costs O(n*E), at most 10^6 steps for n = 100. Another full solution is linear algebra: n incidence vectors in dimension n-1 are linearly dependent, and in any dependence the projectors with positive and with negative coefficients have equal unions; exact fraction-free Gaussian elimination takes O(n^3) big-integer operations.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ matching solution and Python exact Gaussian elimination, both judged by a checker written from the statement (sizes, disjointness, equal non-empty unions). Both pass the sample, all 2,429 inputs with n <= 4, 4,000 random inputs with n <= 14 and 60 random inputs with n up to 100. All 759,375 inputs with n = 5 were checked for matching and 30,000 of them for elimination. 0 failures; elimination averages 0.03 s in Python on the inputs with n of 60 to 100."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "bipartite-matching",
+      "constructive-algorithm",
+      "hall-theorem",
+      "gaussian-elimination"
+    ],
+    "tags": [
+      "graph",
+      "constructive-algorithm",
+      "math",
+      "linear-algebra"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "bipartite-matching",
+      "constructive-algorithm",
+      "hall-theorem",
+      "gaussian-elimination"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "bipartite-matching: a maximum matching between sets and elements plus the alternating tree of an unmatched set is the solution (judge tag graph matchings agrees).\nconstructive-algorithm: a solution always exists and any valid pair of groups is accepted; the work is in the explicit 2-colouring.\nhall-theorem: the sets reached by alternating paths are exactly a violator of Hall's condition, which is why the two unions agree.\ngaussian-elimination: independent complete solution (sign split of a kernel vector of the incidence matrix); implemented exactly and verified, signs rule out working modulo a prime, so it needs big integers or fractions.\nRejected bfs and dfs: the traversal of the alternating tree is part of the matching machinery.\nRejected max-flow, dinic: flow would only be another way to obtain the matching.\nRejected bitmask-dp, meet-in-the-middle: n = 100 is far too large.\nNo instructions addressed to an AI in the statement.",
+    "skeptic": "No defects found; both methods in the text are proved correctly, and the summary is accurate and names both. A small simplification: no maximum matching is needed, because the first set that cannot be added already gives the answer from its own failed search. gaussian-elimination is raised from 0.5 to 0.6: it solves the problem completely without any graph, and n <= 100 allows cubic elimination. The solver's side note that it needs big integers or fractions is too strong: elimination in long double with full pivoting passed all 24,301 of my inputs I ran it on, though I have no proof for it; the solution text itself claims nothing wrong. Considered and not added: bfs and dfs (the search of the alternating tree is part of the matching), bipartite-graph (the two colours come from tree depth, no bipartiteness is tested), graph-modeling (sets against elements is the direct reading of the input), max-flow (only another way to get the matching), parity-argument (depth parity is just the colouring rule)."
+  },
+  "skeptic_check": "Derived the alternating-tree colouring from the statement first and wrote my own programs: Kuhn insertion that stops at the first set whose search fails and splits that search tree by depth parity, plus an exact rational elimination that splits a dependence by sign. With my own checker (sizes 1 to n-1, disjoint, equal non-empty unions) both of mine and both of theirs pass the sample and all 2,429 inputs with n <= 4; both matching programs pass all 759,375 inputs with n = 5, both eliminations 20,000 random ones. On structured inputs (random density, trees of pairs, prefix sets, triangular, duplicates, one element missing) all four pass 20,000 with n <= 16, and all but my slow elimination pass 30,000 random with n = 7, 1,500 with n up to 60 and 400 with n from 95 to 100. 0 failures. A dense n = 100 test takes 0.02 s with matching and 0.08 s with their Python elimination, against 3 s."
+}

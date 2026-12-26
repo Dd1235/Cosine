@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-2290-c",
+  "title": "Books on a Shelf",
+  "source_url": "https://codeforces.com/contest/2290/problem/C",
+  "solution": "Upper bound: among books of equal height only the leftmost copy can be visible from the left and only the rightmost copy from the right, so a height that occurs c times gives at most min(c, 2) visible books. Construction reaching this for all heights at once: sort, then build three blocks. The left block takes one copy of every distinct height in increasing order, so it ends with the maximum. The right block takes a second copy of every height occurring at least twice, in decreasing order. All third and later copies go between the two blocks. Every book of the left block is a new prefix maximum and every book of the right block is a new suffix maximum, so all of them are visible. The middle copies are hidden, because the maximum stands to their left and the tallest repeated height stands to their right. Hence k is the sum of min(c, 2). Sorting dominates: O(n log n) for a total n of 2*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution gives the expected k on all 5 sample cases and its arrangements pass a checker that recounts visibility literally. Optimality compared with the best of all permutations for every multiplicity pattern with n <= 8 (255 order types): 0 mismatches. Checker also passes 3000 random shelves with n <= 40. n = 200000 runs in 0.02 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "constructive-algorithm",
+      "sorting",
+      "counting"
+    ],
+    "tags": [
+      "array",
+      "sorting",
+      "constructive-algorithm"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "constructive-algorithm",
+      "sorting",
+      "counting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "constructive-algorithm: an explicit arrangement meets a per-height upper bound. sorting: the sorted order is the output itself (ascending block, descending block), not just preprocessing. counting: the answer is the sum of min(frequency, 2) over distinct heights, i.e. frequency counting. Rejected greedy (judge tag): every height reaches its bound independently, no choice competes with another. Rejected monotonic-stack: visibility is only an output property, no stack is needed. Rejected two-pointers: blocks are filled by scanning groups of equal values once. Rejected hash-map: counts come from the sorted runs. No embedded instructions in the statement.",
+    "skeptic": "Solution and labels stand; only the summary changed. It described the construction as 'rises to the maximum, then falls', not in the usual terms. It now says mountain arrangement, increasing then decreasing. In an offline copy of the search with this batch added, 'rearrange array increasing then decreasing to maximize visible elements' goes from outside the top 100 to 7 and 'mountain arrangement with duplicates' from 11 to 2; top-10 hits over my 26 queries go from 10 to 12, and 'constructive sorting frequency count' slips from 2 to 4. I wrote the queries, so read this as a sanity check, not a benchmark. counting is the weakest label but kept: the answer is the sum of min(frequency, 2), the same use as in cses-1755 and codeforces-1335-c. Considered and not added: greedy (judge tag; every height reaches its bound independently), two-pointers, monotonic-stack."
+  },
+  "skeptic_check": "5 samples (k equal, arrangements valid under my own checker, which also accepts the judge's sample arrangements). The true optimum over all distinct permutations equals the sum of min(count, 2) for all 511 multiplicity patterns with n <= 9. The proposed program's output passes the checker, including which blocks are visible, on 20,000 random shelves with n <= 15, five shelves with n = 2*10^5 and 10^4 tests of 20; at most 0.03 s."
+}

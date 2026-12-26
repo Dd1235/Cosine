@@ -1,0 +1,32 @@
+{
+ "id": "codechef-mindivmax",
+ "title": "Minimum Divides Maximum",
+ "slug": "mindivmax",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/MINDIVMAX",
+ "source_topic": "ICPC / Chennai Regional 2025",
+ "source_tags": [],
+ "statement": "Given n up to 5000, find a permutation of 1 to n that minimizes the number of prefixes whose maximum is divisible by their minimum, and print that number. The first and full prefixes always count. Placing n (or n-1) first, then 2, and 1 last keeps the minimum at 2, so parity of n decides: 2 for odd n >= 3, 3 for even n >= 4.",
+ "tags": [
+  "math",
+  "permutation",
+  "constructive-algorithm",
+  "number-theory"
+ ],
+ "patterns": [
+  "constructive-algorithm",
+  "parity-argument"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "constructive-algorithm": 0.88,
+   "parity-argument": 0.72
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

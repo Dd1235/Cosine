@@ -1,0 +1,34 @@
+{
+  "id": "kattis-trainwait",
+  "title": "Minimum Transfer Wait",
+  "slug": "trainwait",
+  "platform": "kattis",
+  "source_url": "https://open.kattis.com/problems/trainwait",
+  "source_topic": "ICPC / 2026 Mid-Central and Rocky Mountain Regional Contest",
+  "source_tags": [],
+  "statement": "There are N stations and T scheduled train segments. Each segment is described by four integers u, v, dep, and arr: a train departs station u at time dep and arrives at station v at time arr, with dep < arr. … Find the minimum total waiting time to reach station N, or report that it is impossible.",
+  "tags": [],
+  "patterns": [],
+  "review_status": "labels-pending",
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "statement-only",
+    "generated_at_unix": 1798310093,
+    "pattern_confidence": {},
+    "reviewed_by": null,
+    "evidence": "https://open.kattis.com/problems/trainwait"
+  },
+  "difficulty": null,
+  "kattis_difficulty": {
+    "score": 4.7,
+    "label": "medium",
+    "host": "open.kattis.com",
+    "observed_at": "2026-12-26T18:17:38+00:00"
+  },
+  "contest_source": {
+    "host": "open.kattis.com",
+    "name": "2026 ICPC Mid-Central and Rocky Mountain Regional Contest",
+    "position": 7,
+    "full_solves": 110
+  }
+}

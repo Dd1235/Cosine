@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-2296-a",
+  "title": "Arcade Lights",
+  "source_url": "https://codeforces.com/contest/2296/problem/A",
+  "solution": "Let h_1 = 0 and h_(i+1) = h_i xor [switch i is S], a prefix xor over the switch types, and replace each light a_i by c_i = a_i xor h_i. Across an S switch the two masks differ, across a D switch they agree, so in both cases switch i is pressable exactly when c_i != c_(i+1), and toggling both lights turns (0,1) into (1,0). Every press is therefore a swap of two different neighbours of c, every such swap is available, and the reachable patterns are exactly those with the same number of ones in c. Answer YES iff a xor h and b xor h contain equally many ones: one O(n) pass, for a total n of 10^6. It also works without the transform: scan i from the left; when a_i != b_i, find the nearest pressable switch (j-1, j) with j > i and press j-1, ..., i, which toggles only lights i and j. The pointer j never moves back, so this greedy two-pointer scan is O(n) too.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ closed form and C++ two-pointer greedy both pass the sample and match a literal BFS over patterns on all 149792 inputs with n = 2..6 (every switch string, start and target) plus 3000 random inputs with n = 7..11: 0 mismatches, 34811 YES. n = 10^6 takes 0.15 s, 10^5 tests of n = 10 take 0.24 s, and the two programs agree on those as well."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "prefix-xor",
+      "parity-argument",
+      "greedy",
+      "two-pointers"
+    ],
+    "tags": [
+      "string",
+      "bit-manipulation",
+      "greedy",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "prefix-xor",
+      "parity-argument",
+      "greedy",
+      "two-pointers"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "prefix-xor: the key step is masking each light with the running xor of 'switch is S', which makes S and D switches behave the same.\nparity-argument: closest canonical name for the invariant; a light is flipped by the parity of S switches to its left, and the count of ones after that decides reachability.\ngreedy: verified alternative without the transform; the leftmost wrong light must be fixed first, using the nearest pressable switch to its right.\ntwo-pointers: in that greedy the pointer to the nearest pressable switch only moves right, which is what makes it O(n); lower confidence because the closed form does not need it.\nRejected bitmask-dp and state-compression (judge tag bitmasks): n is up to 10^6 and there is no mask over a small set, only a per-light xor.\nRejected counting: comparing two totals is the final step, not the idea.\nRejected simulation and bfs: the state graph is only searched in the brute force.\nNo instructions addressed to an AI in the statement.",
+    "skeptic": "Nothing wrong found. Checked claim by claim: pressing j-1, ..., i toggles only lights i and j, each press in that chain is legal, and the pointer j never moves back because lights i+1..j are equal after masking. two-pointers and greedy were the labels to question, since the closed form needs neither; they stay with low confidence because the scan is a complete O(n) solution of its own that passes every test here, and it is what the setters' tags describe. parity-argument is the corpus's usual name for an invariant and the mask is literally a parity. Considered and not added: bit-manipulation (one xor per light, already said by prefix-xor), counting (only the final comparison), bitmask-dp (judge tag 'bitmasks', but n is 10^6)."
+  },
+  "skeptic_check": "Derived independently first: give light i the parity of the S switches to its left as a mask; every switch then swaps two different neighbours, so only the count of ones survives. Ground truth from the press rule alone (union-find over all 2^n patterns for each switch string): all 1,198,368 cases with n = 2..7 and 120,000 random ones with n = 8..14, half of them reached by random valid presses. My version, the proposer's closed form and the proposer's two-pointer greedy give identical output on all of them (253,900 and 70,079 YES) and on the sample. n = 10^6 and 10^5 tests of n = 10 take at most 0.26 s."
+}

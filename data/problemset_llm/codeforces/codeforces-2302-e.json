@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-2302-e",
+  "title": "Acyclic to Acyclic",
+  "slug": "2302-e-acyclic-to-acyclic",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2302/problem/E",
+  "source_topic": "Codeforces / Contest 2302",
+  "source_tags": [
+    "chinese remainder theorem",
+    "constructive algorithms",
+    "dsu",
+    "fft",
+    "flows",
+    "graphs",
+    "shortest paths",
+    "sortings"
+  ],
+  "statement": "Given two acyclic orientations of the same undirected graph with n and m up to 2*10^5, the task is to turn the first into the second by reversing one directed edge at a time, using at most m reversals and keeping the graph acyclic throughout. It is always possible: transform one topological order into the other by insertion sort with adjacent swaps, flipping each differing edge exactly once.",
+  "tags": [
+    "graph",
+    "topological-sort",
+    "constructive-algorithm",
+    "sorting"
+  ],
+  "patterns": [
+    "topological-sort",
+    "constructive-algorithm",
+    "sorting"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "topological-sort": 0.95,
+      "constructive-algorithm": 0.9,
+      "sorting": 0.6
+    }
+  }
+}

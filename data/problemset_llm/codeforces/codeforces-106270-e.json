@@ -1,0 +1,29 @@
+{
+  "id": "codeforces-106270-e",
+  "title": "Love Marriage",
+  "slug": "106270-e-love-marriage",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106270/problem/E",
+  "source_topic": "ICPC / Dhaka Regional 2025",
+  "source_tags": [],
+  "statement": "Given up to 10^5 values scanned in order, a favorite is replaced by any strictly larger value, or by an equal one with probability 1/2; the scan stops after k in a row bring no new maximum. Answer 2*10^5 queries: the probability that index i wins for a given k, or its best k. Split at prefix maxima, binary search the first gap above k, count ties with prefix sums.",
+  "tags": [
+    "array",
+    "probability",
+    "math",
+    "binary-search"
+  ],
+  "patterns": [
+    "prefix-sum",
+    "binary-search"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798324315,
+    "pattern_confidence": {
+      "prefix-sum": 0.65,
+      "binary-search": 0.6
+    }
+  }
+}

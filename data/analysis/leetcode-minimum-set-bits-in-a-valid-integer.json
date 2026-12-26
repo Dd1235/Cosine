@@ -1,0 +1,47 @@
+{
+  "id": "leetcode-minimum-set-bits-in-a-valid-integer",
+  "title": "Minimum Set Bits in a Valid Integer",
+  "source_url": "https://leetcode.com/problems/minimum-set-bits-in-a-valid-integer/",
+  "solution": "Values are at most 10^5 < 2^17, so each window AND is a set of at most 17 bits, and a valid y is a set meeting all of them: a minimum hitting set over 17 elements. First compute the window ANDs x_i by sliding a window of length k with 17 counters of zero bits; a bit survives when its counter is 0, O(17 n) in total (a sparse table also works, since AND is idempotent). If some x_i = 0 the answer is -1. Otherwise y fails exactly when some x_i is contained in the complement of y. Mark has[x_i] and run the subset-OR closure (SOS DP): for every bit b and every mask m containing b, has[m] |= has[m without b]. Then y is valid iff has[complement of y] is false, and the answer is the minimum popcount over valid y. Time O(17 n + 17 * 2^17), about 4 * 10^6 steps, memory O(2^17). Enumerating all submasks of each complement, at most 3^17 = 1.3 * 10^8 steps, is also fast enough.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17: all 3 samples pass; 3,000 random cases (1-8 bit values, n <= 25, 2,200 of them -1) match a naive brute force over every y with naive window ANDs, and 60 cases with 17-bit values match it over all 2^17 masks. Submask enumeration agrees on 300 of the former, all of the latter and six n = 10^5 inputs. Counter-based and sparse-table window ANDs agree at n = 10^5 for six k. Worst SOS time at n = 10^5: 0.005 s; full 3^17 submask scan: 0.06 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "sos-dp",
+      "hitting-set",
+      "bit-manipulation",
+      "sliding-window",
+      "bitmask-dp",
+      "submask-enumeration"
+    ],
+    "tags": [
+      "array",
+      "bit-manipulation",
+      "dynamic-programming",
+      "sliding-window"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "sos-dp",
+      "hitting-set",
+      "bit-manipulation",
+      "sliding-window",
+      "bitmask-dp",
+      "submask-enumeration"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "sos-dp: the subset-OR closure answers 'is some window AND inside the complement of y' for all 2^17 masks. hitting-set: that is the problem restated, minimum set of bits meeting every window AND. bit-manipulation: values are bit sets, with AND, complement and popcount throughout. sliding-window: AND cannot be undone, so per-bit zero counters over a fixed window are a real first half; naive windows cost O(nk). bitmask-dp: the table is indexed by a real 17-bit mask with one-bit transitions; lower because sos-dp is the exact name. submask-enumeration: scanning submasks of each complement is bounded by 3^17 and verified as a full alternative. Rejected brute-force: checking every y against every distinct AND took 2.3*10^9 steps on a bad ordering. Rejected sparse-table: only an alternative way to get the window ANDs. Rejected greedy: always taking the most frequent bit is not exact for hitting set. Rejected state-compression: nothing beyond the mask itself.",
+    "skeptic": "Checked each label against the brief's traps: bitmask-dp has a real 17-bit mask (values <= 10^5 < 2^17) and the corpus usually pairs it with sos-dp; hitting-set is the exact restatement (set cover aliases to it); sliding-window is the first half of the solution, since naive window ANDs cost O(nk); submask-enumeration is a complete alternative within limits. Considered and not added: sparse-table (only another way to get the window ANDs), brute-force (can reach billions of steps), greedy (incorrect), backtracking."
+  },
+  "skeptic_check": "Derived independently: y fails iff some window AND is a submask of the complement of y, so one subset-OR closure over 17 bits decides every y. My own version (window ANDs from last-zero positions, not counters) passes 3/3 samples and equals a literal brute force (naive window ANDs, every y tested against every window) on 200000 cases with 1-7 bit values and 1500 cases with 17-bit values over all 2^17 y, answers from -1 to 11. The proposer's SOS function agrees with mine on 3000 more small inputs (answers up to 17) and 200 inputs of n = 10^5. SOS runs in under 2 ms at n = 10^5. The claimed alternative is real: a full submask scan of every complement is 1.29*10^8 steps and takes 0.07 s in C++. Their greedy counterexample reproduces, so most-frequent-bit greedy is wrong."
+}

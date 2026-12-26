@@ -1,0 +1,24 @@
+{
+ "id": "kattis-silentrecalculation",
+ "platform": "kattis",
+ "title": "Silent Recalculation",
+ "slug": "silentrecalculation",
+ "source_url": "https://open.kattis.com/problems/silentrecalculation",
+ "source_topic": "ICPC / 2026 North America Mid-Central Regional",
+ "source_text": "Mina maintains a spreadsheet with $n$ cells, numbered from $1$ through $n$ . The spreadsheet performs all arithmetic modulo \\[ P = 998244353. \\] During one recalculation run, cell $j$ initially contains $x_j$ . The spreadsheet then performs $m$ instructions in order. Let $\\operatorname {value}(j)$ denote the current value in cell $j$ . Instruction $i$ replaces the value in cell $v_i$ with \\[ b_i + a_{i,1}\\, \\operatorname {value}(u_{i,1}) + \\dots + a_{i,k_i}\\, \\operatorname {value}(u_{i,k_i}) \\pmod{P}. \\] The entire right-hand side is evaluated using the cell values immediately before the instruction. In particular, the destination $v_i$ may also occur among the source cells $u_{i,j}$ . Unfortunately, exactly one of the $m$ instructions was silently skipped. Every other instruction executed normally and in the correct order. Afterward, $q$ auditors computed checksums of the resulting spreadsheet. Auditor $t$ computed \\[ c_{t,1}\\, \\operatorname {value}(w_{t,1}) + \\dots + c_{t,s_t}\\, \\operatorname {value}(w_{t,s_t}) \\pmod{P} \\] and reported the value $y_t$ . Determine every instruction that could have been the skipped instruction. Different skipped instructions may be indistinguishable to the auditors. Input The first line contains three integers $n$ , $m$ , and $q$ ( $1 \\le n, m \\le 200\\, 000$ , $1 \\le q \\le 8$ ): the number of cells, the number of recalculation instructions, and the number of auditors, respectively. The second line contains $n$ integers $x_1, x_2, \\ldots , x_n$ ( $0 \\le x_j < P$ ), the initial cell values. Each of the next $m$ lines describes one instruction. Line $i$ contains \\[ v_i \\quad k_i \\quad b_i \\quad u_{i,1} \\quad a_{i,1} \\quad \\dots \\quad u_{i,k_i} \\quad a_{i,k_i} \\] ( $1 \\le v_i \\le n$ , $0 \\le k_i \\le n$ , $0 \\le b_i < P$ , $1 \\le u_{i,j} \\le n$ , $1 \\le a_{i,j} < P$ ), representing the assignment shown above. When $k_i = 0$ , the line contains only $v_i$ , $k_i$ , and $b_i$ . Within one instruction, the source indices $u_{i,1}, \\ldots , u_{i,k_i}$ are distinct. Each of the final $q$ lines describes one audit. Line $t$ contains \\[ s_t \\quad y_t \\quad w_{t,1} \\quad c_{t,1} \\quad \\dots \\quad w_{t,s_t} \\quad c_{t,s_t} \\] ( $1 \\le s_t \\le n$ , $0 \\le y_t < P$ , $1 \\le w_{t,j} \\le n$ , $1 \\le c_{t,j} < P$ ), meaning that auditor $t$ reported $y_t$ for the checksum shown above. Within one audit, the cell indices $w_{t,1}, \\ldots , w_{t,s_t}$ are distinct. The total number of listed terms satisfies $\\sum _{i=1}^{m} k_i + \\sum _{t=1}^{q} s_t \\le 500\\, 000$ . The input is guaranteed to be consistent with at least one skipped instruction. Output On the first line, output $r$ , the number of instructions that could have been the skipped instruction. On the second line, output their $1$ -based indices in increasing order, separated by single spaces. Sample Explanation In Sample 1, if every instruction executes, the states are $(1,2,3) \\rightarrow (5,2,3) \\rightarrow (5,11,3) \\rightarrow (16,11,3)$ , and the two checksums would be $19$ and $17$ . If instruction $2$ is skipped, the states are $(1,2,3) \\rightarrow (5,2,3) \\rightarrow (5,2,3) \\rightarrow (7,2,3)$ , and the auditors obtain $10$ and $8$ , exactly as reported. Skipping either other instruction leads to different reports. In Sample 2, instruction $2$ assigns the cell’s current value back to the same cell and changes nothing, and skipping any one of the three instructions still leaves the value $7$ in the cell at the end. All three instructions are therefore consistent with the report. Sample Input 1 Sample Output 1 3 3 2 1 2 3 1 2 0 2 1 3 1 2 1 1 1 2 1 2 0 1 1 2 1 2 10 1 1 3 1 2 8 2 1 3 2 1 2 Sample Input 2 Sample Output 2 1 3 1 0 1 0 7 1 1 0 1 1 1 0 7 1 7 1 1 3 1 2 3",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 6.5,
+  "label": "hard",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:18:05+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC North America Mid-Central Regional",
+  "position": 7,
+  "full_solves": 6
+ }
+}

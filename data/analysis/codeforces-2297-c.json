@@ -1,0 +1,37 @@
+{
+  "id": "codeforces-2297-c",
+  "title": "MEX and XOR",
+  "source_url": "https://codeforces.com/contest/2297/problem/C",
+  "solution": "Let X be the xor of 0..n-1. It has a closed form with period 4: for k = n-1 it is k, 1, k+1, 0 when k mod 4 is 0, 1, 2, 3. Removing a nonempty set R leaves mex min(R) and xor X xor (xor of R). Removing nothing works when X = n, which happens exactly for n mod 4 = 3. Removing one element r needs X xor r = r, so X = 0, which happens for n mod 4 = 0 and for n = 1, and then any r works. Removing two elements r1 < r2 needs X xor r1 xor r2 = r1, so r2 = X. In the remaining cases X = n-1 (n mod 4 = 1, n >= 5) or X = 1 (n mod 4 = 2), both between 1 and n-1, so r2 = X with r1 = 0 always works. The answer is therefore 0 if n mod 4 = 3, 1 if n mod 4 = 0 or n = 1, and 2 otherwise. Each test takes O(1), so n up to 10^9 is no problem.",
+  "solution_check": {
+    "verified": true,
+    "how": "The C++ O(1) formula matches the 4 sample tests. It equals a brute force over all 2^n subsets for every n from 1 to 18, and a literal search over removal sets of size 0, 1 and 2 (xor and mex recomputed from the array) for every n from 1 to 600. An assert confirmed 1 <= X <= n-1 whenever the answer is 2, including 10,000 values of n just below 10^9, which ran in 0.006 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "bit-manipulation",
+      "mex"
+    ],
+    "tags": [
+      "math",
+      "bit-manipulation"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "bit-manipulation",
+      "mex"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "bit-manipulation: the solution is xor algebra (cancellation and the period-4 closed form of the xor of 0..n-1).\nmex: the key step is that the mex after a removal is the smallest removed value.\nRejected prefix-xor: only one closed-form value is used, no prefix array or subarray xor.\nRejected constructive-algorithm: only the count is printed, and the pair to remove is just the upper-bound proof.\nRejected brute-force: useful for guessing the pattern, but it cannot run at n = 10^9.\nThe statement text contained nothing addressed to an AI.",
+    "skeptic": "Solution and labels stand; only the summary changed. The old text said the answer comes from case analysis on n mod 4, but n = 1 is an exception (answer 1, while n = 5, 9, 13 give 2); the solution text had this right. I also spelled out 'minimum excluded value', which no taxonomy alias maps to mex: 'minimum excluded value equals xor of array' goes from rank 24 to 5 and 'minimum excluded xor' from 29 to 1. Of the 12 other queries, only the bare query 'mex' moves more than one place (22 to 26). Ranks come from an offline copy of the search (BM25 plus dense, fused) over the corpus and this batch; I wrote the queries, so treat them as a sanity check, not a benchmark. Considered and left out: prefix-xor (a single closed-form value, no prefix array or subarray xor), constructive-algorithm (only the count is printed)."
+  },
+  "skeptic_check": "4 samples. A search over all 2^n kept subsets gives the same minimum as the formula for every n from 1 to 22. The argument itself (0 removals iff X = n, 1 iff X = 0, otherwise remove 0 and X with 1 <= X <= n-1) and the period-4 closed form were checked for every n up to 20,000. The proposed program equals the formula for n = 1 to 30,000 and for the 20,001 values up to 10^9; 10^4 tests take under 0.01 s."
+}

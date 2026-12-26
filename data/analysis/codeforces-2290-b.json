@@ -1,0 +1,35 @@
+{
+  "id": "codeforces-2290-b",
+  "title": "Stubborn Pen",
+  "source_url": "https://codeforces.com/contest/2290/problem/B",
+  "solution": "Simulate the pen from left to right. Just before a letter is written the pen has one known color. If it is the needed color, a manual switch there would write the wrong letter (two switches cancel, so they only add cost); if it is the other color, one manual switch is required. So every decision is forced and the minimum is simply the number of forced switches. After writing a letter the pen always holds the opposite of that letter's color, whether or not a manual switch was made, so the state before letter i depends only on letter i-1. This gives a closed form: one switch if the first letter is B, plus one for every pair of adjacent equal letters. For BRRBR that is 1 + 1 = 2. Time is O(n) per test and O(1) extra memory; at most 10^4 tests of length 100 means 10^6 steps.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ simulation passes all 5 sample cases. Compared with a brute force that enumerates every subset of manual switch moments and keeps the smallest one that writes the string, on all 4094 strings of length 1 to 11: 0 mismatches. The closed form agrees on the same strings and on 10^4 random strings of length 100 (0.00 s)."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "simulation"
+    ],
+    "tags": [
+      "string",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "simulation"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "simulation: the accepted solution tracks the pen color letter by letter and counts mismatches. Rejected greedy: nothing is chosen, every switch is forced by the needed color, so the word 'minimum' is misleading. Rejected dynamic-programming: the pen color after a letter is fixed by that letter, so there is only one state. Rejected counting: adjacent equal pairs are counted in the closed form, but that is a one-line consequence of the simulation and not a counting technique. Rejected parity-argument: the alternation is simulated, no invariant is needed. No embedded instructions in the statement.",
+    "skeptic": "Nothing wrong. Every switch is forced, so following the pen is the whole solution and simulation is enough. Considered and not added: greedy (nothing is chosen), dynamic-programming (one state after each letter), counting (a one-line consequence of the simulation), parity-argument. I tried spelling out 'count pairs of adjacent equal characters' in the summary; top-10 hits in an offline copy of the search stayed at 9 of 13 queries, so the text is returned unchanged."
+  },
+  "skeptic_check": "5 samples. Oracle: 0-1 shortest path over (letters written, pen color) with any number of manual switches allowed at any moment. All 16,382 strings of length 1 to 13 and 10,000 strings of length up to 100: 0 mismatches for the proposed program and for the closed form."
+}

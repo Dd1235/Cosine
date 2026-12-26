@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-2303-d1",
+  "title": "Monkey on Trees (Easy Version)",
+  "source_url": "https://codeforces.com/contest/2303/problem/D1",
+  "solution": "Let v_i = x_i + h_i. The condition (x_j - x_i) + h_j <= power becomes v_j <= v_i without a rest and v_j <= v_i + 1 with one. So a jump to the right is free if v does not increase and costs one rest if v goes up by exactly 1. If v_n > v_1, at least v_n - v_1 rests are needed. Going down never helps, because a later tree at level v can be reached for free from any earlier tree at level v. So the best path is the chain v_1, v_1 + 1, ..., v_n at increasing indices, and taking the earliest occurrence of each next level is optimal. Scan left to right with top = v_1 and add 1 to top whenever v_i = top + 1. If v_n <= top + 1 when the scan arrives at tree n, the answer is max(0, v_n - v_1); otherwise it is -1. This is O(n) for n = 5*10^5. The direct DP over earlier trees (minimum of dp_i for v_i >= v_j, and dp_i + 1 for v_i = v_j - 1) also passes in O(n log n) with a Fenwick tree.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++17 solutions (g++ -O2), the linear greedy scan and the Fenwick-tree DP, both pass all 7 sample cases. Both were compared with an O(n^2) DP on the raw rules (x and h, no level transform) on 80392 cases: 40392 exhaustive with n = 2 to 5 and 40000 random with n = 4 to 14: 0 mismatches, answers from -1 to 11 all seen. They also agree on 5 large inputs; at n = 5*10^5 the scan takes at most 0.06 s and the DP at most 0.13 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "dynamic-programming"
+    ],
+    "tags": [
+      "greedy",
+      "dynamic-programming",
+      "array",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy",
+      "dynamic-programming"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: after the substitution v = x + h, taking the earliest occurrence of each next level is the whole O(n) solution.\ndynamic-programming: the direct formulation (minimum rests per tree or per level) is a real alternative; it was implemented and verified, and dp is a judge tag.\nRejected fenwick-tree and segment-tree: the suffix-minimum DP with a Fenwick tree passes, but the structure is not needed once going down is seen to be useless; the judge tag data structures probably comes from the hard version.\nRejected zero-one-bfs and shortest-path: the jumps form a DAG with 0/1 costs but up to O(n^2) edges, and no graph search is needed.\nRejected subsequence-dp and longest-increasing-subsequence: the chain of consecutive levels is a subsequence, but its values are fixed in advance, so it is matched greedily.\nRejected two-pointers: one index and one counter.\nThe trees are only positions on a line, so there is no tree tag and the summary says points, to keep it out of tree searches.\nStatement contained nothing addressed to an AI.",
+    "skeptic": "Nothing wrong. With v = x + h the claim that going down never helps is right, because a later tree at the same level is a free jump from any earlier one, so the earliest occurrence of each next level is optimal and the cost is exactly max(0, v_n - v_1). dynamic-programming is a fair second label: the direct recurrence over earlier trees (or over levels) is a complete solution and does not need that insight. Considered and not added: fenwick-tree and segment-tree (the suffix-minimum version of the DP passes, but the linear scan makes the structure unnecessary), zero-one-bfs and shortest-path (0/1 costs, but O(n^2) edges and no search needed), subsequence-dp. Writing points instead of trees in the summary is a good choice, since the title already carries the word. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "All 7 samples. My oracle is a 0-1 BFS over (tree, rested or not) using the raw jump rule. Both proposed programs (greedy scan and Fenwick-tree DP) and my own level-chain formula equal it on 65,219 exhaustive inputs with n = 2 to 5 (3,753 with a positive answer) and on 20,000 random ones with n <= 18. At n = 5*10^5, on a steady climb and on random heights, the scan takes 0.06 s and the DP 0.11 s; both agree there and on 10^4 tests of 50 trees."
+}

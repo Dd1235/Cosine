@@ -1,0 +1,36 @@
+{
+  "id": "codeforces-106810-d",
+  "title": "Stuck in the Middle",
+  "source_url": "https://codeforces.com/gym/106810/problem/D",
+  "solution": "Split s into maximal runs of equal letters. If a substring's middle character lies in the first or last run it touches, one whole half equals the middle character, so it is a strict majority. Hence strings with at most two runs always pass. Take three consecutive runs of lengths x, y, z, with the centre at position p of the middle run and radius R. The count of the middle letter is 1 + min(R, p-1) + min(R, y-p), which stays above R as long as R < y and fails once R >= y. Radius y fits for some p exactly when y - x + 1 <= p <= z has a solution, that is when x + z > y. So three runs pass if and only if y >= x + z. With four or more runs, two adjacent inner runs would each have to be strictly longer than the other, which is impossible, so the answer is NO. Count the runs, stopping at the fourth, and compare lengths: O(n) per test, trivial for total n of 2*10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "Python and C++ versions match the sample (NO, YES, NO). Compared with a definition-level brute force (count of the middle character in every odd-length substring) on all strings of length <= 16 over 2 letters, <= 11 over 3 letters and <= 8 over 4 letters (484169 strings), plus 20000 random strings with one to four long runs (12467 YES): no mismatch."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "counting"
+    ],
+    "tags": [
+      "string",
+      "implementation",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "counting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "counting: the solution groups the string into runs, counts them and compares their lengths; the taxonomy has no run-length or case-analysis label, and grouping maps to counting.\nRejected two-pointers: finding run ends uses two indices, not a two-pointer argument.\nRejected prefix-sum and sliding-window: checking every centre and radius that way is O(n^2); the run structure removes it.\nRejected brute-force: testing all substrings is far too slow at n = 2*10^5, and short substrings are not enough (for example a^x b^y c^z with y = x+z-1 fails only at radius at least y).\nRejected greedy, palindrome and constructive-algorithm: no choice is made, no symmetry is needed and nothing is built.\nOnly one label because this is an observation problem; the reduction is spelled out in the summary instead.",
+    "skeptic": "Nothing wrong. Every step of the proof holds, including the claim that short windows are not enough: checking lengths 3 and 5 only is wrong on 2068 of 175950 small strings. counting is a thin label but the right one here: the taxonomy maps grouping to counting, and the corpus labels Expressive Words, another run-grouping problem, the same way. Considered and not added: prefix-sum (length-3 windows plus the widest window at each center is also exact on those 175950 strings and could use prefix counts, but justifying it needs the same run analysis), two-pointers (only finds the ends of runs), sliding-window and brute-force (O(n^2) on the YES cases)."
+  },
+  "skeptic_check": "Own run-length rule passes the sample and matches a literal check of every odd-length substring on all 484169 strings (2 letters n <= 16, 3 letters n <= 11, 4 letters n <= 8) and on 20000 strings of 1 to 4 runs biased to the boundary y = x + z: 0 mismatches. The proposer's C++ program, rebuilt from source, matches the same check on those 484169 strings plus 30000 new run-structured ones (18602 YES). n = 2*10^5 takes under 0.01 s."
+}

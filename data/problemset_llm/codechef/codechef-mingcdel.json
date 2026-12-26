@@ -1,0 +1,33 @@
+{
+ "id": "codechef-mingcdel",
+ "title": "Deletion Minimization",
+ "slug": "mingcdel",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/MINGCDEL",
+ "source_topic": "ICPC / Chennai Regional 2025",
+ "source_tags": [],
+ "statement": "Given an array of up to 2*10^5 values as large as 10^18 and a target k, delete the fewest elements so the rest can be rearranged to make the gcd of adjacent absolute differences exactly k; a single element always qualifies. Order does not change this gcd, so kept elements share one remainder modulo k, and a residue class works only if the gcd of its differences equals k.",
+ "tags": [
+  "array",
+  "math",
+  "number-theory"
+ ],
+ "patterns": [
+  "gcd",
+  "modular-arithmetic",
+  "number-theory"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "gcd": 0.96,
+   "modular-arithmetic": 0.82,
+   "number-theory": 0.7
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

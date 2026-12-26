@@ -8,16 +8,40 @@ import re
 from urllib.parse import urlparse
 
 
+def closing_div(page, start):
+    """Where the </div> that closes a <div> opened just before `start` begins and ends."""
+    depth = 1
+    for tag in re.finditer(r'</?div\b[^>]*>', page[start:], re.I):
+        depth += -1 if tag.group().startswith('</') else 1
+        if depth == 0:
+            return start + tag.start(), start + tag.end()
+    raise ValueError('truncated Kattis statement')
+
+
 def kattis_body(page):
     start = re.search(r'<div[^>]*class="[^"]*\bproblembody\b[^"]*"[^>]*>', page)
     if not start:
         raise ValueError('Kattis statement unavailable; retain resource link')
-    depth = 1
-    for tag in re.finditer(r'</?div\b[^>]*>', page[start.end():], re.I):
-        depth += -1 if tag.group().startswith('</') else 1
-        if depth == 0:
-            return page[start.end():start.end() + tag.start()]
-    raise ValueError('truncated Kattis statement')
+    body = page[start.end():closing_div(page, start.end())[0]]
+    # Without its picture a figure is just a caption ("Paul Danese, CC BY-SA
+    # 4.0"), and it usually sits before the first sentence of the statement.
+    while figure := re.search(r'<div[^>]*class=\s*"illustration"[^>]*>', body):
+        body = body[:figure.start()] + body[closing_div(body, figure.end())[1]:]
+    return body
+
+
+def codechef_markup(raw):
+    """A CodeChef statement is markdown with TeX in it, and both halves of that
+    used to lose text on the way through an HTML parser.
+
+    "$p_1<p_2<...<p_k>p_{k+1}$" contains what looks like a tag, so the middle of
+    a definition vanished: comparisons inside math are escaped first. And some
+    statements arrive with their newlines still spelled "\\n", which is also how
+    "\\neq" and "\\notin" start: "$s \\neq t$" was being staged as "$s eq t$"."""
+    raw = re.sub(r'\\n(?!eq?\b|eg\b|u\b|ot(?:in|ag)?\b|abla\b|mid\b|geq|leq|exists\b|subset|parallel\b|olimits\b|ewline\b)', '\n', raw)
+    return re.sub(r'\$\$.+?\$\$|\$[^$\n]+\$',
+                  lambda m: m.group() if '</' in m.group()
+                  else m.group().replace('<', '&lt;').replace('>', '&gt;'), raw, flags=re.S)
 
 
 def codechef_extras(data, slugify):
@@ -67,14 +91,14 @@ def metadata(url, topic):
             for sample in components.get('sampleTestCases', []):
                 if not sample.get('isDeleted'):
                     sections.extend(['Sample Input', sample.get('input', ''), 'Sample Output', sample.get('output', ''), sample.get('explanation', '')])
-            raw = '\n\n'.join(sections).replace('\\n', '\n')
+            raw = '\n\n'.join(sections)
         else:
             raw = data.get('body')
             if isinstance(raw, dict):
                 raw = raw.get('en')
             if raw and re.search(r'problem statement.*template|remove.*before.*publish', raw, re.I):
                 raise ValueError('placeholder statement; retain resource link')
-        text = html_to_text(raw or '')
+        text = html_to_text(codechef_markup(raw or ''))
         extras = codechef_extras(data, slugify)
     elif parsed.hostname in {'open.kattis.com', 'icpc.kattis.com'}:
         platform = 'kattis'

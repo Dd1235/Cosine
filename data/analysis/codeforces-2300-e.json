@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2300-e",
+  "title": "Pochita the Rock!",
+  "source_url": "https://codeforces.com/contest/2300/problem/E",
+  "solution": "An answer 0 to (i,j) means p_i + p_j <= n, so neither value is n. Keep a candidate c that has answered 1 against every processed witness in P, and test it against the next witness u. On 1, u joins P. On 0, both c and u are eliminated, and p_u <= n - p_c < p_s for every s in P, so u is now the smallest processed value: any later candidate that passes u passes all of P. Advance the candidate pointer over indices not yet eliminated, testing each against u alone until one passes, then go on with the remaining witnesses. A failed candidate that was skipped as its own witness joins the back of the witness queue. At the end c answered 1 against everyone; for n >= 3 only the value n does that, since any smaller value fails against 1 (or 1 against 2). Each index is a witness at most once (<= n queries) and is tested as a new candidate at most once, never index 1 or the first failing witness (<= n-2), so at most 2n-2 queries are used, in O(n) time.",
+  "solution_check": {
+    "verified": true,
+    "how": "The strategy was run on all 4,037,910 permutations with 3 <= n <= 10: always correct, maximum exactly 2n-2 queries. Also 62,200 random and structured permutations (n from 15 to 20000, worst 39,998 of 40,000 allowed) and hill climbing for expensive inputs: 0 failures. The real C++ binary was driven over pipes by a simulated interactor that checks the format and the 2n limit: both sample permutations, 1,500 mixed tests with n <= 14 in one run, 5,000 tests with n = 4, and n = 20000 worst case in 0.44 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "interactive",
+      "two-pointers"
+    ],
+    "tags": [
+      "interactive",
+      "two-pointers",
+      "array"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "interactive",
+      "two-pointers"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "interactive: adaptive yes/no queries with a budget of 2n; the whole problem is the query strategy.\ntwo-pointers: a candidate pointer and a witness pointer that never move back, a staircase walk over the unsorted n by n answer table; the amortised bound 2n-2 comes from exactly that.\nRejected binary-search: every query is a linear elimination step, nothing is halved.\nRejected constructive-algorithm: an index is located, no object is built.\nRejected queue: the witness queue only re-inserts candidates that skipped themselves.\nRejected randomized-algorithm: the strategy is deterministic and its bound is worst case.",
+    "skeptic": "Solution and labels stand; only the summary changed. The query was written only as p_i + p_j > n, and the tokenizer drops symbols, so the word 'sum' was not searchable. The new text spells the condition out and keeps the reduction. 'interactive permutation query sum of two elements greater than n' goes from rank 9 to 4 and 'query two indices tells if sum exceeds n' from 31 to 5; the cost is 'interactive eliminate candidates hidden permutation', 8 to 14. Ranks are from an offline copy of the search with this batch added, on queries I wrote: a sanity check, not a benchmark. two-pointers is fully earned: the queue in their solution is not needed if the witness pointer visits indices 2..n and then 1. Index 1 must get that turn; my first version left it out and failed when p_1 = 1, which is the case their queue covers. Considered and not added: constructive-algorithm (an index is located, nothing is built), binary-search (nothing is halved), randomized-algorithm. The statement contains nothing addressed to an AI."
+  },
+  "skeptic_check": "Derived a plain two-pointer strategy independently. On all 4,037,910 permutations with n = 3 to 10, the proposer's strategy and mine always find n and use at most 2n-2 queries. The same run confirms the accounting in their text: no index is a witness twice or tested twice as a new candidate, and there are at most n-2 candidate tests. 4,000 more random and structured permutations (n up to 20000) gave 0 failures. The real program, driven over pipes by my own interactor, passes both sample permutations, 5,000 tests with n = 4, 1,200 tests with n = 3 to 16, and four shapes with n = 20000 (worst 39,998 queries, under 0.5 s)."
+}

@@ -1,0 +1,34 @@
+{
+ "id": "codechef-alldsub",
+ "title": "Varied Subsequences",
+ "slug": "alldsub",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/ALLDSUB",
+ "source_topic": "ICPC / Amritapuri Regional 2025",
+ "source_tags": [],
+ "statement": "Given an array of up to 2000 integers, call a sequence varied if some integer x has distinct absolute differences to all its elements. The task is to output any non-empty subsequence that is not varied, or -1 if none exists. Distinct values always work with a large enough x, so only repeated values fail: it reduces to finding a duplicate, two equal elements, with a hash set or sorting.",
+ "tags": [
+  "array",
+  "hash-map",
+  "constructive-algorithm",
+  "math"
+ ],
+ "patterns": [
+  "hash-map",
+  "constructive-algorithm",
+  "sorting"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "hash-map": 0.75,
+   "constructive-algorithm": 0.5,
+   "sorting": 0.45
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

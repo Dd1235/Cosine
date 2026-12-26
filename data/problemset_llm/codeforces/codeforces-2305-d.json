@@ -1,0 +1,37 @@
+{
+  "id": "codeforces-2305-d",
+  "title": "Separate Lily Pads",
+  "slug": "2305-d-separate-lily-pads",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2305/problem/D",
+  "source_topic": "Codeforces / Contest 2305",
+  "source_tags": [
+    "bitmasks",
+    "data structures",
+    "greedy"
+  ],
+  "statement": "Given n positions a_i < 2^30, where one move changes x to x plus its lowest set bit, find the minimum number of moves that makes all positions distinct. With n up to 2*10^5, process positions in increasing order with an ordered map or heap of counts: one item stays and the surplus is pushed on. Powers of two are kept by exponent, because the values outgrow 64 bits.",
+  "tags": [
+    "greedy",
+    "bit-manipulation",
+    "data-structure",
+    "array"
+  ],
+  "patterns": [
+    "greedy",
+    "bit-manipulation",
+    "ordered-set",
+    "heap"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "greedy": 0.93,
+      "bit-manipulation": 0.6,
+      "ordered-set": 0.45,
+      "heap": 0.4
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+ "id": "codechef-seqdom",
+ "title": "Sequence Domination",
+ "slug": "seqdom",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/SEQDOM",
+ "source_topic": "ICPC / Amritapuri Regional 2025",
+ "source_tags": [],
+ "statement": "Given n and m (up to 100), count pairs of length-n sequences a and b with values 1 to m such that the weighted sum of a is at least that of b for every super decreasing weight sequence (each weight at least the sum of all later ones). Checking only the generating power of two weights gives n prefix constraints, counted by dynamic programming over a capped running difference.",
+ "tags": [
+  "dynamic-programming",
+  "combinatorics",
+  "math",
+  "counting"
+ ],
+ "patterns": [
+  "dynamic-programming",
+  "counting"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "dynamic-programming": 0.95,
+   "counting": 0.55
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

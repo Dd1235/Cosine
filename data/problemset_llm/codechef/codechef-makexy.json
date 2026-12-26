@@ -1,0 +1,31 @@
+{
+ "id": "codechef-makexy",
+ "title": "X To Y",
+ "slug": "makexy",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/MAKEXY",
+ "source_topic": "ICPC / Amritapuri Regional 2025",
+ "source_tags": [],
+ "statement": "Given x and y up to 10^18 on a machine with practically unlimited bits, each turn either adds 1 to x or rearranges its bits in any order. Find the minimum turns to make x equal y. Shuffling preserves the popcount (number of set bits), so it is case analysis on popcounts and parity: gaining each bit costs about two turns, while one carry clears any surplus.",
+ "tags": [
+  "bit-manipulation",
+  "math",
+  "ad-hoc"
+ ],
+ "patterns": [
+  "bit-manipulation",
+  "parity-argument"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "bit-manipulation": 0.9,
+   "parity-argument": 0.5
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

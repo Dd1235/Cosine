@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-2289-c",
+  "title": "Problem from Ust-Katav",
+  "source_url": "https://codeforces.com/contest/2289/problem/C",
+  "solution": "Charge every subarray to its minimum p_i. Let A be the distance from i to the previous smaller element and B the distance to the next smaller one, so p_i is the minimum of exactly the subarrays that extend x cells left and y cells right with 0 <= x < A and 0 <= y < B. The values are distinct, so only subarrays charged to the same i can share a minimum, and a subarray is good exactly when its length x + y + 1 has a single (x, y) representation. If A = 1 or B = 1, every length from 1 to max(A, B) is unique, giving max(A, B) good subarrays. Otherwise only the shortest (x + y = 0) and the longest (x + y = A + B - 2) are unique, giving 2. One monotonic stack pass finds all A and B, so the total is O(n) for n up to 2*10^5. The answer reaches n(n+1)/2, about 2*10^10, so the sum needs 64 bits. In Cartesian tree terms, a node with two children adds 2 and any other node adds its subtree size.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++ solutions (monotonic stack; explicit Cartesian tree with subtree sizes) pass all 4 sample cases. Both match an O(n^2) brute force that counts (length, minimum) pairs over all subarrays on all 46233 permutations with n <= 8 and on 3000 random, nearly sorted and partly reversed permutations with n from 9 to 60, 0 mismatches. n = 2*10^5 sorted, reversed and random inputs take 0.01 s at most; sorted gives 20000100000, which confirms the 64-bit need."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "monotonic-stack",
+      "contribution-technique",
+      "cartesian-tree"
+    ],
+    "tags": [
+      "array",
+      "data-structure",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "monotonic-stack",
+      "contribution-technique",
+      "cartesian-tree"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "monotonic-stack: previous and next smaller element of every position is the whole computation.\ncontribution-technique: the count is a sum over elements of the good subarrays in which that element is the minimum.\ncartesian-tree: A and B are the child subtree sizes plus 1, and the version that adds 2 for two children and the subtree size otherwise was implemented and verified; lower confidence because the stack alone is enough.\nRejected sparse-table and binary-search (judge tag): a range-minimum table with a binary search per side finds the same two borders in O(n log n), but only as a heavier replacement for the stack.\nRejected combinatorics and counting: the uniqueness of x + y = s is a one-line observation.\nRejected divide-and-conquer: splitting at the minimum is the Cartesian tree again.\nRejected sliding-window: no window of a given length is ever moved.",
+    "skeptic": "Nothing wrong found; the Cartesian tree restatement (two children give 2, any other node gives its subtree size) is also true, since A-1 and B-1 are the child subtree sizes. cartesian-tree was the label to question at 0.4: it stays because that restatement is a complete solution of its own, reads the answer straight off the tree shape, and was run, so it is more than a by-product of the stack. Considered and not added: binary-search with sparse-table or ordered-set (the judge tags 'binary search' and 'data structures' point there), because they only find the same previous and next smaller positions with an extra log factor; divide-and-conquer, which is the same tree again; combinatorics and counting, because the pair-sum observation is one line."
+  },
+  "skeptic_check": "Derived independently: for the element with A left-end and B right-end choices, the number of subarrays of each length is the number of pairs with a fixed sum, which is 1 only at the two extremes unless A or B is 1. Two implementations of mine (neighbours found by inserting positions in increasing value order, no stack; recursive split at the minimum) pass 4/4 samples and equal a literal pairwise brute force (compares every subarray with every other of its length) on all 5913 permutations with n <= 7 and 1500 random ones with n from 8 to 18; both of the proposer's programs agree on all of them. On five inputs with n = 2*10^5 (sorted, reversed, random, valley, mountain) all three agree, up to 20000100000, so the 64-bit remark is right."
+}

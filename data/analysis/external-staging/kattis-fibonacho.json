@@ -1,0 +1,24 @@
+{
+ "id": "kattis-fibonacho",
+ "platform": "kattis",
+ "title": "Fibonacho",
+ "slug": "fibonacho",
+ "source_url": "https://open.kattis.com/problems/fibonacho",
+ "source_topic": "ICPC / 2026 Mid-Central and Rocky Mountain Regional Contest",
+ "source_text": "Professor Prumt calls an integer sequence a Fibonacho sequence if it satisfies \\[ a_i = a_{i-3} + a_{i-1} \\] for every $i \\geq 3$ . Given $a_3$ , $a_4$ , and $a_5$ , recover $a_0$ , $a_1$ , and $a_2$ . It can be proven that these three preceding values are uniquely determined and are integers, although they may be negative. Input The only line contains three integers $a_3$ , $a_4$ , and $a_5$ ( $0 \\leq a_3, a_4, a_5 \\leq 1000$ ). Output Output a single line containing the three integers $a_0$ , $a_1$ , and $a_2$ , in that order. Sample Input 1 Sample Output 1 1 2 3 0 1 1 Sample Input 2 Sample Output 2 13 4 52 -35 -9 48",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 1.3,
+  "label": "easy",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:17:38+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC Mid-Central and Rocky Mountain Regional Contest",
+  "position": 4,
+  "full_solves": 435
+ }
+}

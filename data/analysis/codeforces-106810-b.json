@@ -1,0 +1,44 @@
+{
+  "id": "codeforces-106810-b",
+  "title": "The Rubber Stamp",
+  "source_url": "https://codeforces.com/gym/106810/problem/B",
+  "solution": "All stamps have length k, so a later stamp can only hide a prefix or suffix of an earlier one: each visible piece is one interval P[l..r]. If both neighbours ran past their shared boundary, each would have to be stamped after the other, so at every inner boundary the left piece ends P or the right piece starts P; conversely any such partition of T can be ordered. Minimise the number of pieces. Let f[j] be the best for T[1..j] and g[j] the best when the last piece is a suffix of P, f[0]=g[0]=0. f is nondecreasing, so a prefix piece needs only the longest prefix of P ending at j (KMP): f[j-L]+1. After a suffix piece any substring of P may follow: f[j] = 1 + min g over [j-M, j-1], M being the longest substring of P ending at j (suffix automaton). g[j] is f[j-k]+1 if P ends at j, or 1 + min g over [j-S, j-1], S being the common suffix length with P (Z-function). A monotonic stack with binary search gives the range minima. Total O(n log n) for total n 10^6; the answer is f[n].",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution matches the sample (3, 3, -1). Compared with a BFS over all strip contents from the blank strip, exhaustively over every P with k <= n and every T: 3 letters n <= 6 (895167 cases), 2 letters n <= 9 (697004 cases), 4 letters n = 5 (1396736 cases), all identical, optimal counts up to 9. Seven inputs with total n = 10^6 (random, all equal, periodic, Fibonacci, stitched pieces, 10^5 small tests): slowest 0.30 s and 262 MB."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "partition-dp",
+      "suffix-automaton",
+      "z-function",
+      "kmp",
+      "string-matching"
+    ],
+    "tags": [
+      "string",
+      "dynamic-programming",
+      "data-structure"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "partition-dp",
+      "suffix-automaton",
+      "z-function",
+      "kmp",
+      "string-matching"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "partition-dp: the whole problem reduces to cutting T into the fewest substrings of P under a boundary rule, with a two-state DP over the end position.\nsuffix-automaton: a middle piece is an arbitrary substring of P, so the longest substring of P ending at each position is required (ablation without these pieces gives wrong answers, e.g. T=bab, P=aba). A suffix array with LCP would do the same job.\nz-function and kmp: longest prefix of P ending at j, and longest common suffix with P, are the other two transitions; either algorithm can compute both.\nstring-matching: every transition is a match of T against P.\nRejected greedy: always taking the longest piece fails (T=abab, P=aaba); the min over earlier states is needed.\nRejected monotonic-queue-optimization and segment-tree: a range minimum speeds up the transitions, but one window is not sliding and any RMQ works, so it is support, not the idea.\nRejected simulation and queue (reverse stamping as in Stamping The Sequence): that decides feasibility, not the minimum count.",
+    "skeptic": "Solution and all five labels stand; only the summary changed. It reduced the problem to a minimum partition of T into substrings of P and left out the rule at the cuts. That reduction is wrong: on sample 3 (bbbb, abc) it gives 4, not -1, and it is wrong on 111514 of 272839 small cases. The new text adds the rule, and says occurrences on purpose: in P = baba the piece 'ba' is both a prefix and a suffix, but not at the same place, so reading the rule on plain strings would accept T = bbaa as b|ba|a, which cannot be stamped (wrong on 2576 of 142279 cases, against 0 when each piece is one occurrence). In the repo's own hybrid search the stamping queries stay at rank 1 or 2, 'suffix automaton' moves from 16 to 5, 'z function' from 33 to 13 and 'kmp' from 34 to 18; some partition wordings slip, e.g. 'minimum partition of string into substrings of another string' from 24 to 52. string-matching is generic but useful: without it the query 'string matching' drops from rank 55 to outside the top 100. Considered and not added: segment-tree (a version using it is correct and takes at most 0.50 s, but it only serves the range minimum, which a monotonic stack also does, and the data-structure tag covers it), monotonic-queue-optimization (only the middle-piece window slides), suffix-array (could replace the automaton, not tested), greedy (fails, see above)."
+  },
+  "skeptic_check": "Own C++ DP and the proposer's program (rebuilt from source) both pass the samples and match my own BFS over literal strip contents on 2461547 cases (2 letters n <= 8, 3 letters n <= 6, four sizes with 4 letters): 0 mismatches. They agree with each other on 60000 random cases with n <= 120 (54447 feasible) and on 11 inputs with total n = 10^6 (random, all equal, periodic, Fibonacci, stitched pieces, 10^5 small tests); slowest 0.15 s and 180 MB against 2 s and 1024 MB. The claim that a greedy fails also holds: always taking the longest usable piece, for middle pieces or for suffix pieces, is wrong on some of 272839 small cases, so the range minimum is needed."
+}

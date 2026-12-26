@@ -202,6 +202,7 @@ function createUserStateRouter({ problems, collectionRegistry } = {}) {
       ? req.query.filter.toString().toLowerCase()
       : "all";
     const bands = parseSelection(req.query.difficulty);
+    const contests = collections.resolve(req.query);
     const wantSort = parseSort(req.query.sort);
     const sortDir = wantSort ? (sortableJudge(wanted, SORTABLE_JUDGES) ? wantSort : null) : null;
     // "marked more than N days ago" — the revision filter. Whitelist-parsed
@@ -240,7 +241,7 @@ function createUserStateRouter({ problems, collectionRegistry } = {}) {
         const problem = problemsById.get(row.problem_id);
         if (!problem) continue; // dangling row from a removed corpus entry
         if (wanted.size && !wanted.has(problem.platform)) continue;
-        if (!passesDifficulty(problem, bands) || !collections.passes(problem, collections.parse(req.query.contest))) continue;
+        if (!passesDifficulty(problem, bands) || !collections.passes(problem, contests)) continue;
         if (req.query.pattern && !(problem.patterns || []).includes(String(req.query.pattern))) continue;
         if (doneFilter === "done" && !row.done) continue;
         if (doneFilter === "notdone" && row.done) continue;

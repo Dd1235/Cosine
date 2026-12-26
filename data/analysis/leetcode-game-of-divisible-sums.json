@@ -1,0 +1,38 @@
+{
+  "id": "leetcode-game-of-divisible-sums",
+  "title": "Game of Divisible Sums",
+  "source_url": "https://leetcode.com/problems/game-of-divisible-sums/",
+  "solution": "After any move the state is just the remaining suffix plus whose turn it is, and the total of all elements is fixed, so each player maximising their own score is the same as maximising the score difference. Let f[i] be the best (score of the player to move) minus (score of the other player) on nums[i..], with f[n] = 0. The mover takes k = 1 or 2 elements with sum S. If S is divisible by 3 the opponent moves next and the value is S - f[i+k]; otherwise the same player moves again and the value is S + f[i+k]. So f[i] is the maximum of these values over k (k = 2 only if i + 1 < n), and the answer is f[0] because Alice starts. Fill i from n-1 down to 0 keeping only f[i+1] and f[i+2]: O(n) time and O(1) extra memory for n = 10^5. Values reach about 10^14, so 64-bit integers are needed.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution: 3/3 worked samples; 5000 random arrays (n 1-11, many multiples of 3) matched a full play-out of the game tree in which each player maximises only their own final score (no difference trick, no memo), 0 mismatches, 429 negative answers among them. n = 10^5 ran in about 0.007 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "game-dp",
+      "game-theory"
+    ],
+    "tags": [
+      "array",
+      "dynamic-programming",
+      "game-theory"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "game-dp",
+      "game-theory"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "game-dp: f[i] is the optimal score difference for the player to move on a suffix; that recurrence is the solution.\ngame-theory: two players, optimal play, minimax on a zero-sum difference; it is not implied automatically by game-dp.\nRejected modular-arithmetic and number-theory: divisibility by 3 is only a branch condition on one sum.\nRejected interval-dp: elements leave only from the left, so the state is a single index.\nRejected memoization: just another way to evaluate the same DP.\nRejected grundy-numbers: this is a scoring game, not normal play.",
+    "skeptic": "No defects found. The zero-sum step is sound even though the statement says each player maximises their own score: the literal play-out, which never uses the difference, gives the same answers. game-dp implies dynamic-programming through the family rule, so leaving it out is right. game-theory fits the corpus use for two-player optimal play. Summary is accurate and unchanged."
+  },
+  "skeptic_check": "Derived independently first, same recurrence. My O(n) DP and a literal play-out (each player maximises only their own score, no memo, no score-difference shortcut) pass 3/3 samples and agree on all 55,986 arrays with n <= 6 and values 1..6 (3,321 negative answers, the second player scores in 9,672) and 4,000 random arrays with n <= 13 and values up to 10^9. The proposer's binary matches my play-out on 6,000 more arrays built by residue mod 3: 0 mismatches. n = 10^5 takes about 0.01 s; the largest answer is 10^14, so the 64-bit claim holds. Their reported stress counts reproduce exactly."
+}

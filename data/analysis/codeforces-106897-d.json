@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-106897-d",
+  "title": "Intersection of Pairs",
+  "source_url": "https://codeforces.com/gym/106897/problem/D",
+  "solution": "Every color class must be an additive basis: almost every s in 3..2n-1 has to be a sum of two distinct positions of that color. Split a sum into a residue part and a progression part. Use 0-based positions. The first m^2 = 100 cells are m blocks of m equal cells (color c on [mc, mc+m-1]), so the block of each color holds every residue mod m once. The middle is periodic, a[j] = j mod m. For a sum s and color c, take the block cell i with i = s-c (mod m); then j = s-i = c (mod m) has color c as long as j falls in the middle, which holds for every s in [199, n-101]. The last 100 cells mirror the first 100, which covers [n+99, 2n-201] in the same way. That guarantees 2(n-299) = 199402 common sums, above x = 199250; the exact value is f(a) = 199460. Only about 200 sums at each end and about 170 near n are lost. For the other test (6 3 1) print the palindrome 1 2 3 3 2 1. O(n) time.",
+  "solution_check": {
+    "verified": true,
+    "how": "Both tests of the problem are fixed and both were run: 6 3 1 prints 1 2 3 3 2 1 with f=1, and 100000 10 199250 gives f=199460. f(a) was computed exactly by a C++ bitset sumset over distinct pairs and separately by a Python big-integer sumset (same value); the C++ scorer also matches a naive triple loop on 300 random arrays. Alternatives scored the same way: uniform random coloring about 198820 (fails), a random permutation per row of 10 cells 198859 (fails), periodic only 0, blocks at one end only 99813, cyclic-shift rows plus periodic 199532 (passes, same idea)."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "constructive-algorithm",
+      "modular-arithmetic"
+    ],
+    "tags": [
+      "constructive-algorithm",
+      "math",
+      "array"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "constructive-algorithm",
+      "modular-arithmetic"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "constructive-algorithm: the output is one explicit array for fixed parameters. modular-arithmetic: the proof and the design are about residue classes mod m, a block supplies every residue and the periodic part supplies the class of c; lower confidence because no modular computation is needed beyond that. Rejected randomized-algorithm: uniform random coloring misses about 1180 sums and only 747 may be missed, so it fails. Rejected greedy: a most-new-sums greedy at the ends with a random middle scored 192835. Rejected fft and prefix-sum: a sumset convolution only checks an answer, it does not build one. Rejected sqrt-decomposition and meet-in-the-middle: small block plus progression resembles them, but no canonical technique of that kind is used. Rejected hash-map and two-pointers: not in the solution.",
+    "skeptic": "No defects found. Numbers in the text confirmed: 747 sums may be lost, the construction loses 537 (187 low, 180 high, 170 around n). modular-arithmetic is borderline but kept: the whole design is one residue block plus one residue class per color, and the corpus labels similar residue constructions the same way. The summary says 'colors' where the statement says array values 1..m; that is accurate, so it is returned unchanged."
+  },
+  "skeptic_check": "Derived a construction independently first (runs of 10 equal values at both ends plus the period-10 middle): f = 199,448 with unmirrored end blocks and 199,460 with mirrored ones, both above 199,250, so the same idea as the proposal. Scored the proposer's output with my own bitset sumset checker and again with a naive all-pairs loop: f = 199,460 for test 2 and f = 1 for test 1 (valid format, values in 1..m). These two tests are the entire test set. Also checked the text's explicit witness (block cell i = s-c mod m, partner s-i in the periodic middle) for all 199,402 claimed sums and all 10 colors: 0 failures. O(n) output."
+}

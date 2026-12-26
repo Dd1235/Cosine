@@ -1,0 +1,47 @@
+{
+  "id": "codeforces-2299-n",
+  "title": "Convex Frogs",
+  "source_url": "https://codeforces.com/contest/2299/problem/N",
+  "solution": "Jumping over A and then over B translates a frog by 2(B - A). Let C be the lowest, then leftmost, frog and v_i = F_i - C. Frogs at C stay put. All other v_i lie in one half plane, so sort them by polar angle as v_0, v_1, ..., v_m. The frog of v_0 becomes a walker P. For i = 1..m: P jumps over C and then over F_i, moving by 2*v_i, and then F_i jumps over P and lands at Q_i = 2P - F_i. Now Q_(i+1) - Q_i = 3*v_(i+1) + v_i, whose angle lies between those of v_i and v_(i+1), so consecutive edges only turn left and the Q_i form a convex chain. Taking C as origin, Q_1 = 2*v_0 + 3*v_1, so C extends the chain at its start; P ends at (Q_m + v_m)/2, just outside the chord from Q_m to C, so C, Q_1, ..., Q_m, P is a convex polygon. This uses 3 jumps for each of at most n - 2 frogs, within 3n. Coordinates stay below about 8*10^11. Sorting by cross product takes O(n log n).",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution checked by a simulator that replays the jumps, enforces k <= 3n and the 10^18 bound, and tests weak convexity with 128-bit cross products; on small cases a second, definition-based convexity test must agree. The checker accepts the official sample output and rejects a planted non-convex case. My output on the sample is valid. Stress: 57600 random tests (n up to 80, collinear, duplicate-heavy, two-line and coordinates up to 10^6) and all 75048 point tuples or multisets of size 4 to 7 on a 3x3 grid: all valid. Seven maximum-size inputs (n = 10^5, or 10^4 tests of 10): valid, largest coordinate 8*10^11, 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "constructive-algorithm",
+      "geometry",
+      "sorting",
+      "orientation-test"
+    ],
+    "tags": [
+      "geometry",
+      "constructive-algorithm",
+      "math",
+      "sorting"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "constructive-algorithm",
+      "geometry",
+      "sorting"
+    ],
+    "rejected_patterns": [
+      {
+        "pattern": "orientation-test",
+        "reason": "The cross product is only one way to write the comparator of the angular sort; no turn is ever tested. My version sorts by atan2 in double precision, uses no cross product, and passes the same 138,118 random tests and all eight maximum-size files. The closest corpus problem (kattis-convex, also edge vectors sorted by angle) does not carry the label."
+      }
+    ],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "constructive-algorithm: the output is an explicit jump sequence built from the two-jump translation trick within a 3n budget.\ngeometry: point reflections, polar angles and the fact that edge vectors sorted by angle form a convex chain.\nsorting: the polar-angle sort around the lowest point is the central idea, not preparation, because the edge order is what makes the result convex.\norientation-test: the angular order is decided by exact integer cross products; lower confidence because that is its only use.\nRejected convex-hull: the statement asks for convex position, but no hull is ever computed in the solution.\nRejected simulation: positions never need to be tracked to print the answer.\nRejected greedy and divide-and-conquer: there is one fixed pass over the sorted frogs.\nNo text in the statement addressed to an AI.",
+    "skeptic": "Solution text checks out line by line and the summary is unchanged. sorting is a real label here: the same jumps without the angular order failed on every one of 60 random files, because the order of the steps is what makes the chain convex. A different scheme also seemed possible (two leapfrogging pairs that make a walker move along a parabola, with offsets that dwarf the starting positions), but I only sketched it; it would earn the same labels. Considered and not added: convex-hull (the lowest point and angular order recall Graham scan, but nothing is discarded and no hull is computed; naming the hull in the summary also pushed this problem up for plain convex hull searches in an offline copy of the search), prefix-sum (the walker's position is a running sum), simulation, parity-argument (reflections keep coordinates mod 2, which is true but unused)."
+  },
+  "skeptic_check": "Re-derived every edge of the final polygon by hand (2*v_0 + 3*v_1, then v_i + 3*v_(i+1), then the two closing edges, all in increasing angle). My own verifier replays the jumps exactly and checks the 3n and 10^18 limits and weak convexity with two different tests (upper and lower chains; largest angular gap of at least 180 degrees at each point); it accepts the official sample output and rejects planted interior points. The proposed program passes on the sample, on 35,379 exhaustive small cases (all multisets of 4 and 5 points on a 4 x 4 grid and of 6 and 7 on a 3 x 3 grid, all ordered 4-tuples on 3 x 3), on 138,118 random tests (collinear, nearly collinear, repeated and mirrored points) and on eight maximum-size files: largest coordinate 7.9999*10^11, 0.01 s, and no jump over a frog standing at the same place."
+}

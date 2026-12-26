@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-106810-e",
+  "title": "Perfect Couple",
+  "source_url": "https://codeforces.com/gym/106810/problem/E",
+  "solution": "Factor f(x,y) = x^3 y - x y^3 = x y (x - y)(x + y). If x = y or x = -y modulo m, the product is divisible by m. The residues modulo m split into classes {r, -r}, and there are floor(m/2) + 1 <= 51 of them, so by the pigeonhole principle any floor(m/2) + 2 <= 52 elements contain two in the same class, which is a perfect couple. A query therefore only needs the first min(r - l + 1, floor(m/2) + 2) elements of its range: reduce them modulo m and test every pair directly with the formula. This also finds couples that work for other reasons, such as zero divisors, so if no pair is found in a short range the answer -1 is correct. Cost is O(n + q * m^2 / 8), about 1.1*10^8 cheap checks in the worst case (48 distinct classes modulo 97, total q = 10^5), well inside 4 seconds.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution reproduces the sample. Stress with a big-integer checker (pair in range, distinct indices, exact divisibility; every -1 confirmed by testing all pairs of the full range): 300 files, 27282 queries, 10615 of them -1, 0 failures, including planted arrays with one element per +-class and ranges over 48 long. Exact search over residues shows the largest pair-free set for m <= 100 has 48 elements (m = 97). Worst case n = 10^6, q = 10^5, all answers -1: 112.8 million pair checks in 0.12 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "brute-force",
+      "modular-arithmetic"
+    ],
+    "tags": [
+      "number-theory",
+      "math",
+      "array",
+      "brute-force"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "brute-force",
+      "modular-arithmetic"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "brute-force: the accepted solution really is testing all pairs, made cheap by cutting every range to about m/2+2 elements.\nmodular-arithmetic: the cut comes from factoring f and looking at residues r and -r modulo m.\nThe decisive idea is the pigeonhole principle, which has no canonical label; it is named in the summary so it is searchable.\nRejected combinatorics: nothing is counted, pigeonhole is only an existence argument.\nRejected number-theory as a pattern: implied by modular-arithmetic; kept as a tag.\nRejected segment-tree, sparse-table, offline-queries and mo-algorithm: it looks like a range-query problem, but no range structure is needed.\nRejected hash-map: bucketing by residue finds only x = +-y pairs and misses zero-divisor pairs such as 9 and 4 for m = 10.",
+    "skeptic": "Nothing wrong found. The exact worst case is 1.18*10^8 pair checks (the only couple is the last pair tested) against the stated 1.1*10^8, which changes nothing. The summary names the pigeonhole principle and gives the formula and its factorization; in the repo's own BM25 over 4523 problems it ranks 1 to 3 for pigeonhole and 'x^3 y - x y^3 divisible by m' queries. Considered and not added: combinatorics (the taxonomy groups pigeonhole labels under it, but nothing is counted here, and adding it moved no pigeonhole query up), number-theory (added automatically from modular-arithmetic), hash-map (bucketing residues misses pairs that work through zero divisors), range-query structures and offline-queries (no structure is needed)."
+  },
+  "skeptic_check": "Own C++ program and the proposer's both pass the sample and a big-integer checker that tests every pair of the full range: all ordered residue pairs for every m from 2 to 100, plus 36000 random and planted queries. That is 374349 queries, 289556 of them -1 (longest -1 range 48 elements), 0 failures. An exact clique search over residue classes for every m <= 100 confirms the largest couple-free set has 48 elements, at m = 97 only. Worst inputs with n = 10^6, q = 10^5 take about 0.1 s."
+}

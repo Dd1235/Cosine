@@ -1,0 +1,32 @@
+{
+  "id": "codeforces-2288-c",
+  "title": "Reimu Hakurei and the Youkai",
+  "slug": "2288-c-reimu-hakurei-and-the-youkai",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2288/problem/C",
+  "source_topic": "Codeforces / Contest 2288",
+  "source_tags": [
+    "greedy",
+    "sortings"
+  ],
+  "statement": "Given n enemies with health a_i (n up to 10^5) and attack power x, each attack hits any non-empty proper subset of the living and costs 1 only if nobody dies. Find the minimum cost to leave exactly one alive. Convert health to hits ceil(a_i/x), spare the largest, sort the rest, and greedily give each kill the earliest free time slot its hit count allows; empty slots are the cost.",
+  "tags": [
+    "greedy",
+    "sorting",
+    "array",
+    "math"
+  ],
+  "patterns": [
+    "greedy",
+    "sorting"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "greedy": 0.95,
+      "sorting": 0.7
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "codeforces-106923-i",
+  "title": "Prime Pairs",
+  "source_url": "https://codeforces.com/gym/106923/problem/I",
+  "solution": "For n = 3 print 1 2 3. For n = 5000 the target is 2200000 of 12497500 pairs, a fraction q = 0.176, while 1..5000 gives only 1479883. Greedy: sieve primes up to 2*10^6, scan v = 1, 2, 3, ... and keep v only if it forms at least q * (numbers kept so far) prime sums with the kept numbers. By summation f(a) >= q * C(n,2) = x, so the only risk is running past 10^6; the scan stops at 42940 with f = 2394611, after 1.1*10^8 table lookups. Direct construction: only odd + even sums can be prime, so take 2500 odd and 2500 even numbers whose cross sums are never divisible by 3 or 5. The simplest choice is the first 2500 multiples of 30 and the first 2500 odd numbers coprime to 30: f = 2246768. Sharing residues scores higher: odd numbers 1 mod 3 and 1, 2 or 3 mod 5 with even numbers 0 or 1 mod 3 and 0 or 1 mod 5 give f = 2373809. Using too few classes stretches the values and loses primes: only 0 and 1 mod 30 gives just 2099043.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++ programs, sieve + greedy and residue classes, run on both official tests (3 2) and (5000 2200000). A separate Python checker with its own trial-division primality test confirmed n distinct values in [1, 10^6] and counted all 12497500 pairs: greedy f = 2394611 (max value 42940, 0.02 s), residue classes f = 2373809 (max value 24991), sample f = 2. Constructions that fail were measured too: 1..5000 gives 1479883, x = 0,1 mod 6 gives 1961156, mod 30 gives 2099043, mod 210 gives 2067529."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "For n = 3 print 1 2 3. For n = 5000 the target is 2200000 of 12497500 pairs, a fraction q = 0.176, while 1..5000 gives only 1479883. Greedy: sieve primes up to 2*10^6, scan v = 1, 2, 3, ... and keep v only if it forms at least q * (numbers kept so far) prime sums with the kept numbers. By summation f(a) >= q * C(n,2) = x, so the only risk is running past 10^6; the scan stops at 42940 with f = 2394611, after 1.1*10^8 table lookups. Direct construction: only odd + even sums can be prime, so take 2500 odd and 2500 even numbers whose cross sums are never divisible by 3 or 5. The simplest choice is the first 2500 multiples of 30 and the first 2500 odd numbers coprime to 30: f = 2246768. Sharing residues scores higher: odd numbers 1 mod 3 and 1, 2 or 3 mod 5 with even numbers 0 or 1 mod 3 and 0 or 1 mod 5 give f = 2373809. Using too few classes stretches the values and loses primes: only 0 and 1 mod 30 gives just 2099043.",
+  "proposed": {
+    "patterns": [
+      "constructive-algorithm",
+      "greedy",
+      "sieve",
+      "modular-arithmetic"
+    ],
+    "tags": [
+      "number-theory",
+      "constructive-algorithm",
+      "greedy",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "constructive-algorithm",
+      "greedy",
+      "sieve",
+      "modular-arithmetic"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "constructive-algorithm: any array that reaches the threshold is accepted, and finding one is the whole problem.\ngreedy: verified solution; keeping v only if it makes at least q * size prime sums guarantees the target by summation. It rediscovers the residue structure itself: 2314 of its 2462 odd numbers are 0 mod 3 and 2514 of its 2538 even numbers are not.\nsieve: the greedy needs constant-time primality for sums up to 2*10^6; the residue construction needs no sieve at run time, hence the lower confidence.\nmodular-arithmetic: verified second solution; choosing residues mod 2, 3 and 5 so that no cross sum is divisible by them is the key idea.\nRejected primality-test: primality is only a table lookup here, no trial division or Miller-Rabin is needed.\nRejected randomized-algorithm: random subsets of [1, 10^4] and [1, 10^6] score only 1369814 and 912781, and both verified solutions are deterministic.\nnumber-theory is left to the automatic family rule (sieve and modular-arithmetic imply it) and kept as a tag.\nNo AI-directed text in the statement; the PDF flattens a_i to ai.",
+    "skeptic": "Labels, tags and summary stand; only the solution text changed: one claim is corrected, a simpler construction is added, and the rest is trimmed to 200 words. The old text said that splitting the residues evenly matters. That is not true: the least even split, multiples of 30 against all odd numbers coprime to 30, already passes with 2246768. What fails is using too few residue classes, which stretches the values: with multiples of 30 as the even half, any 4 or more of the 8 odd classes coprime to 30 pass, 3 pass only for some choices, and 1 or 2 always fail (all 255 subsets scored). sieve is kept: the greedy does 10^8 primality lookups, and the corpus uses the label the same way (Closest Prime Numbers in Range, Prime Subset Selection I). Agree with rejecting primality-test and randomized-algorithm. A deterministic swap local search below 20000 also passes (2240921) but has no canonical name. No text addressed to an AI in the statement."
+  },
+  "skeptic_check": "Own sieve and pair counter in C++, plus a separate Python checker. Every figure quoted in the proposal reproduces: 1..5000 gives 1479883, 0/1 mod 6 gives 1961156, 0/1 mod 30 gives 2099043, 0/1 mod 210 gives 2067529, their residue classes 2373809 (max 24991), their greedy 2394611 (last value 42940, 1.11*10^8 lookups, 0.03 s). Both proposer programs pass both official tests under my checker. The greedy is robust, not lucky: started from 1, 2, 3, 7, 100, 1000 or 5000 it always passes (f from 2271027 to 2394611). I also enumerated all 180 mod-30 splits in which each half takes every residue compatible with the other: all pass, from 2246768 to 2373809. Avoiding only the factor 3 fails for all six splits (best 2033214)."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-2297-b",
+  "title": "Cut by GCD",
+  "source_url": "https://codeforces.com/contest/2297/problem/B",
+  "solution": "If a = b the two gcds always agree, so the answer is -1. Otherwise compare exponents prime by prime: gcd(a,c) and gcd(b,c) differ exactly when some prime p has v_p(a) != v_p(b) and v_p(c) > min(v_p(a), v_p(b)). So c must contain the factor p^(min(v_p(a), v_p(b)) + 1), and that prime power alone already works. The answer is the minimum of these prime powers over all primes whose exponents in a and b differ. Factor both numbers by trial division up to sqrt(10^9), about 31623 steps, dividing out common factors first. Equivalent view: that prime power divides exactly one of a and b, and any c dividing exactly one of them is valid, so the answer is the smallest integer that divides exactly one of the two numbers. Listing the divisors d and y/d of y = a and y = b in O(sqrt(y)) and testing each with two remainders gives the same result without factoring. Both run in O(sqrt(max(a,b))) per test, about 6*10^6 steps for t = 100.",
+  "solution_check": {
+    "verified": true,
+    "how": "Two C++ solutions, prime factorization and divisor enumeration, both match all 9 sample tests. Both were compared with a literal scan over c = 1, 2, 3, ... using real gcds: every pair a, b <= 220 (48,400 pairs) and 18,000 random pairs, most built to share factors (1,296 answers of -1), no mismatch. The two fast solutions also agree on 4,000 pairs up to 10^9. Worst case, 100 tests of distinct primes near 10^9: 0.006 s, limit 1.5 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "divisor-enumeration",
+      "prime-factorization",
+      "gcd"
+    ],
+    "tags": [
+      "math",
+      "number-theory"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "divisor-enumeration",
+      "prime-factorization",
+      "gcd"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "divisor-enumeration: the answer is the smallest integer dividing exactly one of a and b, found by listing divisors in O(sqrt).\nprime-factorization: the other complete solution, the minimum over primes of p^(min exponent + 1).\ngcd: the reduction is a property of gcd exponents, though no gcd has to be computed, hence the lower confidence.\nnumber-theory left to the tags, since the labels above already imply it.\nRejected sieve: only t = 100 tests, plain trial division is enough and no prime table is needed.\nRejected brute-force: c can be as large as about 10^9, so scanning c directly does not work.\nThe statement text contained nothing addressed to an AI.",
+    "skeptic": "Nothing wrong found. gcd is earned by more than the statement's wording: with g = gcd(a, b), the minimum of p^(v_p(g) + 1) over primes p of a/g and b/g is a complete solution, which I implemented. divisor-enumeration and prime-factorization are the other two complete routes. number-theory does not need to be listed because the taxonomy families add it from these labels. Considered and left out: sieve (100 tests, plain trial division is enough), brute-force (c can be near 10^9)."
+  },
+  "skeptic_check": "9 samples. A literal scan c = 1, 2, 3, ... with real gcds agrees with my gcd-first solution, my divisor scan and both proposed programs on all 90,000 pairs a, b <= 300 and on 20,000 random pairs built to share factors. The two claims in the text (the answer is a prime power, and it is the smallest number dividing exactly one of a and b) hold on all 89,700 unequal pairs up to 300. The four fast programs agree on 6,000 structured pairs up to 10^9. 100 tests of distinct primes near 10^9 take under 0.01 s."
+}

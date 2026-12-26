@@ -1,0 +1,39 @@
+{
+  "id": "leetcode-weighted-range-sum-queries",
+  "title": "Weighted Range Sum Queries",
+  "source_url": "https://leetcode.com/problems/weighted-range-sum-queries/",
+  "solution": "With 0-based indices the weight of nums[i] in a query [l, r] is i - l + 1 = i - (l-1). Splitting the sum gives: answer = sum of i*nums[i] over [l, r], minus (l-1) times the sum of nums[i] over [l, r]. Neither inner sum has a weight that depends on the query, so the problem becomes ordinary point-update range-sum on two arrays, nums[i] and i*nums[i]. Keep one Fenwick tree for each. An assignment nums[idx] = val adds d = val - old to the first tree and idx*d to the second; a query reads two range sums. Each operation is O(log n), so the total is O((n + q) log n) for n, q <= 10^5. A single segment tree also works: a node stores its length, sum s and weighted sum w with local weights 1..len, merged as w = wL + wR + lenL*sR, because every right-half weight shifts by the left length. A plain prefix-sum array fails because one update would cost O(n). Answers reach about 5*10^14, so 64-bit integers are required.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17: two Fenwick trees, one segment tree with the (len, sum, weighted sum) merge, a sqrt-block version, and a literal brute force all match the three samples. Stress: 60,000 random cases (n up to 60, up to 20 mixed operations, values up to 10^5) with 315,107 type-2 answers, all four identical. Worst case n = q = 10^5 with values 10^5: Fenwick 0.003 s, segment tree 0.010 s; the maximum answer 500005000000000 confirms 64-bit is needed. A Python Fenwick version passes the samples and takes 0.10 s on the worst case."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "fenwick-tree",
+      "segment-tree"
+    ],
+    "tags": [
+      "array",
+      "data-structure",
+      "fenwick-tree",
+      "segment-tree"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "fenwick-tree",
+      "segment-tree"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "fenwick-tree: the intended structure, two binary indexed trees over nums[i] and i*nums[i]. segment-tree: a real alternative with its own idea, a node merge that shifts the right half's weights by the left length; implemented and verified. Rejected prefix-sum: the algebra uses prefix differences, but a prefix-sum array cannot take the updates, and updates are what make this a tree problem; the phrase range sum is in the summary. Rejected sqrt-decomposition: I ran it and it passes (0.03 s), but it is the generic fallback for every point-update range-sum task and nothing here favours it; the closest call, a reviewer may add it. Rejected lazy-propagation: updates are single points. Rejected offline-queries and mo-algorithm: queries are answered online in order. Rejected design: no class interface. Rejected binary-search: no search. Nothing in the statement was addressed to an AI.",
+    "skeptic": "No defects found. Both labels are earned by different ideas: two Fenwick trees need the i*nums[i] split, while the segment tree works directly by shifting the right half's weights by the left length. Summary is exact, including the 0-based l-1 offset (I checked l = 0, where the correction is added rather than subtracted)."
+  },
+  "skeptic_check": "Derived independently first and reached the same identity: weight i-(l-1), so the answer is the range sum of i*nums[i] minus (l-1) times the range sum of nums[i]. My two-Fenwick, order-sensitive segment tree and sqrt-block versions pass the 3 samples and match my literal brute force on 60,000 random cases (389,576 type-2 answers), 0 mismatches. The proposer's three functions match mine on 3,000 larger cases with n and q up to 700 (801,653 answers, including l = r, l = 0 and full-range queries). At n = q = 10^5: Fenwick 2-3 ms, segment tree 2-5 ms. Maximum answer 500005000000000, so 64-bit is needed as claimed."
+}

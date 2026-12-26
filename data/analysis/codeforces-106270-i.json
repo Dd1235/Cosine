@@ -1,0 +1,42 @@
+{
+  "id": "codeforces-106270-i",
+  "title": "Two Strings Attached",
+  "source_url": "https://codeforces.com/gym/106270/problem/I",
+  "solution": "Let m = n-j+1 be the suffix length. If i <= m, comparing both sides position by position splits the equation into three independent conditions: A[1..i] occurs in A at position j, i.e. z_A[j] >= i; B[1..i] is also a suffix of B, so i is a border length of B (or i = n); and A[j+i..n] = B[j..n-i]. If L_i is the longest common suffix of A and B[1..n-i], the last condition is just j >= n-i+1-L_i. All L_i come from one Z-function of reverse(A) + # + reverse(B). So for each border length i we count the positions j in a range with z_A[j] >= i. This is offline: go through i from n down to 1, insert every j with z_A[j] = i into a Fenwick tree, and query the range when i is a border. The case i > m is the same count with a strict inequality after replacing (A, B) by (reverse(B), reverse(A)) and swapping i with m. Time is O(n log n) per test, memory O(n). The answer can reach n^2, so it needs 64 bits.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution matches both samples (4, 2). Compared with a direct brute force that builds and compares the concatenations: all pairs of strings over {a,b} with n <= 8 and over {a,b,c} with n <= 5 (153,809 pairs), 60,000 structured random pairs with n up to 26 and 3,000 with n up to 110; 0 mismatches. Total length 3*10^6 (all equal letters, periodic, Fibonacci, random, 10^5 tests of length 30) runs in at most 0.15 s. A second version with hashing and binary search instead of Z-functions gives the same answers on these files in about 0.8 s at worst."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "z-function",
+      "fenwick-tree",
+      "offline-queries",
+      "rolling-hash"
+    ],
+    "tags": [
+      "string",
+      "data-structure",
+      "counting"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "z-function",
+      "fenwick-tree",
+      "offline-queries",
+      "rolling-hash"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "z-function: gives prefix matches of A at every position, the borders of B and the longest common suffixes; it is the core of the solution.\nfenwick-tree: for each border length i it counts positions j in a range with z_A[j] >= i, a two-dimensional dominance count.\noffline-queries: border lengths are processed in decreasing order while positions are inserted by z value; that order is what makes one Fenwick tree enough.\nrolling-hash: an implemented alternative, polynomial hashes with binary search for the common prefixes and suffixes, passes the full limits (about 0.8 s of the 4 s limit); the counting step stays the same, so lower confidence.\nRejected kmp: a prefix function lists the borders of B, but the match length at every position still needs Z or hashing.\nRejected string-matching: too broad here, the matching part is exactly the Z-function.\nRejected binary-search: only appears inside the hashing alternative.\nRejected palindrome: reversing the strings is only used to turn suffix comparisons into prefix comparisons.",
+    "skeptic": "Solution text, labels and tags stand; only the summary changed. The old summary said the equation splits into a prefix match of A at j, a border of B of length i and a common suffix bound, as if for every pair. That holds only when the prefix is not longer than the suffix; pair (3,3) of sample 1 already fails it, and in a random test the literal split covered 151,383 of 249,141 valid pairs. The other pairs are the mirror case, so the summary now says 'up to reversal' (the solution text had this right). It also names the concatenation, which moves 'string concatenation equality count pairs' from 16 to 7 in an offline copy of the search. rolling-hash is an alternative route, not part of the main solution, but it passes comfortably, so the lower confidence is right. Considered and not added: kmp (gives borders but not the match length at every position), string-matching (too broad), binary-search (only inside the hashing version), merge-sort-tree or persistent-segment-tree (online forms of the same dominance count)."
+  },
+  "skeptic_check": "Derived the case split on prefix length i against suffix length m = n-j+1 myself and wrote my own C++ (Z-functions plus offline Fenwick tree) before reading the proposal. A literal brute force that builds and compares the concatenations agrees with my program and with the proposer's (binary and rebuild) on 106,000 structured tests (periodic, equal, rotated, bordered, nearly equal strings) with n up to 90, and on 100,000 tests of length 30: 0 mismatches. The two programs also agree on 2,000 tests with n up to 2000. The hashing plus binary search version behind the rolling-hash label is correct on 31,000 tests. With total length 3*10^6 (all equal letters with answer 9*10^10, period 2, Fibonacci, period 548, 10^5 short tests) the proposed solution takes at most 0.13 s and the hashing version 0.79 s, against 4 s."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "codeforces-2299-c",
+  "title": "Railway Modernization",
+  "slug": "2299-c-railway-modernization",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/contest/2299/problem/C",
+  "source_topic": "Codeforces / Contest 2299",
+  "source_tags": [
+    "dp",
+    "graphs"
+  ],
+  "statement": "Given a tree with n up to 10^5 vertices, edges u-v and v-w of equal grade k can be merged into one edge u-w of grade k+1. Find the largest grade and how many edges can have it together. A grade g edge is a path of 2^g original edges: take the largest 2^g <= tree diameter and count the most edge-disjoint paths of that length, greedily pairing child depths.",
+  "tags": [
+    "tree",
+    "greedy",
+    "dynamic-programming",
+    "graph"
+  ],
+  "patterns": [
+    "tree-dp",
+    "greedy",
+    "tree-diameter",
+    "two-pointers",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "tree-dp": 0.88,
+      "greedy": 0.85,
+      "tree-diameter": 0.65,
+      "two-pointers": 0.45
+    }
+  }
+}

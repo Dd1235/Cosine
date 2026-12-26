@@ -1,0 +1,41 @@
+{
+  "id": "leetcode-longest-subsequence-with-prime-differences-ii",
+  "title": "Longest Subsequence With Prime Differences II",
+  "source_url": "https://leetcode.com/problems/longest-subsequence-with-prime-differences-ii/",
+  "solution": "Let dp[i] be the length of the longest good subsequence ending at index i. The condition only links consecutive chosen elements, so the last index is the whole state: dp[i] = 1 + max dp[j] over j < i with |nums[i] - nums[j]| prime, or 1 when no such j exists, and the answer is the maximum dp[i]. 'Differs by a prime' is not transitive, so the O(n log n) trick for increasing subsequences does not apply, but n <= 1000 leaves only about 5 * 10^5 pairs. The value bound decides the primality check: differences reach 10^7 - 1, so one sieve of Eratosthenes up to max - min (M = 10^7 bytes) answers each check in O(1). Trial division by the 446 primes up to sqrt(10^7) also fits, at most about 2.2 * 10^8 steps. Total O(n^2 + M log log M) time and O(n + M) memory.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17: both samples pass; 6,000 random arrays (n <= 12, value ranges 3 to 1000) match a brute force over all subsets with naive primality; on 30 arrays with n = 1000 and values up to 10^7 the sieve version and the trial-division version agree. Worst case n = 1000, range 10^7: 0.009 s with the sieve, 0.006 s with trial division."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "subsequence-dp",
+      "sieve",
+      "primality-test"
+    ],
+    "tags": [
+      "array",
+      "dynamic-programming",
+      "number-theory",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "subsequence-dp",
+      "sieve",
+      "primality-test"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "subsequence-dp: the solution is dp over the last picked index of a subsequence (dynamic-programming is implied, so not listed). sieve: precomputing primes up to 10^7 is what makes 5*10^5 difference checks O(1), and the 10^7 bound is chosen for it. primality-test: the same dp with trial division by primes up to 3162 also passes, verified. Rejected longest-increasing-subsequence: same quadratic recurrence shape, but the relation is not an order, so patience sorting or a Fenwick tree over values does not apply and an LIS searcher would be misled. Rejected dp-on-dag: true of any such dp, no graph is built. Rejected brute-force: the pair loop is the dp transition, not an enumeration of answers.",
+    "skeptic": "No defects found. sieve is earned because the 10^7 bound is what makes about 5*10^5 constant-time checks work. primality-test is earned because per-pair trial division or Miller-Rabin also passes comfortably. dynamic-programming and number-theory follow from the family rule. Summary unchanged."
+  },
+  "skeptic_check": "Derived independently first, same O(n^2) DP on the last chosen index. My version with three primality engines (sieve, trial division, deterministic Miller-Rabin) passes 2/2 samples and matches a subset brute force on 20,000 random arrays with n <= 11. Sieve and Miller-Rabin agree on every integer up to 10^7. The proposer's sieve and trial-division versions match a separate recursive brute force on 12,000 more arrays with n <= 11, some with values near 10^7: 0 mismatches. At n = 1000 on four shapes with values up to 10^7, the 10^7 sieve costs about 0.03 s and trial division at most 0.064 s. The non-transitivity claim holds: for values 1..40, 6,554 of 8,054 triples with two prime steps have a non-prime outer difference."
+}

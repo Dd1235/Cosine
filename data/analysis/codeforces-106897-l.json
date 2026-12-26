@@ -1,0 +1,46 @@
+{
+  "id": "codeforces-106897-l",
+  "title": "Tree Generation",
+  "source_url": "https://codeforces.com/gym/106897/problem/L",
+  "solution": "Give index i the n edges (x, x + a_i). A good array needs one edge per index forming a spanning tree, so by Rado's theorem (Hall's condition for the graphic matroid) it exists iff every index set I satisfies |I| <= rank of its edges = n - gcd(n, all a_i in I). That is: for every divisor d of n, at most n - d entries are divisible by d. Call d violated if at least n - d + 1 entries are divisible by d. If d and e are violated, neither dividing the other, so is lcm(d,e), because lcm >= d + e; hence a bad array has a unique maximal violated divisor. Let g[M][k] count sequences of k multiples of M with no proper multiple of M violated. Then g[M][k] = (n/M)^k minus, over divisors d of n that are proper multiples of M and j from n-d+1 to k, C(k,j) * (n/M - n/d)^(k-j) * g[d][j]. The answer is g[1][n-1]. Only k > n-M is needed, so the work is the sum of M*d over divisor pairs M | d | n, at most about 3.2*n^2 for n <= 500.",
+  "solution_check": {
+    "verified": true,
+    "how": "Divisor condition: checked against literal search over all x for every array with n = 2..7 (126,123 arrays), zero mismatches. C++17 counting matches the sample (including n = 8, 820656) and an exact big-integer enumeration of gcd-class counts for 37 values of n up to 50 under 3-6 primes (195 queries), no differences. Inputs with sum n^2 = 500^2, including n = 360, 480 and 10^4 tests with n = 5, run in under 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "combinatorics",
+      "dynamic-programming",
+      "hall-theorem",
+      "divisor-enumeration",
+      "inclusion-exclusion"
+    ],
+    "tags": [
+      "math",
+      "combinatorics",
+      "number-theory",
+      "dynamic-programming",
+      "graph"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "combinatorics",
+      "dynamic-programming",
+      "hall-theorem",
+      "divisor-enumeration",
+      "inclusion-exclusion"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "combinatorics: counting sequences with binomials and powers. dynamic-programming: g[M][k] over divisor M and number of multiples k; no more specific canonical DP name fits. hall-theorem: Rado's theorem, the matroid form of Hall's condition, gives the characterisation of good arrays. divisor-enumeration: states and transitions run over divisors of n and their multiples. inclusion-exclusion: complement counting that subtracts by the unique maximal violated divisor, not a signed sum over subsets, hence lower confidence. Rejected kirchhoff-theorem: spanning trees are not counted, only their existence matters. Rejected matroid-intersection: only the min-max condition is used, the algorithm never runs. Rejected mobius-inversion: the constraints are count thresholds, not exact divisor sums. Rejected tree-dp: there is no tree traversal.",
+    "skeptic": "All five labels are earned. hall-theorem: the characterisation of good arrays is Rado's theorem, the matroid form of Hall's condition, and without it there is nothing to count. combinatorics and dynamic-programming: binomial counting in g[M][k] over divisors. divisor-enumeration: states and transitions are divisors of n. inclusion-exclusion: complement counting by the unique maximal violated divisor, the same shape the corpus already labels this way (e.g. atcoder-dp-y Grid 2); moderate confidence is right. I re-proved the key claim that violated divisors are closed under lcm: count(lcm) >= n-d-e+3 and lcm >= d+e. Agreed with rejecting matroid-intersection (only the min-max condition is used, the algorithm never runs), kirchhoff-theorem, mobius-inversion and tree-dp. Two harmless imprecisions in the solution text: for M = 1 the only length needed is k = n-1, which 'k > n-M' does not cover, and the work bound peaks at 3.27*n^2 (n = 360), not 3.2. Summary is accurate, 70 words, 345 characters, and ranks 1st or 2nd for 'hall theorem', 'rado theorem' and a plain description of the task."
+  },
+  "skeptic_check": "Derived the same Rado condition and divisor recursion independently. From the literal definition: I enumerated every labelled tree on Z_n (10^8 trees at n = 10), collected all achievable multisets of edge differences and counted the arrays they allow; the totals for n = 2..10 (up to 387112960 at n = 10) equal my formula exactly, which extends the solver's direct check from n = 7 to n = 10. An independent memoised enumeration by gcd class matches both programs for 35 values of n up to 49. My program and the proposer's recompiled sol.cpp agree for all n from 2 to 180 plus 18 highly composite or limit values up to 500, each under one of 3 primes. Samples pass; n = 480 and n = 500 take 0.003 s and 10^4 tests of n = 5 take 0.007 s."
+}

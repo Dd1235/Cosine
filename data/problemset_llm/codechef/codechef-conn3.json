@@ -1,0 +1,38 @@
+{
+ "id": "codechef-conn3",
+ "title": "Connect 3",
+ "slug": "conn3",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/CONN3",
+ "source_topic": "ICPC / Chennai Regional 2025",
+ "source_tags": [],
+ "statement": "Given a tree with up to 5*10^5 vertices colored 1, 2 or 3, find the minimum number of swaps of vertex values that makes every color class connected, or -1 if impossible. The target removes two edges to split the tree into three components whose sizes equal the color counts. Swap cost uses only subtree color counts; an Euler tour sweep with prefix minima finds the best disjoint subtree pair.",
+ "tags": [
+  "tree",
+  "graph",
+  "greedy",
+  "data-structure"
+ ],
+ "patterns": [
+  "dfs",
+  "fenwick-tree",
+  "tree-flattening",
+  "greedy",
+  "segment-tree"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "dfs": 0.82,
+   "fenwick-tree": 0.62,
+   "tree-flattening": 0.6,
+   "greedy": 0.5,
+   "segment-tree": 0.7
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

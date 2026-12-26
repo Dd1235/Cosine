@@ -1,0 +1,35 @@
+{
+  "id": "codeforces-106897-j",
+  "title": "Range Assignments",
+  "source_url": "https://codeforces.com/gym/106897/problem/J",
+  "solution": "Skipping an operation whose value ends up invisible never hurts, so assume every performed operation is still visible at the end. Then each performed operation j has a witness cell p_j inside [l_j, r_j] that no later performed operation covers. Look at the earliest performed operation inside a free block [L, R]: once its witness p is fixed, every later performed segment avoids p, so it lies entirely in [L, p-1] or in [p+1, R], and the two sides are independent. Process operations from last to first and let dp[L][R] be the maximum number of visible values using only segments with index >= j that lie inside [L, R]. For operation j and every L <= l_j, R >= r_j: dp[L][R] = max(dp[L][R], 1 + max over p in [l_j, r_j] of dp[L][p-1] + dp[p+1][R]). The update is safe in place because [L, p-1] and [p+1, R] cannot contain segment j. The answer is dp[1][2n]. One operation costs l_j * (2n - r_j + 1) * (r_j - l_j + 1) <= about (2n/3)^3 steps, so the total is about 8n^4/27, i.e. 3*10^7 for n = 100, with O(n^2) memory.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution matches the sample; compared with a 2^n subset simulation on 50,000 random tests with n <= 7 and 1,500 tests with n <= 11, no differences. Worst case n = 100 with all segments [67,134] (3.05*10^7 steps) runs in under 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "interval-dp"
+    ],
+    "tags": [
+      "array",
+      "dynamic-programming"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "interval-dp"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "interval-dp: state is a cell range [L,R], the transition fixes the witness cell p of the earliest kept segment and joins dp[L][p-1] and dp[p+1][R]. Rejected bitmask-dp/subset-dp: n is up to 100, no mask. Rejected interval-scheduling and greedy: visibility depends on the order of operations, not on disjointness, and no sort-and-pick rule is used. Rejected line-sweep, segment-tree and difference-array: range assignment is only the story, nothing is simulated. dynamic-programming left to the automatic family rule.",
+    "skeptic": "interval-dp is exactly the idea: the state is a cell range [L, R] and the transition fixes the witness cell of the earliest kept segment, splitting the range in two. n up to 100 rules out bitmask-dp, matching the constraint trap. Checked the solution text: dropping invisible operations never hurts, the in-place update is safe because neither side can contain segment j, and the step bound 8n^4/27 (about 3*10^7) is right. Considered and left out greedy and interval-scheduling (keeping a long late segment can block many early ones, so no local rule works), cartesian-tree (only an after-the-fact view of the witness order) and segment-tree (nothing is range-updated). The summary ranks 1st or 2nd in BM25 for queries such as 'interval dp segments overwrite array' and 'range assign or skip maximum distinct values in array'; a paraphrase in other words ('maximum number of visible segments after painting') ranks 114, which is not a defect of the summary, so it is unchanged."
+  },
+  "skeptic_check": "Derived the same recurrence independently before reading the proposal and wrote my own DP plus a literal simulation of all 2^n operation subsets. All 4 samples pass. My DP matches the brute force on 15120 random tests (n 2..13, mixed random, short and crowded segments, answers 1..11); on a second seed of 15120 tests my DP, the brute force and the proposer's recompiled sol.cpp all agree. On 8 full-size n = 100 inputs (including all segments [67,134], nested and shrinking families) both DPs agree and run in at most 0.015 s; packed inputs with sum n^2 <= 10^4 also agree."
+}

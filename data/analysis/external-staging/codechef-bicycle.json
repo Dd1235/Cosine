@@ -1,0 +1,29 @@
+{
+ "id": "codechef-bicycle",
+ "platform": "codechef",
+ "title": "Bicycle Coloring",
+ "slug": "bicycle",
+ "source_url": "https://www.codechef.com/problems/BICYCLE",
+ "source_topic": "ICPC / Kanpur Regional 2025",
+ "source_text": "You are given a **bicycle wheel graph**. A bicycle wheel graph consists of the following components: - A simple cycle, i.e., a cycle with no repeated vertices except the first and last. - Several *spokes*, where each spoke is a simple path consisting of at least one edge that connects a vertex on the cycle to the central node. Further, every vertex on the spoke other than the central node and the cycle vertex must have degree exactly equal to $2$. - Each vertex on the cycle is connected to at most one spoke. - There is at least one spoke in the graph. More formally, a bicycle wheel graph is a graph that can be decomposed into two parts: - A simple cycle $(v_1, v_2, \\ldots, v_k)$ of length $k \\ge 3$. - A *rooted* tree, with the root being a special vertex $v^{*}$ (this is the central node described above), that satisfies the following properties: - The tree has at least one edge. - For any pair of leaf vertices $(x, y)$ in the tree such that $x \\neq y$, the unique simple path between $x$ and $y$ in the tree contains the root $v^{*}$. - The tree and the cycle have the following interactions: - Every edge of the graph must belong to either the cycle or the rooted tree, but not to both. - Every leaf vertex of the tree must lie on the cycle, i.e. must equal one of the vertices $v_i$. Note that the vertex $v^{*}$ is not considered to be a leaf, even if it has degree $1$. - Every non-leaf vertex of the tree, including $v^{*}$, does not lie on the cycle. You can also refer to the images in the explanation section for more clarity. --- The graph is provided as input, but you are not given any information about which node is the central node or which edges belong to the spokes. Your task is to color the graph using the minimum possible number of colors such that no two adjacent nodes share the same color. Additionally, you must output the color assigned to each node. Input - The first line contains a single integer $t$, denoting the number of test cases. - For each test case: - The first line contains two integers $n$ and $m$, denoting the number of nodes and edges in the graph. - The next $m$ lines each contain two integers $u$ and $v$, denoting an edge between nodes $u$ and $v$. Output For each test case, output two lines: The first line contains a single integer $x$, the minimum number of colors needed to color the graph such that no two adjacent nodes have the same color. The second line contains $n$ integers $c_1, c_2, \\ldots, c_n$ ($1 \\le c_i \\le x$), the color assigned to node $i$, where $c_i$ denotes the color of node $i$. If there are multiple valid colorings, you can output any of them. Constraints - $1 \\le t \\le 10^4$ - $1 \\le n \\le 2 \\cdot 10^5$ - $n \\le m \\le 2 \\cdot 10^5$ - $1 \\le u, v \\le n$, $u \\ne v$ - It is guaranteed that the graph is a bicycle wheel graph. - There is at least one spoke. - The sum of $m$ over all test cases does not exceed $2 \\cdot 10^5$. Sample Input 4 4 4 1 2 2 3 3 1 4 1 5 6 1 2 2 3 3 4 4 1 5 1 5 3 7 12 1 2 2 3 3 4 4 5 5 6 6 1 7 1 7 2 7 3 7 4 7 5 7 6 7 9 1 2 2 3 1 3 1 4 4 5 2 6 6 5 3 7 7 5 Sample Output 3 3 2 1 2 2 1 2 1 2 2 3 2 3 2 3 2 3 1 3 1 2 3 2 3 1 2 **Test case $1$**: The central node is $4$. ![](https://cdn-bucket-public.s3.us-east-1.amazonaws.com/download/Contest+images/ICPC2025/BICYCLE.png) **Test case $4$**: The central node is $3$. ![](https://cdn-bucket-public.s3.us-east-1.amazonaws.com/download/Contest+images/ICPC2025/07.jpeg)",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "satyam-adm"
+ ],
+ "date_added": "22-12-2025",
+ "problem_author": "satyam_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCKANRP25",
+  "position": 2,
+  "problem_code": "BICYCLE",
+  "replay_solves": {
+   "successful": 6,
+   "total": 55,
+   "accuracy": 10.91,
+   "replay_only": true
+  }
+ }
+}

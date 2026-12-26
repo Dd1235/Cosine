@@ -1,0 +1,35 @@
+{
+  "id": "codeforces-106810-c",
+  "title": "In Agreement",
+  "slug": "106810-c-in-agreement",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106810/problem/C",
+  "source_topic": "ICPC / Dhaka Online Round 2026",
+  "source_tags": [],
+  "statement": "Given a weighted tree with n up to 2*10^5 vertices, the task is to choose a root and the largest k such that all subtree sums leave the same remainder modulo k. With total weight S, every non-root vertex v needs a_v + S*(deg(v)-2) divisible by k, so the answer is the maximum gcd of all values except one, found with prefix and suffix gcd or a rerooting DP.",
+  "tags": [
+    "tree",
+    "number-theory",
+    "math",
+    "dynamic-programming"
+  ],
+  "patterns": [
+    "gcd",
+    "rerooting-dp",
+    "modular-arithmetic",
+    "tree-dp",
+    "number-theory",
+    "dynamic-programming"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798324315,
+    "pattern_confidence": {
+      "gcd": 0.95,
+      "rerooting-dp": 0.7,
+      "modular-arithmetic": 0.55,
+      "tree-dp": 0.4
+    }
+  }
+}

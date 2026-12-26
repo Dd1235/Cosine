@@ -1,0 +1,29 @@
+{
+ "id": "codechef-arraybal",
+ "platform": "codechef",
+ "title": "Array Balancing",
+ "slug": "arraybal",
+ "source_url": "https://www.codechef.com/problems/ARRAYBAL",
+ "source_topic": "ICPC / Kanpur Regional 2025",
+ "source_text": "You are given two integer arrays $a$ and $b$ of the same **even** length $n$, where $0 \\le a_i \\le n$ and $0 \\le b_i \\le n$ for all $i$. You want to transform array $a$ into array $b$ using the following operation, which you may apply at most $2 \\cdot n$ times (possibly zero): Choose a subset $S$ of indices of size exactly $\\frac{n}{2}$, that is, $S \\subseteq \\{1, 2, \\ldots, n\\}$ and $|S| = \\frac{n}{2}$. Then, for every $i$ from $1$ to $n$: - If $i \\in S$, assign $a_i := a_i + 1$. - If $i \\notin S$, assign $a_i := a_i - 1$. Determine whether it is possible to transform $a$ into $b$ using at most $2 \\cdot n$ operations. If it is possible, you also need to print the operations. You do not need to minimize the number of operations. It can be proven that if it is possible, you can do it in at most $2 \\cdot n$ moves. If it is not possible, output $-1$. Input - The first line contains a single integer $t$, denoting the number of test cases. - For each test case: - The first line contains a single integer $n$, denoting the length of the arrays. - The second line contains $n$ integers $a_1, a_2, \\ldots, a_n$, representing the initial array. - The third line contains $n$ integers $b_1, b_2, \\ldots, b_n$, representing the target array. Output For each test case: If it is not possible to transform $a$ into $b$ using at most $2 \\cdot n$ operations, output a single line containing $-1$. Otherwise, output the number of operations $k$ ($0 \\le k \\le 2 \\cdot n$) on the first line. Then output $k$ lines, where the $i$-th line contains $\\frac{n}{2}$ distinct integers $s_1, s_2, \\ldots, s_{\\frac{n}{2}}$ ($1 \\le s_j \\le n$), the indices in the subset $S$ chosen for the $i$-th operation, in any order. If there are multiple valid sequences of operations, you can output any of them. Constraints - $1 \\le t \\le 10^4$ - $2 \\le n \\le 1000$ - $n$ is even - $0 \\le a_i \\le n$ - $0 \\le b_i \\le n$ - The sum of $n^2$ over all test cases does not exceed $10^6$ Sample Input 3 4 3 1 3 2 3 1 3 2 2 1 1 2 2 4 1 1 2 2 2 2 1 1 Sample Output 0 -1 1 1 2 **Test case $1$:** The arrays are already equal. **Test case $2$:** It can be proven that it is not possible to make both arrays equal. **Test case $3$:** We can select $S = \\{1, 2\\}$. After performing one operation, we obtain $a = b$.",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "judge_tags": [
+  "satyam-adm"
+ ],
+ "date_added": "22-12-2025",
+ "problem_author": "satyam_adm",
+ "contest_source": {
+  "host": "codechef.com",
+  "name": "ICPCKANRP25",
+  "position": 1,
+  "problem_code": "ARRAYBAL",
+  "replay_solves": {
+   "successful": 84,
+   "total": 344,
+   "accuracy": 25.87,
+   "replay_only": true
+  }
+ }
+}

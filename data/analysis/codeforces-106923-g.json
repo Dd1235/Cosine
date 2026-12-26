@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-106923-g",
+  "title": "Painted Box",
+  "source_url": "https://codeforces.com/gym/106923/problem/G",
+  "solution": "The number of painted faces of a unit cube is the sum of three independent contributions, one per dimension. Along a dimension of length L >= 2, the two end positions touch one outer face and the other L - 2 positions touch none; along a dimension of length 1, the single position touches both opposite faces, so it contributes 2. Write this as a small polynomial in z whose coefficient of z^j is the number of positions contributing j faces: (L - 2) + 2z for L >= 2, and z^2 for L = 1. A cube is an independent choice of one position per dimension, so by the product rule the answer for k is the coefficient of z^k in the product of the three polynomials. This covers every degenerate case (1 x 1 x 1, 1 x 1 x c, 1 x b x c) without separate formulas. For a, b, c >= 2 it gives the familiar counts: (a-2)(b-2)(c-2) with no paint, 8 corners with three faces, and nothing above 3. Constant work per test; values reach 10^18, so 64-bit integers are needed.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ polynomial product: all 6 sample cases pass, including 10^6 x 10^6 x 10^6. Compared with a brute force that tests the six neighbours of every unit cube, for all 1331 boxes with sides 1..11: 0 mismatches. On 10^4 random boxes with sides up to 10^6 (many sides equal to 1 or 2) the counts sum to a*b*c and the k-weighted counts sum to the surface area 2(ab+bc+ca), checked with exact integers. 10^4 tests take 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "combinatorics",
+      "counting"
+    ],
+    "tags": [
+      "math",
+      "combinatorics",
+      "counting",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "combinatorics",
+      "counting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "combinatorics: the three dimensions are independent choices, and the product rule gives every count, including the degenerate boxes.\ncounting: the task is to classify all a*b*c cubes by painted faces and count each class with a formula.\nRejected brute-force: up to 10^18 cubes, so enumerating them is only possible as a check.\nRejected geometry: the box is a setting, no geometric technique is used.\nRejected dynamic-programming: folding in three constant-size polynomials is not a DP worth searching for.\nThe pitfall is sides of length 1, where the textbook formulas with (L - 2) go negative.\nNo AI-directed text in the statement.",
+    "skeptic": "The per-dimension contribution (0, 1 or 2 faces) and the product rule are correct, and sides of length 1 are covered without special cases. combinatorics and counting are the honest labels for a product-rule count. brute-force and geometry are rightly absent."
+  },
+  "skeptic_check": "Own brute force that paints the outer surface square by square and counts per cube, and own enumeration of position types per dimension: all 729 boxes with sides 1..9, 0 mismatches against the proposer's program. 10^4 random boxes with sides up to 10^6 (many sides 1, 2 or 3) match the type enumeration, and the counts sum to a*b*c. All 6 sample cases pass, including the 10^6 cube. 0.05 s."
+}

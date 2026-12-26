@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-106925-c",
+  "title": "Halfway There",
+  "source_url": "https://codeforces.com/gym/106925/problem/C",
+  "solution": "Adding midpoints is a monotone closure, so the final set does not depend on the order. Look at that final set. Two neighbors cannot be an even distance apart, or their midpoint could still be added. For three consecutive lights p < q < r both gaps are odd, so r - p is even and (p + r)/2 must be a light; the only light strictly between them is q, so the gaps are equal. Hence the final set is an arithmetic progression from min to max with an odd step d. The step divides every original difference, so it divides g, the gcd of the differences, and being odd it divides the odd part o of g. Conversely all marks are congruent modulo o, and since 2 is invertible modulo an odd number every midpoint stays in that residue class, so o divides d. Therefore d = o and the answer is (max - min)/o + 1, or 1 when N = 1. One pass with a running gcd costs O(N + log 10^18) per test, and all values fit in 64 bits.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution, sample gives 5. Stress against a literal simulation that adds one legal midpoint at a time in random order until none is left: all 2047 non-empty subsets of 1..11 plus 1500 random sets with values up to about 70 and planted common steps, 3547/3547 agree, and every final set was confirmed to be an arithmetic progression with odd step. Large: N = 2*10^5 with values up to 10^18 and 10^4 tests with extreme gaps (10^18 - 1, 2^59, Fibonacci values, step 3^20) match a Python big-integer recomputation; about 0.01 s against a 2 s limit."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "gcd",
+      "parity-argument"
+    ],
+    "tags": [
+      "math",
+      "number-theory",
+      "array"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "gcd",
+      "parity-argument"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "gcd: the answer is (max - min) divided by the odd part of the gcd of the differences, plus 1; that is the whole algorithm. parity-argument: the proof that neighboring gaps are odd and therefore equal, and the reason powers of 2 are stripped from the gcd. Rejected simulation: values reach 10^18 and the final set can have about 10^18 members. Rejected sorting: only min, max and a running gcd are needed. Rejected constructive-algorithm: only a count is printed. number-theory left out of patterns because gcd implies it automatically. No text in the statement addressed to an AI.",
+    "skeptic": "Nothing to correct; every step of the proof in the text holds, including the converse that midpoints stay in one residue class modulo an odd number. gcd is the algorithm. parity-argument is earned: even gaps get split and two adjacent odd gaps must be equal, which is why factors of 2 leave the gcd. number-theory follows from gcd through the family map. Considered and not added: simulation (the final set can have about 10^18 members), sorting (only min, max and a running gcd are needed)."
+  },
+  "skeptic_check": "Derived the closed form (max - min) / odd part of the gcd of differences + 1 from the statement first; same as theirs. Literal process with midpoints added in random order on all 2047 non-empty subsets of 1..11 and 1500 random sets with planted steps: 3547/3547 agree for my formula and their program, and every final set was an arithmetic progression with an odd step. 3008 further tests with values up to 10^18 (single light, gap 10^18-1, step 2^59, odd steps such as 3^20 and 10^9+7) and three larger inputs, two with N=2*10^5, agree with my big-integer version; about 0.035 s against 2 s."
+}

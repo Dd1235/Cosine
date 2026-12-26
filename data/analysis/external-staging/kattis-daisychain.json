@@ -1,0 +1,24 @@
+{
+ "id": "kattis-daisychain",
+ "platform": "kattis",
+ "title": "Daisy Chain",
+ "slug": "daisychain",
+ "source_url": "https://open.kattis.com/problems/daisychain",
+ "source_topic": "ICPC / 2026 South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+ "source_text": "You are hosting an event where $d$ devices need to be powered. Exactly $t$ of them have 3-prong plugs, and the rest have 2-prong plugs. The venue has $w$ wall outlets, all of them 3-prong. They may not be enough for all the devices, so you are going shopping for power strips. The store has $n$ power strips for sale, and each of them can be purchased at most once. Each power strip has a price, a number of 2-prong outlets and a number of 3-prong outlets. Every power strip also has a 3-prong plug of its own. Plugging works as follows: A 3-prong plug fits only a 3-prong outlet. A 2-prong plug fits either kind of outlet. Each outlet holds at most one plug. A power strip plugged into a wall outlet has power. A power strip also gets power if it is plugged into another power strip that already has power. A device has power if it is plugged into a wall outlet or into a power strip that has power. There is no current limit: every wall outlet and every power strip can power everything plugged into it. Find the minimum total cost of the power strips you need to buy so that all $d$ devices have power. Input The first line of input contains four integers $d$ , $t$ , $w$ and $n$ ( $1 \\leq d \\leq 500$ , $0 \\leq t \\leq d$ , $1 \\leq w, n \\leq 500$ ): the number of devices, the number of devices with 3-prong plugs, the number of wall outlets, and the number of power strips for sale. Each of the next $n$ lines contains three integers $p$ , $a$ and $b$ ( $1 \\leq p \\leq 10^6$ , $0 \\leq a, b \\leq 500$ , $a + b \\geq 1$ ): the price of a power strip, its number of 2-prong outlets, and its number of 3-prong outlets. Output Output a single integer, the minimum total cost of the power strips to buy so that all $d$ devices have power. If this is impossible, output $-1$ instead. Sample Input 1 Sample Output 1 6 2 1 4 7 2 2 4 4 0 10 0 3 12 6 1 14 Sample Input 2 Sample Output 2 5 2 2 2 5 4 0 3 1 1 -1",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 5.9,
+  "label": "hard",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:19:03+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC South Central, South East and Mid Atlantic Regional (November 7, 2026)",
+  "position": 6,
+  "full_solves": 68
+ }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "codeforces-106897-k",
+  "title": "Replace with MEX",
+  "source_url": "https://codeforces.com/gym/106897/problem/K",
+  "solution": "The gain of an operation is the sum of (m - a_i) over [l,r] with m = mex(l..r). Writing a value below the true mex only lowers the sum, so for a target m any segment with mex at least m is allowed. Call a segment minimal if no proper subsegment has the same mex. Its two end values are distinct and below m, and for the larger end the other end is forced (the nearest position where all values up to a_l have appeared), so there are at most 2n minimal segments. They are enumerated with a segment tree over values storing next (or last) occurrences: a prefix maximum gives the other end and a descent gives the mex. With prefix sums P, the best superset of a minimal segment [l,r] with mex m has gain max over j >= r of (m*j - P[j]) plus max over k <= l-1 of (P[k] - m*k). Each part is a maximum of lines evaluated at m, answered offline by adding lines in index order to a monotone convex hull with binary search, or to a Li Chao tree. Total O(n log n) time, O(n) memory, 64-bit sums.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 hull version matches the sample; compared with an O(n^2) brute force on 100,000 tests with n <= 9, 9,000 with n <= 60 and 200 with n <= 800, no differences. A Li Chao tree version agrees with the brute force on 37,500 more tests and with the hull version on 8 large inputs. n = 2*10^5 (permutations, random, periodic, V-shaped) runs in at most 0.07 s for either."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "mex",
+      "convex-hull-trick",
+      "segment-tree",
+      "li-chao-tree",
+      "offline-queries"
+    ],
+    "tags": [
+      "array",
+      "data-structure",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "mex",
+      "convex-hull-trick",
+      "segment-tree",
+      "li-chao-tree"
+    ],
+    "rejected_patterns": [
+      {
+        "pattern": "offline-queries",
+        "reason": "The problem has no queries and nothing is reordered in a way that is an idea of its own: hull lines are inserted in index order and evaluated at the current endpoint, as in any convex hull trick DP. In the corpus this label is carried by problems with input queries or an operation log, so it would only put K in front of the wrong searcher; the solver gave it 0.6."
+      }
+    ],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "mex: the core fact is that only O(n) minimal mex segments exist. convex-hull-trick: extension of a minimal segment is max of m*j - P[j] over a suffix (and the mirrored prefix), lines queried at m. li-chao-tree: implemented and verified as a drop-in replacement for the hull. segment-tree: prefix maximum and descent over next/last occurrences enumerate the minimal segments and their mex. offline-queries: queries are grouped by endpoint so the line set is exactly the needed suffix or prefix. Rejected two-pointers and sliding-window: windows for different mex values are not monotone. Rejected kadane: the per-value best segment must also contain a fixed core and there are O(n) different values. Rejected prefix-sum: only passing arithmetic. Rejected binary-search-answer: the binary search is on the hull, not on the answer.",
+    "skeptic": "Solution stands. mex and convex-hull-trick are the two ideas (O(n) minimal mex segments, then extension as a maximum of lines at m). li-chao-tree is a verified drop-in for the hull, worth keeping because only one corpus problem carries it. segment-tree is earned: a prefix maximum over next occurrences gives the forced end and a descent gives the mex. Removing offline-queries changes none of the BM25 ranks for queries that should find this problem ('mex convex hull trick', 'li chao tree', 'replace subarray with mex maximize sum' all rank 1). Considered and not added: kadane (each target m has its own weights and a forced core), two-pointers (no monotone window across mex values), prefix-sum (arithmetic only), divide-and-conquer. Tiny imprecision in the solution text, harmless: a one-element minimal segment has one end, not two distinct ones, and the 2n bound counts segments with mex >= 1, since mex-0 singletons never gain. Summary is accurate, 70 words, 348 characters, unchanged."
+  },
+  "skeptic_check": "Derived the same reduction independently and wrote my own solution (segment tree plus monotone hull) and a literal brute force that applies every operation. All 5 samples pass. My solution matches the brute force on 73000 random tests (n up to 80), and the proposer's hull and Li Chao versions, both recompiled, agree with mine and the brute force on another 58400 tests (n up to 90, 6 generators; the operation helps in 50334 of them). On 12 inputs with n = 2*10^5 (permutation, random, sorted, V, periodic, saw, all zero, all n, large hull) and on 10^4 tests of n = 20, all three agree and take at most 0.1 s. A separate check of the structural claims on 129125 arrays found every minimal segment with mex >= 1 enumerated and never more than 1.5n of them."
+}

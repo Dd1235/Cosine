@@ -1,0 +1,40 @@
+{
+  "id": "codeforces-2299-k",
+  "title": "Lily Pads",
+  "source_url": "https://codeforces.com/contest/2299/problem/K",
+  "solution": "The jumps form a complete undirected graph with edge cost a*b mod p, p = 10^9+7, and we need shortest distances to pad n. Any pair a, b can be joined through pad 1 for a + b, because a*1 mod p = a. So a direct edge matters only when a*b mod p < a + b. If a*b < p this never happens for a, b >= 2, since a*b >= a + b. Otherwise write a*b = k*p + r with 1 <= k <= 9 (n <= 10^5 gives a*b <= 10^10). For a >= b and fixed k, the smallest partner is b0 = ceil(k*p/a) with remainder below a, and each larger partner adds a to the remainder, so only b0 and b0 + 1 can keep r < a + b. Enumerating every a and k gives all useful edges: 450,000 of them at n = 10^5, plus the n - 1 edges to pad 1. Run Dijkstra from pad n on this sparse graph; costs are symmetric, so distances from n equal distances to n. Total O(9n log n). Every answer is at most i + n.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution reproduces the worked sample. Compared with an independent dense O(n^2) Dijkstra on the literal complete graph: 2093 tests with 36 small prime moduli (3 to 2003) replacing 10^9+7 so that products wrap often, 0 mismatches; and with the real modulus at n = 31000, 31623, 31700, 45000, 63246, 80000, 99991 and 100000, all outputs identical. n = 10^5 runs in 0.03 s against a 1 s limit. At n = 10^5 about 60 percent of the pads beat the route through pad 1, so the extra edges are really needed."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "dijkstra",
+      "shortest-path",
+      "modular-arithmetic"
+    ],
+    "tags": [
+      "graph",
+      "math",
+      "number-theory"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "dijkstra",
+      "shortest-path",
+      "modular-arithmetic"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "dijkstra: single-source run from pad n on the pruned graph is the algorithm.\nshortest-path: the task is literally a shortest path to one target from every vertex.\nmodular-arithmetic: the pruning works by writing a*b = k*p + r and enumerating the wrap count k <= 9 to find partners with a small remainder; lower confidence because no modular identity beyond that is used.\nRejected graph-modeling: the graph is given by the statement, the idea is dropping useless edges, not building a new model.\nRejected number-theory as a pattern: only a ceiling division per wrap count; kept as a topic tag.\nRejected bfs and zero-one-bfs: weights are arbitrary up to 2*10^5. A bucket queue would also work but has no canonical label.\nRejected brute-force: all-pairs edges would be 10^10.\nNo text in the statement addressed to an AI.",
+    "skeptic": "No defects found. I checked whether a full shortest-path run is needed at all: it is, optimal routes have up to 11 jumps at n = 100000 and up to 13 at n = 99999, so no fixed two- or three-jump formula replaces dijkstra. The pruning argument is right: a direct edge loses to the route through pad 1 unless its remainder is below a+b, and for a >= b only the first two partners per wrap count can achieve that. modular-arithmetic is earned by that step (writing a*b as k*p + r and enumerating k) and is what separates this from other shortest-path problems. Considered and not added: graph-modeling (the graph is handed over by the statement; the idea is dropping edges), brute-force, bfs and zero-one-bfs (costs go up to 2*10^5; a bucket queue also works but has no canonical label)."
+  },
+  "skeptic_check": "Two programs of my own: a dense O(n^2) label-setting run on the literal complete graph, and a sparse version that keeps every edge of cost at most 2n (scanning product windows [kp, kp+2n], no a+b pruning) with a bucket queue. Sample matches. 9,000 random tests with random prime moduli below 4000 in place of 10^9+7, so that products wrap often: all three programs agree. With the real modulus the three outputs are identical at n = 31622, 31624, 34567, 44722, 50021, 61803, 77777, 86602, 94869, 99999 and 100000. n = 10^5 takes 0.02 s. The stated figures hold: 450,000 useful edges and 60,631 pads beating the route through pad 1 at n = 10^5."
+}

@@ -1,0 +1,45 @@
+{
+  "id": "leetcode-sum-of-subarray-extremum-ratios-ii",
+  "title": "Sum of Subarray Extremum Ratios II",
+  "source_url": "https://leetcode.com/problems/sum-of-subarray-extremum-ratios-ii/",
+  "solution": "Without rounding, max/min = max * (1/min), so the two factors can be summed separately. Divide and conquer: for subarrays crossing mid, precompute over the right half the running max RM[j], running min Rm[j], and prefix sums of RM, 1/Rm and RM/Rm. Move the left end outward keeping the left max M and min m. Let p be the first j with Rm[j] < m and q the first j with RM[j] > M; both only move right. For j < min(p,q) the ratio is M/m, for j >= max(p,q) it is RM[j]/Rm[j], and in between one factor stays on the left, giving M * sum(1/Rm) or sum(RM)/m. Each level is linear: O(n log n) time, O(n) memory. Same bound another way: sweep the right end and store max/min for every left end in a lazy segment tree; each element popped from the monotonic max stack becomes one range multiplication by new/old, each one popped from the min stack a multiplication by old/new, and the root sum is added at every step. All terms are positive, so doubles are easily precise enough.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++: all 3 samples pass; divide and conquer, the monotonic stack + lazy segment tree sweep, and a sum over minimums all match a compensated O(n^2) brute force on 300000 random arrays (n <= 14) and 300 arrays with n = 500-2000 (random, sorted, reversed, zigzag), and on six n = 5*10^4 shapes, with relative error below 10^-11 throughout. A Python version of the divide and conquer equals the definition exactly in rationals on 20000 arrays. Worst time at n = 5*10^4: 5 ms, 14 ms and 4 ms; the plain O(n^2) loop takes 1.0 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "Without rounding, max/min = max * (1/min), so the two factors can be summed separately. Divide and conquer: for subarrays crossing mid, precompute over the right half the running max RM[j], running min Rm[j], and prefix sums of RM, 1/Rm and RM/Rm. Move the left end outward keeping the left max M and min m. Let p be the first j with Rm[j] < m and q the first j with RM[j] > M; both only move right. For j < min(p,q) the ratio is M/m, for j >= max(p,q) it is RM[j]/Rm[j], and in between one factor stays on the left, giving M * sum(1/Rm) or sum(RM)/m. Each level is linear: O(n log n) time, O(n) memory. Same bound another way: sweep the right end and store max/min for every left end in a lazy segment tree; each element popped from the monotonic max stack becomes one range multiplication by new/old, each one popped from the min stack a multiplication by old/new, and the root sum is added at every step. All terms are positive, so doubles are easily precise enough.",
+  "proposed": {
+    "patterns": [
+      "divide-and-conquer",
+      "monotonic-stack",
+      "segment-tree",
+      "lazy-propagation",
+      "contribution-technique"
+    ],
+    "tags": [
+      "array",
+      "divide-and-conquer",
+      "data-structure",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "divide-and-conquer",
+      "monotonic-stack",
+      "segment-tree",
+      "lazy-propagation",
+      "contribution-technique"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "divide-and-conquer: split at mid and sum the crossing subarrays in linear time; the shortest complete solution. monotonic-stack: in the sweep, each pop is a range of left ends whose max or min changes. segment-tree and lazy-propagation: that sweep needs range multiply with a global sum. contribution-technique: third verified solution, fixing each element as the minimum and summing the maxima over its range by walking the shorter side; 0.5 because it is the least common route. Rejected two-pointers and prefix-sum: both appear only as helpers inside the divide and conquer merge. Rejected binary-search and the harmonic loop over multiples from version IV: they exist to handle the floor, and nothing is floored here. Rejected brute-force: O(n^2) is 1.25*10^9 steps, 1.0 s in C++ on my machine, so it might slip through in C++, but I cannot check the judge and the limit is aimed at O(n log n).",
+    "skeptic": "Only the solution text changed: it said a pop from either stack multiplies its range by new/old, but a new minimum multiplies max/min by old/new (the proposer's code does this correctly). Algorithm, complexity, labels, tags and summary stand. monotonic-stack is stronger than proposed: two stacks with prefix sums on them plus a binary search per pop solve it without any tree. contribution-technique is kept at 0.5: fixing the minimum and walking the shorter side is a verified O(n log n) route. two-pointers and prefix-sum are rightly left out as helpers of the merge. O(n^2) is only 1.25*10^9 light steps, so it may slip through in C++, but it is not what the limit is asking for, so no brute-force label."
+  },
+  "skeptic_check": "Derived independently first. I wrote three solutions of my own (divide and conquer with two monotone pointers; a right-end sweep with two monotonic stacks that carry prefix sums, no segment tree; a range-assign lazy segment tree). All three pass the 3 samples and match my O(n^2) brute force on 6,821 exhaustive arrays (n<=7) and 30,000 random or structured arrays (n<=60), worst relative error 5e-14. The proposer's three solvers match my stack solution on 20,000 arrays with n<=200 and on five n = 5*10^4 shapes, relative difference below 2e-13. Times at n = 5*10^4: 5 ms, 1-2 ms and about 10 ms; the plain O(n^2) loop takes about 0.7 s. Text check: running the sweep with new/old on both stacks, as the text said, gives 9.66667 on sample 1 instead of 10.5."
+}

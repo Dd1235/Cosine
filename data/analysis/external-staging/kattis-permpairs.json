@@ -1,0 +1,24 @@
+{
+ "id": "kattis-permpairs",
+ "platform": "kattis",
+ "title": "Permutation Pairs",
+ "slug": "permpairs",
+ "source_url": "https://open.kattis.com/problems/permpairs",
+ "source_topic": "ICPC / 2026 North America Mid-Central Regional",
+ "source_text": "Grace and Josh each have a bag of letter tiles. Reading Grace’s tiles in their current order gives the string $S_1$ , and reading Josh’s gives the string $S_2$ . Christian wants a display string that either of them could build by arranging every tile in their bag. He wonders how many distinct display strings they can both make. Given $S_1$ and $S_2$ , count how many distinct strings are simultaneously a permutation of $S_1$ and a permutation of $S_2$ . A string $T$ is a permutation of $S$ if $T$ can be obtained by reordering the characters of $S$ . The entire strings $S_1$ and $S_2$ are used; substrings are not considered. The count fits in a signed 64-bit integer. Input The first line contains the string $S_1$ . The second line contains the string $S_2$ . Each string consists of lowercase English letters and satisfies $1 \\leq |S_1|, |S_2| \\leq 20$ . Output Output a single integer: the number of distinct strings that are a permutation of both $S_1$ and $S_2$ . Sample Input 1 Sample Output 1 abc cba 6 Sample Input 2 Sample Output 2 aabb abba 6 Sample Input 3 Sample Output 3 ab ac 0",
+ "source_tags": [],
+ "difficulty": null,
+ "rating": null,
+ "kattis_difficulty": {
+  "score": 2.4,
+  "label": "easy",
+  "host": "open.kattis.com",
+  "observed_at": "2026-12-26T18:18:05+00:00"
+ },
+ "contest_source": {
+  "host": "open.kattis.com",
+  "name": "2026 ICPC North America Mid-Central Regional",
+  "position": 5,
+  "full_solves": 50
+ }
+}

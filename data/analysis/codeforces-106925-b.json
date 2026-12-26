@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-106925-b",
+  "title": "Ace Up",
+  "source_url": "https://codeforces.com/gym/106925/problem/B",
+  "solution": "By symmetry let a = min(|X|,|Y|), b = max(|X|,|Y|), so a direct route has a E rolls and b N rolls. Only the ace position matters: N cycles top, north, bottom, south and leaves east/west alone; E cycles top, east, bottom, west and leaves north/south alone. Every roll flips the parity of x+y, so the answer is a+b plus an even number. If a >= 2, the route N E^(a-2) N E N^(b-2) E ends ace-up, so the answer is exactly the Manhattan distance a+b. If a = 0 the direct route is N^b, valid only when 4 divides b; otherwise E N^b W costs b+2. If a = 1 the single E is harmless only while the ace is north or south, so again 4 | b gives b+1; otherwise E N^(b-2) E N W N gives b+3 for b >= 2, and (1,1) alone needs 6. That is O(1) per query, required for 10^6 queries with coordinates up to 10^9. Equivalent route: one BFS over (x, y, orientation) in a small window, then strip multiples of 4 from coordinates >= 8.",
+  "solution_check": {
+    "verified": true,
+    "how": "Sample: all 10 answers match. Brute force: BFS over (x, y, all 24 physical die orientations) compared with the formula on every tile with |x|,|y| <= 60 (14641 tiles, search window 72): 0 mismatches. Explicit witness paths of the claimed length replayed on the die model for all 0 <= a <= b <= 40 (861 tiles). A second full solution (small BFS table plus period-4 reduction) agrees on the same table and on 10^6 queries with coordinates up to 10^9. 10^6 queries run in about 0.03 s against a 1 s limit."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "manhattan-distance",
+      "bfs"
+    ],
+    "tags": [
+      "math",
+      "grid",
+      "shortest-path",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "manhattan-distance",
+      "bfs"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "manhattan-distance: it is the lower bound and, once both coordinates are >= 2, the exact answer; the rest is a correction to it. bfs: a small state-space BFS over (x, y, orientation) plus period-4 reduction is a complete solution on its own (implemented and checked) and is how the special cases are found. The honest name for the final code is O(1) case analysis, which is not on the canonical list. Rejected parity-argument: every roll flips x+y parity, but that fact is used once to show the correction is even; the BFS table gives the same answer without it, so it is scaffolding. Rejected shortest-path as a pattern: no weighted graph algorithm, BFS covers it (kept as a broad tag). Rejected constructive-algorithm: explicit routes only prove the bound, the output is a count. Rejected simulation: 10^9 coordinates rule it out. No text in the statement addressed to an AI.",
+    "skeptic": "Summary fixed, solution and labels unchanged. The old summary said the correction depends on the distance mod 4; that is false: (0,5) and (1,4) are both at distance 5 but need 7 and 5 moves. What matters is whether the larger coordinate is a multiple of 4. bfs is kept because a small BFS table plus reduction by multiples of 4 is a complete solution (checked), and the corpus also puts bfs on the similar CSES Knight Moves Queries (closed form on an infinite board). Considered and not added: parity-argument (one line of the proof), shortest-path (already a tag), constructive-algorithm (only a count is printed)."
+  },
+  "skeptic_check": "Own closed form derived first, then checked by BFS over tile and all 24 full die orientations (my own die model, window margin 10): 2025 tiles with |x|,|y|<=22, 0 mismatches for my formula, their formula and their BFS-table variant. A reachability DP over monotone paths on 160801 tiles (0..400 squared) confirms exactly when the plain Manhattan distance is achievable. The explicit routes in the solution text were replayed for 7385 pairs (a<70, b<140): all end ace-up with the stated length. 10^6 queries with coordinates up to 10^9: both their programs equal my formula, about 0.12 s against 1 s. Sample matches."
+}

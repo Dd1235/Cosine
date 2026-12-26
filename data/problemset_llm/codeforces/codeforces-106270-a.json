@@ -1,0 +1,30 @@
+{
+  "id": "codeforces-106270-a",
+  "title": "Mission Hexa",
+  "slug": "106270-a-mission-hexa",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106270/problem/A",
+  "source_topic": "ICPC / Dhaka Regional 2025",
+  "source_tags": [],
+  "statement": "Given a hexagonal grid (honeycomb) of n layers around a center cell, n up to 10^6, cells numbered in an alternating spiral, find the minimum number of rays from the center needed to hit all other cell centers, and the number of shortest paths to cell k, modulo 10^9+7. Rays are coprime directions (visible lattice points), 6 times a prefix sum of Euler totient phi; paths are one binomial coefficient.",
+  "tags": [
+    "math",
+    "number-theory",
+    "combinatorics"
+  ],
+  "patterns": [
+    "number-theory",
+    "combinatorics",
+    "sieve"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798324315,
+    "pattern_confidence": {
+      "number-theory": 0.9,
+      "combinatorics": 0.9,
+      "sieve": 0.8
+    }
+  }
+}

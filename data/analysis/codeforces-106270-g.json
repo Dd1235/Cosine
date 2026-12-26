@@ -1,0 +1,41 @@
+{
+  "id": "codeforces-106270-g",
+  "title": "Nonogram",
+  "source_url": "https://codeforces.com/gym/106270/problem/G",
+  "solution": "No cell is forced black, so packing is greedy: scanning from the left and putting every block at the first place where it fits gives the earliest end E[i] of block i, and the mirrored scan gives the latest start S[i]. If the left packing runs out of cells the answer is No. Cell c can be white if for some j blocks 1..j end before c and blocks j+1..k start after c; taking the largest j with E[j] < c is best, and that j only moves right as c grows. Block i may start at every p between its earliest and latest start whose window contains no 0. So inside the free segments that hold these two extremes it covers one interval each, and in a segment strictly between them it covers everything as soon as b_i <= segment length. The blocks for which a segment is strictly between form a contiguous range whose ends only move right, so a monotonic queue gives the smallest b_i for every segment. All intervals go into a difference array, which tells which cells can be black. Combining both answers gives 0, 1 or ?. Total time is O(n) per test.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution matches all 5 sample cases. Exhaustive test for every board and every clue list with n <= 11 (690,584 cases, 65,327 of them solvable) against enumeration of all colourings: 0 mismatches. 180,000 random boards with n up to 90 (177,949 solvable) against an independent O(n*k) prefix/suffix DP: 0 mismatches. Worst cases with total n = 2*10^6 (250,000 blocks per board, many short segments, or 10^5 small tests) run in at most 0.04 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "difference-array",
+      "monotonic-queue"
+    ],
+    "tags": [
+      "array",
+      "string",
+      "greedy",
+      "implementation"
+    ]
+  },
+  "review": {
+    "status": "changed",
+    "patterns": [
+      "greedy",
+      "monotonic-queue",
+      "difference-array"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: the leftmost and rightmost packings decide feasibility and carry the whole solution.\ndifference-array: the cells that can be black are a union of O(n) intervals (two per block plus whole segments), marked with +1/-1 and one prefix pass; it is a real step, not only a passing prefix sum.\nmonotonic-queue: minimum block length over a range of blocks that slides from segment to segment; without it block ranges can overlap O(n*k) times. A sparse table or heap also works, so confidence is moderate.\nRejected dynamic-programming: the textbook nonogram line DP over (blocks, cells) is O(n*k), hopeless for n = 10^6; it was used only as the reference checker.\nRejected two-pointers and sliding-window as separate labels: pointers move monotonically, but the window idea is already covered by monotonic-queue.\nRejected interval-scheduling and string-matching: the order of the blocks is fixed and nothing is matched beyond free runs.",
+    "skeptic": "Solution, claims and the set of labels stand; the summary wording and the label order changed. Summary: it now says leftmost and rightmost placement, the usual name of the reduction, and spells coloring the way the corpus does. In an offline copy of the search the fused rank moves from 26 to 3 for 'forced cells in all valid arrangements', from 58 to 6 for 'coloring cells' and from 18 to 12 for 'leftmost and rightmost placement of blocks'; 'nonogram' is unchanged. Order: monotonic-queue is more central than difference-array. The range minimum over blocks is what avoids O(n*k), while my own O(n) version answers each cell straight from the deque and needs no difference array, so that label is kept only as the interval marking step of the proposed solution. Considered and not added: sliding-window (the summary already says sliding window minimum), two-pointers (moving pointers only), dynamic-programming (the textbook line DP is O(n*k), hopeless for n = 10^6), sparse-table (an equivalent way to get the same minimum)."
+  },
+  "skeptic_check": "Own C++ solution written before reading the proposal (leftmost and rightmost packing, then one monotonic deque over blocks per cell, no difference array). It and the proposer's program (their binary and a rebuild from source) were compared with my enumeration of all 2^n colorings on 80,000 random boards with n <= 12 (70,349 solvable), and with my own O(n*k) prefix/suffix feasibility tables on boards with n <= 150 (6,000 for theirs, 4,000 for mine): 0 mismatches. The sample passes. On four worst-case shapes with total n = 2*10^6 (every block spanning almost all runs, runs of length 1, 700 decreasing block lengths, 10^5 small tests) both programs agree; theirs takes at most 0.06 s against 2 s."
+}

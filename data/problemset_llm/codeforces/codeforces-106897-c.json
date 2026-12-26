@@ -1,0 +1,28 @@
+{
+  "id": "codeforces-106897-c",
+  "title": "Distinct Counts",
+  "slug": "106897-c-distinct-counts",
+  "platform": "codeforces",
+  "source_url": "https://codeforces.com/gym/106897/problem/C",
+  "source_topic": "ICPC / Chennai Regional 2026",
+  "source_tags": [],
+  "statement": "Given n up to 100, fill a 2 x n grid with integers from 1 to 2n so that the numbers of distinct integers in its subgrids take as many different values as possible. In an all-distinct grid, two-row windows give only even counts; duplicating one pair in the first column makes windows containing it odd, so every count from 1 to 2n-1 appears, which is optimal.",
+  "tags": [
+    "constructive-algorithm",
+    "grid",
+    "math"
+  ],
+  "patterns": [
+    "constructive-algorithm",
+    "parity-argument"
+  ],
+  "annotation": {
+    "version": "problem-patterns-v1",
+    "model": "claude-opus-5-6 (solve + skeptic)",
+    "generated_at_unix": 1798310092,
+    "pattern_confidence": {
+      "constructive-algorithm": 0.95,
+      "parity-argument": 0.55
+    }
+  }
+}

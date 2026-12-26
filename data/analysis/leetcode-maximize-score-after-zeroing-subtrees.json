@@ -1,0 +1,36 @@
+{
+  "id": "leetcode-maximize-score-after-zeroing-subtrees",
+  "title": "Maximize Score After Zeroing Subtrees",
+  "source_url": "https://leetcode.com/problems/maximize-score-after-zeroing-subtrees/",
+  "solution": "The processing order is irrelevant because zeroing is idempotent, and a zeroed subtree contributes 0 whatever was done inside it. Let best[v] be the maximum total obtainable from the subtree of v when v is not zeroed from above. For a leaf best[v] = score[v]. For an internal node, add best[c] over the children and discard at most one child: best[v] = score[v] + sum best[c] - min best[c] when op[v] = 1 (one child must go, so drop the smallest), and best[v] = score[v] + sum best[c] - min(0, min best[c]) when op[v] = 0 (drop it only if it is negative). The answer is best[0]; for n = 1 the root is a leaf and the answer is score[0]. Evaluate nodes children-first with an iterative post-order or by peeling leaves, because parent[i] can exceed i and the depth can reach 10^5. Each node only feeds a running sum and minimum to its parent, so the total is O(n) time and O(n) memory for n = 10^5.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 solution: 3/3 worked samples; 6000 random trees (n 1-9, shuffled labels so some parent[i] > i in 3802 of them, mixed and all-negative scores) matched a brute force that enumerates every combination of child choices and applies the zeroings to the score array in random order, 0 mismatches. Path, star and random trees with n = 10^5 each ran in about 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "tree-dp"
+    ],
+    "tags": [
+      "tree",
+      "dynamic-programming",
+      "dfs"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "tree-dp"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "tree-dp: best[v] is built from the best values of v's children; this is the whole solution.\nRejected greedy: dropping the smallest child is just evaluating the max in the DP transition, there is no separate greedy argument.\nRejected dfs as a pattern: post-order is only the evaluation order (my solution peels leaves with a queue instead); kept as a topic tag.\nRejected subtree-dp: near-duplicate of tree-dp, which is the label the corpus uses for this kind of problem.\nRejected topological-sort: leaf peeling is scaffolding.",
+    "skeptic": "No defects found. The two easy mistakes are handled correctly: op 1 must drop a child even when every child is positive, and parent[i] can exceed i, so index order is not a valid evaluation order. A single tree-dp label is enough because dynamic-programming follows from the family rule. Summary unchanged."
+  },
+  "skeptic_check": "Derived independently first, same bottom-up recurrence. My iterative DP passes 3/3 samples and matches a literal brute force (every processing order, every choice, zeros really written) on all 21,426 cases with n <= 4 and scores in {-2, 1, 3}, and on 4,000 random trees with n <= 8, of which 1,264 have a parent label above a child label. The proposer's binary matches the same brute force on 5,000 more shuffled trees: 0 mismatches. The order-independence claim was tested directly: 9,652 choice vectors over 359,611 processing orders, always one final array. Path, reverse-labelled path, star and random trees with n = 10^5 run in about 0.03 s or less. Their reported stress counts reproduce exactly."
+}

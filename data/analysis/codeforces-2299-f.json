@@ -1,0 +1,38 @@
+{
+  "id": "codeforces-2299-f",
+  "title": "Connect the Dots",
+  "source_url": "https://codeforces.com/contest/2299/problem/F",
+  "solution": "Every point needs exactly one horizontal and one vertical edge. An edge may not contain another point, so a horizontal edge joins two cyclically neighbouring points of a row (it may wrap around the tile). A row with an odd number of points means the answer is no; an even row has exactly two pairings, (1,2),(3,4),... or (2,3),...,(last,1). Columns behave the same way, so each row and each column is one boolean variable. Where a row and a column meet at a place that is not a given point, exactly one of the two row pairings covers that place (decided by the parity of the number of row points to its left) and exactly one of the column pairings does. Taking both would be a crossing, so this gives one 2-clause; meeting at a point is harmless. Since every line holds at least two points, there are at most 500 rows and 500 columns, hence at most 250,000 clauses. Solve the 2-SAT with strongly connected components in O(rows * columns), read off the pairings, and walk the alternating cycles to print the polylines.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++ solution matches the yes/no pattern of the sample and all printed drawings pass a checker that rasterises every edge on the torus (each point used once, directions alternate, no point inside an edge, no shared grid cell). Stress against two brute forces that let every point choose its left/right and up/down direction freely: 12,000 random sets with up to 14 points and 192,000 sets with up to 40 points where all rows and columns are even (about 1,560 of those are no because of crossings alone), 0 mismatches and 0 invalid drawings. A file of ten tests with n from 960 to 1000, six of them with 500 rows x 500 columns, ran in 0.02 s, and its drawings pass an interval version of the checker."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "two-sat",
+      "strongly-connected-components"
+    ],
+    "tags": [
+      "graph",
+      "two-sat",
+      "geometry"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "two-sat",
+      "strongly-connected-components"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "two-sat: each row and column has exactly two legal pairings and every possible crossing is a clause on two variables; this is the whole solution.\nstrongly-connected-components: the linear 2-SAT solver on up to 500,000 implications runs SCC; kept lower because it is the engine inside 2-SAT and not a separate idea.\nRejected geometry and segment-intersection as patterns: coordinates are only compared, and no intersection algorithm is needed; geometry stays as a tag for the topic.\nRejected bipartite-matching: the pairing inside a line is forced up to one bit, so no matching algorithm is used.\nRejected parity-argument: the odd-row test is a one-line necessary condition, not the method.\nRejected constructive-algorithm: the drawing is read directly off the 2-SAT assignment.\nRejected coordinate-compression and dfs: scaffolding.\nReading used: every given point is visited exactly once, with one horizontal and one vertical edge; this agrees with all four samples.",
+    "skeptic": "Solution, labels and summary stand. strongly-connected-components is the weaker label: it is the usual linear 2-SAT engine and the only graph algorithm in the program, but plain unit propagation passes just as fast at 1000 variables, so it stays at 0.55. Reading: the statement lets two edges of one polyline meet at a common endpoint, so a polyline that visits the same point twice is not literally excluded, and none of the samples rules it out. That reading would need three-literal clauses per point; the judge tag 2-sat and the output format fit only the reading used here, one visit per point. The summary already ranks first for 'connect points with horizontal and vertical segments without crossings' and '2-sat rows and columns' in an offline copy of the search (my own queries, a sanity check only). Considered and not added: geometry (judge tag; kept as a tag, coordinates are only compared), segment-intersection (no intersection algorithm), graph-modeling (says less than two-sat), parity-argument (one necessary check), constructive-algorithm (the drawing is read off the assignment)."
+  },
+  "skeptic_check": "Derived the one-bit-per-line 2-SAT from the statement first, then wrote my own solver (bits = does an edge cross the tile border, solved by unit propagation with restart instead of SCC), a literal brute force that sweeps every lattice cell of the padded torus for every choice of border bits, and my own drawing checker (unit steps and intervals). Sample answers match and the official sample drawings pass the checker. 54,400 random sets (up to 9 x 9 lines, up to about 50 points): my solver and the proposed one both match the brute force and every drawing is valid; 1,607 of the sets have only even lines and are still no, and at least 909 have just one or two valid drawings. 400 medium sets (176 yes, 224 no) and ten full-size cases (n up to 1000, 500 x 500 lines, coordinates to 10^9) agree with valid drawings, 0.02 s for the file."
+}

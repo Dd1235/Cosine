@@ -1,0 +1,39 @@
+{
+ "id": "codechef-ic26tm",
+ "title": "Team Formation Tactics",
+ "slug": "ic26tm",
+ "platform": "codechef",
+ "source_url": "https://www.codechef.com/problems/IC26TM",
+ "source_topic": "ICPC / 2026 Preliminary Online - Post-Contest",
+ "source_tags": [],
+ "statement": "Given 3n student ratings with n up to 2*10^5, split them into n teams of three, where a team with ratings x >= y >= z has strength max(6x, 4x+4y, 3x+3y+3z). The task is to maximize the total strength. After sorting, the largest ratings take coefficient 6, the next 4, then 3, and prefix sums make the total concave in one team count when another is fixed.",
+ "tags": [
+  "array",
+  "greedy",
+  "sorting",
+  "prefix-sum",
+  "binary-search"
+ ],
+ "patterns": [
+  "greedy",
+  "binary-search",
+  "ternary-search",
+  "two-pointers",
+  "prefix-sum"
+ ],
+ "annotation": {
+  "version": "problem-patterns-v1",
+  "model": "opus-solution-review",
+  "generated_at_unix": 1798310092,
+  "pattern_confidence": {
+   "greedy": 0.9,
+   "binary-search": 0.75,
+   "ternary-search": 0.75,
+   "two-pointers": 0.7,
+   "prefix-sum": 0.65
+  },
+  "reviewed_by": "independent Opus skeptic",
+  "evidence": "data/analysis/external-review.json"
+ },
+ "difficulty": null
+}

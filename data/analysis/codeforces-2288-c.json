@@ -1,0 +1,39 @@
+{
+  "id": "codeforces-2288-c",
+  "title": "Reimu Hakurei and the Youkai",
+  "source_url": "https://codeforces.com/contest/2288/problem/C",
+  "solution": "Youkai i dies on its h_i-th hit, h_i = ceil(a_i / x). An attack is free when somebody dies, so the cost is the number of attacks with no death. Fix the survivor and never hit it: every attack is then a proper subset, and each other youkai can be hit or skipped freely, so it can die in attack number t for any t >= h_i. The task becomes giving each killed youkai a time slot t_i >= h_i so that as few slots as possible stay empty, which means using distinct slots. Spare the youkai with the largest h, sort the rest, and keep cur = attacks made so far. The next youkai dies at max(cur + 1, h_i) and adds max(0, h_i - cur - 1) idle attacks. This is optimal: in the first h_i - 1 attacks only the i - 1 youkai before it in sorted order can have died, so at least h_i - i attacks are idle, and the greedy pays exactly max(0, max(h_i - i)). Sparing any other youkai can only raise the sorted h values. Sorting gives O(n log n) for n = 10^5, with answers up to about 10^9.",
+  "solution_check": {
+    "verified": true,
+    "how": "C++17 (g++ -O2) passes the 3 sample cases. Stress: 5145 cases (3645 exhaustive small (x, multiset) pairs with n <= 6, plus 1500 random with n <= 6) against a memoized search that applies the literal rules, trying every non-empty proper subset in every state and any survivor: 0 mismatches. The closed form max(0, max(h_i - i)) agrees on all of them and on 5 large inputs. n = 10^5 runs in about 0.01 s."
+  },
+  "skeptic_solution_correct": true,
+  "skeptic_solution_fix": "",
+  "proposed": {
+    "patterns": [
+      "greedy",
+      "sorting"
+    ],
+    "tags": [
+      "greedy",
+      "sorting",
+      "array",
+      "math"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "patterns": [
+      "greedy",
+      "sorting"
+    ],
+    "rejected_patterns": [],
+    "added_patterns": [],
+    "rejected_tags": []
+  },
+  "notes": {
+    "solver": "greedy: each kill takes the earliest free time slot that its hit count allows, and the largest is spared; that is the whole solution.\nsorting: kept because the sorted order is the idea itself, not preparation: the answer is max(h_i - i), each hit count compared with its rank. The judge tags also list it.\nRejected interval-scheduling: the kills are unit jobs with release times, but no intervals are selected.\nRejected hall-theorem: the lower bound is a Hall-style count, but one sentence of counting is enough.\nRejected simulation: health values never need to be updated attack by attack.\nRejected binary-search-answer: the cost comes straight out of one linear pass after sorting.\nStatement contained nothing addressed to an AI.",
+    "skeptic": "Nothing wrong found; the lower-bound argument in the solution text is complete. sorting was the label to question, since a sort before the real idea is not a label: it stays because the answer compares each hit count with its rank, and the same greedy in input order is wrong on 293 of 1981 test cases. Considered and not added: interval-scheduling (kills are unit jobs with release times, but no intervals are selected), hall-theorem (one counting sentence is enough), exchange-argument (optimality comes from a lower bound, not from swapping), simulation, binary-search-answer (the value is a direct formula)."
+  },
+  "skeptic_check": "Derived independently: with hit counts h = ceil(a/x) sorted and the largest spared, the cost is max(0, max(h_i - i)); the lower bound holds because before attack h_i only the i-1 smaller ones can have died. My closed form passes 3/3 samples and equals a 0-1 BFS over raw health states with the literal rules (any non-empty proper subset, any survivor) on 1281 exhaustive cases (n = 2..5, x = 1..3) and 700 random ones with n up to 6; the proposer's program agrees on all of them (answers 0 to 9, 839 of them nonzero). Seven inputs with n = 10^5 also agree, including the maximum answer 999999999."
+}
